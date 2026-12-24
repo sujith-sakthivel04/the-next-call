@@ -1,0 +1,44 @@
+{
+  "case_id": "g46",
+  "account": "acct-16376",
+  "customer": "陈静",
+  "language_hint": "zh",
+  "events": [
+    {
+      "event_id": "ev-213533",
+      "minutes_before_chat": 33,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-228953",
+      "minutes_before_chat": 17,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "换了新手机，你们软件能正常用吧？",
+      "delay_s": 8
+    },
+    {
+      "speaker": "agent",
+      "text": "这是您的新手机吗？",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "嗯，年底大促的时候买的。",
+      "delay_s": 18
+    },
+    {
+      "speaker": "agent",
+      "text": "谢谢。",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Payee was the customer's regular tailor. Case cleared."
+}

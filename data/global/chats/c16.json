@@ -1,0 +1,31 @@
+{
+  "case_id": "c16",
+  "account": "acct-35691",
+  "customer": "杨磊",
+  "language_hint": "zh",
+  "events": [
+    {
+      "event_id": "ev-851537",
+      "minutes_before_chat": 10,
+      "type": "login",
+      "detail": "login from known device"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "我账户每个月都扣一笔费用，这是什么啊？",
+      "delay_s": 11
+    },
+    {
+      "speaker": "agent",
+      "text": "这是最低余额管理费，余额保持达标就不会扣了。",
+      "delay_s": 5
+    },
+    {
+      "speaker": "customer",
+      "text": "哦哦，明白了。",
+      "delay_s": 7
+    }
+  ]
+}

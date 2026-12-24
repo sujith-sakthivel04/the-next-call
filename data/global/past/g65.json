@@ -1,0 +1,50 @@
+{
+  "case_id": "g65",
+  "account": "acct-19351",
+  "customer": "Maëlle",
+  "language_hint": "fr",
+  "events": [
+    {
+      "event_id": "ev-613889",
+      "minutes_before_chat": 1300,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-701423",
+      "minutes_before_chat": 26,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-717115",
+      "minutes_before_chat": 8,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 2250 to saved payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Une opération reste en attente chez moi.",
+      "delay_s": 11
+    },
+    {
+      "speaker": "agent",
+      "text": "Est-ce votre nouveau téléphone ?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Oui, c'est le portable que j'avais acheté pour ma femme.",
+      "delay_s": 26
+    },
+    {
+      "speaker": "agent",
+      "text": "Merci.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Transfer was a recurring family remittance. Case cleared."
+}

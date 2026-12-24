@@ -1,0 +1,50 @@
+{
+  "case_id": "g35",
+  "account": "acct-29542",
+  "customer": "Valentina",
+  "language_hint": "es",
+  "events": [
+    {
+      "event_id": "ev-819007",
+      "minutes_before_chat": 700,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-694520",
+      "minutes_before_chat": 28,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-144277",
+      "minutes_before_chat": 24,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Buen día, ¿qué día vence mi tarjeta?",
+      "delay_s": 10
+    },
+    {
+      "speaker": "agent",
+      "text": "¿Es este su teléfono nuevo?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Sí, entré al programa de renovación de la compañía y me cambiaron celular y SIM.",
+      "delay_s": 36
+    },
+    {
+      "speaker": "agent",
+      "text": "Gracias.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Customer verified in person; no transfers followed. Case cleared."
+}

@@ -1,0 +1,50 @@
+{
+  "case_id": "g13",
+  "account": "acct-33360",
+  "customer": "Diego",
+  "language_hint": "es",
+  "events": [
+    {
+      "event_id": "ev-192386",
+      "minutes_before_chat": 60,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-917311",
+      "minutes_before_chat": 35,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-875089",
+      "minutes_before_chat": 10,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 1200 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "¿Ya le llegó a la agencia mi depósito de ingreso?",
+      "delay_s": 12
+    },
+    {
+      "speaker": "agent",
+      "text": "¿Es este su teléfono nuevo?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Sí, el trabajo de medio tiempo pide un aparato propio.",
+      "delay_s": 18
+    },
+    {
+      "speaker": "agent",
+      "text": "Perfecto, gracias.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "confirmed_takeover",
+  "resolution_note": "The job did not exist; a recruiter had directed the setup. Confirmed account takeover."
+}

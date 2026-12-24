@@ -1,0 +1,50 @@
+{
+  "case_id": "g47",
+  "account": "acct-79896",
+  "customer": "Noémie",
+  "language_hint": "fr",
+  "events": [
+    {
+      "event_id": "ev-154873",
+      "minutes_before_chat": 60,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-904257",
+      "minutes_before_chat": 30,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-171821",
+      "minutes_before_chat": 25,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 400 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Je voudrais régler ma facture d'électricité.",
+      "delay_s": 9
+    },
+    {
+      "speaker": "agent",
+      "text": "Ajoutez le destinataire puis envoyez la somme.",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Ok, voilà qui est ajouté.",
+      "delay_s": 14
+    },
+    {
+      "speaker": "agent",
+      "text": "Merci.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Ordinary utility payment. Case cleared."
+}

@@ -1,0 +1,44 @@
+{
+  "case_id": "g50",
+  "account": "acct-68721",
+  "customer": "Perrine",
+  "language_hint": "fr",
+  "events": [
+    {
+      "event_id": "ev-206071",
+      "minutes_before_chat": 44,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-942901",
+      "minutes_before_chat": 39,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "J'aimerais consulter le loyer de mon coffre.",
+      "delay_s": 8
+    },
+    {
+      "speaker": "agent",
+      "text": "Est-ce votre nouveau téléphone ?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Tout à fait. La batterie d'avant servait presque de chaufferette, puis elle s'est mise à gonfler.",
+      "delay_s": 24
+    },
+    {
+      "speaker": "agent",
+      "text": "Merci pour la confirmation.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Customer produced the service centre report. Case cleared."
+}

@@ -1,0 +1,42 @@
+{
+  "case_id": "c54",
+  "account": "acct-81737",
+  "customer": "Julien",
+  "language_hint": "fr",
+  "events": [
+    {
+      "event_id": "ev-612667",
+      "minutes_before_chat": 600,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-631614",
+      "minutes_before_chat": 28,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Bonjour, j'ai soldé mon prêt personnel le mois dernier et je ne trouve toujours pas l'attestation de clôture.",
+      "delay_s": 9
+    },
+    {
+      "speaker": "agent",
+      "text": "Est-ce votre nouveau téléphone ?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Oui, mon vieil Android restait bloqué sur une version que votre appli n'acceptait plus, je me suis enfin décidé.",
+      "delay_s": 41
+    },
+    {
+      "speaker": "agent",
+      "text": "Merci pour la confirmation.",
+      "delay_s": 4
+    }
+  ]
+}

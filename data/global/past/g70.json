@@ -1,0 +1,55 @@
+{
+  "case_id": "g70",
+  "account": "acct-67651",
+  "customer": "黄丽",
+  "language_hint": "zh",
+  "events": [
+    {
+      "event_id": "ev-274411",
+      "minutes_before_chat": 35,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-943370",
+      "minutes_before_chat": 31,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-850022",
+      "minutes_before_chat": 12,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 6750 to saved payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "你好，想查一下我生意上的一笔转账。",
+      "delay_s": 9
+    },
+    {
+      "speaker": "agent",
+      "text": "这是您的新手机吗？",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "对，店里得单独用一个号和手机，我就配了一个。",
+      "delay_s": 17
+    },
+    {
+      "speaker": "agent",
+      "text": "谢谢，已记录。",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "好嘞，谢啦。",
+      "delay_s": 5
+    }
+  ],
+  "outcome": "confirmed_takeover",
+  "resolution_note": "Branch review found the customer was coached by a third party throughout. Confirmed account takeover."
+}

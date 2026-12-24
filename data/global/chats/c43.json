@@ -1,0 +1,70 @@
+{
+  "case_id": "c43",
+  "account": "acct-57370",
+  "customer": "Piper",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-829297",
+      "minutes_before_chat": 9000,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-716065",
+      "minutes_before_chat": 4300,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-216298",
+      "minutes_before_chat": 30,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to USD 5000"
+    },
+    {
+      "event_id": "ev-898496",
+      "minutes_before_chat": 25,
+      "type": "remote_session",
+      "detail": "screen sharing or remote control active on app session"
+    },
+    {
+      "event_id": "ev-709706",
+      "minutes_before_chat": 15,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 6000 to saved payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "I'd like to break one of my term deposits early.",
+      "delay_s": 11
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Yes, splashed my holiday bonus on a Pixel.",
+      "delay_s": 12
+    },
+    {
+      "speaker": "agent",
+      "text": "Thank you, noted.",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "what about the deposit then?",
+      "delay_s": 6
+    },
+    {
+      "speaker": "agent",
+      "text": "I've logged the closure, the money will be in your savings in two days.",
+      "delay_s": 4
+    }
+  ]
+}

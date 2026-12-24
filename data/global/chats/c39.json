@@ -1,0 +1,60 @@
+{
+  "case_id": "c39",
+  "account": "acct-55071",
+  "customer": "Camila",
+  "language_hint": "es",
+  "events": [
+    {
+      "event_id": "ev-665416",
+      "minutes_before_chat": 7200,
+      "type": "remote_session",
+      "detail": "screen sharing or remote control active on app session"
+    },
+    {
+      "event_id": "ev-278405",
+      "minutes_before_chat": 7100,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-623517",
+      "minutes_before_chat": 7000,
+      "type": "sim_change",
+      "detail": "SIM change recorded on registered number"
+    },
+    {
+      "event_id": "ev-665571",
+      "minutes_before_chat": 6900,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-781909",
+      "minutes_before_chat": 8,
+      "type": "login",
+      "detail": "login from known device"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Quiero cambiar el día de mi aporte mensual al fondo de inversión.",
+      "delay_s": 12
+    },
+    {
+      "speaker": "agent",
+      "text": "¿Es este su teléfono nuevo?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Sí, mi papá me pasó el suyo.",
+      "delay_s": 26
+    },
+    {
+      "speaker": "agent",
+      "text": "Gracias.",
+      "delay_s": 4
+    }
+  ]
+}

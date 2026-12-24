@@ -1,0 +1,50 @@
+{
+  "case_id": "g62",
+  "account": "acct-91104",
+  "customer": "Cédric",
+  "language_hint": "fr",
+  "events": [
+    {
+      "event_id": "ev-157528",
+      "minutes_before_chat": 48,
+      "type": "remote_session",
+      "detail": "screen sharing or remote control active on app session"
+    },
+    {
+      "event_id": "ev-763524",
+      "minutes_before_chat": 41,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-464007",
+      "minutes_before_chat": 17,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 1100 to saved payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Petite vérification sur un virement en attente, s'il vous plaît.",
+      "delay_s": 8
+    },
+    {
+      "speaker": "agent",
+      "text": "Est-ce votre nouveau téléphone ?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Oui, lot de tombola à la fête de notre résidence.",
+      "delay_s": 16
+    },
+    {
+      "speaker": "agent",
+      "text": "Merci.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "confirmed_takeover",
+  "resolution_note": "Customer reported the transfer was made while a stranger guided them. Confirmed account takeover."
+}

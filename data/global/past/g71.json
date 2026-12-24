@@ -1,0 +1,44 @@
+{
+  "case_id": "g71",
+  "account": "acct-80324",
+  "customer": "赵强",
+  "language_hint": "zh",
+  "events": [
+    {
+      "event_id": "ev-121521",
+      "minutes_before_chat": 20,
+      "type": "remote_session",
+      "detail": "screen sharing or remote control active on app session"
+    },
+    {
+      "event_id": "ev-391631",
+      "minutes_before_chat": 15,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to USD 5000"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "想问一下怎么提额度。",
+      "delay_s": 9
+    },
+    {
+      "speaker": "agent",
+      "text": "您想提到多少呢？",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "五千美元吧，儿子正在家里教我用软件。",
+      "delay_s": 25
+    },
+    {
+      "speaker": "agent",
+      "text": "好的，已经帮您登记了。",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Son confirmed he was helping the customer from another city. Case cleared."
+}

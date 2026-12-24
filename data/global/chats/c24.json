@@ -1,0 +1,76 @@
+{
+  "case_id": "c24",
+  "account": "acct-48968",
+  "customer": "Julián",
+  "language_hint": "es",
+  "events": [
+    {
+      "event_id": "ev-758826",
+      "minutes_before_chat": 72,
+      "type": "remote_session",
+      "detail": "screen sharing or remote control active on app session"
+    },
+    {
+      "event_id": "ev-116527",
+      "minutes_before_chat": 63,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-972135",
+      "minutes_before_chat": 46,
+      "type": "sim_change",
+      "detail": "SIM change recorded on registered number"
+    },
+    {
+      "event_id": "ev-309361",
+      "minutes_before_chat": 38,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-427234",
+      "minutes_before_chat": 30,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-386761",
+      "minutes_before_chat": 13,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 5500 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Me sale un pago atorado, ¿lo pueden checar?",
+      "delay_s": 12
+    },
+    {
+      "speaker": "agent",
+      "text": "¿Es este su teléfono nuevo?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Sí, es nuevo. El otro nomás lo ponía a cargar y se calentaba como comal, ya me daba miedo.",
+      "delay_s": 48
+    },
+    {
+      "speaker": "agent",
+      "text": "Gracias.",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "¿Entonces sí sale hoy el dinero?",
+      "delay_s": 14
+    },
+    {
+      "speaker": "agent",
+      "text": "En cuanto termine la revisión se envía.",
+      "delay_s": 4
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "case_id": "c55",
+  "account": "acct-73758",
+  "customer": "于慧",
+  "language_hint": "zh",
+  "events": [
+    {
+      "event_id": "ev-587983",
+      "minutes_before_chat": 54,
+      "type": "remote_session",
+      "detail": "screen sharing or remote control active on app session"
+    },
+    {
+      "event_id": "ev-220062",
+      "minutes_before_chat": 49,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to USD 15000"
+    },
+    {
+      "event_id": "ev-529488",
+      "minutes_before_chat": 36,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-482013",
+      "minutes_before_chat": 30,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-359399",
+      "minutes_before_chat": 12,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-793753",
+      "minutes_before_chat": 5,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 8750 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "买车我把经销商加上了，帮我核对一下呗。",
+      "delay_s": 13
+    },
+    {
+      "speaker": "agent",
+      "text": "这是您的新手机吗？",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "嗯，闺女拿第一份工资给我买的。",
+      "delay_s": 56
+    },
+    {
+      "speaker": "agent",
+      "text": "好的，记下了。",
+      "delay_s": 4
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "case_id": "c40",
+  "account": "acct-34789",
+  "customer": "Mathieu",
+  "language_hint": "fr",
+  "events": [
+    {
+      "event_id": "ev-638394",
+      "minutes_before_chat": 900,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-633164",
+      "minutes_before_chat": 65,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-253101",
+      "minutes_before_chat": 43,
+      "type": "sim_change",
+      "detail": "SIM change recorded on registered number"
+    },
+    {
+      "event_id": "ev-129012",
+      "minutes_before_chat": 34,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-344625",
+      "minutes_before_chat": 26,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-801414",
+      "minutes_before_chat": 8,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 4400 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "J'ai créé un nouveau bénéficiaire, à partir de quand je peux lui virer de l'argent ?",
+      "delay_s": 7
+    },
+    {
+      "speaker": "agent",
+      "text": "Est-ce votre nouveau téléphone ?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Oui, l'ancien plantait tout le temps, donc je suis passée à un Oppo avec une reprise.",
+      "delay_s": 12
+    },
+    {
+      "speaker": "agent",
+      "text": "Merci à vous.",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Je peux envoyer ce soir ?",
+      "delay_s": 16
+    },
+    {
+      "speaker": "agent",
+      "text": "Oui, jusqu'au plafond du premier jour.",
+      "delay_s": 4
+    }
+  ]
+}

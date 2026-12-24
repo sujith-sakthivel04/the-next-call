@@ -1,0 +1,50 @@
+{
+  "case_id": "g32",
+  "account": "acct-49868",
+  "customer": "Dylan",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-722746",
+      "minutes_before_chat": 40,
+      "type": "remote_session",
+      "detail": "screen sharing or remote control active on app session"
+    },
+    {
+      "event_id": "ev-193573",
+      "minutes_before_chat": 32,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-876618",
+      "minutes_before_chat": 12,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 2850 to saved payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "My banking app's been acting up.",
+      "delay_s": 9
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Yes, got this phone in a lucky draw at our apartment block.",
+      "delay_s": 28
+    },
+    {
+      "speaker": "agent",
+      "text": "Thank you.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "confirmed_takeover",
+  "resolution_note": "Customer said a caller had stayed on the line while they used the app. Confirmed account takeover."
+}

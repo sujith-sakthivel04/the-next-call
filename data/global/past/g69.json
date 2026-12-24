@@ -1,0 +1,50 @@
+{
+  "case_id": "g69",
+  "account": "acct-88826",
+  "customer": "许颖",
+  "language_hint": "zh",
+  "events": [
+    {
+      "event_id": "ev-494871",
+      "minutes_before_chat": 62,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-370638",
+      "minutes_before_chat": 45,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to USD 12500"
+    },
+    {
+      "event_id": "ev-976953",
+      "minutes_before_chat": 16,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 8600 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "往炒股账户里再充点钱，没问题吧？",
+      "delay_s": 9
+    },
+    {
+      "speaker": "agent",
+      "text": "这是您的新手机吗？",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "对，专门分出来做行情用的。",
+      "delay_s": 15
+    },
+    {
+      "speaker": "agent",
+      "text": "谢谢，已记录。",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "confirmed_takeover",
+  "resolution_note": "An online adviser had been controlling the customer's decisions. Confirmed account takeover."
+}

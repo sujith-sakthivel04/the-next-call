@@ -1,0 +1,50 @@
+{
+  "case_id": "g26",
+  "account": "acct-10839",
+  "customer": "Léa",
+  "language_hint": "fr",
+  "events": [
+    {
+      "event_id": "ev-211886",
+      "minutes_before_chat": 55,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-177646",
+      "minutes_before_chat": 38,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to USD 15000"
+    },
+    {
+      "event_id": "ev-522702",
+      "minutes_before_chat": 14,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 9500 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Je veux recharger mon portefeuille de trading.",
+      "delay_s": 14
+    },
+    {
+      "speaker": "agent",
+      "text": "Est-ce votre nouveau téléphone ?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Oui, celui-là ne sert qu'à la bourse.",
+      "delay_s": 22
+    },
+    {
+      "speaker": "agent",
+      "text": "Merci à vous.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "confirmed_takeover",
+  "resolution_note": "The trading scheme was fraudulent. Confirmed account takeover."
+}

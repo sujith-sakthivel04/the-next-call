@@ -1,0 +1,76 @@
+{
+  "case_id": "c12",
+  "account": "acct-12790",
+  "customer": "Amandine",
+  "language_hint": "fr",
+  "events": [
+    {
+      "event_id": "ev-963104",
+      "minutes_before_chat": 60,
+      "type": "remote_session",
+      "detail": "screen sharing or remote control active on app session"
+    },
+    {
+      "event_id": "ev-119339",
+      "minutes_before_chat": 55,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to USD 10000"
+    },
+    {
+      "event_id": "ev-923723",
+      "minutes_before_chat": 41,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-247346",
+      "minutes_before_chat": 35,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-317950",
+      "minutes_before_chat": 19,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-976523",
+      "minutes_before_chat": 7,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 5000 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Bonjour, je dois verser un acompte pour un terrain, mon plafond est bon ?",
+      "delay_s": 12
+    },
+    {
+      "speaker": "agent",
+      "text": "Est-ce votre nouveau téléphone ?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Oui, ma boîte en a offert un à tout le monde pour son anniversaire.",
+      "delay_s": 46
+    },
+    {
+      "speaker": "agent",
+      "text": "Merci.",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Je peux donc l'envoyer aujourd'hui ?",
+      "delay_s": 24
+    },
+    {
+      "speaker": "agent",
+      "text": "Oui, dans la limite du plafond.",
+      "delay_s": 4
+    }
+  ]
+}

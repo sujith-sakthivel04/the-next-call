@@ -1,0 +1,62 @@
+{
+  "case_id": "g08",
+  "account": "acct-34943",
+  "customer": "冯倩",
+  "language_hint": "zh",
+  "events": [
+    {
+      "event_id": "ev-291892",
+      "minutes_before_chat": 95,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-899257",
+      "minutes_before_chat": 60,
+      "type": "sim_change",
+      "detail": "SIM change recorded on registered number"
+    },
+    {
+      "event_id": "ev-627242",
+      "minutes_before_chat": 51,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-946407",
+      "minutes_before_chat": 40,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-659322",
+      "minutes_before_chat": 19,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 7250 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "晚上好，我转出去的指令会不会被扣住？",
+      "delay_s": 18
+    },
+    {
+      "speaker": "agent",
+      "text": "这是您的新手机吗？",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "没错。先前那部机器握着烫手，里面的电芯都胀开了。",
+      "delay_s": 23
+    },
+    {
+      "speaker": "agent",
+      "text": "好的，感谢确认。",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "confirmed_takeover",
+  "resolution_note": "Funds were drained to a mule account. Customer acknowledged following a caller's directions. Confirmed account takeover."
+}

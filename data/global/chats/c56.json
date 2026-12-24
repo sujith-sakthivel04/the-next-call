@@ -1,0 +1,31 @@
+{
+  "case_id": "c56",
+  "account": "acct-22921",
+  "customer": "蒋明",
+  "language_hint": "zh",
+  "events": [
+    {
+      "event_id": "ev-789073",
+      "minutes_before_chat": 8,
+      "type": "login",
+      "detail": "login from known device"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "我的借记卡快过期了，新卡什么时候寄来？",
+      "delay_s": 10
+    },
+    {
+      "speaker": "agent",
+      "text": "新卡会在十天内寄到您的地址。",
+      "delay_s": 5
+    },
+    {
+      "speaker": "customer",
+      "text": "行，太感谢了。",
+      "delay_s": 9
+    }
+  ]
+}

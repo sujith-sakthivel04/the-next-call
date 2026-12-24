@@ -1,0 +1,70 @@
+{
+  "case_id": "c10",
+  "account": "acct-44962",
+  "customer": "Grace",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-229721",
+      "minutes_before_chat": 2400,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-325399",
+      "minutes_before_chat": 70,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to USD 7500"
+    },
+    {
+      "event_id": "ev-487743",
+      "minutes_before_chat": 44,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-343928",
+      "minutes_before_chat": 36,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-313736",
+      "minutes_before_chat": 15,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Evening, how quickly can I send money to someone new?",
+      "delay_s": 12
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Yep, the last one quit getting software updates.",
+      "delay_s": 11
+    },
+    {
+      "speaker": "agent",
+      "text": "Thanks, noted.",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "how long's the wait then?",
+      "delay_s": 7
+    },
+    {
+      "speaker": "agent",
+      "text": "For the first 24 hours a new payee has a lower limit.",
+      "delay_s": 4
+    }
+  ]
+}

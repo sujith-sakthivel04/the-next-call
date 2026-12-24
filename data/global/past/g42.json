@@ -1,0 +1,61 @@
+{
+  "case_id": "g42",
+  "account": "acct-99312",
+  "customer": "Sadie",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-549780",
+      "minutes_before_chat": 65,
+      "type": "remote_session",
+      "detail": "screen sharing or remote control active on app session"
+    },
+    {
+      "event_id": "ev-687290",
+      "minutes_before_chat": 58,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-412173",
+      "minutes_before_chat": 36,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-580087",
+      "minutes_before_chat": 32,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "I've created a new beneficiary for tuition fees.",
+      "delay_s": 13
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Yes, we got a separate one for my son's studies.",
+      "delay_s": 45
+    },
+    {
+      "speaker": "agent",
+      "text": "All right.",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "nothing else, cheers",
+      "delay_s": 9
+    }
+  ],
+  "outcome": "confirmed_takeover",
+  "resolution_note": "Investigation found the setup was driven by a third party during a phone call. Confirmed account takeover."
+}

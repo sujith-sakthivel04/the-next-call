@@ -1,0 +1,56 @@
+{
+  "case_id": "g57",
+  "account": "acct-51886",
+  "customer": "Ruby",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-307177",
+      "minutes_before_chat": 73,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-971862",
+      "minutes_before_chat": 48,
+      "type": "sim_change",
+      "detail": "SIM change recorded on registered number"
+    },
+    {
+      "event_id": "ev-345112",
+      "minutes_before_chat": 40,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-521557",
+      "minutes_before_chat": 33,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Please confirm I'm able to pay my florist.",
+      "delay_s": 9
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "That's so. Pickpockets got my wallet and mobile at the market and I had to replace the lot.",
+      "delay_s": 31
+    },
+    {
+      "speaker": "agent",
+      "text": "Okay, noted.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Police acknowledgement and ID checked at branch. Case cleared."
+}

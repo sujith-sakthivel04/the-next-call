@@ -1,0 +1,64 @@
+{
+  "case_id": "c21",
+  "account": "acct-53424",
+  "customer": "Freya",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-115035",
+      "minutes_before_chat": 1400,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-125579",
+      "minutes_before_chat": 45,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-330591",
+      "minutes_before_chat": 20,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-812753",
+      "minutes_before_chat": 9,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 800 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Just added my yoga teacher so I can pay the monthly fees, is she showing on my list?",
+      "delay_s": 12
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Yeah, the previous phone couldn't download anything new anymore, so I'm on a Vivo now.",
+      "delay_s": 17
+    },
+    {
+      "speaker": "agent",
+      "text": "Okay, noted.",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "can you see her?",
+      "delay_s": 8
+    },
+    {
+      "speaker": "agent",
+      "text": "Yes, the payee appears there.",
+      "delay_s": 4
+    }
+  ]
+}

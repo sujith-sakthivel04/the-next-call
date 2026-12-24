@@ -1,0 +1,56 @@
+{
+  "case_id": "g03",
+  "account": "acct-12168",
+  "customer": "Antoine",
+  "language_hint": "fr",
+  "events": [
+    {
+      "event_id": "ev-958716",
+      "minutes_before_chat": 66,
+      "type": "sim_change",
+      "detail": "SIM change recorded on registered number"
+    },
+    {
+      "event_id": "ev-867419",
+      "minutes_before_chat": 58,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-254941",
+      "minutes_before_chat": 33,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to USD 7500"
+    },
+    {
+      "event_id": "ev-773347",
+      "minutes_before_chat": 15,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Je dois payer quelqu'un que je n'ai jamais payé, mon plafond suffit ?",
+      "delay_s": 16
+    },
+    {
+      "speaker": "agent",
+      "text": "Est-ce votre nouveau téléphone ?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Oui, il y avait une remise au magasin pour tout changement d'appareil, me voilà avec une puce et un téléphone neufs.",
+      "delay_s": 33
+    },
+    {
+      "speaker": "agent",
+      "text": "Merci.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "confirmed_takeover",
+  "resolution_note": "Funds left the account within the hour. Customer confirmed afterwards that a caller had steered the entire sequence. Closed as confirmed account takeover."
+}

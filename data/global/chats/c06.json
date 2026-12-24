@@ -1,0 +1,58 @@
+{
+  "case_id": "c06",
+  "account": "acct-77733",
+  "customer": "Hugo",
+  "language_hint": "es",
+  "events": [
+    {
+      "event_id": "ev-905604",
+      "minutes_before_chat": 6000,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-381426",
+      "minutes_before_chat": 5900,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-792349",
+      "minutes_before_chat": 5,
+      "type": "login",
+      "detail": "login from known device"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "¿Cuándo me abonan los intereses del depósito a plazo?",
+      "delay_s": 9
+    },
+    {
+      "speaker": "agent",
+      "text": "¿Es este su teléfono nuevo?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Sí, me lo mandó mi hija desde fuera.",
+      "delay_s": 24
+    },
+    {
+      "speaker": "agent",
+      "text": "Perfecto, gracias.",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "A ver, dígame la fecha de los intereses.",
+      "delay_s": 12
+    },
+    {
+      "speaker": "agent",
+      "text": "Se abonan al cierre de cada trimestre.",
+      "delay_s": 4
+    }
+  ]
+}

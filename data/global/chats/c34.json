@@ -1,0 +1,60 @@
+{
+  "case_id": "c34",
+  "account": "acct-24645",
+  "customer": "彭飞",
+  "language_hint": "zh",
+  "events": [
+    {
+      "event_id": "ev-728950",
+      "minutes_before_chat": 81,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-690310",
+      "minutes_before_chat": 53,
+      "type": "sim_change",
+      "detail": "SIM change recorded on registered number"
+    },
+    {
+      "event_id": "ev-794859",
+      "minutes_before_chat": 47,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-817713",
+      "minutes_before_chat": 38,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-304940",
+      "minutes_before_chat": 20,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 3500 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "你好，我这笔付款一直显示处理中。",
+      "delay_s": 11
+    },
+    {
+      "speaker": "agent",
+      "text": "这是您的新手机吗？",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "对。原来那个一充电就烫得吓人，电池也鼓了，我怕出事就换了。",
+      "delay_s": 59
+    },
+    {
+      "speaker": "agent",
+      "text": "好的，了解了。",
+      "delay_s": 4
+    }
+  ]
+}

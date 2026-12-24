@@ -1,0 +1,44 @@
+{
+  "case_id": "g55",
+  "account": "acct-15668",
+  "customer": "宋佳",
+  "language_hint": "zh",
+  "events": [
+    {
+      "event_id": "ev-922741",
+      "minutes_before_chat": 50,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to USD 10000"
+    },
+    {
+      "event_id": "ev-509060",
+      "minutes_before_chat": 20,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 8000 to saved payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "能在应用里提前还一部分贷款吗？",
+      "delay_s": 10
+    },
+    {
+      "speaker": "agent",
+      "text": "这是您的新手机吗？",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "是的，用了六年的那台终于彻底开不了机了。",
+      "delay_s": 17
+    },
+    {
+      "speaker": "agent",
+      "text": "好的，感谢确认。",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Loan part-payment to the bank itself. Case cleared."
+}

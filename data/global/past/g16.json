@@ -1,0 +1,62 @@
+{
+  "case_id": "g16",
+  "account": "acct-96970",
+  "customer": "Fabrice",
+  "language_hint": "fr",
+  "events": [
+    {
+      "event_id": "ev-513177",
+      "minutes_before_chat": 73,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to USD 5000"
+    },
+    {
+      "event_id": "ev-613048",
+      "minutes_before_chat": 42,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-791445",
+      "minutes_before_chat": 34,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-336275",
+      "minutes_before_chat": 17,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-284306",
+      "minutes_before_chat": 8,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 2350 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Il me faut payer le maçon pour les travaux chez moi.",
+      "delay_s": 15
+    },
+    {
+      "speaker": "agent",
+      "text": "Est-ce votre nouveau téléphone ?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Oui, l'autre a disparu pendant que je labourais le champ.",
+      "delay_s": 43
+    },
+    {
+      "speaker": "agent",
+      "text": "Entendu, c'est noté.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Field officer met the customer; the payee is a neighbour who does masonry. Case cleared."
+}

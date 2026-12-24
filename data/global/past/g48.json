@@ -1,0 +1,56 @@
+{
+  "case_id": "g48",
+  "account": "acct-58783",
+  "customer": "Esteban",
+  "language_hint": "es",
+  "events": [
+    {
+      "event_id": "ev-779662",
+      "minutes_before_chat": 90,
+      "type": "sim_change",
+      "detail": "SIM change recorded on registered number"
+    },
+    {
+      "event_id": "ev-266358",
+      "minutes_before_chat": 80,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-213910",
+      "minutes_before_chat": 50,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to USD 5000"
+    },
+    {
+      "event_id": "ev-683623",
+      "minutes_before_chat": 14,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Agregué un beneficiario, ¿de cuánto es su límite?",
+      "delay_s": 13
+    },
+    {
+      "speaker": "agent",
+      "text": "¿Es este su teléfono nuevo?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Sí, extravié el mío, compré otro y recuperé el chip con el mismo número.",
+      "delay_s": 30
+    },
+    {
+      "speaker": "agent",
+      "text": "Gracias.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Customer visited the branch with ID and the police report for the lost phone. Transfers were to a long-standing relative. Case cleared."
+}

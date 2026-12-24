@@ -1,0 +1,42 @@
+{
+  "case_id": "c66",
+  "account": "acct-99145",
+  "customer": "Tomás",
+  "language_hint": "es",
+  "events": [
+    {
+      "event_id": "ev-825285",
+      "minutes_before_chat": 55,
+      "type": "sim_change",
+      "detail": "SIM change recorded on registered number"
+    },
+    {
+      "event_id": "ev-197723",
+      "minutes_before_chat": 47,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "¿Me dices cuánto saldo tengo?",
+      "delay_s": 10
+    },
+    {
+      "speaker": "agent",
+      "text": "¿Es este su teléfono nuevo?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Sí, al otro se le infló la batería y se levantó todo, ahora traigo un Samsung.",
+      "delay_s": 29
+    },
+    {
+      "speaker": "agent",
+      "text": "Perfecto, gracias.",
+      "delay_s": 4
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "case_id": "c59",
+  "account": "acct-26303",
+  "customer": "刘洋",
+  "language_hint": "zh",
+  "events": [
+    {
+      "event_id": "ev-229935",
+      "minutes_before_chat": 2200,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-604957",
+      "minutes_before_chat": 40,
+      "type": "remote_session",
+      "detail": "screen sharing or remote control active on app session"
+    },
+    {
+      "event_id": "ev-873309",
+      "minutes_before_chat": 33,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-779692",
+      "minutes_before_chat": 30,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "我那个定期储蓄每月哪天扣款？",
+      "delay_s": 10
+    },
+    {
+      "speaker": "agent",
+      "text": "这是您的新手机吗？",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "是的，老机型应用一直更新不了，所以换新的了。",
+      "delay_s": 49
+    },
+    {
+      "speaker": "agent",
+      "text": "好的，谢谢。",
+      "delay_s": 4
+    }
+  ]
+}

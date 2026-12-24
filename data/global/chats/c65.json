@@ -1,0 +1,60 @@
+{
+  "case_id": "c65",
+  "account": "acct-70405",
+  "customer": "Miles",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-466994",
+      "minutes_before_chat": 95,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to USD 12500"
+    },
+    {
+      "event_id": "ev-258353",
+      "minutes_before_chat": 52,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-633295",
+      "minutes_before_chat": 41,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-817636",
+      "minutes_before_chat": 19,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-766782",
+      "minutes_before_chat": 8,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 4250 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "hey, trying to get some money over to a contractor today",
+      "delay_s": 9
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "yeah it is. old one was too ancient, bank app kept saying it wasn't supported, so I got a OnePlus",
+      "delay_s": 23
+    },
+    {
+      "speaker": "agent",
+      "text": "Great, thank you for confirming.",
+      "delay_s": 4
+    }
+  ]
+}

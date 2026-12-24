@@ -1,0 +1,78 @@
+{
+  "case_id": "g14",
+  "account": "acct-37403",
+  "customer": "Hazel",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-594118",
+      "minutes_before_chat": 4000,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-281036",
+      "minutes_before_chat": 75,
+      "type": "sim_change",
+      "detail": "SIM change recorded on registered number"
+    },
+    {
+      "event_id": "ev-542625",
+      "minutes_before_chat": 69,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-131738",
+      "minutes_before_chat": 44,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to USD 10000"
+    },
+    {
+      "event_id": "ev-125087",
+      "minutes_before_chat": 21,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-766158",
+      "minutes_before_chat": 12,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 4500 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Hello, do recently added recipients have a hold on them?",
+      "delay_s": 11
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "They offered me a phone-plus-SIM swap at my provider, so I took the two in one visit.",
+      "delay_s": 24
+    },
+    {
+      "speaker": "agent",
+      "text": "Thank you.",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "and can next week's rent be covered by a higher daily cap?",
+      "delay_s": 21
+    },
+    {
+      "speaker": "agent",
+      "text": "I've recorded your request.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "confirmed_takeover",
+  "resolution_note": "Customer disputed the transfer after a family member noticed. Review confirmed a coached account takeover."
+}

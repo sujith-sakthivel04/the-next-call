@@ -1,0 +1,45 @@
+{
+  "case_id": "g43",
+  "account": "acct-30697",
+  "customer": "王芳",
+  "language_hint": "zh",
+  "events": [
+    {
+      "event_id": "ev-483014",
+      "minutes_before_chat": 20,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-946364",
+      "minutes_before_chat": 15,
+      "type": "login_failed",
+      "detail": "3 failed password attempts on known device"
+    },
+    {
+      "event_id": "ev-129788",
+      "minutes_before_chat": 9,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "密码忘了，怎么弄？",
+      "delay_s": 10
+    },
+    {
+      "speaker": "agent",
+      "text": "请在应用里点“忘记密码”。",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "行。",
+      "delay_s": 12
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Routine reset. Case cleared."
+}

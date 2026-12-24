@@ -1,0 +1,33 @@
+{
+  "case_id": "g25",
+  "account": "acct-98749",
+  "customer": "Olivier",
+  "language_hint": "fr",
+  "events": [
+    {
+      "event_id": "ev-539055",
+      "minutes_before_chat": 30,
+      "type": "login",
+      "detail": "login from known device"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Envoyez-moi mon récapitulatif annuel, s'il vous plaît.",
+      "delay_s": 8
+    },
+    {
+      "speaker": "agent",
+      "text": "Je l'ai envoyé à l'adresse e-mail enregistrée.",
+      "delay_s": 5
+    },
+    {
+      "speaker": "customer",
+      "text": "Bien reçu.",
+      "delay_s": 12
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Routine request. Case cleared."
+}

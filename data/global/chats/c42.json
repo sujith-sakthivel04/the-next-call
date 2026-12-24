@@ -1,0 +1,70 @@
+{
+  "case_id": "c42",
+  "account": "acct-79396",
+  "customer": "Sabine",
+  "language_hint": "fr",
+  "events": [
+    {
+      "event_id": "ev-751530",
+      "minutes_before_chat": 49,
+      "type": "remote_session",
+      "detail": "screen sharing or remote control active on app session"
+    },
+    {
+      "event_id": "ev-838710",
+      "minutes_before_chat": 43,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to USD 5000"
+    },
+    {
+      "event_id": "ev-294045",
+      "minutes_before_chat": 31,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-443345",
+      "minutes_before_chat": 24,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-124134",
+      "minutes_before_chat": 13,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Bonjour, je viens d'associer un nouveau compte. L'argent partira quand ?",
+      "delay_s": 15
+    },
+    {
+      "speaker": "agent",
+      "text": "Est-ce votre nouveau téléphone ?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Oui, il est neuf. Celui d'avant était un très vieux modèle, aucune appli ne tournait dessus.",
+      "delay_s": 18
+    },
+    {
+      "speaker": "agent",
+      "text": "Merci.",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Je pourrai faire le virement ce soir ?",
+      "delay_s": 30
+    },
+    {
+      "speaker": "agent",
+      "text": "Oui, avec le plafond du premier jour.",
+      "delay_s": 4
+    }
+  ]
+}

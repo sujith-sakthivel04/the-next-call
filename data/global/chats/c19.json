@@ -1,0 +1,66 @@
+{
+  "case_id": "c19",
+  "account": "acct-72479",
+  "customer": "Damien",
+  "language_hint": "fr",
+  "events": [
+    {
+      "event_id": "ev-182953",
+      "minutes_before_chat": 5200,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-493291",
+      "minutes_before_chat": 92,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-403296",
+      "minutes_before_chat": 61,
+      "type": "sim_change",
+      "detail": "SIM change recorded on registered number"
+    },
+    {
+      "event_id": "ev-112879",
+      "minutes_before_chat": 50,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-981847",
+      "minutes_before_chat": 42,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-219190",
+      "minutes_before_chat": 15,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 1750 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "J'ai ajouté une personne, je peux lui envoyer de l'argent tout de suite ?",
+      "delay_s": 14
+    },
+    {
+      "speaker": "agent",
+      "text": "Est-ce votre nouveau téléphone ?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Oui. La batterie de l'autre avait gonflé, la coque arrière se soulevait. Du coup j'ai pris un Redmi.",
+      "delay_s": 44
+    },
+    {
+      "speaker": "agent",
+      "text": "Entendu, je le note.",
+      "delay_s": 4
+    }
+  ]
+}

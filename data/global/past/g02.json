@@ -1,0 +1,38 @@
+{
+  "case_id": "g02",
+  "account": "acct-86344",
+  "customer": "Bastien",
+  "language_hint": "fr",
+  "events": [
+    {
+      "event_id": "ev-879088",
+      "minutes_before_chat": 44,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "La location d'un coffre coûte combien ?",
+      "delay_s": 11
+    },
+    {
+      "speaker": "agent",
+      "text": "Est-ce votre nouveau téléphone ?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Oui, je me le suis offert avec ma prime de fin d'année.",
+      "delay_s": 23
+    },
+    {
+      "speaker": "agent",
+      "text": "Parfait, merci.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Customer verified at branch. Case cleared."
+}

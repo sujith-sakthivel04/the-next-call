@@ -1,0 +1,55 @@
+{
+  "case_id": "g44",
+  "account": "acct-64299",
+  "customer": "梁欣",
+  "language_hint": "zh",
+  "events": [
+    {
+      "event_id": "ev-888545",
+      "minutes_before_chat": 80,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to USD 10000"
+    },
+    {
+      "event_id": "ev-723135",
+      "minutes_before_chat": 33,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-451264",
+      "minutes_before_chat": 11,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 3200 to saved payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "我早上调高了限额，给我个确认吧。",
+      "delay_s": 13
+    },
+    {
+      "speaker": "agent",
+      "text": "这是您的新手机吗？",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "对，保修期内，售后给换了另一台手机。",
+      "delay_s": 31
+    },
+    {
+      "speaker": "agent",
+      "text": "好的，谢谢。",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "行。",
+      "delay_s": 5
+    }
+  ],
+  "outcome": "confirmed_takeover",
+  "resolution_note": "A relative alerted the bank that the customer was being directed by phone. Confirmed account takeover."
+}

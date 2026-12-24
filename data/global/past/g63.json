@@ -1,0 +1,62 @@
+{
+  "case_id": "g63",
+  "account": "acct-78399",
+  "customer": "Ramiro",
+  "language_hint": "es",
+  "events": [
+    {
+      "event_id": "ev-446722",
+      "minutes_before_chat": 84,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to USD 5000"
+    },
+    {
+      "event_id": "ev-966924",
+      "minutes_before_chat": 49,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-954872",
+      "minutes_before_chat": 40,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-125660",
+      "minutes_before_chat": 24,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-157263",
+      "minutes_before_chat": 13,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 2600 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Escuche, ¿sí le va a caer el dinero al destinatario de hoy?",
+      "delay_s": 9
+    },
+    {
+      "speaker": "agent",
+      "text": "¿Es este su teléfono nuevo?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Pues sí. La marca dejó de actualizar el celular que usaba.",
+      "delay_s": 37
+    },
+    {
+      "speaker": "agent",
+      "text": "Muchas gracias.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "confirmed_takeover",
+  "resolution_note": "Family member escalated the complaint; review established that the customer had been steered by a stranger. Confirmed account takeover."
+}

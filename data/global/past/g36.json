@@ -1,0 +1,38 @@
+{
+  "case_id": "g36",
+  "account": "acct-62759",
+  "customer": "Wyatt",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-855898",
+      "minutes_before_chat": 600,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "The cheque I paid in hasn't shown up.",
+      "delay_s": 9
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Yes, bought it duty free before my flight.",
+      "delay_s": 12
+    },
+    {
+      "speaker": "agent",
+      "text": "Thank you, noted.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Callback confirmed. Case cleared."
+}

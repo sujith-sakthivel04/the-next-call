@@ -1,0 +1,38 @@
+{
+  "case_id": "g60",
+  "account": "acct-56052",
+  "customer": "Mason",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-481041",
+      "minutes_before_chat": 27,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Could you email me an interest certificate?",
+      "delay_s": 11
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Sure is, the cell in the previous one had ballooned and the repair guy said it was beyond saving.",
+      "delay_s": 20
+    },
+    {
+      "speaker": "agent",
+      "text": "Thanks a lot.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Callback to the registered number confirmed; no money moved. Case cleared."
+}

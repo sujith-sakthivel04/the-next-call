@@ -1,0 +1,54 @@
+{
+  "case_id": "c35",
+  "account": "acct-42795",
+  "customer": "高燕",
+  "language_hint": "zh",
+  "events": [
+    {
+      "event_id": "ev-908867",
+      "minutes_before_chat": 900,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-934158",
+      "minutes_before_chat": 35,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-480561",
+      "minutes_before_chat": 28,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-261847",
+      "minutes_before_chat": 15,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "为什么我在应用里看不到信用评分了？",
+      "delay_s": 8
+    },
+    {
+      "speaker": "agent",
+      "text": "这是您的新手机吗？",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "是的，旧手机系统太落后，你们的新版本根本装不上去。",
+      "delay_s": 15
+    },
+    {
+      "speaker": "agent",
+      "text": "好的，谢谢。",
+      "delay_s": 4
+    }
+  ]
+}

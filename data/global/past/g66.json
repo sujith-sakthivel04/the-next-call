@@ -1,0 +1,50 @@
+{
+  "case_id": "g66",
+  "account": "acct-53998",
+  "customer": "Gonzalo",
+  "language_hint": "es",
+  "events": [
+    {
+      "event_id": "ev-371423",
+      "minutes_before_chat": 90,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to USD 12500"
+    },
+    {
+      "event_id": "ev-761353",
+      "minutes_before_chat": 35,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-635022",
+      "minutes_before_chat": 14,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 8750 to saved payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Esta mañana subí mi tope para el depósito de un inmueble, ¿me lo confirma?",
+      "delay_s": 12
+    },
+    {
+      "speaker": "agent",
+      "text": "¿Es este su teléfono nuevo?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Correcto. Por la garantía, el taller me entregó otra unidad, es este aparato.",
+      "delay_s": 18
+    },
+    {
+      "speaker": "agent",
+      "text": "Gracias.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "confirmed_takeover",
+  "resolution_note": "Customer reported they were told to raise the limit by a caller. Confirmed account takeover."
+}

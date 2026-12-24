@@ -1,0 +1,54 @@
+{
+  "case_id": "c05",
+  "account": "acct-26120",
+  "customer": "Daniela",
+  "language_hint": "es",
+  "events": [
+    {
+      "event_id": "ev-970338",
+      "minutes_before_chat": 66,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-880087",
+      "minutes_before_chat": 50,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to USD 7500"
+    },
+    {
+      "event_id": "ev-682865",
+      "minutes_before_chat": 39,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-189432",
+      "minutes_before_chat": 21,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Necesito mandar una cantidad grande hoy, ¿me revisan el tope?",
+      "delay_s": 11
+    },
+    {
+      "speaker": "agent",
+      "text": "¿Es este su teléfono nuevo?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Así es. El anterior se quedó con un sistema viejísimo y no me dejaba ni instalar la aplicación.",
+      "delay_s": 16
+    },
+    {
+      "speaker": "agent",
+      "text": "Gracias.",
+      "delay_s": 4
+    }
+  ]
+}

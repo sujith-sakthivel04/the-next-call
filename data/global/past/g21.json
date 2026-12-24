@@ -1,0 +1,50 @@
+{
+  "case_id": "g21",
+  "account": "acct-19167",
+  "customer": "Olivia",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-801008",
+      "minutes_before_chat": 52,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-436060",
+      "minutes_before_chat": 31,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-325493",
+      "minutes_before_chat": 12,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 400 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Did my sign-up fee for the job go out?",
+      "delay_s": 10
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Yes, it's a handset purely for the part-time gig.",
+      "delay_s": 27
+    },
+    {
+      "speaker": "agent",
+      "text": "Alright, noted.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "confirmed_takeover",
+  "resolution_note": "Customer later said the employer had instructed them by phone. Confirmed account takeover."
+}

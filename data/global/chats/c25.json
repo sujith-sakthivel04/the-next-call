@@ -1,0 +1,60 @@
+{
+  "case_id": "c25",
+  "account": "acct-94963",
+  "customer": "Andrés",
+  "language_hint": "es",
+  "events": [
+    {
+      "event_id": "ev-645866",
+      "minutes_before_chat": 3200,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-348581",
+      "minutes_before_chat": 54,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-859208",
+      "minutes_before_chat": 38,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-546342",
+      "minutes_before_chat": 21,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to USD 7500"
+    },
+    {
+      "event_id": "ev-380914",
+      "minutes_before_chat": 8,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 3750 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Quiero hacerle un ingreso a alguien, ya lo metí en mi lista.",
+      "delay_s": 13
+    },
+    {
+      "speaker": "agent",
+      "text": "¿Es este su teléfono nuevo?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Sí, el otro tenía cinco años, ya no era compatible con nada, por eso cambié.",
+      "delay_s": 22
+    },
+    {
+      "speaker": "agent",
+      "text": "Muy bien, registrado.",
+      "delay_s": 4
+    }
+  ]
+}

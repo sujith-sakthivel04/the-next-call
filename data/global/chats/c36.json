@@ -1,0 +1,64 @@
+{
+  "case_id": "c36",
+  "account": "acct-34271",
+  "customer": "Mariana",
+  "language_hint": "es",
+  "events": [
+    {
+      "event_id": "ev-274394",
+      "minutes_before_chat": 700,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-498438",
+      "minutes_before_chat": 48,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-390959",
+      "minutes_before_chat": 25,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-534555",
+      "minutes_before_chat": 10,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 600 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "¿Me confirmas si la cuota del gimnasio le llegó al beneficiario nuevo?",
+      "delay_s": 9
+    },
+    {
+      "speaker": "agent",
+      "text": "¿Es este su teléfono nuevo?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Sí. El anterior se ponía tan caliente en el bolsillo que me rendí.",
+      "delay_s": 52
+    },
+    {
+      "speaker": "agent",
+      "text": "Gracias, anotado.",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "¿Sí la recibieron?",
+      "delay_s": 12
+    },
+    {
+      "speaker": "agent",
+      "text": "Sí, se completó sin problema.",
+      "delay_s": 4
+    }
+  ]
+}

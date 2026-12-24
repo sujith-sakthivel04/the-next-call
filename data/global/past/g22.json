@@ -1,0 +1,44 @@
+{
+  "case_id": "g22",
+  "account": "acct-46849",
+  "customer": "Carla",
+  "language_hint": "es",
+  "events": [
+    {
+      "event_id": "ev-698072",
+      "minutes_before_chat": 75,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-948626",
+      "minutes_before_chat": 70,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "¿Para cuándo llega mi chequera nueva?",
+      "delay_s": 14
+    },
+    {
+      "speaker": "agent",
+      "text": "¿Es este su teléfono nuevo?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Sí, mi nieto se puso terco hasta que me lo compraron.",
+      "delay_s": 47
+    },
+    {
+      "speaker": "agent",
+      "text": "Entendido, anotado.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Customer verified at branch. Case cleared."
+}

@@ -1,0 +1,56 @@
+{
+  "case_id": "g53",
+  "account": "acct-27460",
+  "customer": "César",
+  "language_hint": "es",
+  "events": [
+    {
+      "event_id": "ev-363458",
+      "minutes_before_chat": 44,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-209344",
+      "minutes_before_chat": 40,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-720128",
+      "minutes_before_chat": 25,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-141657",
+      "minutes_before_chat": 18,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 3750 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Buenas, el destinatario que registré hoy, ¿ya quedó activo?",
+      "delay_s": 10
+    },
+    {
+      "speaker": "agent",
+      "text": "¿Es este su teléfono nuevo?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Sí. Estábamos junto al estanque, se me resbaló al agua y hubo que comprar otro.",
+      "delay_s": 28
+    },
+    {
+      "speaker": "agent",
+      "text": "De acuerdo, gracias.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "confirmed_takeover",
+  "resolution_note": "Customer later reported the transfer as unauthorised in spirit: they had followed steps dictated by someone else. Case closed as confirmed account takeover."
+}

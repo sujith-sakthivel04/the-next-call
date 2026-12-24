@@ -1,0 +1,66 @@
+{
+  "case_id": "c61",
+  "account": "acct-92570",
+  "customer": "Reid",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-390398",
+      "minutes_before_chat": 2900,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-662461",
+      "minutes_before_chat": 74,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-910246",
+      "minutes_before_chat": 52,
+      "type": "sim_change",
+      "detail": "SIM change recorded on registered number"
+    },
+    {
+      "event_id": "ev-488364",
+      "minutes_before_chat": 43,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-794294",
+      "minutes_before_chat": 36,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-434831",
+      "minutes_before_chat": 14,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 4500 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Hi, can I send money to the person I just added as a payee?",
+      "delay_s": 10
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Yes, my last one's battery had puffed right up.",
+      "delay_s": 17
+    },
+    {
+      "speaker": "agent",
+      "text": "Alright, noted.",
+      "delay_s": 4
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "case_id": "c45",
+  "account": "acct-63605",
+  "customer": "郭雪",
+  "language_hint": "zh",
+  "events": [
+    {
+      "event_id": "ev-170822",
+      "minutes_before_chat": 4500,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-882959",
+      "minutes_before_chat": 4400,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-194314",
+      "minutes_before_chat": 6,
+      "type": "login",
+      "detail": "login from known device"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "证券账户的年费是多少啊？",
+      "delay_s": 9
+    },
+    {
+      "speaker": "agent",
+      "text": "这是您的新手机吗？",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "对，单位涨工资了就换了个新的。",
+      "delay_s": 18
+    },
+    {
+      "speaker": "agent",
+      "text": "好的，谢谢您。",
+      "delay_s": 4
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "case_id": "g77",
+  "account": "acct-32484",
+  "customer": "Pilar",
+  "language_hint": "es",
+  "events": [
+    {
+      "event_id": "ev-439268",
+      "minutes_before_chat": 84,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-673362",
+      "minutes_before_chat": 47,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-568052",
+      "minutes_before_chat": 15,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 3300 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Quiero enviarle apoyo a una amiga que está fuera.",
+      "delay_s": 11
+    },
+    {
+      "speaker": "agent",
+      "text": "¿Es este su teléfono nuevo?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Sí, me mandó un obsequio por paquetería.",
+      "delay_s": 33
+    },
+    {
+      "speaker": "agent",
+      "text": "Gracias.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "confirmed_takeover",
+  "resolution_note": "Customer accepted afterwards that the relationship was a scam. Confirmed account takeover."
+}

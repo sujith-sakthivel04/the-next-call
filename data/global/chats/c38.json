@@ -1,0 +1,60 @@
+{
+  "case_id": "c38",
+  "account": "acct-48558",
+  "customer": "Maisie",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-293564",
+      "minutes_before_chat": 3600,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-693298",
+      "minutes_before_chat": 59,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-268145",
+      "minutes_before_chat": 45,
+      "type": "sim_change",
+      "detail": "SIM change recorded on registered number"
+    },
+    {
+      "event_id": "ev-634760",
+      "minutes_before_chat": 37,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-571706",
+      "minutes_before_chat": 29,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Hello, what's the cap for a brand new beneficiary?",
+      "delay_s": 13
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Yep. My old handset overheated so much it wasn't safe to charge, so I picked up a Samsung.",
+      "delay_s": 9
+    },
+    {
+      "speaker": "agent",
+      "text": "Okay, noted.",
+      "delay_s": 4
+    }
+  ]
+}

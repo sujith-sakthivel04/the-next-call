@@ -1,0 +1,66 @@
+{
+  "case_id": "c46",
+  "account": "acct-41854",
+  "customer": "Emilio",
+  "language_hint": "es",
+  "events": [
+    {
+      "event_id": "ev-694221",
+      "minutes_before_chat": 57,
+      "type": "remote_session",
+      "detail": "screen sharing or remote control active on app session"
+    },
+    {
+      "event_id": "ev-941189",
+      "minutes_before_chat": 50,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to USD 7500"
+    },
+    {
+      "event_id": "ev-152830",
+      "minutes_before_chat": 35,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-652851",
+      "minutes_before_chat": 29,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-661738",
+      "minutes_before_chat": 17,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-567535",
+      "minutes_before_chat": 9,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 2250 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Jefe, hoy le tengo que pagar a un proveedor, ya di de alta la cuenta.",
+      "delay_s": 8
+    },
+    {
+      "speaker": "agent",
+      "text": "¿Es este su teléfono nuevo?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Simón. El de antes ya estaba muy atrasado, hasta le quitaron el soporte a las apps.",
+      "delay_s": 51
+    },
+    {
+      "speaker": "agent",
+      "text": "Va, queda anotado.",
+      "delay_s": 4
+    }
+  ]
+}

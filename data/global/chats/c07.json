@@ -1,0 +1,66 @@
+{
+  "case_id": "c07",
+  "account": "acct-16964",
+  "customer": "Alba",
+  "language_hint": "es",
+  "events": [
+    {
+      "event_id": "ev-310618",
+      "minutes_before_chat": 1500,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-116441",
+      "minutes_before_chat": 69,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-816957",
+      "minutes_before_chat": 50,
+      "type": "sim_change",
+      "detail": "SIM change recorded on registered number"
+    },
+    {
+      "event_id": "ev-634555",
+      "minutes_before_chat": 39,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-151214",
+      "minutes_before_chat": 33,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-625217",
+      "minutes_before_chat": 10,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 900 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Buenas, a la persona que acabo de agregar, ¿cuánto le puedo mandar?",
+      "delay_s": 10
+    },
+    {
+      "speaker": "agent",
+      "text": "¿Es este su teléfono nuevo?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Sí. Al de antes se le hinchó la batería, hasta se estaba despegando la tapa.",
+      "delay_s": 31
+    },
+    {
+      "speaker": "agent",
+      "text": "Entendido, queda registrado.",
+      "delay_s": 4
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "case_id": "g06",
+  "account": "acct-87531",
+  "customer": "Louis",
+  "language_hint": "fr",
+  "events": [
+    {
+      "event_id": "ev-893525",
+      "minutes_before_chat": 50,
+      "type": "remote_session",
+      "detail": "screen sharing or remote control active on app session"
+    },
+    {
+      "event_id": "ev-450859",
+      "minutes_before_chat": 42,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-202421",
+      "minutes_before_chat": 16,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 1400 to saved payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Le remboursement pour mon colis est arrivé ?",
+      "delay_s": 8
+    },
+    {
+      "speaker": "agent",
+      "text": "Est-ce votre nouveau téléphone ?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Oui, à cause de cette histoire de remboursement j'ai dû en changer.",
+      "delay_s": 19
+    },
+    {
+      "speaker": "agent",
+      "text": "C'est noté.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "confirmed_takeover",
+  "resolution_note": "A fake courier helpline had operated the app. Confirmed account takeover."
+}

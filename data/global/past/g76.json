@@ -1,0 +1,50 @@
+{
+  "case_id": "g76",
+  "account": "acct-84727",
+  "customer": "Rocío",
+  "language_hint": "es",
+  "events": [
+    {
+      "event_id": "ev-165412",
+      "minutes_before_chat": 80,
+      "type": "sim_change",
+      "detail": "SIM change recorded on registered number"
+    },
+    {
+      "event_id": "ev-582050",
+      "minutes_before_chat": 65,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-809723",
+      "minutes_before_chat": 20,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 4550 to saved payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "¿Ya quedó renovado mi certificado de pensionado?",
+      "delay_s": 15
+    },
+    {
+      "speaker": "agent",
+      "text": "¿Es este su teléfono nuevo?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Sí, resulta que para la verificación de identidad hacía falta uno nuevo.",
+      "delay_s": 51
+    },
+    {
+      "speaker": "agent",
+      "text": "Gracias.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "confirmed_takeover",
+  "resolution_note": "An impersonator posing as a pension officer drove the changes. Confirmed account takeover."
+}

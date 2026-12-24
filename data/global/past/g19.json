@@ -1,0 +1,44 @@
+{
+  "case_id": "g19",
+  "account": "acct-17180",
+  "customer": "Céline",
+  "language_hint": "fr",
+  "events": [
+    {
+      "event_id": "ev-733970",
+      "minutes_before_chat": 45,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-962685",
+      "minutes_before_chat": 20,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "J'ai mis mon fournisseur d'électricité en bénéficiaire, ça donne quoi ?",
+      "delay_s": 11
+    },
+    {
+      "speaker": "agent",
+      "text": "Est-ce votre nouveau téléphone ?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Oui, mon ancien appareil a fini au fond de la piscine, d'où celui-ci.",
+      "delay_s": 33
+    },
+    {
+      "speaker": "agent",
+      "text": "Merci.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "The payee was the customer's long-standing electricity supplier. Case cleared."
+}

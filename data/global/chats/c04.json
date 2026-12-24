@@ -1,0 +1,31 @@
+{
+  "case_id": "c04",
+  "account": "acct-25861",
+  "customer": "Rowan",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-336618",
+      "minutes_before_chat": 6,
+      "type": "login",
+      "detail": "login from known device"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "There's a double charge from the same gas station on my credit card statement.",
+      "delay_s": 9
+    },
+    {
+      "speaker": "agent",
+      "text": "I've opened a dispute on the duplicate charge. Expect an update within 7 working days.",
+      "delay_s": 5
+    },
+    {
+      "speaker": "customer",
+      "text": "Appreciate it.",
+      "delay_s": 8
+    }
+  ]
+}

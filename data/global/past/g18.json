@@ -1,0 +1,44 @@
+{
+  "case_id": "g18",
+  "account": "acct-90338",
+  "customer": "韩冬",
+  "language_hint": "zh",
+  "events": [
+    {
+      "event_id": "ev-252810",
+      "minutes_before_chat": 41,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-549867",
+      "minutes_before_chat": 36,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "我看看养老金到账了没有。",
+      "delay_s": 12
+    },
+    {
+      "speaker": "agent",
+      "text": "这是您的新手机吗？",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "是的，旧机子新版软件死活下不下来，只能另换一台。",
+      "delay_s": 30
+    },
+    {
+      "speaker": "agent",
+      "text": "好的，记下了。",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Customer verified in person at the home branch. Case cleared."
+}

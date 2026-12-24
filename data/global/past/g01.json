@@ -1,0 +1,62 @@
+{
+  "case_id": "g01",
+  "account": "acct-64018",
+  "customer": "Héctor",
+  "language_hint": "es",
+  "events": [
+    {
+      "event_id": "ev-411982",
+      "minutes_before_chat": 92,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to USD 12500"
+    },
+    {
+      "event_id": "ev-585207",
+      "minutes_before_chat": 54,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-857430",
+      "minutes_before_chat": 45,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-144576",
+      "minutes_before_chat": 22,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-213543",
+      "minutes_before_chat": 12,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 7500 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Se vence la inscripción de la universidad, échenle un ojo a mi transferencia.",
+      "delay_s": 13
+    },
+    {
+      "speaker": "agent",
+      "text": "¿Es este su teléfono nuevo?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Sí, una compañera me vendió el suyo cuando se compró uno mejor.",
+      "delay_s": 19
+    },
+    {
+      "speaker": "agent",
+      "text": "Gracias por confirmar.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "College confirmed receipt of the admission fee; customer verified in person. Case cleared."
+}

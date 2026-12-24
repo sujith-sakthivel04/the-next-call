@@ -1,0 +1,56 @@
+{
+  "case_id": "g64",
+  "account": "acct-18313",
+  "customer": "Tessa",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-649262",
+      "minutes_before_chat": 900,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-273778",
+      "minutes_before_chat": 30,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-478992",
+      "minutes_before_chat": 26,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-660096",
+      "minutes_before_chat": 9,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 1050 to saved payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Hello, the payment to my shop's wholesaler seems stuck.",
+      "delay_s": 10
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Right, the store has its own handset now; the other one never leaves the house.",
+      "delay_s": 27
+    },
+    {
+      "speaker": "agent",
+      "text": "Thank you.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "confirmed_takeover",
+  "resolution_note": "The transfer was reversed after the customer admitted a caller had told them what to say. Confirmed account takeover."
+}

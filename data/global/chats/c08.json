@@ -1,0 +1,76 @@
+{
+  "case_id": "c08",
+  "account": "acct-29726",
+  "customer": "Ximena",
+  "language_hint": "es",
+  "events": [
+    {
+      "event_id": "ev-514319",
+      "minutes_before_chat": 3500,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-754009",
+      "minutes_before_chat": 68,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to USD 7500"
+    },
+    {
+      "event_id": "ev-516930",
+      "minutes_before_chat": 45,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-295387",
+      "minutes_before_chat": 37,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-953094",
+      "minutes_before_chat": 22,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-991105",
+      "minutes_before_chat": 10,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 2500 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Tengo que pagarle el primer plazo al nuevo albañil, ¿se podrá?",
+      "delay_s": 11
+    },
+    {
+      "speaker": "agent",
+      "text": "¿Es este su teléfono nuevo?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Sí. El viejo se me cayó y la pantalla quedó hecha trizas, así que ya agarré un OnePlus.",
+      "delay_s": 32
+    },
+    {
+      "speaker": "agent",
+      "text": "Gracias.",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "¿Entonces sale hoy el pago?",
+      "delay_s": 8
+    },
+    {
+      "speaker": "agent",
+      "text": "Sí, puede enviarlo dentro del límite.",
+      "delay_s": 4
+    }
+  ]
+}

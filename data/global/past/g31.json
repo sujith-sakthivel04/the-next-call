@@ -1,0 +1,39 @@
+{
+  "case_id": "g31",
+  "account": "acct-33439",
+  "customer": "Logan",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-644894",
+      "minutes_before_chat": 50,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to USD 10000"
+    },
+    {
+      "event_id": "ev-906608",
+      "minutes_before_chat": 45,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 7500 to saved payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "I want a higher ceiling; the yearly insurance is due.",
+      "delay_s": 9
+    },
+    {
+      "speaker": "agent",
+      "text": "All done, the new cap's on record.",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Cheers.",
+      "delay_s": 5
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Annual premium to the long-standing insurer. Case cleared."
+}

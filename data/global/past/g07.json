@@ -1,0 +1,62 @@
+{
+  "case_id": "g07",
+  "account": "acct-49736",
+  "customer": "Clara",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-122633",
+      "minutes_before_chat": 61,
+      "type": "sim_change",
+      "detail": "SIM change recorded on registered number"
+    },
+    {
+      "event_id": "ev-616538",
+      "minutes_before_chat": 55,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-693981",
+      "minutes_before_chat": 30,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to USD 10000"
+    },
+    {
+      "event_id": "ev-455793",
+      "minutes_before_chat": 11,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-548797",
+      "minutes_before_chat": 4,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 5500 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Quick one, how much can leave this account per day?",
+      "delay_s": 9
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Yes, work issued me a fresh number and phone after I switched teams.",
+      "delay_s": 17
+    },
+    {
+      "speaker": "agent",
+      "text": "Thank you, noted.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Employer HR confirmed the change; transfer was a salary advance repayment. Case cleared."
+}

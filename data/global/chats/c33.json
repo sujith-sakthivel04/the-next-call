@@ -1,0 +1,70 @@
+{
+  "case_id": "c33",
+  "account": "acct-28457",
+  "customer": "周婷",
+  "language_hint": "zh",
+  "events": [
+    {
+      "event_id": "ev-964472",
+      "minutes_before_chat": 8200,
+      "type": "remote_session",
+      "detail": "screen sharing or remote control active on app session"
+    },
+    {
+      "event_id": "ev-818155",
+      "minutes_before_chat": 8100,
+      "type": "sim_change",
+      "detail": "SIM change recorded on registered number"
+    },
+    {
+      "event_id": "ev-278937",
+      "minutes_before_chat": 8000,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-629329",
+      "minutes_before_chat": 30,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-604985",
+      "minutes_before_chat": 16,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 1600 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "为了交学费我刚把学校加进去了，弄对了吗？",
+      "delay_s": 15
+    },
+    {
+      "speaker": "agent",
+      "text": "这是您的新手机吗？",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "是呀，旧手机内存不够了，全让照片占满了。",
+      "delay_s": 48
+    },
+    {
+      "speaker": "agent",
+      "text": "好的，记下了。",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "那现在可以打钱了吧？",
+      "delay_s": 33
+    },
+    {
+      "speaker": "agent",
+      "text": "可以的，收款人已经登记好了。",
+      "delay_s": 4
+    }
+  ]
+}

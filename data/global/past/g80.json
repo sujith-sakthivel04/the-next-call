@@ -1,0 +1,62 @@
+{
+  "case_id": "g80",
+  "account": "acct-43094",
+  "customer": "Aurélie",
+  "language_hint": "fr",
+  "events": [
+    {
+      "event_id": "ev-558407",
+      "minutes_before_chat": 77,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-411724",
+      "minutes_before_chat": 57,
+      "type": "sim_change",
+      "detail": "SIM change recorded on registered number"
+    },
+    {
+      "event_id": "ev-207849",
+      "minutes_before_chat": 48,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-133541",
+      "minutes_before_chat": 39,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-247860",
+      "minutes_before_chat": 17,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 4400 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Vous pouvez regarder si la personne que j'ai enregistrée a touché la somme ?",
+      "delay_s": 13
+    },
+    {
+      "speaker": "agent",
+      "text": "Est-ce votre nouveau téléphone ?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Affirmatif, l'accumulateur de mon ancien mobile avait enflé, prêt à éclater.",
+      "delay_s": 25
+    },
+    {
+      "speaker": "agent",
+      "text": "Entendu, je le note.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "confirmed_takeover",
+  "resolution_note": "Customer disputed the debit the next morning and described being talked through the changes. Confirmed account takeover."
+}

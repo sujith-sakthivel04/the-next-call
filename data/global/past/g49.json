@@ -1,0 +1,50 @@
+{
+  "case_id": "g49",
+  "account": "acct-88469",
+  "customer": "Javier",
+  "language_hint": "es",
+  "events": [
+    {
+      "event_id": "ev-893370",
+      "minutes_before_chat": 41,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-770002",
+      "minutes_before_chat": 36,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-188119",
+      "minutes_before_chat": 15,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 2400 to saved payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "No me sale el pago de mercancía, ¿qué pasa?",
+      "delay_s": 12
+    },
+    {
+      "speaker": "agent",
+      "text": "¿Es este su teléfono nuevo?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Sí, saqué otro aparte para el negocio, el antiguo se queda en casa.",
+      "delay_s": 39
+    },
+    {
+      "speaker": "agent",
+      "text": "Gracias.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "confirmed_takeover",
+  "resolution_note": "Customer reported funds missing the next morning after following a stranger's directions. Confirmed account takeover."
+}

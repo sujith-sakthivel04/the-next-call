@@ -1,0 +1,66 @@
+{
+  "case_id": "c18",
+  "account": "acct-95664",
+  "customer": "Bruno",
+  "language_hint": "es",
+  "events": [
+    {
+      "event_id": "ev-151052",
+      "minutes_before_chat": 1100,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-780827",
+      "minutes_before_chat": 85,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-750412",
+      "minutes_before_chat": 56,
+      "type": "sim_change",
+      "detail": "SIM change recorded on registered number"
+    },
+    {
+      "event_id": "ev-146605",
+      "minutes_before_chat": 46,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-418702",
+      "minutes_before_chat": 37,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-682790",
+      "minutes_before_chat": 14,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 5750 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "¿Ya puedo pagarle a la cuenta que agregué?",
+      "delay_s": 10
+    },
+    {
+      "speaker": "agent",
+      "text": "¿Es este su teléfono nuevo?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Sí. Me robaron el móvil en el tren y tuve que sacar otra vez chip y aparato.",
+      "delay_s": 39
+    },
+    {
+      "speaker": "agent",
+      "text": "Vale, anotado.",
+      "delay_s": 4
+    }
+  ]
+}

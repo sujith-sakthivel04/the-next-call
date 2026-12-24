@@ -1,0 +1,66 @@
+{
+  "case_id": "c26",
+  "account": "acct-16717",
+  "customer": "Coralie",
+  "language_hint": "fr",
+  "events": [
+    {
+      "event_id": "ev-442331",
+      "minutes_before_chat": 63,
+      "type": "remote_session",
+      "detail": "screen sharing or remote control active on app session"
+    },
+    {
+      "event_id": "ev-761958",
+      "minutes_before_chat": 58,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to USD 15000"
+    },
+    {
+      "event_id": "ev-247000",
+      "minutes_before_chat": 40,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-138303",
+      "minutes_before_chat": 33,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-178073",
+      "minutes_before_chat": 21,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-716301",
+      "minutes_before_chat": 6,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 9000 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Bonjour, j'ai une caution d'appartement à régler avant ce soir.",
+      "delay_s": 14
+    },
+    {
+      "speaker": "agent",
+      "text": "Est-ce votre nouveau téléphone ?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Oui. L'ancien datait vraiment, plus rien ne voulait s'installer dessus.",
+      "delay_s": 42
+    },
+    {
+      "speaker": "agent",
+      "text": "Merci d'avoir confirmé.",
+      "delay_s": 4
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "case_id": "c41",
+  "account": "acct-10958",
+  "customer": "潘龙",
+  "language_hint": "zh",
+  "events": [
+    {
+      "event_id": "ev-897116",
+      "minutes_before_chat": 58,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-596205",
+      "minutes_before_chat": 44,
+      "type": "sim_change",
+      "detail": "SIM change recorded on registered number"
+    },
+    {
+      "event_id": "ev-702375",
+      "minutes_before_chat": 36,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-439660",
+      "minutes_before_chat": 28,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "你好，新加的收款人什么时候可以打钱？",
+      "delay_s": 7
+    },
+    {
+      "speaker": "agent",
+      "text": "这是您的新手机吗？",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "对。原来手机电池鼓包了，就换了个OPPO。",
+      "delay_s": 13
+    },
+    {
+      "speaker": "agent",
+      "text": "谢谢。",
+      "delay_s": 4
+    }
+  ]
+}

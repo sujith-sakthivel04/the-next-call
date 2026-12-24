@@ -1,0 +1,67 @@
+{
+  "case_id": "g23",
+  "account": "acct-45641",
+  "customer": "Estelle",
+  "language_hint": "fr",
+  "events": [
+    {
+      "event_id": "ev-279298",
+      "minutes_before_chat": 1500,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-388842",
+      "minutes_before_chat": 70,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-561169",
+      "minutes_before_chat": 38,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-330070",
+      "minutes_before_chat": 34,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-272553",
+      "minutes_before_chat": 20,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 1300 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Le compte ajouté pour les frais de scolarité de ma fille, il est bien en règle ?",
+      "delay_s": 12
+    },
+    {
+      "speaker": "agent",
+      "text": "Est-ce votre nouveau téléphone ?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Oui, on a acheté un autre téléphone pour ses cours à distance.",
+      "delay_s": 23
+    },
+    {
+      "speaker": "agent",
+      "text": "Merci, c'est noté.",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Ça marche.",
+      "delay_s": 6
+    }
+  ],
+  "outcome": "confirmed_takeover",
+  "resolution_note": "Customer confirmed the next day that they had acted on someone else's instructions. Confirmed account takeover."
+}

@@ -1,0 +1,44 @@
+{
+  "case_id": "g67",
+  "account": "acct-85782",
+  "customer": "蔡琴",
+  "language_hint": "zh",
+  "events": [
+    {
+      "event_id": "ev-291086",
+      "minutes_before_chat": 1000,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-624771",
+      "minutes_before_chat": 14,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "有张卡的账单日显示错了。",
+      "delay_s": 8
+    },
+    {
+      "speaker": "agent",
+      "text": "这是您的新手机吗？",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "是的，周末在二手市场淘的翻新机。",
+      "delay_s": 12
+    },
+    {
+      "speaker": "agent",
+      "text": "谢谢。",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Callback confirmed. Case cleared."
+}

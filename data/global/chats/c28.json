@@ -1,0 +1,70 @@
+{
+  "case_id": "c28",
+  "account": "acct-39418",
+  "customer": "吴军",
+  "language_hint": "zh",
+  "events": [
+    {
+      "event_id": "ev-258130",
+      "minutes_before_chat": 65,
+      "type": "remote_session",
+      "detail": "screen sharing or remote control active on app session"
+    },
+    {
+      "event_id": "ev-416765",
+      "minutes_before_chat": 52,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to USD 12500"
+    },
+    {
+      "event_id": "ev-644375",
+      "minutes_before_chat": 40,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-905951",
+      "minutes_before_chat": 24,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-664778",
+      "minutes_before_chat": 9,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 7000 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "我要转一笔大的，帮我把限额调高一下吧。",
+      "delay_s": 12
+    },
+    {
+      "speaker": "agent",
+      "text": "这是您的新手机吗？",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "对，之前那个老是发烫自动关机，所以换了。",
+      "delay_s": 36
+    },
+    {
+      "speaker": "agent",
+      "text": "好的，谢谢。",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "限额调好了没？",
+      "delay_s": 20
+    },
+    {
+      "speaker": "agent",
+      "text": "您的申请已经通过了。",
+      "delay_s": 4
+    }
+  ]
+}

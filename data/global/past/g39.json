@@ -1,0 +1,44 @@
+{
+  "case_id": "g39",
+  "account": "acct-96445",
+  "customer": "Camille",
+  "language_hint": "fr",
+  "events": [
+    {
+      "event_id": "ev-737057",
+      "minutes_before_chat": 40,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-488135",
+      "minutes_before_chat": 20,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Bonsoir, j'ai rattaché une nouvelle personne à payer.",
+      "delay_s": 10
+    },
+    {
+      "speaker": "agent",
+      "text": "D'accord, ce sera actif sous 24 heures.",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "J'ai aussi changé mon mot de passe.",
+      "delay_s": 14
+    },
+    {
+      "speaker": "agent",
+      "text": "Très bien.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Routine. Case cleared."
+}

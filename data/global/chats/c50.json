@@ -1,0 +1,58 @@
+{
+  "case_id": "c50",
+  "account": "acct-38584",
+  "customer": "Inès",
+  "language_hint": "fr",
+  "events": [
+    {
+      "event_id": "ev-445481",
+      "minutes_before_chat": 310,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-610148",
+      "minutes_before_chat": 300,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-252326",
+      "minutes_before_chat": 2,
+      "type": "login",
+      "detail": "login from known device"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Je ne retrouve plus mes anciennes opérations, je peux les voir dans l'appli ?",
+      "delay_s": 14
+    },
+    {
+      "speaker": "agent",
+      "text": "Est-ce votre nouveau téléphone ?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Oui, c'est ma sœur qui me l'a fait acheter.",
+      "delay_s": 57
+    },
+    {
+      "speaker": "agent",
+      "text": "C'est bien noté.",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Et le relevé, je le trouve où ?",
+      "delay_s": 10
+    },
+    {
+      "speaker": "agent",
+      "text": "Vous pouvez le télécharger dans la rubrique « Relevés ».",
+      "delay_s": 4
+    }
+  ]
+}

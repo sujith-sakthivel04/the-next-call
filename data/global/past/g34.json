@@ -1,0 +1,62 @@
+{
+  "case_id": "g34",
+  "account": "acct-66296",
+  "customer": "Marisol",
+  "language_hint": "es",
+  "events": [
+    {
+      "event_id": "ev-537659",
+      "minutes_before_chat": 80,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to USD 10000"
+    },
+    {
+      "event_id": "ev-992664",
+      "minutes_before_chat": 46,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-877536",
+      "minutes_before_chat": 38,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-967817",
+      "minutes_before_chat": 21,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-109331",
+      "minutes_before_chat": 9,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 5250 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Urge dar el anticipo al hospital, por favor revisen.",
+      "delay_s": 10
+    },
+    {
+      "speaker": "agent",
+      "text": "¿Es este su teléfono nuevo?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Sí, mi yerno me lo hizo llegar desde el extranjero.",
+      "delay_s": 35
+    },
+    {
+      "speaker": "agent",
+      "text": "Muchas gracias.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Hospital billing desk and the customer's daughter confirmed the payment. Case cleared."
+}

@@ -1,0 +1,48 @@
+{
+  "case_id": "c13",
+  "account": "acct-60442",
+  "customer": "Manon",
+  "language_hint": "fr",
+  "events": [
+    {
+      "event_id": "ev-194180",
+      "minutes_before_chat": 1300,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-195720",
+      "minutes_before_chat": 42,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-290515",
+      "minutes_before_chat": 35,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Vous pouvez me dire qui est le bénéficiaire désigné sur mon compte ?",
+      "delay_s": 14
+    },
+    {
+      "speaker": "agent",
+      "text": "Est-ce votre nouveau téléphone ?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Oui, la batterie de l'ancien gonflait dangereusement, je l'ai jeté.",
+      "delay_s": 44
+    },
+    {
+      "speaker": "agent",
+      "text": "D'accord, c'est noté.",
+      "delay_s": 4
+    }
+  ]
+}

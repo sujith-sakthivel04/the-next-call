@@ -1,0 +1,60 @@
+{
+  "case_id": "c60",
+  "account": "acct-83165",
+  "customer": "董凯",
+  "language_hint": "zh",
+  "events": [
+    {
+      "event_id": "ev-670021",
+      "minutes_before_chat": 105,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-149462",
+      "minutes_before_chat": 64,
+      "type": "sim_change",
+      "detail": "SIM change recorded on registered number"
+    },
+    {
+      "event_id": "ev-580692",
+      "minutes_before_chat": 55,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-944015",
+      "minutes_before_chat": 44,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-426541",
+      "minutes_before_chat": 18,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 8250 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "今天得付买房定金，账户我已经加好了。",
+      "delay_s": 15
+    },
+    {
+      "speaker": "agent",
+      "text": "这是您的新手机吗？",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "对。原来那个烫得厉害，电池都拱起来了。侄子去市场给我另买了一个。",
+      "delay_s": 54
+    },
+    {
+      "speaker": "agent",
+      "text": "好的，谢谢。",
+      "delay_s": 4
+    }
+  ]
+}

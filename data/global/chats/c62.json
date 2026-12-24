@@ -1,0 +1,60 @@
+{
+  "case_id": "c62",
+  "account": "acct-92999",
+  "customer": "Océane",
+  "language_hint": "fr",
+  "events": [
+    {
+      "event_id": "ev-764403",
+      "minutes_before_chat": 2700,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-138104",
+      "minutes_before_chat": 75,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to USD 5000"
+    },
+    {
+      "event_id": "ev-825537",
+      "minutes_before_chat": 40,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-402264",
+      "minutes_before_chat": 32,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-521248",
+      "minutes_before_chat": 16,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "J'ai enregistré ma couturière pour la payer, vous la voyez ?",
+      "delay_s": 9
+    },
+    {
+      "speaker": "agent",
+      "text": "Est-ce votre nouveau téléphone ?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Oui, j'ai perdu l'ancien quelque part dans le bus.",
+      "delay_s": 20
+    },
+    {
+      "speaker": "agent",
+      "text": "D'accord, merci.",
+      "delay_s": 4
+    }
+  ]
+}

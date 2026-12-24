@@ -1,0 +1,76 @@
+{
+  "case_id": "c53",
+  "account": "acct-21368",
+  "customer": "Boyd",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-128343",
+      "minutes_before_chat": 1520,
+      "type": "remote_session",
+      "detail": "screen sharing or remote control active on app session"
+    },
+    {
+      "event_id": "ev-751457",
+      "minutes_before_chat": 1500,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-311288",
+      "minutes_before_chat": 90,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-902457",
+      "minutes_before_chat": 60,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-689155",
+      "minutes_before_chat": 35,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 750 to new payee"
+    },
+    {
+      "event_id": "ev-542735",
+      "minutes_before_chat": 4,
+      "type": "login",
+      "detail": "login from known device"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "I'm paying a new tutor, did the transfer go?",
+      "delay_s": 14
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Yes, the old screen had a green line running straight down it.",
+      "delay_s": 16
+    },
+    {
+      "speaker": "agent",
+      "text": "Thanks for confirming.",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "so has it gone?",
+      "delay_s": 9
+    },
+    {
+      "speaker": "agent",
+      "text": "It has, it completed a few minutes ago.",
+      "delay_s": 4
+    }
+  ]
+}

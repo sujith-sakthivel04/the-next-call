@@ -1,0 +1,56 @@
+{
+  "case_id": "g33",
+  "account": "acct-53092",
+  "customer": "Everett",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-603553",
+      "minutes_before_chat": 37,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-273237",
+      "minutes_before_chat": 30,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-168788",
+      "minutes_before_chat": 13,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-534117",
+      "minutes_before_chat": 6,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 1700 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Can money reach the payee I created today?",
+      "delay_s": 9
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Yep, my daughter posted this one over from overseas.",
+      "delay_s": 13
+    },
+    {
+      "speaker": "agent",
+      "text": "Thanks, noted.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Daughter confirmed the gift; transfer was to the customer's tax adviser. Case cleared."
+}

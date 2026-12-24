@@ -1,0 +1,70 @@
+{
+  "case_id": "c22",
+  "account": "acct-15809",
+  "customer": "Noelia",
+  "language_hint": "es",
+  "events": [
+    {
+      "event_id": "ev-929404",
+      "minutes_before_chat": 2100,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-257193",
+      "minutes_before_chat": 66,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to USD 5000"
+    },
+    {
+      "event_id": "ev-858381",
+      "minutes_before_chat": 38,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-360751",
+      "minutes_before_chat": 30,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-112992",
+      "minutes_before_chat": 14,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Quiero enviar algo a una cuenta nueva, ¿se puede ya?",
+      "delay_s": 13
+    },
+    {
+      "speaker": "agent",
+      "text": "¿Es este su teléfono nuevo?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Sí. Mi móvil de antes era tan antiguo que las aplicaciones ya no funcionaban.",
+      "delay_s": 15
+    },
+    {
+      "speaker": "agent",
+      "text": "Vale, tomado nota.",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "¿Llegaría esta misma tarde?",
+      "delay_s": 9
+    },
+    {
+      "speaker": "agent",
+      "text": "El primer día solo se puede mandar hasta el límite.",
+      "delay_s": 4
+    }
+  ]
+}

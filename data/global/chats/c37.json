@@ -1,0 +1,54 @@
+{
+  "case_id": "c37",
+  "account": "acct-83677",
+  "customer": "Owen",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-437111",
+      "minutes_before_chat": 60,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to USD 10000"
+    },
+    {
+      "event_id": "ev-874858",
+      "minutes_before_chat": 37,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-535540",
+      "minutes_before_chat": 18,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-271954",
+      "minutes_before_chat": 7,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 4750 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Hi, I've got to pay a builder before the weekend.",
+      "delay_s": 9
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Yes. Couldn't update the old one any further and the app just wouldn't launch.",
+      "delay_s": 25
+    },
+    {
+      "speaker": "agent",
+      "text": "Alright, I've noted it.",
+      "delay_s": 4
+    }
+  ]
+}

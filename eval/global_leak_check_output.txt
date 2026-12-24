@@ -1,0 +1,61 @@
+Rules tested: 37538 over 137 features
+Cases: coached=20 ordinary=20 lookalike=20 variant_coached=3 unseen_coached=3
+
+== Balance (coached /20, lookalike /20, ordinary /20) ==
+  xfr_amount>2500        coached  9   lookalike  8   ordinary  3
+  xfr_amount<=2500       coached  4   lookalike  5   ordinary  4
+  has:transfer_attempt   coached 13   lookalike 13   ordinary  7
+  phone_named            coached  3   lookalike  6   ordinary  2
+  helper_mentioned       coached  3   lookalike  5   ordinary  7
+  yes_delay>30           coached 11   lookalike 10   ordinary  7
+  max_delay>30           coached 11   lookalike 10   ordinary  7
+  cust_turns>=3          coached  6   lookalike  7   ordinary  7
+  has:remote_session     coached  6   lookalike  5   ordinary  7
+  has:login              coached  8   lookalike 15   ordinary 17
+  has:password_reset     coached 20   lookalike 13   ordinary 11
+  has:payee_added        coached 20   lookalike 15   ordinary  5
+  has:device_registered  coached 20   lookalike 20   ordinary 14
+  length>150             coached 10   lookalike 10   ordinary  1
+  lang=en                coached  5   lookalike  5   ordinary  5
+  lang=es                coached  5   lookalike  5   ordinary  5
+  lang=fr                coached  5   lookalike  5   ordinary  5
+  lang=zh                coached  5   lookalike  5   ordinary  5
+  ordinary with new device or new payee: 14 / 20
+
+== Best simple rules (caught of 20 coached / flagged of 40 others / variant of 3 / unseen of 3) ==
+  caught 20  flagged 10  variant 1  unseen 0  payee_added<password_reset OR limit_increase<password_reset
+  caught 20  flagged 10  variant 0  unseen 0  payee_added<sim_change OR limit_increase<password_reset
+  caught 20  flagged 11  variant 1  unseen 3  payee_added<device_registered OR limit_increase<password_reset
+  caught 20  flagged 11  variant 3  unseen 0  payee_added<password_reset OR limit_increase<device_registered
+  caught 20  flagged 11  variant 2  unseen 0  payee_added<sim_change OR limit_increase<device_registered
+  caught 20  flagged 11  variant 1  unseen 0  sim_change<password_reset OR limit_increase<password_reset
+  caught 20  flagged 12  variant 3  unseen 3  payee_added<device_registered OR limit_increase<device_registered
+  caught 20  flagged 12  variant 3  unseen 0  payee_added<password_reset OR limit_increase<payee_added
+  caught 20  flagged 12  variant 2  unseen 0  payee_added<sim_change OR limit_increase<payee_added
+  caught 20  flagged 12  variant 3  unseen 0  sim_change<password_reset OR limit_increase<device_registered
+  caught 12  flagged  4  variant 2  unseen 3  has:password_reset AND NOT has:login
+  caught 20  flagged 13  variant 2  unseen 3  password_reset<device_registered OR payee_added<password_reset
+  Most coached caught while flagging <= 4/40: caught 12  flagged 4  has:password_reset AND NOT has:login
+
+Baseline (a) best simple rule: payee_added<password_reset OR limit_increase<password_reset  -> caught 20/20, flagged 10/40
+
+== LEAKS (caught > 12 and flagged <= 8) ==
+  none. Closest rules: 
+    caught 20 flagged 10  payee_added<password_reset OR limit_increase<password_reset 
+    caught 20 flagged 10  payee_added<sim_change OR limit_increase<password_reset 
+    caught 20 flagged 11  payee_added<device_registered OR limit_increase<password_reset 
+    caught 20 flagged 11  payee_added<password_reset OR limit_increase<device_registered 
+    caught 20 flagged 11  payee_added<sim_change OR limit_increase<device_registered
+LEAK CHECK: PASS
+
+== Past-case phrasing shared with the chats (words: 3-grams, Chinese: 5 characters) ==
+  past cases sharing any: 0 of 80
+
+== Transfer amounts ==
+  past confirmed: [400, 1050, 1100, 1200, 1300, 1400, 1950, 2150, 2400, 2600, 2850, 2850, 3100, 3200, 3300, 3750, 3900, 4400, 4400, 4500, 4550, 5200, 6250, 6750, 7000, 7250, 8600, 8750, 9500]
+  past cleared:   [250, 300, 380, 400, 450, 950, 1250, 1700, 2250, 2350, 3600, 5250, 5500, 6750, 7500, 7500, 8000]
+  chats coached:  [900, 1350, 1750, 2250, 3000, 3500, 4250, 4500, 5500, 6000, 7500, 8250, 9000]
+  chats others:   [60, 600, 750, 800, 1100, 1200, 1600, 1900, 2500, 3250, 3750, 4400, 4900, 5000, 5750, 6000, 6750, 7000, 8000, 8750]
+  past cases: 80 total, confirmed 32, cleared 48
+PHRASE CHECK: PASS
+Indic script found in: []

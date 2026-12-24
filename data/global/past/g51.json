@@ -1,0 +1,50 @@
+{
+  "case_id": "g51",
+  "account": "acct-38759",
+  "customer": "Gaël",
+  "language_hint": "fr",
+  "events": [
+    {
+      "event_id": "ev-455506",
+      "minutes_before_chat": 39,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-172004",
+      "minutes_before_chat": 32,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-787603",
+      "minutes_before_chat": 16,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Quand est-ce que le nouveau bénéficiaire sera actif ?",
+      "delay_s": 12
+    },
+    {
+      "speaker": "agent",
+      "text": "Est-ce votre nouveau téléphone ?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Oui, je vois de moins en moins bien, il me fallait un grand écran.",
+      "delay_s": 29
+    },
+    {
+      "speaker": "agent",
+      "text": "Merci.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "The payee was the customer's landlord of many years; callback confirmed. Case cleared."
+}

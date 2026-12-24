@@ -1,0 +1,50 @@
+{
+  "case_id": "g28",
+  "account": "acct-42992",
+  "customer": "谢鹏",
+  "language_hint": "zh",
+  "events": [
+    {
+      "event_id": "ev-541717",
+      "minutes_before_chat": 45,
+      "type": "remote_session",
+      "detail": "screen sharing or remote control active on app session"
+    },
+    {
+      "event_id": "ev-918846",
+      "minutes_before_chat": 37,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-580314",
+      "minutes_before_chat": 12,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 2150 to saved payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "航空公司的退款一直没到，帮我看看？",
+      "delay_s": 13
+    },
+    {
+      "speaker": "agent",
+      "text": "这是您的新手机吗？",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "对，为了能顺利办退款就换了。",
+      "delay_s": 29
+    },
+    {
+      "speaker": "agent",
+      "text": "好的，记下了。",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "confirmed_takeover",
+  "resolution_note": "A fake refund desk had operated the app. Confirmed account takeover."
+}

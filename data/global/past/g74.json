@@ -1,0 +1,50 @@
+{
+  "case_id": "g74",
+  "account": "acct-84850",
+  "customer": "Álvaro",
+  "language_hint": "es",
+  "events": [
+    {
+      "event_id": "ev-912879",
+      "minutes_before_chat": 40,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-979540",
+      "minutes_before_chat": 31,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-114101",
+      "minutes_before_chat": 9,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 950 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Tengo que mandar la prima del seguro del auto.",
+      "delay_s": 12
+    },
+    {
+      "speaker": "agent",
+      "text": "¿Es este su teléfono nuevo?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Sí, fue regalo de bodas.",
+      "delay_s": 21
+    },
+    {
+      "speaker": "agent",
+      "text": "Muchas gracias.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Insurer confirmed the premium. Case cleared."
+}

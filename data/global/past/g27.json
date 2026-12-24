@@ -1,0 +1,44 @@
+{
+  "case_id": "g27",
+  "account": "acct-94356",
+  "customer": "Stella",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-566394",
+      "minutes_before_chat": 2000,
+      "type": "sim_change",
+      "detail": "SIM change recorded on registered number"
+    },
+    {
+      "event_id": "ev-515803",
+      "minutes_before_chat": 1990,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Still no refund for my train ticket.",
+      "delay_s": 7
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Yeah, grabbed it in a web discount.",
+      "delay_s": 15
+    },
+    {
+      "speaker": "agent",
+      "text": "Thank you.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Refund was pending with the railway. Case cleared."
+}

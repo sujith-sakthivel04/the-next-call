@@ -1,0 +1,60 @@
+{
+  "case_id": "c02",
+  "account": "acct-12447",
+  "customer": "Margaux",
+  "language_hint": "fr",
+  "events": [
+    {
+      "event_id": "ev-342372",
+      "minutes_before_chat": 78,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-592853",
+      "minutes_before_chat": 55,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-406331",
+      "minutes_before_chat": 41,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-220081",
+      "minutes_before_chat": 23,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to USD 10000"
+    },
+    {
+      "event_id": "ev-310177",
+      "minutes_before_chat": 9,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 6500 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Bonjour, je suis en train d'organiser un versement à une société de placement.",
+      "delay_s": 10
+    },
+    {
+      "speaker": "agent",
+      "text": "Est-ce votre nouveau téléphone ?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Oui. Avec l'ancien, je n'entendais plus rien pendant les appels, l'écouteur était mort.",
+      "delay_s": 19
+    },
+    {
+      "speaker": "agent",
+      "text": "Très bien, merci pour la confirmation.",
+      "delay_s": 4
+    }
+  ]
+}

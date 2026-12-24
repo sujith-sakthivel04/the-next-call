@@ -1,0 +1,54 @@
+{
+  "case_id": "c52",
+  "account": "acct-69556",
+  "customer": "李伟",
+  "language_hint": "zh",
+  "events": [
+    {
+      "event_id": "ev-872810",
+      "minutes_before_chat": 77,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to USD 7500"
+    },
+    {
+      "event_id": "ev-462243",
+      "minutes_before_chat": 42,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-123742",
+      "minutes_before_chat": 34,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-158746",
+      "minutes_before_chat": 18,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "您好，我今天必须付完一笔款。",
+      "delay_s": 12
+    },
+    {
+      "speaker": "agent",
+      "text": "这是您的新手机吗？",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "是的。之前那个太老了，提示说手机银行不支持了，儿子带我去店里买的。",
+      "delay_s": 55
+    },
+    {
+      "speaker": "agent",
+      "text": "好的，谢谢您。",
+      "delay_s": 4
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "case_id": "g68",
+  "account": "acct-32993",
+  "customer": "Ellis",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-880079",
+      "minutes_before_chat": 100,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-421692",
+      "minutes_before_chat": 29,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-574417",
+      "minutes_before_chat": 17,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to USD 5000"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Just making sure my app sign-in is okay.",
+      "delay_s": 8
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Yes, me and my sister traded handsets.",
+      "delay_s": 16
+    },
+    {
+      "speaker": "agent",
+      "text": "Thank you, noted.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Sister confirmed; limit rise was for tuition. Case cleared."
+}

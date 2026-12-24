@@ -1,0 +1,33 @@
+{
+  "case_id": "g38",
+  "account": "acct-56319",
+  "customer": "Nicolas",
+  "language_hint": "fr",
+  "events": [
+    {
+      "event_id": "ev-722514",
+      "minutes_before_chat": 25,
+      "type": "login",
+      "detail": "login from known device"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Merci de mettre à jour la personne bénéficiaire de mon compte.",
+      "delay_s": 12
+    },
+    {
+      "speaker": "agent",
+      "text": "Le formulaire se remplit dans l'appli, sous « Profil ».",
+      "delay_s": 5
+    },
+    {
+      "speaker": "customer",
+      "text": "Je le ferai.",
+      "delay_s": 7
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Routine request. Case cleared."
+}

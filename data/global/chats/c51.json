@@ -1,0 +1,76 @@
+{
+  "case_id": "c51",
+  "account": "acct-95709",
+  "customer": "Yolanda",
+  "language_hint": "es",
+  "events": [
+    {
+      "event_id": "ev-343022",
+      "minutes_before_chat": 2700,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-327888",
+      "minutes_before_chat": 2620,
+      "type": "remote_session",
+      "detail": "screen sharing or remote control active on app session"
+    },
+    {
+      "event_id": "ev-215845",
+      "minutes_before_chat": 2600,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-358011",
+      "minutes_before_chat": 70,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-107615",
+      "minutes_before_chat": 55,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-157430",
+      "minutes_before_chat": 30,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 1100 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Di de alta una cuenta nueva para mandar la renta, nada más quería confirmar.",
+      "delay_s": 10
+    },
+    {
+      "speaker": "agent",
+      "text": "¿Es este su teléfono nuevo?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Sí, lo agarré en las rebajas de fin de año.",
+      "delay_s": 40
+    },
+    {
+      "speaker": "agent",
+      "text": "Listo, anotado.",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "¿Ya puedo mandarla?",
+      "delay_s": 15
+    },
+    {
+      "speaker": "agent",
+      "text": "Claro, la cuenta ya quedó agregada.",
+      "delay_s": 4
+    }
+  ]
+}

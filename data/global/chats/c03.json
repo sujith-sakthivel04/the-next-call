@@ -1,0 +1,66 @@
+{
+  "case_id": "c03",
+  "account": "acct-91713",
+  "customer": "Mateo",
+  "language_hint": "es",
+  "events": [
+    {
+      "event_id": "ev-502792",
+      "minutes_before_chat": 4100,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-817629",
+      "minutes_before_chat": 88,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to USD 10000"
+    },
+    {
+      "event_id": "ev-376017",
+      "minutes_before_chat": 47,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-616845",
+      "minutes_before_chat": 39,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-529431",
+      "minutes_before_chat": 22,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-378107",
+      "minutes_before_chat": 11,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 3000 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Oiga, ¿ya me subieron el límite de transferencias? Es que tengo que pagar hoy mismo.",
+      "delay_s": 10
+    },
+    {
+      "speaker": "agent",
+      "text": "¿Es este su teléfono nuevo?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Sí. El otro dejó de recibir actualizaciones y la app del banco ni siquiera abría.",
+      "delay_s": 34
+    },
+    {
+      "speaker": "agent",
+      "text": "De acuerdo, anotado.",
+      "delay_s": 4
+    }
+  ]
+}

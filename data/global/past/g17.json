@@ -1,0 +1,56 @@
+{
+  "case_id": "g17",
+  "account": "acct-63000",
+  "customer": "林峰",
+  "language_hint": "zh",
+  "events": [
+    {
+      "event_id": "ev-232969",
+      "minutes_before_chat": 55,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-905563",
+      "minutes_before_chat": 30,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-201487",
+      "minutes_before_chat": 27,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-206184",
+      "minutes_before_chat": 8,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 4400 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "我把学校账户加上交学费了，生效了没有？",
+      "delay_s": 11
+    },
+    {
+      "speaker": "agent",
+      "text": "这是您的新手机吗？",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "是的，专门给孩子上网课配的一部手机。",
+      "delay_s": 14
+    },
+    {
+      "speaker": "agent",
+      "text": "谢谢。",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "confirmed_takeover",
+  "resolution_note": "Customer disputed the USD 4400 transfer and described a coached call. Confirmed account takeover."
+}

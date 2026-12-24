@@ -1,0 +1,44 @@
+{
+  "case_id": "g24",
+  "account": "acct-55667",
+  "customer": "朱琳",
+  "language_hint": "zh",
+  "events": [
+    {
+      "event_id": "ev-687172",
+      "minutes_before_chat": 52,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-203686",
+      "minutes_before_chat": 30,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "养老储蓄账户怎么存钱？",
+      "delay_s": 9
+    },
+    {
+      "speaker": "agent",
+      "text": "这是您的新手机吗？",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "嗯，原来那部型号太旧，网银早就打不开了。",
+      "delay_s": 26
+    },
+    {
+      "speaker": "agent",
+      "text": "谢谢。",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "The payee was the customer's own retirement savings account. Case cleared."
+}

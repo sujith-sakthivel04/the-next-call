@@ -1,0 +1,50 @@
+{
+  "case_id": "g05",
+  "account": "acct-66976",
+  "customer": "Ava",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-257808",
+      "minutes_before_chat": 1200,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-412010",
+      "minutes_before_chat": 20,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-424454",
+      "minutes_before_chat": 16,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Hi there, when's my next loan instalment due?",
+      "delay_s": 8
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Yeah, my previous handset took a dive into a storm drain, so I've swapped it.",
+      "delay_s": 17
+    },
+    {
+      "speaker": "agent",
+      "text": "Thank you, I've noted that.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Callback to the number on file confirmed the customer bought the phone and made the changes themselves. No loss; case cleared."
+}

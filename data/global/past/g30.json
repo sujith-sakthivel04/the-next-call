@@ -1,0 +1,50 @@
+{
+  "case_id": "g30",
+  "account": "acct-37994",
+  "customer": "Rodrigo",
+  "language_hint": "es",
+  "events": [
+    {
+      "event_id": "ev-300904",
+      "minutes_before_chat": 800,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-536280",
+      "minutes_before_chat": 22,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-959606",
+      "minutes_before_chat": 19,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Hola, ¿me dicen cuánto tengo en la cuenta?",
+      "delay_s": 8
+    },
+    {
+      "speaker": "agent",
+      "text": "¿Es este su teléfono nuevo?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Sí, el que tenía antes se empapó con el aguacero y lo tuve que cambiar.",
+      "delay_s": 14
+    },
+    {
+      "speaker": "agent",
+      "text": "Gracias, anotado.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Customer came to the branch with ID and receipts; no unusual activity followed. Case cleared."
+}

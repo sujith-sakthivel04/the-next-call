@@ -1,0 +1,56 @@
+{
+  "case_id": "g40",
+  "account": "acct-65101",
+  "customer": "马超",
+  "language_hint": "zh",
+  "events": [
+    {
+      "event_id": "ev-720722",
+      "minutes_before_chat": 41,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-632129",
+      "minutes_before_chat": 35,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-819075",
+      "minutes_before_chat": 18,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-265182",
+      "minutes_before_chat": 9,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 3600 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "刚添加了一个账户，钱多久能过去？",
+      "delay_s": 10
+    },
+    {
+      "speaker": "agent",
+      "text": "这是您的新手机吗？",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "是啊，原来那部给侄子用了，只好再买一部。",
+      "delay_s": 22
+    },
+    {
+      "speaker": "agent",
+      "text": "谢谢。",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Transfer was a pre-agreed property reservation deposit; the customer visited the branch. Case cleared."
+}

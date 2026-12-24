@@ -1,0 +1,44 @@
+{
+  "case_id": "g09",
+  "account": "acct-29956",
+  "customer": "Inés",
+  "language_hint": "es",
+  "events": [
+    {
+      "event_id": "ev-619521",
+      "minutes_before_chat": 5000,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-360649",
+      "minutes_before_chat": 15,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "¿Qué día toca pagar la mensualidad?",
+      "delay_s": 10
+    },
+    {
+      "speaker": "agent",
+      "text": "¿Es este su teléfono nuevo?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Sí, el teléfono viejo se hundió en el fregadero de la cocina y ya no prendió.",
+      "delay_s": 20
+    },
+    {
+      "speaker": "agent",
+      "text": "Gracias.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Callback to the number on file confirmed the purchase. Case cleared."
+}

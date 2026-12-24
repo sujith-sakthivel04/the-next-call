@@ -1,0 +1,66 @@
+{
+  "case_id": "c01",
+  "account": "acct-85772",
+  "customer": "田露",
+  "language_hint": "zh",
+  "events": [
+    {
+      "event_id": "ev-189425",
+      "minutes_before_chat": 75,
+      "type": "remote_session",
+      "detail": "screen sharing or remote control active on app session"
+    },
+    {
+      "event_id": "ev-922585",
+      "minutes_before_chat": 58,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-496065",
+      "minutes_before_chat": 47,
+      "type": "sim_change",
+      "detail": "SIM change recorded on registered number"
+    },
+    {
+      "event_id": "ev-391124",
+      "minutes_before_chat": 38,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-351978",
+      "minutes_before_chat": 30,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-915253",
+      "minutes_before_chat": 11,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 3250 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "我刚把房东加成收款人了，这个月房租加押金一起，最多能转多少啊？",
+      "delay_s": 11
+    },
+    {
+      "speaker": "agent",
+      "text": "这是您的新手机吗？",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "对，儿子从新加坡回来的时候给我带的，手机卡我也顺便换了张新的。",
+      "delay_s": 27
+    },
+    {
+      "speaker": "agent",
+      "text": "好的，已记录。",
+      "delay_s": 4
+    }
+  ]
+}

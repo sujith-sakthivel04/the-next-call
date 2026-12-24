@@ -1,0 +1,31 @@
+{
+  "case_id": "c30",
+  "account": "acct-54845",
+  "customer": "Yann",
+  "language_hint": "fr",
+  "events": [
+    {
+      "event_id": "ev-456762",
+      "minutes_before_chat": 15,
+      "type": "login",
+      "detail": "login from known device"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Un de mes prélèvements a été rejeté, vous pouvez me rembourser les frais ?",
+      "delay_s": 13
+    },
+    {
+      "speaker": "agent",
+      "text": "J'enregistre la demande, vous aurez une réponse sous trois jours.",
+      "delay_s": 5
+    },
+    {
+      "speaker": "customer",
+      "text": "D'accord, merci.",
+      "delay_s": 10
+    }
+  ]
+}

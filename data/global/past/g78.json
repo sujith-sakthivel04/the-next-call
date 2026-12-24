@@ -1,0 +1,50 @@
+{
+  "case_id": "g78",
+  "account": "acct-12115",
+  "customer": "罗梅",
+  "language_hint": "zh",
+  "events": [
+    {
+      "event_id": "ev-508861",
+      "minutes_before_chat": 58,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-486198",
+      "minutes_before_chat": 34,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-590169",
+      "minutes_before_chat": 20,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 450 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "典当贷款的利息怎么交？",
+      "delay_s": 14
+    },
+    {
+      "speaker": "agent",
+      "text": "这是您的新手机吗？",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "是啊，以前那台热得离谱，怪吓人的。",
+      "delay_s": 32
+    },
+    {
+      "speaker": "agent",
+      "text": "谢谢。",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Payment went to the bank's own pawn loan account. Case cleared."
+}

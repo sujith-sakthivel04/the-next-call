@@ -1,0 +1,56 @@
+{
+  "case_id": "g37",
+  "account": "acct-30352",
+  "customer": "Delphine",
+  "language_hint": "fr",
+  "events": [
+    {
+      "event_id": "ev-325301",
+      "minutes_before_chat": 300,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-198490",
+      "minutes_before_chat": 75,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to USD 7500"
+    },
+    {
+      "event_id": "ev-576374",
+      "minutes_before_chat": 29,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-169134",
+      "minutes_before_chat": 10,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 1950 to saved payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Bonjour, ce matin j'ai demandé à augmenter mon plafond.",
+      "delay_s": 10
+    },
+    {
+      "speaker": "agent",
+      "text": "Est-ce votre nouveau téléphone ?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Oui, le centre de réparation m'a remis un autre appareil sous garantie.",
+      "delay_s": 24
+    },
+    {
+      "speaker": "agent",
+      "text": "Merci.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "confirmed_takeover",
+  "resolution_note": "Customer later confirmed a caller walked them through every step. Confirmed account takeover."
+}

@@ -1,0 +1,37 @@
+{
+  "case_id": "c58",
+  "account": "acct-96813",
+  "customer": "Sergio",
+  "language_hint": "es",
+  "events": [
+    {
+      "event_id": "ev-867840",
+      "minutes_before_chat": 35,
+      "type": "atm_withdrawal",
+      "detail": "ATM cash withdrawal USD 500 failed, amount debited"
+    },
+    {
+      "event_id": "ev-844218",
+      "minutes_before_chat": 12,
+      "type": "login",
+      "detail": "login from known device"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "El cajero no me dio el dinero pero sí me lo descontó.",
+      "delay_s": 8
+    },
+    {
+      "speaker": "agent",
+      "text": "Ya levanté el reporte, en cinco días hábiles se le devuelve.",
+      "delay_s": 5
+    },
+    {
+      "speaker": "customer",
+      "text": "Bueno, quedo a la espera.",
+      "delay_s": 11
+    }
+  ]
+}

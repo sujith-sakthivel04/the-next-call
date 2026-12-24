@@ -1,0 +1,66 @@
+{
+  "case_id": "c29",
+  "account": "acct-59414",
+  "customer": "Lucien",
+  "language_hint": "fr",
+  "events": [
+    {
+      "event_id": "ev-456327",
+      "minutes_before_chat": 3300,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-995288",
+      "minutes_before_chat": 100,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to USD 10000"
+    },
+    {
+      "event_id": "ev-190705",
+      "minutes_before_chat": 61,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-328438",
+      "minutes_before_chat": 49,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-645855",
+      "minutes_before_chat": 26,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-737038",
+      "minutes_before_chat": 12,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 6000 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Je dois envoyer une grosse somme à quelqu'un aujourd'hui, ça passe avec mon plafond ?",
+      "delay_s": 11
+    },
+    {
+      "speaker": "agent",
+      "text": "Est-ce votre nouveau téléphone ?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Oui. Les mises à jour s'étaient arrêtées sur l'ancien, l'appli de la banque refusait de s'ouvrir, alors j'ai changé.",
+      "delay_s": 47
+    },
+    {
+      "speaker": "agent",
+      "text": "Très bien, merci.",
+      "delay_s": 4
+    }
+  ]
+}

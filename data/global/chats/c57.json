@@ -1,0 +1,60 @@
+{
+  "case_id": "c57",
+  "account": "acct-27551",
+  "customer": "郑浩",
+  "language_hint": "zh",
+  "events": [
+    {
+      "event_id": "ev-445101",
+      "minutes_before_chat": 80000,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-490907",
+      "minutes_before_chat": 79000,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-716985",
+      "minutes_before_chat": 45,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to USD 15000"
+    },
+    {
+      "event_id": "ev-145520",
+      "minutes_before_chat": 20,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 6750 to saved payee"
+    },
+    {
+      "event_id": "ev-627414",
+      "minutes_before_chat": 6,
+      "type": "login",
+      "detail": "login from known device"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "要交电费，限额得稍微提一点。",
+      "delay_s": 8
+    },
+    {
+      "speaker": "agent",
+      "text": "这是您的新手机吗？",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "对，用了俩月了，之前那个摄像头不行。",
+      "delay_s": 35
+    },
+    {
+      "speaker": "agent",
+      "text": "好的，谢谢。",
+      "delay_s": 4
+    }
+  ]
+}

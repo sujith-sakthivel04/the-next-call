@@ -1,0 +1,60 @@
+{
+  "case_id": "c49",
+  "account": "acct-70606",
+  "customer": "张敏",
+  "language_hint": "zh",
+  "events": [
+    {
+      "event_id": "ev-934939",
+      "minutes_before_chat": 120,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to USD 15000"
+    },
+    {
+      "event_id": "ev-751549",
+      "minutes_before_chat": 55,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-196902",
+      "minutes_before_chat": 45,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-602329",
+      "minutes_before_chat": 23,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-470783",
+      "minutes_before_chat": 10,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 1350 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "喂，我之前申请提高限额，怎么样了？",
+      "delay_s": 7
+    },
+    {
+      "speaker": "agent",
+      "text": "这是您的新手机吗？",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "是的。旧的那个收不到系统更新，干脆换了个vivo。",
+      "delay_s": 28
+    },
+    {
+      "speaker": "agent",
+      "text": "好的，记下了。",
+      "delay_s": 4
+    }
+  ]
+}

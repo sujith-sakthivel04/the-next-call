@@ -1,0 +1,54 @@
+{
+  "case_id": "c47",
+  "account": "acct-55258",
+  "customer": "Lorena",
+  "language_hint": "es",
+  "events": [
+    {
+      "event_id": "ev-349906",
+      "minutes_before_chat": 82,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-696644",
+      "minutes_before_chat": 60,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-318337",
+      "minutes_before_chat": 45,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-991643",
+      "minutes_before_chat": 25,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to USD 15000"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Hola, quiero invertir dinero en un plan, revísenme el límite por favor.",
+      "delay_s": 9
+    },
+    {
+      "speaker": "agent",
+      "text": "¿Es este su teléfono nuevo?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Sí. En el de antes no se oía nada de la persona con la que hablaba.",
+      "delay_s": 27
+    },
+    {
+      "speaker": "agent",
+      "text": "Gracias.",
+      "delay_s": 4
+    }
+  ]
+}

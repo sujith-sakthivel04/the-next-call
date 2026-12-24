@@ -1,0 +1,44 @@
+{
+  "case_id": "g58",
+  "account": "acct-19891",
+  "customer": "Sofía",
+  "language_hint": "es",
+  "events": [
+    {
+      "event_id": "ev-923712",
+      "minutes_before_chat": 30,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-290463",
+      "minutes_before_chat": 26,
+      "type": "sim_change",
+      "detail": "SIM change recorded on registered number"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Necesito el estado de cuenta del trimestre pasado.",
+      "delay_s": 9
+    },
+    {
+      "speaker": "agent",
+      "text": "¿Es este su teléfono nuevo?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Sí, en la tienda de mi operadora me renovaron equipo y chip con su plan de mejora.",
+      "delay_s": 18
+    },
+    {
+      "speaker": "agent",
+      "text": "Gracias, queda anotado.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Provider confirmed the swap at the outlet; customer verified at branch. Case cleared."
+}

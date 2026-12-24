@@ -1,0 +1,38 @@
+{
+  "case_id": "g54",
+  "account": "acct-89613",
+  "customer": "Lucía",
+  "language_hint": "es",
+  "events": [
+    {
+      "event_id": "ev-795362",
+      "minutes_before_chat": 33,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Perdón la molestia, ¿cómo programo un pago recurrente?",
+      "delay_s": 10
+    },
+    {
+      "speaker": "agent",
+      "text": "¿Es este su teléfono nuevo?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Así es, el software del banco ya no corría en mi equipo de siete años.",
+      "delay_s": 18
+    },
+    {
+      "speaker": "agent",
+      "text": "Vale, anotado.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Branch visit with purchase invoice; no payments followed. Case cleared."
+}

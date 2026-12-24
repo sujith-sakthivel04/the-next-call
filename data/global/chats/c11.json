@@ -1,0 +1,76 @@
+{
+  "case_id": "c11",
+  "account": "acct-26036",
+  "customer": "Caleb",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-848353",
+      "minutes_before_chat": 80,
+      "type": "remote_session",
+      "detail": "screen sharing or remote control active on app session"
+    },
+    {
+      "event_id": "ev-358073",
+      "minutes_before_chat": 66,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-102443",
+      "minutes_before_chat": 49,
+      "type": "sim_change",
+      "detail": "SIM change recorded on registered number"
+    },
+    {
+      "event_id": "ev-615859",
+      "minutes_before_chat": 40,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-437074",
+      "minutes_before_chat": 31,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-378059",
+      "minutes_before_chat": 12,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 7500 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "morning, is something holding up my payment today?",
+      "delay_s": 8
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "It is, yeah. Old phone kept getting scorching hot and the battery was starting to bulge.",
+      "delay_s": 38
+    },
+    {
+      "speaker": "agent",
+      "text": "Great, thanks for confirming.",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "so it'll go through?",
+      "delay_s": 11
+    },
+    {
+      "speaker": "agent",
+      "text": "Just the first-day cap that applies to new payees.",
+      "delay_s": 4
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "case_id": "g12",
+  "account": "acct-75858",
+  "customer": "Poppy",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-757174",
+      "minutes_before_chat": 76,
+      "type": "sim_change",
+      "detail": "SIM change recorded on registered number"
+    },
+    {
+      "event_id": "ev-750295",
+      "minutes_before_chat": 61,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-467354",
+      "minutes_before_chat": 22,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 2850 to saved payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Has my proof-of-life form been accepted?",
+      "delay_s": 17
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Yes, the checking step needed something smarter.",
+      "delay_s": 45
+    },
+    {
+      "speaker": "agent",
+      "text": "Thanks for confirming.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "confirmed_takeover",
+  "resolution_note": "An impersonator posing as an official drove the changes. Confirmed account takeover."
+}

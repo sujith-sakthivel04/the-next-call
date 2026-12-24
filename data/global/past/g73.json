@@ -1,0 +1,62 @@
+{
+  "case_id": "g73",
+  "account": "acct-42127",
+  "customer": "肖宇",
+  "language_hint": "zh",
+  "events": [
+    {
+      "event_id": "ev-237319",
+      "minutes_before_chat": 2000,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-418684",
+      "minutes_before_chat": 60,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-703546",
+      "minutes_before_chat": 52,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-577084",
+      "minutes_before_chat": 38,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-429780",
+      "minutes_before_chat": 30,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 7000 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "下午好，我新增的那个供货商审核通过了没？",
+      "delay_s": 14
+    },
+    {
+      "speaker": "agent",
+      "text": "这是您的新手机吗？",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "对。周末出去玩，旧机子掉湖里彻底报废了，这台是刚买的。",
+      "delay_s": 19
+    },
+    {
+      "speaker": "agent",
+      "text": "谢谢您。",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "confirmed_takeover",
+  "resolution_note": "Customer rang the bank two days later to say the USD 7000 transfer was not what they intended. Investigation confirmed account takeover; the customer had been guided through the device setup by a third party."
+}

@@ -1,0 +1,56 @@
+{
+  "case_id": "g41",
+  "account": "acct-23757",
+  "customer": "Solène",
+  "language_hint": "fr",
+  "events": [
+    {
+      "event_id": "ev-943867",
+      "minutes_before_chat": 2400,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-195284",
+      "minutes_before_chat": 50,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-677016",
+      "minutes_before_chat": 43,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-481252",
+      "minutes_before_chat": 22,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 3100 to saved payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Bonjour, le règlement fournisseur dont je parlais hier a-t-il été débloqué ?",
+      "delay_s": 15
+    },
+    {
+      "speaker": "agent",
+      "text": "Est-ce votre nouveau téléphone ?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Oui, c'est un deuxième portable pour l'épicerie, le premier reste à la maison avec la famille.",
+      "delay_s": 21
+    },
+    {
+      "speaker": "agent",
+      "text": "Merci.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "confirmed_takeover",
+  "resolution_note": "Customer later disputed the transfer; they said an unknown caller had guided the setup. Confirmed account takeover."
+}

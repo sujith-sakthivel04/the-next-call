@@ -1,0 +1,42 @@
+{
+  "case_id": "c63",
+  "account": "acct-51727",
+  "customer": "Jasper",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-399612",
+      "minutes_before_chat": 450,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-891092",
+      "minutes_before_chat": 24,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Hi, my accountant wants this year's mortgage interest statement, can you send me a copy?",
+      "delay_s": 11
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Yes, the old one's battery puffed up like a little cushion so it had to go.",
+      "delay_s": 13
+    },
+    {
+      "speaker": "agent",
+      "text": "Got it, thanks.",
+      "delay_s": 4
+    }
+  ]
+}

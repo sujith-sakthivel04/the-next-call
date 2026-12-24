@@ -1,0 +1,39 @@
+{
+  "case_id": "g45",
+  "account": "acct-98058",
+  "customer": "Iván",
+  "language_hint": "es",
+  "events": [
+    {
+      "event_id": "ev-352312",
+      "minutes_before_chat": 30,
+      "type": "login_failed",
+      "detail": "3 failed password attempts on known device"
+    },
+    {
+      "event_id": "ev-345882",
+      "minutes_before_chat": 20,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Quiero cambiar mi PIN de pagos.",
+      "delay_s": 9
+    },
+    {
+      "speaker": "agent",
+      "text": "Entre a los ajustes de la app y elija 'Cambiar PIN'.",
+      "delay_s": 5
+    },
+    {
+      "speaker": "customer",
+      "text": "Ya quedó, gracias.",
+      "delay_s": 18
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Routine reset. Case cleared."
+}

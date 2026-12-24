@@ -1,0 +1,44 @@
+{
+  "case_id": "g72",
+  "account": "acct-84811",
+  "customer": "Baptiste",
+  "language_hint": "fr",
+  "events": [
+    {
+      "event_id": "ev-666064",
+      "minutes_before_chat": 39,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-830803",
+      "minutes_before_chat": 15,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 250 to saved payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Je souhaite clôturer mon épargne programmée.",
+      "delay_s": 10
+    },
+    {
+      "speaker": "agent",
+      "text": "Est-ce votre nouveau téléphone ?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Oui, le haut-parleur du précédent avait grillé.",
+      "delay_s": 16
+    },
+    {
+      "speaker": "agent",
+      "text": "Merci.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Transfer to the customer's own account at another bank. Case cleared."
+}

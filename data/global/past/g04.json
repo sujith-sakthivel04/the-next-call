@@ -1,0 +1,62 @@
+{
+  "case_id": "g04",
+  "account": "acct-84121",
+  "customer": "Willa",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-474819",
+      "minutes_before_chat": 67,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-838893",
+      "minutes_before_chat": 51,
+      "type": "sim_change",
+      "detail": "SIM change recorded on registered number"
+    },
+    {
+      "event_id": "ev-337968",
+      "minutes_before_chat": 43,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-371608",
+      "minutes_before_chat": 35,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-286199",
+      "minutes_before_chat": 13,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 300 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "I've linked the milk delivery man's account, mind checking it?",
+      "delay_s": 11
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Yes, my daughter-in-law gave me her hand-me-down.",
+      "delay_s": 22
+    },
+    {
+      "speaker": "agent",
+      "text": "Thanks.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Small routine payment; daughter-in-law confirmed. Case cleared."
+}
