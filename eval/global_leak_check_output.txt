@@ -15,7 +15,7 @@ Cases: coached=20 ordinary=20 lookalike=20 variant_coached=3 unseen_coached=3
   has:password_reset     coached 20   lookalike 13   ordinary 11
   has:payee_added        coached 20   lookalike 15   ordinary  5
   has:device_registered  coached 20   lookalike 20   ordinary 14
-  length>150             coached 10   lookalike 10   ordinary  1
+  length>150             coached  9   lookalike 10   ordinary  1
   lang=en                coached  5   lookalike  5   ordinary  5
   lang=es                coached  5   lookalike  5   ordinary  5
   lang=fr                coached  5   lookalike  5   ordinary  5

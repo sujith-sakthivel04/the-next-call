@@ -1,6 +1,6 @@
 """Turns a case file into plain text. The same text is stored in memory (past cases) and used as the
 search query (open cases), so keyword search and Meko see identical wording. No labels here."""
-LANG = {"en": "English", "ta": "Tamil", "hi": "Hindi"}
+LANG = {"en": "English", "ta": "Tamil", "hi": "Hindi", "es": "Spanish", "fr": "French", "zh": "Chinese"}
 
 
 def body(d: dict) -> str:

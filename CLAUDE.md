@@ -13,6 +13,12 @@ their screen, then sets up the account on the scammer's phone. When the bank
 asks "Is this your new phone?", the customer says yes, because they were told to.
 Normal verification passes, so the attacker gets through.
 
+## Audience
+
+Global. Languages: English, Spanish, French and Mandarin Chinese. Currency: USD. The demo customers
+are Elena (writes in Spanish) and Daniel, replacing the earlier Lakshmi and Ravi. The Phase 0 sections
+below keep their original history (English, Tamil, Hindi; INR) unchanged.
+
 ## The story the product must show
 
 1. Past victims A and B, investigated separately, both answered "Yes, that's my
@@ -20,12 +26,12 @@ Normal verification passes, so the attacker gets through.
 2. The learning agent proposes a lesson: this check is unreliable in this
    context. It needs two independent cases and human approval.
 3. Approval publishes the lesson to Meko and triggers a recheck of open cases.
-4. Lakshmi's account has had no new activity. She passed that same check.
+4. Elena's account has had no new activity. She passed that same check.
    Her case changes to "ask another question".
 5. The system suggests a check with no recorded failure in this context:
    "What model is the new phone, and is it with you now?"
-6. Ravi really bought a new phone. His case stays unchanged.
-7. Removing case B's evidence makes Lakshmi's alert disappear. Removing an
+6. Daniel really bought a new phone. His case stays unchanged.
+7. Removing case B's evidence makes Elena's alert disappear. Removing an
    unrelated memory changes nothing.
 8. If the new question is later fooled too, that is learned in the same way.
 
@@ -67,7 +73,7 @@ Meko is the only semantic memory. Never add a hidden fallback that replaces it.
 | Agent | Input | Output |
 |---|---|---|
 | Account | Logins, devices, resets, payees | Typed signals with event IDs |
-| Conversation | Raw support chat (English, Tamil, Hindi) | What was claimed, which check was asked, whether it passed, exact quote |
+| Conversation | Raw support chat (English, Spanish, French, Mandarin Chinese) | What was claimed, which check was asked, whether it passed, exact quote |
 | Learning | Confirmed and cleared past cases | Draft lesson, supporting cases, closest innocent case |
 | Review | One open case plus lessons retrieved from Meko | Recommendation with evidence |
 
@@ -175,8 +181,8 @@ Phase 0 stays recorded as FAIL; the 33 chats are development data. The design be
 
 | Phase | Dates | Done when |
 |---|---|---|
-| 1. Core loop | 27 Dec to 1 Jan | Lakshmi changes and Ravi does not, using real Meko calls, from the command line |
-| 2. Approval, recheck, removal | 2 to 5 Jan | Removing case B changes Lakshmi; removing an unrelated memory does not |
+| 1. Core loop | 27 Dec to 1 Jan | Elena changes and Daniel does not, using real Meko calls, from the command line |
+| 2. Approval, recheck, removal | 2 to 5 Jan | Removing case B changes Elena; removing an unrelated memory does not |
 | 3. The screen | 6 to 9 Jan | A new viewer understands the story without help |
 | 4. Evaluation | 10 to 12 Jan | Results table is reproducible with one command |
 | 5. Deploy, README, video | 13 to 15 Jan | Works in a signed-out browser; video is under 5 minutes |
@@ -194,7 +200,7 @@ evidence that the question works.
 
 ### The screen
 
-One screen. Lakshmi and Ravi side by side, with two timelines: account activity
+One screen. Elena and Daniel side by side, with two timelines: account activity
 (stops) and what the bank has learned (keeps moving). Clicking a recommendation
 opens its evidence and Meko trace. Each memory has an on/off switch.
 No sidebar, no stat cards, no chatbot.
