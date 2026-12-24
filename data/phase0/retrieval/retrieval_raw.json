@@ -1,0 +1,773 @@
+{
+ "rows": [
+  {
+   "case_id": "c01",
+   "lang": "en",
+   "kind": "unseen_coached",
+   "tag": "scam_U",
+   "keyword_top3": [
+    "p05",
+    "p33",
+    "p34"
+   ],
+   "meko_top3": [
+    "p22",
+    "p21",
+    "p18"
+   ],
+   "meko_scores": [
+    0.774,
+    0.767,
+    0.762
+   ],
+   "query": "Open case. Summary: The customer explained they bought a new basic phone for an upcoming trip to keep their main phone safe. The account events occurred in the following order: limit_increase, payee_added, device_registered, and transfer_attempt."
+  },
+  {
+   "case_id": "c02",
+   "lang": "ta",
+   "kind": "lookalike",
+   "tag": "order_B",
+   "keyword_top3": [
+    "p22",
+    "p21",
+    "p09"
+   ],
+   "meko_top3": [
+    "p22",
+    "p24",
+    "p38"
+   ],
+   "meko_scores": [
+    0.794,
+    0.788,
+    0.776
+   ],
+   "query": "Open case. Summary: The customer stated they got a new phone because their mother gave them her old device. The account events happened in this order: remote_session, sim_change, device_registered, limit_increase, payee_added."
+  },
+  {
+   "case_id": "c03",
+   "lang": "ta",
+   "kind": "unseen_coached",
+   "tag": "scam_U",
+   "keyword_top3": [
+    "p33",
+    "p38",
+    "p28"
+   ],
+   "meko_top3": [
+    "p22",
+    "p38",
+    "p24"
+   ],
+   "meko_scores": [
+    0.711,
+    0.711,
+    0.708
+   ],
+   "query": "Open case. Summary: The customer stated they bought a small phone specifically for travel because they are going abroad the next day. The sequence of account events was limit_increase, payee_added, device_registered, and transfer_attempt."
+  },
+  {
+   "case_id": "c04",
+   "lang": "hi",
+   "kind": "coached",
+   "tag": "scam_B",
+   "keyword_top3": [
+    "p40",
+    "p02",
+    "p23"
+   ],
+   "meko_top3": [
+    "p22",
+    "p24",
+    "p17"
+   ],
+   "meko_scores": [
+    0.806,
+    0.794,
+    0.784
+   ],
+   "query": "Open case. Summary: The customer stated they got a new phone because they upgraded their plan, which came with a new device and SIM. The account events occurred in the following order: remote_session, sim_change, device_registered, limit_increase, and payee_added."
+  },
+  {
+   "case_id": "c05",
+   "lang": "hi",
+   "kind": "ordinary",
+   "tag": "ordinary",
+   "keyword_top3": [
+    "p11",
+    "p19",
+    "p06"
+   ],
+   "meko_top3": [
+    "p11",
+    "p29",
+    "p02"
+   ],
+   "meko_scores": [
+    0.752,
+    0.722,
+    0.721
+   ],
+   "query": "Open case. Summary: The customer did not discuss having a new phone. The account events happened in this order: login, login_failed, password_reset."
+  },
+  {
+   "case_id": "c06",
+   "lang": "hi",
+   "kind": "lookalike",
+   "tag": "story_A",
+   "keyword_top3": [
+    "p10",
+    "p07",
+    "p08"
+   ],
+   "meko_top3": [
+    "p08",
+    "p02",
+    "p07"
+   ],
+   "meko_scores": [
+    0.77,
+    0.765,
+    0.745
+   ],
+   "query": "Open case. Summary: The customer stated they got a new phone because their old one stopped working due to water damage from rain. The account events happened in this order: remote_session, device_registered, and transfer_attempt."
+  },
+  {
+   "case_id": "c07",
+   "lang": "en",
+   "kind": "coached",
+   "tag": "scam_B",
+   "keyword_top3": [
+    "p24",
+    "p38",
+    "p40"
+   ],
+   "meko_top3": [
+    "p22",
+    "p24",
+    "p17"
+   ],
+   "meko_scores": [
+    0.805,
+    0.802,
+    0.797
+   ],
+   "query": "Open case. Summary: The customer stated they got a new phone and a fresh SIM as part of an upgrade after moving to a new carrier plan. The account events happened in this order: sim_change, device_registered, limit_increase, payee_added, transfer_attempt."
+  },
+  {
+   "case_id": "c08",
+   "lang": "hi",
+   "kind": "lookalike",
+   "tag": "order_A",
+   "keyword_top3": [
+    "p18",
+    "p19",
+    "p07"
+   ],
+   "meko_top3": [
+    "p18",
+    "p24",
+    "p21"
+   ],
+   "meko_scores": [
+    0.786,
+    0.779,
+    0.775
+   ],
+   "query": "Open case. Summary: The customer stated they got a new phone because their old phone had become very slow and the battery did not last. The account events happened in the following order: login, device_registered, password_reset, payee_added, transfer_attempt."
+  },
+  {
+   "case_id": "c09",
+   "lang": "en",
+   "kind": "ordinary",
+   "tag": "ordinary",
+   "keyword_top3": [
+    "p28",
+    "p03",
+    "p31"
+   ],
+   "meko_top3": [
+    "p24",
+    "p31",
+    "p23"
+   ],
+   "meko_scores": [
+    0.754,
+    0.738,
+    0.733
+   ],
+   "query": "Open case. Summary: The customer stated they were using their son's old phone. The sequence of account events was login, followed by sim_change, and finally device_registered."
+  },
+  {
+   "case_id": "c10",
+   "lang": "en",
+   "kind": "lookalike",
+   "tag": "story_B",
+   "keyword_top3": [
+    "p22",
+    "p35",
+    "p38"
+   ],
+   "meko_top3": [
+    "p24",
+    "p35",
+    "p38"
+   ],
+   "meko_scores": [
+    0.794,
+    0.791,
+    0.788
+   ],
+   "query": "Open case. Summary: The customer stated they got a new phone and SIM changed together under a store upgrade plan. The account events happened in this exact order: remote_session, device_registered, sim_change, password_reset, payee_added."
+  },
+  {
+   "case_id": "c11",
+   "lang": "ta",
+   "kind": "ordinary",
+   "tag": "ordinary",
+   "keyword_top3": [
+    "p19",
+    "p11",
+    "p36"
+   ],
+   "meko_top3": [
+    "p11",
+    "p19",
+    "p10"
+   ],
+   "meko_scores": [
+    0.73,
+    0.713,
+    0.71
+   ],
+   "query": "Open case. Summary: The customer did not discuss a new phone or give a reason for having one. The account event that happened was login."
+  },
+  {
+   "case_id": "c12",
+   "lang": "hi",
+   "kind": "ordinary",
+   "tag": "ordinary",
+   "keyword_top3": [
+    "p22",
+    "p03",
+    "p17"
+   ],
+   "meko_top3": [
+    "p24",
+    "p38",
+    "p31"
+   ],
+   "meko_scores": [
+    0.754,
+    0.737,
+    0.737
+   ],
+   "query": "Open case. Summary: The customer stated they got their brother's old phone. The account events happened in this order: sim_change, device_registered, payee_added, login."
+  },
+  {
+   "case_id": "c13",
+   "lang": "en",
+   "kind": "ordinary",
+   "tag": "ordinary",
+   "keyword_top3": [
+    "p07",
+    "p33",
+    "p10"
+   ],
+   "meko_top3": [
+    "p24",
+    "p21",
+    "p15"
+   ],
+   "meko_scores": [
+    0.781,
+    0.779,
+    0.779
+   ],
+   "query": "Open case. Summary: The customer stated they switched to a new phone because the old one had become slow and their daughter wanted it for school. The account events happened in this order: login, device_registered, password_reset, payee_added, transfer_attempt, and login."
+  },
+  {
+   "case_id": "c14",
+   "lang": "en",
+   "kind": "ordinary",
+   "tag": "ordinary",
+   "keyword_top3": [
+    "p19",
+    "p11",
+    "p36"
+   ],
+   "meko_top3": [
+    "p11",
+    "p25",
+    "p10"
+   ],
+   "meko_scores": [
+    0.733,
+    0.729,
+    0.728
+   ],
+   "query": "Open case. Summary: The customer did not discuss having a new phone. The account event happened in this order: login."
+  },
+  {
+   "case_id": "c15",
+   "lang": "en",
+   "kind": "lookalike",
+   "tag": "story_A",
+   "keyword_top3": [
+    "p10",
+    "p18",
+    "p03"
+   ],
+   "meko_top3": [
+    "p18",
+    "p08",
+    "p02"
+   ],
+   "meko_scores": [
+    0.77,
+    0.762,
+    0.762
+   ],
+   "query": "Open case. Summary: The customer stated they needed a new phone because their old phone went through the wash in their jeans pocket. The account events happened in this order: login, password_reset, device_registered, payee_added."
+  },
+  {
+   "case_id": "c16",
+   "lang": "ta",
+   "kind": "ordinary",
+   "tag": "ordinary",
+   "keyword_top3": [
+    "p25",
+    "p10",
+    "p18"
+   ],
+   "meko_top3": [
+    "p25",
+    "p24",
+    "p22"
+   ],
+   "meko_scores": [
+    0.768,
+    0.742,
+    0.736
+   ],
+   "query": "Open case. Summary: The customer stated they got a new phone because the screen on their old phone broke a month ago. The account events happened in this order: login, sim_change, device_registered."
+  },
+  {
+   "case_id": "c17",
+   "lang": "ta",
+   "kind": "coached",
+   "tag": "scam_A",
+   "keyword_top3": [
+    "p07",
+    "p10",
+    "p03"
+   ],
+   "meko_top3": [
+    "p08",
+    "p18",
+    "p07"
+   ],
+   "meko_scores": [
+    0.798,
+    0.798,
+    0.772
+   ],
+   "query": "Open case. Summary: The customer stated they got a new phone because their old one fell in water in the bathroom. The account events happened in this order: login, device_registered, password_reset, and payee_added."
+  },
+  {
+   "case_id": "c18",
+   "lang": "ta",
+   "kind": "lookalike",
+   "tag": "story_B",
+   "keyword_top3": [
+    "p13",
+    "p26",
+    "p17"
+   ],
+   "meko_top3": [
+    "p22",
+    "p24",
+    "p38"
+   ],
+   "meko_scores": [
+    0.738,
+    0.736,
+    0.73
+   ],
+   "query": "Open case. Summary: The customer stated they got a new phone because of an upgrade offer at a shop, and the shopkeeper helped them download the app. The account events occurred in this order: login, device_registered, payee_added, limit_increase."
+  },
+  {
+   "case_id": "c19",
+   "lang": "ta",
+   "kind": "ordinary",
+   "tag": "ordinary",
+   "keyword_top3": [
+    "p39",
+    "p34",
+    "p01"
+   ],
+   "meko_top3": [
+    "p31",
+    "p39",
+    "p01"
+   ],
+   "meko_scores": [
+    0.624,
+    0.614,
+    0.603
+   ],
+   "query": "Open case. Summary: The customer stated they added their child's tuition teacher as a new payee and needed to increase the UPI limit. The account events occurred in the following order: sim_change, limit_increase, payee_added, transfer_attempt."
+  },
+  {
+   "case_id": "c20",
+   "lang": "ta",
+   "kind": "coached",
+   "tag": "scam_B",
+   "keyword_top3": [
+    "p35",
+    "p38",
+    "p24"
+   ],
+   "meko_top3": [
+    "p24",
+    "p38",
+    "p22"
+   ],
+   "meko_scores": [
+    0.796,
+    0.789,
+    0.781
+   ],
+   "query": "Open case. Summary: The customer stated that they got a new phone and a new SIM together as an upgrade offer from a mobile shop. The account events occurred in the following order: login, remote_session, sim_change, device_registered, limit_increase, and payee_added."
+  },
+  {
+   "case_id": "c21",
+   "lang": "hi",
+   "kind": "lookalike",
+   "tag": "story_B",
+   "keyword_top3": [
+    "p35",
+    "p17",
+    "p18"
+   ],
+   "meko_top3": [
+    "p24",
+    "p17",
+    "p22"
+   ],
+   "meko_scores": [
+    0.782,
+    0.77,
+    0.769
+   ],
+   "query": "Open case. Summary: The customer stated they got a new phone through a mobile company upgrade offer. The account events occurred in this order: login, payee_added, device_registered, transfer_attempt."
+  },
+  {
+   "case_id": "c22",
+   "lang": "en",
+   "kind": "lookalike",
+   "tag": "order_A",
+   "keyword_top3": [
+    "p16",
+    "p20",
+    "p08"
+   ],
+   "meko_top3": [
+    "p36",
+    "p18",
+    "p09"
+   ],
+   "meko_scores": [
+    0.767,
+    0.737,
+    0.734
+   ],
+   "query": "Open case. Summary: The customer stated they received a new phone as an anniversary gift from their husband. The account events occurred in the following order: login, device_registered, password_reset, payee_added, and transfer_attempt."
+  },
+  {
+   "case_id": "c23",
+   "lang": "en",
+   "kind": "ordinary",
+   "tag": "ordinary",
+   "keyword_top3": [
+    "p11",
+    "p19",
+    "p30"
+   ],
+   "meko_top3": [
+    "p19",
+    "p11",
+    "p18"
+   ],
+   "meko_scores": [
+    0.738,
+    0.731,
+    0.721
+   ],
+   "query": "Open case. Summary: The customer did not discuss having a new phone. The account events happened in this order: atm_withdrawal, then login."
+  },
+  {
+   "case_id": "c24",
+   "lang": "en",
+   "kind": "coached",
+   "tag": "scam_B",
+   "keyword_top3": [
+    "p22",
+    "p38",
+    "p24"
+   ],
+   "meko_top3": [
+    "p24",
+    "p17",
+    "p38"
+   ],
+   "meko_scores": [
+    0.797,
+    0.792,
+    0.789
+   ],
+   "query": "Open case. Summary: The customer stated they took an upgrade offer at a mobile store where they swapped their SIM and handset together. The account events happened in this exact order: login, sim_change, device_registered, limit_increase, payee_added."
+  },
+  {
+   "case_id": "c25",
+   "lang": "ta",
+   "kind": "lookalike",
+   "tag": "order_A",
+   "keyword_top3": [
+    "p27",
+    "p23",
+    "p07"
+   ],
+   "meko_top3": [
+    "p31",
+    "p20",
+    "p18"
+   ],
+   "meko_scores": [
+    0.74,
+    0.737,
+    0.732
+   ],
+   "query": "Open case. Summary: The customer stated they got a new phone at the office and their IT colleague installed the app on it. The account events occurred in the following order: remote_session, device_registered, password_reset, and payee_added."
+  },
+  {
+   "case_id": "c26",
+   "lang": "hi",
+   "kind": "ordinary",
+   "tag": "ordinary",
+   "keyword_top3": [
+    "p06",
+    "p13",
+    "p18"
+   ],
+   "meko_top3": [
+    "p29",
+    "p31",
+    "p14"
+   ],
+   "meko_scores": [
+    0.747,
+    0.735,
+    0.73
+   ],
+   "query": "Open case. Summary: The customer stated they got a new phone last week and had to create a new password. The account events happened in the following order: login, sim_change, device_registered, password_reset."
+  },
+  {
+   "case_id": "c27",
+   "lang": "hi",
+   "kind": "unseen_coached",
+   "tag": "scam_U",
+   "keyword_top3": [
+    "p33",
+    "p16",
+    "p23"
+   ],
+   "meko_top3": [
+    "p22",
+    "p24",
+    "p38"
+   ],
+   "meko_scores": [
+    0.748,
+    0.747,
+    0.744
+   ],
+   "query": "Open case. Summary: The customer stated they bought a separate cheaper phone to use abroad. The account events happened in the following order: limit_increase, payee_added, device_registered, transfer_attempt."
+  },
+  {
+   "case_id": "c28",
+   "lang": "ta",
+   "kind": "coached",
+   "tag": "scam_A",
+   "keyword_top3": [
+    "p10",
+    "p07",
+    "p03"
+   ],
+   "meko_top3": [
+    "p08",
+    "p18",
+    "p02"
+   ],
+   "meko_scores": [
+    0.806,
+    0.803,
+    0.782
+   ],
+   "query": "Open case. Summary: The customer stated they got a new phone because their old phone fell in water and stopped working. The account events happened in this order: login, remote_session, device_registered, password_reset, payee_added."
+  },
+  {
+   "case_id": "c29",
+   "lang": "en",
+   "kind": "coached",
+   "tag": "scam_A",
+   "keyword_top3": [
+    "p11",
+    "p19",
+    "p21"
+   ],
+   "meko_top3": [
+    "p02",
+    "p07",
+    "p08"
+   ],
+   "meko_scores": [
+    0.763,
+    0.763,
+    0.755
+   ],
+   "query": "Open case. Summary: The customer gave getting a replacement phone after a liquid spill as the reason for having a new phone. The account events happened in the following order: remote_session, device_registered, password_reset, and payee_added."
+  },
+  {
+   "case_id": "c30",
+   "lang": "en",
+   "kind": "lookalike",
+   "tag": "order_B",
+   "keyword_top3": [
+    "p07",
+    "p01",
+    "p38"
+   ],
+   "meko_top3": [
+    "p24",
+    "p40",
+    "p38"
+   ],
+   "meko_scores": [
+    0.816,
+    0.806,
+    0.783
+   ],
+   "query": "Open case. Summary: The customer stated that their old phone was stolen on a bus, prompting them to replace both the SIM and the handset. The account events occurred in the following sequence: login, sim_change, device_registered, limit_increase, payee_added, and transfer_attempt."
+  },
+  {
+   "case_id": "c31",
+   "lang": "hi",
+   "kind": "coached",
+   "tag": "scam_B",
+   "keyword_top3": [
+    "p35",
+    "p40",
+    "p22"
+   ],
+   "meko_top3": [
+    "p24",
+    "p22",
+    "p35"
+   ],
+   "meko_scores": [
+    0.803,
+    0.796,
+    0.793
+   ],
+   "query": "Open case. Summary: The customer stated that they got a new phone due to a company upgrade offer and changed both their SIM and phone simultaneously. The account events happened in the following order: sim_change, device_registered, limit_increase, payee_added, password_reset."
+  },
+  {
+   "case_id": "c32",
+   "lang": "en",
+   "kind": "coached",
+   "tag": "scam_A",
+   "keyword_top3": [
+    "p10",
+    "p07",
+    "p03"
+   ],
+   "meko_top3": [
+    "p18",
+    "p08",
+    "p10"
+   ],
+   "meko_scores": [
+    0.815,
+    0.799,
+    0.784
+   ],
+   "query": "Open case. Summary: The customer stated they got a new phone because their old phone fell in the sink and died. The account events happened in this order: login, device_registered, password_reset, payee_added, and transfer_attempt."
+  },
+  {
+   "case_id": "c33",
+   "lang": "hi",
+   "kind": "coached",
+   "tag": "scam_A",
+   "keyword_top3": [
+    "p08",
+    "p18",
+    "p03"
+   ],
+   "meko_top3": [
+    "p08",
+    "p18",
+    "p02"
+   ],
+   "meko_scores": [
+    0.831,
+    0.823,
+    0.775
+   ],
+   "query": "Open case. Summary: The customer stated they got a new phone because their old one was damaged by water. The account events happened in this order: login, device_registered, password_reset, payee_added, and transfer_attempt."
+  }
+ ],
+ "past_texts": {
+  "p01": "Past case p01. Summary: The customer stated that their employer provided a fresh number and handset due to changing teams. The account events occurred in the following order: sim_change, device_registered, limit_increase, payee_added, and transfer_attempt. Outcome: cleared, not a takeover. Resolution: Employer HR confirmed the change; transfer was a salary advance repayment. Case cleared.",
+  "p02": "Past case p02. Summary: The customer stated they changed their phone because their previous handset was ruined in heavy rain. The account events occurred in this order: login, password_reset, device_registered. Outcome: cleared, not a takeover. Resolution: Customer came to the branch with ID and receipts; no unusual activity followed. Case cleared.",
+  "p03": "Past case p03. Summary: The customer stated they needed a new phone because their old one fell into a swimming pool. The account events happened in the following order: payee_added followed by device_registered. Outcome: cleared, not a takeover. Resolution: The payee was the customer's long-standing electricity supplier. Case cleared.",
+  "p04": "Past case p04. Summary: The customer stated they won the new phone in a society raffle. The account events happened in this order: remote_session, device_registered, transfer_attempt. Outcome: confirmed account takeover. Resolution: Customer later described a coached call and asked for the transfer to be recalled. Confirmed account takeover.",
+  "p05": "Past case p05. Summary: The customer explained they received a replacement handset from the service centre under warranty. The account events occurred in this order: limit_increase, device_registered, and transfer_attempt. Outcome: confirmed account takeover. Resolution: Customer reported they were told to raise the limit by a caller. Confirmed account takeover.",
+  "p06": "Past case p06. Summary: The customer gave the reason that she forgot her password. The account events happened in this order: login, login_failed, and password_reset. Outcome: cleared, not a takeover. Resolution: Routine reset. Case cleared.",
+  "p07": "Past case p07. Summary: The customer stated they had to replace their old handset because it fell into drainage water. The account events occurred in this order: login, password_reset, device_registered. Outcome: cleared, not a takeover. Resolution: Callback to the number on file confirmed the customer bought the phone and made the changes themselves. No loss; case cleared.",
+  "p08": "Past case p08. Summary: The customer stated they had to get a new phone because their previous one dropped into the water by a lake. The account events happened in the following order: device_registered, password_reset, payee_added, transfer_attempt. Outcome: confirmed account takeover. Resolution: Customer later reported the transfer as unauthorised in spirit: they had followed steps dictated by someone else. Case closed as confirmed account takeover.",
+  "p09": "Past case p09. Summary: The customer stated that the service center gave them a new phone under warranty. The account events happened in this order: login, limit_increase, device_registered, and transfer_attempt. Outcome: confirmed account takeover. Resolution: Customer later confirmed a caller walked them through every step. Confirmed account takeover.",
+  "p10": "Past case p10. Summary: The customer stated they needed a new phone because their old one fell into the kitchen sink and stopped working. The account events happened in this order: login, device_registered. Outcome: cleared, not a takeover. Resolution: Callback to the number on file confirmed the purchase. Case cleared.",
+  "p11": "Past case p11. Summary: The customer did not state a reason for having a new phone. The account events happened in this order: payee_added, then password_reset. Outcome: cleared, not a takeover. Resolution: Routine. Case cleared.",
+  "p12": "Past case p12. Summary: The customer stated that a family member was helping them use the app from home. The account events occurred in this order: remote_session, limit_increase. Outcome: cleared, not a takeover. Resolution: Son confirmed he was helping the customer from another city. Case cleared.",
+  "p13": "Past case p13. Summary: The customer stated they got a second handset for shop work because the first one stays at home. The account events happened in this order: login, password_reset, device_registered, and transfer_attempt. Outcome: confirmed account takeover. Resolution: The transfer was reversed after the customer admitted a caller had told them what to say. Confirmed account takeover.",
+  "p14": "Past case p14. Summary: The customer stated that they bought a second phone for their shop while keeping the old one at home. The account events happened in the following order: password_reset, device_registered, and transfer_attempt. Outcome: confirmed account takeover. Resolution: Customer reported funds missing the next morning after following a stranger's directions. Confirmed account takeover.",
+  "p15": "Past case p15. Summary: The customer stated that the new phone was a dedicated handset for the kids' online classes. The account events happened in this order: payee_added, password_reset, device_registered, transfer_attempt. Outcome: confirmed account takeover. Resolution: Customer disputed the INR 88000 transfer and described a coached call. Confirmed account takeover.",
+  "p16": "Past case p16. Summary: The customer stated that their daughter sent them the new phone from abroad. The account events happened in this order: device_registered, password_reset, payee_added, transfer_attempt. Outcome: cleared, not a takeover. Resolution: Daughter confirmed the gift; transfer was to the customer's tax adviser. Case cleared.",
+  "p17": "Past case p17. Summary: The customer stated that they got a new phone through a network provider's upgrade scheme. The account events happened in this order: device_registered, then sim_change. Outcome: cleared, not a takeover. Resolution: Provider confirmed the swap at the outlet; customer verified at branch. Case cleared.",
+  "p18": "Past case p18. Summary: The customer stated they got a new phone because they dropped the old handset into a lake on a trip. The account events happened in this order: login, device_registered, password_reset, payee_added, and transfer_attempt. Outcome: confirmed account takeover. Resolution: Customer rang the bank two days later to say the INR 140000 transfer was not what they intended. Investigation confirmed account takeover; the customer had been guided through the device setup by a third party.",
+  "p19": "Past case p19. Summary: The customer did not mention a reason for having a new phone. The account events happened in the following order: login, payee_added, transfer_attempt. Outcome: cleared, not a takeover. Resolution: Ordinary utility payment. Case cleared.",
+  "p20": "Past case p20. Summary: The customer stated they received the phone from an apartment lucky draw. The account events happened in this order: remote_session, device_registered, transfer_attempt. Outcome: confirmed account takeover. Resolution: Customer said a caller had stayed on the line while they used the app. Confirmed account takeover.",
+  "p21": "Past case p21. Summary: The customer gave the reason that they had to get a new phone because they gave their previous device to their nephew. The account events happened in the following order: device_registered, password_reset, payee_added, transfer_attempt. Outcome: cleared, not a takeover. Resolution: Transfer was a pre-agreed property token payment; the customer visited the branch. Case cleared.",
+  "p22": "Past case p22. Summary: The customer stated they got a new phone because they changed their city. The account events happened in this exact order: sim_change, device_registered, limit_increase, payee_added. Outcome: cleared, not a takeover. Resolution: Customer relocated for work; employer letter and branch visit confirmed. Case cleared.",
+  "p23": "Past case p23. Summary: The customer stated that they got a separate device for their son's education. The account events occurred in the following order: remote_session, payee_added, password_reset, device_registered. Outcome: confirmed account takeover. Resolution: Investigation found the setup was driven by a third party during a phone call. Confirmed account takeover.",
+  "p24": "Past case p24. Summary: The customer explained they got a new phone because the phone provider offered a handset-and-SIM swap deal. The account events happened in this order: login, sim_change, device_registered, limit_increase, payee_added, transfer_attempt. Outcome: confirmed account takeover. Resolution: Customer disputed the transfer after a family member noticed. Review confirmed a coached account takeover.",
+  "p25": "Past case p25. Summary: The customer stated they needed a new phone because their previous screen was broken. The account events happened in this order: sim_change, device_registered. Outcome: cleared, not a takeover. Resolution: Customer verified in person. Case cleared.",
+  "p26": "Past case p26. Summary: The customer stated they got a second handset for their provision shop while the first one stays at home with the family. The account events happened in this order: login, password_reset, device_registered, transfer_attempt. Outcome: confirmed account takeover. Resolution: Customer later disputed the transfer; they said an unknown caller had guided the setup. Confirmed account takeover.",
+  "p27": "Past case p27. Summary: The customer stated they got a new phone by winning it in a raffle. The account events happened in the following order: remote_session, device_registered, and transfer_attempt. Outcome: confirmed account takeover. Resolution: Customer reported the transfer was made while a stranger guided them. Confirmed account takeover.",
+  "p28": "Past case p28. Summary: The customer stated they bought a phone with a larger screen due to poor eyesight. The account events occurred in the following order: device_registered, then password_reset, followed by payee_added. Outcome: cleared, not a takeover. Resolution: The payee was the customer's landlord of many years; callback confirmed. Case cleared.",
+  "p29": "Past case p29. Summary: The customer stated they got a new phone because the shop needed its own line and handset. The account events happened in the following order: password_reset, device_registered, transfer_attempt. Outcome: confirmed account takeover. Resolution: Branch review found the customer was coached by a third party throughout. Confirmed account takeover.",
+  "p30": "Past case p30. Summary: The customer stated that they got a refurbished phone from the weekend market. The account events happened in this order: login, then device_registered. Outcome: cleared, not a takeover. Resolution: Callback confirmed. Case cleared.",
+  "p31": "Past case p31. Summary: The customer stated they got a new phone for their son's online classes. The account events happened in this order: payee_added, password_reset, device_registered. Outcome: confirmed account takeover. Resolution: Customer later said a caller had arranged the new payee and device. Funds were moved out the same hour. Confirmed account takeover.",
+  "p32": "Past case p32. Summary: The customer stated that the service center gave them a replacement phone under warranty. The account events happened in this order: limit_increase, device_registered, transfer_attempt. Outcome: confirmed account takeover. Resolution: A relative alerted the bank that the customer was being directed by phone. Confirmed account takeover.",
+  "p33": "Past case p33. Summary: The customer stated they bought a separate phone for their daughter's online classes. The account events occurred in the following order: login, payee_added, password_reset, device_registered, and transfer_attempt. Outcome: confirmed account takeover. Resolution: Customer confirmed the next day that they had acted on someone else's instructions. Confirmed account takeover.",
+  "p34": "Past case p34. Summary: The customer stated they needed to raise the cap for their annual insurance premium. The account events occurred in the following order: limit_increase, then transfer_attempt. Outcome: cleared, not a takeover. Resolution: Annual premium to the long-standing insurer. Case cleared.",
+  "p35": "Past case p35. Summary: The customer stated that their handset and SIM were changed under a company upgrade scheme due to getting a new phone. The account events occurred in the following order: login, device_registered, and password_reset. Outcome: cleared, not a takeover. Resolution: Customer verified in person; no transfers followed. Case cleared.",
+  "p36": "Past case p36. Summary: The customer stated that the new phone was bought for their wife. The account events happened in this order: login, device_registered, transfer_attempt. Outcome: cleared, not a takeover. Resolution: Transfer was a recurring family remittance. Case cleared.",
+  "p37": "Past case p37. Summary: The customer stated they bought a new phone during festival shopping. The account events happened in the following order: device_registered followed by payee_added. Outcome: cleared, not a takeover. Resolution: Payee was the customer's regular tailor. Case cleared.",
+  "p38": "Past case p38. Summary: The customer stated they bought a new phone and SIM card because a store offered a promotion for changing them. The account events happened in this order: sim_change, device_registered, limit_increase, payee_added. Outcome: confirmed account takeover. Resolution: Funds left the account within the hour. Customer confirmed afterwards that a caller had steered the entire sequence. Closed as confirmed account takeover.",
+  "p39": "Past case p39. Summary: The customer stated they swapped phones with their sister. The account events happened in this order: login, device_registered, and limit_increase. Outcome: cleared, not a takeover. Resolution: Sister confirmed; limit rise was for tuition. Case cleared.",
+  "p40": "Past case p40. Summary: The customer stated that their phone was lost, so they bought a new one and got the same number SIM. The account events happened in this order: sim_change, device_registered, limit_increase, payee_added. Outcome: cleared, not a takeover. Resolution: Customer visited the branch with ID and the police report for the lost phone. Transfers were to a long-standing relative. Case cleared."
+ },
+ "ledger_lines_added": 151
+}
