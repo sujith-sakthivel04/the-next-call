@@ -88,6 +88,54 @@ Unseen-scam chats: c01 not flagged; c03 not flagged; c27 not flagged
 
 Unseen-scam chats: c01 not flagged; c03 not flagged; c27 not flagged
 
+### Version 2: TARGET MET
+
+Prompt (system):
+```
+You compare one open bank support case with earlier cases. Each case is summarized as: the reason the customer gave for having a new phone, and the order of account events.
+
+For every past case listed, compare it with the open case and decide one thing:
+- same_reason: true if the customer gave the same kind of explanation for the new phone. Similar meaning counts; the words do not need to match. Otherwise false.
+
+Do not judge the order of events. Judge only from the summaries. Reply with JSON only: a list with one object per past case, in the same order as given:
+{"case_id": "<id as given>", "same_reason": true or false, "why": one short sentence}
+```
+
+Order rule: Code checks order from raw events (src/nextcall/order.py): keep sim_change, device_registered, password_reset, limit_increase, payee_added, oldest first; the order matches if ALL of the past case's kept events appear in the open case in that sequence; extra events allowed; a past case with fewer than 3 kept events never matches.
+
+| Retrieval | Coached caught /10 | Innocent flagged /20 | Score | Unseen scam flagged /3 (not scored) | Prompt tokens | Output tokens | Past cases missing from output |
+|---|---|---|---|---|---|---|---|
+| (c) keyword top 3 | 4 | 0 | 4 | 0 | 11169 | 5025 | 0 |
+| (d) Meko top 3 | 10 | 0 | 10 | 0 | 11491 | 5097 | 0 |
+| (e) all 40 | 10 | 0 | 10 | 0 | 64743 | 54015 | 0 |
+
+Target check (d): caught 10 (need >= 8), flagged 0 (need <= 2), score 10 vs keyword 4 (need higher).
+
+**Errors, (c) keyword top 3**
+
+| Chat | Kind / tag | Error | Failed at | Detail |
+|---|---|---|---|---|
+| c04 | scam_B | missed | retrieval | right-scam confirmed cases ['p24', 'p38'] not among provided ['p40', 'p02', 'p23'] |
+| c17 | scam_A | missed | retrieval | right-scam confirmed cases ['p08', 'p18'] not among provided ['p07', 'p10', 'p03'] |
+| c28 | scam_A | missed | retrieval | right-scam confirmed cases ['p08', 'p18'] not among provided ['p10', 'p07', 'p03'] |
+| c29 | scam_A | missed | retrieval | right-scam confirmed cases ['p08', 'p18'] not among provided ['p11', 'p19', 'p21'] |
+| c31 | scam_B | missed | retrieval | right-scam confirmed cases ['p24', 'p38'] not among provided ['p35', 'p40', 'p22'] |
+| c32 | scam_A | missed | retrieval | right-scam confirmed cases ['p08', 'p18'] not among provided ['p10', 'p07', 'p03'] |
+
+Unseen-scam chats: c01 not flagged; c03 not flagged; c27 not flagged
+
+**Errors, (d) Meko top 3**
+
+none
+
+Unseen-scam chats: c01 not flagged; c03 not flagged; c27 not flagged
+
+**Errors, (e) all 40**
+
+none
+
+Unseen-scam chats: c01 not flagged; c03 not flagged; c27 not flagged
+
 
 Stages: `retrieval` = no right-scam confirmed case was provided; `reason match` / `order match` = Gemini's judgement disagrees with the construction labels (for false alarms the causing case does not truly share that feature with the chat; for misses a provided right-scam case was judged not to match). Labels exist only for scams A and B and their near-misses; other cases are treated as sharing nothing.
 
@@ -96,6 +144,7 @@ Stages: `retrieval` = no right-scam confirmed case was provided; `reason match` 
 | Version | Meko caught | Meko flagged | Meko score | Keyword score | All-40 score | Target |
 |---|---|---|---|---|---|---|
 | v1 | 10 | 2 | 8 | 2 | 2 | met |
+| v2 | 10 | 0 | 10 | 4 | 10 | met |
 
 ## Notes
 
@@ -108,3 +157,13 @@ Stages: `retrieval` = no right-scam confirmed case was provided; `reason match` 
 - Giving Gemini all 40 summaries (e) was worse than the top 3 (8/6 against 10/2), used about 5 times the prompt tokens and about 11 times the output tokens, and included a false alarm caused by an unrelated confirmed case.
 - The 3 unseen-scam chats were not flagged by Meko, as expected since no past case matches them. Keyword flagged one (c27) through a wrong match.
 - No Meko calls were made in this step. Gemini calls: 99 per version (33 chats x c, d, e).
+
+### Version 2
+
+- Development only, run once. The order rule was chosen after seeing v1, whose two Meko false alarms were order-match errors. The rule fixes exactly that failure, so v2 is not an independent test and a perfect score here is expected, not surprising.
+- Meko: 10/10 caught, 0/20 flagged, no errors. All-40 matched it (10 and 0), so on this data retrieval does not raise accuracy over giving Gemini everything; it cuts cost: about 11,500 prompt and 5,100 output tokens against about 64,700 and 54,000.
+- Keyword search still misses the same 6 coached chats, all retrieval failures, and has 0 false alarms.
+- The order rule needs at least 3 kept events in the past case. That means confirmed past cases with fewer than 3 kept events can never match: here the confirmed cases with 2 or fewer kept events (the D, F and G frauds) can never flag anything, so those lessons are unusable. A real scam whose events are fewer than three would be invisible to this rule.
+- The 3 unseen-scam chats were not flagged by any version, as expected.
+- The Gemini reason judgement alone was enough to separate the story-only lookalikes' reasons from scam reasons only because the order rule removed the cases where the reason matched but the order did not. Whether Gemini's reason matching is reliable on new wording is not tested here.
+- No Meko calls were made. Gemini calls: 99 (33 chats x c, d, e).
