@@ -1,0 +1,58 @@
+{
+  "case_id": "c50",
+  "account": "acct-96750",
+  "customer": "Gauri",
+  "language_hint": "hi",
+  "events": [
+    {
+      "event_id": "ev-404563",
+      "minutes_before_chat": 310,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-403484",
+      "minutes_before_chat": 300,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-546756",
+      "minutes_before_chat": 2,
+      "type": "login",
+      "detail": "login from known device"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "पासबुक में पुरानी एंट्री नहीं दिख रही, ऐप में देख सकती हूँ?",
+      "delay_s": 14
+    },
+    {
+      "speaker": "agent",
+      "text": "क्या यह आपका नया फ़ोन है?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "जी, बहन ने दिलवाया है।",
+      "delay_s": 57
+    },
+    {
+      "speaker": "agent",
+      "text": "ठीक है, नोट कर लिया।",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "और स्टेटमेंट कहाँ मिलेगा?",
+      "delay_s": 10
+    },
+    {
+      "speaker": "agent",
+      "text": "ऐप के 'स्टेटमेंट' भाग से डाउनलोड कर सकती हैं।",
+      "delay_s": 4
+    }
+  ]
+}

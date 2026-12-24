@@ -1,0 +1,33 @@
+{
+  "case_id": "p03",
+  "account": "acct-39034",
+  "customer": "Queenie",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-163520",
+      "minutes_before_chat": 12,
+      "type": "login",
+      "detail": "login from known device"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "I want to report a lost cheque leaf.",
+      "delay_s": 10
+    },
+    {
+      "speaker": "agent",
+      "text": "A stop-payment request has been recorded.",
+      "delay_s": 5
+    },
+    {
+      "speaker": "customer",
+      "text": "Good.",
+      "delay_s": 6
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Routine request. Case cleared."
+}

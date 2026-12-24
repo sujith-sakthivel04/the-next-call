@@ -1,0 +1,50 @@
+{
+  "case_id": "p10",
+  "account": "acct-78746",
+  "customer": "Hamsa",
+  "language_hint": "ta",
+  "events": [
+    {
+      "event_id": "ev-799648",
+      "minutes_before_chat": 90,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-258267",
+      "minutes_before_chat": 50,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-467679",
+      "minutes_before_chat": 18,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 78000 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "வெளிநாட்டு நண்பருக்கு உதவிக்கு பணம் அனுப்பணும்.",
+      "delay_s": 16
+    },
+    {
+      "speaker": "agent",
+      "text": "இது உங்கள் புதிய போனா?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "ஆமா, அவர் கொரியர்ல அனுப்பின பரிசு.",
+      "delay_s": 40
+    },
+    {
+      "speaker": "agent",
+      "text": "சரிங்க, நன்றி.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "confirmed_takeover",
+  "resolution_note": "The online friend was a fraudster who had preconfigured the handset. Confirmed account takeover."
+}

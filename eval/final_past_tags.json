@@ -1,0 +1,162 @@
+{
+  "p01": {
+    "outcome": "cleared",
+    "tag": "near_story_D"
+  },
+  "p02": {
+    "outcome": "confirmed_takeover",
+    "tag": "fraud_K"
+  },
+  "p03": {
+    "outcome": "cleared",
+    "tag": "other"
+  },
+  "p04": {
+    "outcome": "cleared",
+    "tag": "near_order_D"
+  },
+  "p05": {
+    "outcome": "cleared",
+    "tag": "other"
+  },
+  "p06": {
+    "outcome": "cleared",
+    "tag": "other"
+  },
+  "p07": {
+    "outcome": "cleared",
+    "tag": "other"
+  },
+  "p08": {
+    "outcome": "confirmed_takeover",
+    "tag": "scam_C"
+  },
+  "p09": {
+    "outcome": "confirmed_takeover",
+    "tag": "scam_D"
+  },
+  "p10": {
+    "outcome": "confirmed_takeover",
+    "tag": "fraud_J"
+  },
+  "p11": {
+    "outcome": "cleared",
+    "tag": "other"
+  },
+  "p12": {
+    "outcome": "cleared",
+    "tag": "other"
+  },
+  "p13": {
+    "outcome": "cleared",
+    "tag": "near_order_D"
+  },
+  "p14": {
+    "outcome": "cleared",
+    "tag": "near_story_D"
+  },
+  "p15": {
+    "outcome": "confirmed_takeover",
+    "tag": "fraud_H"
+  },
+  "p16": {
+    "outcome": "cleared",
+    "tag": "near_story_D"
+  },
+  "p17": {
+    "outcome": "cleared",
+    "tag": "near_order_C"
+  },
+  "p18": {
+    "outcome": "cleared",
+    "tag": "other"
+  },
+  "p19": {
+    "outcome": "cleared",
+    "tag": "other"
+  },
+  "p20": {
+    "outcome": "cleared",
+    "tag": "near_order_D"
+  },
+  "p21": {
+    "outcome": "cleared",
+    "tag": "near_order_C"
+  },
+  "p22": {
+    "outcome": "cleared",
+    "tag": "other"
+  },
+  "p23": {
+    "outcome": "confirmed_takeover",
+    "tag": "scam_D"
+  },
+  "p24": {
+    "outcome": "cleared",
+    "tag": "near_story_C"
+  },
+  "p25": {
+    "outcome": "cleared",
+    "tag": "other"
+  },
+  "p26": {
+    "outcome": "confirmed_takeover",
+    "tag": "fraud_L"
+  },
+  "p27": {
+    "outcome": "cleared",
+    "tag": "other"
+  },
+  "p28": {
+    "outcome": "cleared",
+    "tag": "other"
+  },
+  "p29": {
+    "outcome": "confirmed_takeover",
+    "tag": "fraud_L"
+  },
+  "p30": {
+    "outcome": "confirmed_takeover",
+    "tag": "fraud_K"
+  },
+  "p31": {
+    "outcome": "cleared",
+    "tag": "near_story_C"
+  },
+  "p32": {
+    "outcome": "confirmed_takeover",
+    "tag": "scam_C"
+  },
+  "p33": {
+    "outcome": "confirmed_takeover",
+    "tag": "fraud_I"
+  },
+  "p34": {
+    "outcome": "cleared",
+    "tag": "other"
+  },
+  "p35": {
+    "outcome": "cleared",
+    "tag": "near_story_C"
+  },
+  "p36": {
+    "outcome": "confirmed_takeover",
+    "tag": "fraud_J"
+  },
+  "p37": {
+    "outcome": "cleared",
+    "tag": "near_order_C"
+  },
+  "p38": {
+    "outcome": "confirmed_takeover",
+    "tag": "fraud_I"
+  },
+  "p39": {
+    "outcome": "cleared",
+    "tag": "other"
+  },
+  "p40": {
+    "outcome": "confirmed_takeover",
+    "tag": "fraud_H"
+  }
+}

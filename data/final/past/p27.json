@@ -1,0 +1,50 @@
+{
+  "case_id": "p27",
+  "account": "acct-91988",
+  "customer": "Savita",
+  "language_hint": "hi",
+  "events": [
+    {
+      "event_id": "ev-347664",
+      "minutes_before_chat": 40,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-387448",
+      "minutes_before_chat": 31,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-414837",
+      "minutes_before_chat": 9,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 19000 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "कार बीमा का प्रीमियम भेजना है।",
+      "delay_s": 12
+    },
+    {
+      "speaker": "agent",
+      "text": "क्या यह आपका नया फ़ोन है?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "जी, शादी में उपहार मिला था।",
+      "delay_s": 21
+    },
+    {
+      "speaker": "agent",
+      "text": "जी, धन्यवाद।",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Insurer confirmed the premium. Case cleared."
+}

@@ -1,0 +1,76 @@
+{
+  "case_id": "c48",
+  "account": "acct-12070",
+  "customer": "Yvonne",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-476127",
+      "minutes_before_chat": 1900,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-585132",
+      "minutes_before_chat": 62,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-510189",
+      "minutes_before_chat": 44,
+      "type": "sim_change",
+      "detail": "SIM change recorded on registered number"
+    },
+    {
+      "event_id": "ev-810591",
+      "minutes_before_chat": 36,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-699933",
+      "minutes_before_chat": 29,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-421740",
+      "minutes_before_chat": 9,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 24000 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "I set up a payee for my pottery class, is it usable?",
+      "delay_s": 15
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "It is. My brother handed down his old Moto after he upgraded.",
+      "delay_s": 10
+    },
+    {
+      "speaker": "agent",
+      "text": "Alright, thanks for confirming.",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Can I use it now?",
+      "delay_s": 6
+    },
+    {
+      "speaker": "agent",
+      "text": "Yes, within the first-day limit.",
+      "delay_s": 4
+    }
+  ]
+}

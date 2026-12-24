@@ -1,0 +1,31 @@
+{
+  "case_id": "c30",
+  "account": "acct-39425",
+  "customer": "Eshwar",
+  "language_hint": "hi",
+  "events": [
+    {
+      "event_id": "ev-279671",
+      "minutes_before_chat": 15,
+      "type": "login",
+      "detail": "login from known device"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "चेक बाउंस हो गया था, उसका चार्ज वापस हो सकता है क्या?",
+      "delay_s": 13
+    },
+    {
+      "speaker": "agent",
+      "text": "मैं अनुरोध दर्ज कर देता हूँ, तीन दिन में जवाब मिलेगा।",
+      "delay_s": 5
+    },
+    {
+      "speaker": "customer",
+      "text": "ठीक है जी।",
+      "delay_s": 10
+    }
+  ]
+}

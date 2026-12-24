@@ -1,0 +1,31 @@
+{
+  "case_id": "c04",
+  "account": "acct-17120",
+  "customer": "Joanna",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-684624",
+      "minutes_before_chat": 6,
+      "type": "login",
+      "detail": "login from known device"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "My credit card statement shows a charge twice from the same petrol pump.",
+      "delay_s": 9
+    },
+    {
+      "speaker": "agent",
+      "text": "I have raised a dispute for the duplicate charge. You will hear back within 7 working days.",
+      "delay_s": 5
+    },
+    {
+      "speaker": "customer",
+      "text": "Appreciate it.",
+      "delay_s": 8
+    }
+  ]
+}

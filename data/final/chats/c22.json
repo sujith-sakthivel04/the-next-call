@@ -1,0 +1,70 @@
+{
+  "case_id": "c22",
+  "account": "acct-40768",
+  "customer": "Bharti",
+  "language_hint": "hi",
+  "events": [
+    {
+      "event_id": "ev-817429",
+      "minutes_before_chat": 2100,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-126350",
+      "minutes_before_chat": 66,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to INR 100000"
+    },
+    {
+      "event_id": "ev-764893",
+      "minutes_before_chat": 38,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-899416",
+      "minutes_before_chat": 30,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-432044",
+      "minutes_before_chat": 14,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "एक नए खाते में कुछ भेजना है, क्या अभी हो पाएगा?",
+      "delay_s": 13
+    },
+    {
+      "speaker": "agent",
+      "text": "क्या यह आपका नया फ़ोन है?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "जी। पिछला मोबाइल इतना पुराना था कि ऐप चलते ही नहीं थे।",
+      "delay_s": 15
+    },
+    {
+      "speaker": "agent",
+      "text": "ठीक है, नोट कर लिया।",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "तो आज शाम तक चला जाएगा?",
+      "delay_s": 9
+    },
+    {
+      "speaker": "agent",
+      "text": "पहले दिन सीमा के अंदर ही भेज सकते हैं।",
+      "delay_s": 4
+    }
+  ]
+}

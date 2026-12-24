@@ -1,0 +1,31 @@
+{
+  "case_id": "c16",
+  "account": "acct-26005",
+  "customer": "Amit",
+  "language_hint": "hi",
+  "events": [
+    {
+      "event_id": "ev-908447",
+      "minutes_before_chat": 10,
+      "type": "login",
+      "detail": "login from known device"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "मेरे खाते से हर महीने कुछ शुल्क कट रहा है, ये क्या है?",
+      "delay_s": 11
+    },
+    {
+      "speaker": "agent",
+      "text": "यह न्यूनतम बैलेंस शुल्क है। बैलेंस बनाए रखने पर नहीं कटेगा।",
+      "delay_s": 5
+    },
+    {
+      "speaker": "customer",
+      "text": "अच्छा, समझ गया।",
+      "delay_s": 7
+    }
+  ]
+}

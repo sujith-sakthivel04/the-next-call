@@ -1,0 +1,66 @@
+{
+  "case_id": "c07",
+  "account": "acct-28912",
+  "customer": "Deepak",
+  "language_hint": "hi",
+  "events": [
+    {
+      "event_id": "ev-309874",
+      "minutes_before_chat": 1500,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-623884",
+      "minutes_before_chat": 69,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-868789",
+      "minutes_before_chat": 50,
+      "type": "sim_change",
+      "detail": "SIM change recorded on registered number"
+    },
+    {
+      "event_id": "ev-456688",
+      "minutes_before_chat": 39,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-514845",
+      "minutes_before_chat": 33,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-167110",
+      "minutes_before_chat": 10,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 18000 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "नमस्कार, जिसे मैंने अभी जोड़ा है उसे कितना भेज सकता हूँ?",
+      "delay_s": 10
+    },
+    {
+      "speaker": "agent",
+      "text": "क्या यह आपका नया फ़ोन है?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "हाँ जी। पिछले फ़ोन की बैटरी फूल गई थी, ढक्कन तक उखड़ने लगा था।",
+      "delay_s": 31
+    },
+    {
+      "speaker": "agent",
+      "text": "ठीक है, नोट कर लिया।",
+      "delay_s": 4
+    }
+  ]
+}

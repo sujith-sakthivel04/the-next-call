@@ -1,0 +1,56 @@
+{
+  "case_id": "p04",
+  "account": "acct-91948",
+  "customer": "Bernard",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-230935",
+      "minutes_before_chat": 73,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-676928",
+      "minutes_before_chat": 48,
+      "type": "sim_change",
+      "detail": "SIM change recorded on registered number"
+    },
+    {
+      "event_id": "ev-883910",
+      "minutes_before_chat": 40,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-967857",
+      "minutes_before_chat": 33,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Kindly confirm my florist can now be paid.",
+      "delay_s": 9
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Yes, my wallet and phone were pinched at the market, so everything had to be reissued.",
+      "delay_s": 31
+    },
+    {
+      "speaker": "agent",
+      "text": "Okay, I have noted that.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Police acknowledgement and ID checked at branch. Case cleared."
+}

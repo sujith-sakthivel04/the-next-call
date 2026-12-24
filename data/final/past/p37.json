@@ -1,0 +1,62 @@
+{
+  "case_id": "p37",
+  "account": "acct-43774",
+  "customer": "Zakir",
+  "language_hint": "ta",
+  "events": [
+    {
+      "event_id": "ev-922806",
+      "minutes_before_chat": 73,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to INR 100000"
+    },
+    {
+      "event_id": "ev-884726",
+      "minutes_before_chat": 42,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-808993",
+      "minutes_before_chat": 34,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-234538",
+      "minutes_before_chat": 17,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-552546",
+      "minutes_before_chat": 8,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 47000 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "வீட்டு வேலைக்கு மேஸ்திரிக்கு காசு போடணும்.",
+      "delay_s": 15
+    },
+    {
+      "speaker": "agent",
+      "text": "இது உங்கள் புதிய போனா?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "ஆமா, பழசு வயல்ல உழும்போது காணாம போச்சு.",
+      "delay_s": 43
+    },
+    {
+      "speaker": "agent",
+      "text": "சரி, குறித்துக் கொண்டேன்.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Field officer met the customer; the payee is a neighbour who does masonry. Case cleared."
+}

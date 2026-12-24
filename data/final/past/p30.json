@@ -1,0 +1,50 @@
+{
+  "case_id": "p30",
+  "account": "acct-83032",
+  "customer": "Jerome",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-439774",
+      "minutes_before_chat": 45,
+      "type": "remote_session",
+      "detail": "screen sharing or remote control active on app session"
+    },
+    {
+      "event_id": "ev-558336",
+      "minutes_before_chat": 37,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-863239",
+      "minutes_before_chat": 12,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 43000 to saved payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "My refund from the airline hasn't shown, can you look?",
+      "delay_s": 13
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Yeah, switched so the refund could be processed properly.",
+      "delay_s": 29
+    },
+    {
+      "speaker": "agent",
+      "text": "Okay, I have noted that.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "confirmed_takeover",
+  "resolution_note": "A fake refund desk had operated the app. Confirmed account takeover."
+}

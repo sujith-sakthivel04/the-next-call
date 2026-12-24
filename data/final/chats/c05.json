@@ -1,0 +1,54 @@
+{
+  "case_id": "c05",
+  "account": "acct-39314",
+  "customer": "Hemant",
+  "language_hint": "hi",
+  "events": [
+    {
+      "event_id": "ev-923485",
+      "minutes_before_chat": 66,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-784038",
+      "minutes_before_chat": 50,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to INR 150000"
+    },
+    {
+      "event_id": "ev-231951",
+      "minutes_before_chat": 39,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-730723",
+      "minutes_before_chat": 21,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "मुझे आज एक बड़ी रकम भेजनी है, सीमा जाँच दीजिए।",
+      "delay_s": 11
+    },
+    {
+      "speaker": "agent",
+      "text": "क्या यह आपका नया फ़ोन है?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "जी हाँ। पिछला सेट पुराने सिस्टम पर अटका था, ऐप इंस्टॉल ही नहीं हो रहा था।",
+      "delay_s": 16
+    },
+    {
+      "speaker": "agent",
+      "text": "धन्यवाद।",
+      "delay_s": 4
+    }
+  ]
+}

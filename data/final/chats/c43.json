@@ -1,0 +1,70 @@
+{
+  "case_id": "c43",
+  "account": "acct-99279",
+  "customer": "Kevin",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-348766",
+      "minutes_before_chat": 9000,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-493219",
+      "minutes_before_chat": 4300,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-511748",
+      "minutes_before_chat": 30,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to INR 100000"
+    },
+    {
+      "event_id": "ev-363545",
+      "minutes_before_chat": 25,
+      "type": "remote_session",
+      "detail": "screen sharing or remote control active on app session"
+    },
+    {
+      "event_id": "ev-134726",
+      "minutes_before_chat": 15,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 120000 to saved payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Hi, I'd like to close one of my recurring deposits early.",
+      "delay_s": 11
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Yes, treated myself to a Pixel with the festival bonus.",
+      "delay_s": 12
+    },
+    {
+      "speaker": "agent",
+      "text": "Thank you, noted.",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "And the deposit?",
+      "delay_s": 6
+    },
+    {
+      "speaker": "agent",
+      "text": "I have logged the closure request; the amount reaches savings in two days.",
+      "delay_s": 4
+    }
+  ]
+}

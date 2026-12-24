@@ -1,0 +1,70 @@
+{
+  "case_id": "c10",
+  "account": "acct-42379",
+  "customer": "Bhavna",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-933463",
+      "minutes_before_chat": 2400,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-185775",
+      "minutes_before_chat": 70,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to INR 150000"
+    },
+    {
+      "event_id": "ev-248116",
+      "minutes_before_chat": 44,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-221006",
+      "minutes_before_chat": 36,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-269414",
+      "minutes_before_chat": 15,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Evening. How soon can I pay someone new?",
+      "delay_s": 12
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Yeah. My last one stopped receiving software updates.",
+      "delay_s": 11
+    },
+    {
+      "speaker": "agent",
+      "text": "Thank you, noted.",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "And the wait?",
+      "delay_s": 7
+    },
+    {
+      "speaker": "agent",
+      "text": "New payees are held to a lower limit for the first 24 hours.",
+      "delay_s": 4
+    }
+  ]
+}

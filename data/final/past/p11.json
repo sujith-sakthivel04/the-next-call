@@ -1,0 +1,50 @@
+{
+  "case_id": "p11",
+  "account": "acct-75776",
+  "customer": "Vennila",
+  "language_hint": "ta",
+  "events": [
+    {
+      "event_id": "ev-147843",
+      "minutes_before_chat": 120,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-243155",
+      "minutes_before_chat": 70,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-365658",
+      "minutes_before_chat": 30,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 25000 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "சீட்டு பணம் கட்டணும்.",
+      "delay_s": 13
+    },
+    {
+      "speaker": "agent",
+      "text": "இது உங்கள் புதிய போனா?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "ஆமா, தங்கச்சி கல்யாணத்துல மாத்தினேன்.",
+      "delay_s": 38
+    },
+    {
+      "speaker": "agent",
+      "text": "சரி, குறித்துக் கொண்டேன்.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Long-standing chit fund organiser verified. Case cleared."
+}

@@ -1,0 +1,66 @@
+{
+  "case_id": "c18",
+  "account": "acct-76653",
+  "customer": "Lokesh",
+  "language_hint": "hi",
+  "events": [
+    {
+      "event_id": "ev-908124",
+      "minutes_before_chat": 1100,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-513470",
+      "minutes_before_chat": 85,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-737532",
+      "minutes_before_chat": 56,
+      "type": "sim_change",
+      "detail": "SIM change recorded on registered number"
+    },
+    {
+      "event_id": "ev-809492",
+      "minutes_before_chat": 46,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-774235",
+      "minutes_before_chat": 37,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-227092",
+      "minutes_before_chat": 14,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 115000 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "जो खाता जोड़ा था उस पर भुगतान कर दूँ?",
+      "delay_s": 10
+    },
+    {
+      "speaker": "agent",
+      "text": "क्या यह आपका नया फ़ोन है?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "हाँ। मेरा फ़ोन ट्रेन में चोरी हो गया, इसलिए सिम और सेट दोनों दोबारा लेने पड़े।",
+      "delay_s": 39
+    },
+    {
+      "speaker": "agent",
+      "text": "ठीक है, नोट कर लिया।",
+      "delay_s": 4
+    }
+  ]
+}

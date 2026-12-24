@@ -1,0 +1,50 @@
+{
+  "case_id": "p33",
+  "account": "acct-18013",
+  "customer": "Firdaus",
+  "language_hint": "hi",
+  "events": [
+    {
+      "event_id": "ev-315947",
+      "minutes_before_chat": 55,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-933047",
+      "minutes_before_chat": 38,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to INR 300000"
+    },
+    {
+      "event_id": "ev-827754",
+      "minutes_before_chat": 14,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 190000 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "ट्रेडिंग वॉलेट टॉप-अप करना है।",
+      "delay_s": 14
+    },
+    {
+      "speaker": "agent",
+      "text": "क्या यह आपका नया फ़ोन है?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "हाँ, शेयर वाले ऐप के लिए अलग हैंडसेट रखा है।",
+      "delay_s": 22
+    },
+    {
+      "speaker": "agent",
+      "text": "जी, धन्यवाद।",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "confirmed_takeover",
+  "resolution_note": "The trading scheme was fraudulent. Confirmed account takeover."
+}

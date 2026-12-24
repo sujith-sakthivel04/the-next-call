@@ -1,0 +1,33 @@
+{
+  "case_id": "p28",
+  "account": "acct-54690",
+  "customer": "Cedric",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-978368",
+      "minutes_before_chat": 25,
+      "type": "login",
+      "detail": "login from known device"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Please update my nominee.",
+      "delay_s": 12
+    },
+    {
+      "speaker": "agent",
+      "text": "You can submit the nominee form in the app under Profile.",
+      "delay_s": 5
+    },
+    {
+      "speaker": "customer",
+      "text": "Will do.",
+      "delay_s": 7
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Routine request. Case cleared."
+}

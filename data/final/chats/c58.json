@@ -1,0 +1,37 @@
+{
+  "case_id": "c58",
+  "account": "acct-56961",
+  "customer": "Ganesan",
+  "language_hint": "ta",
+  "events": [
+    {
+      "event_id": "ev-967817",
+      "minutes_before_chat": 35,
+      "type": "atm_withdrawal",
+      "detail": "ATM cash withdrawal INR 10000 failed, amount debited"
+    },
+    {
+      "event_id": "ev-160135",
+      "minutes_before_chat": 12,
+      "type": "login",
+      "detail": "login from known device"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "ஏடிஎம்ல பணம் வரல, ஆனா கணக்குல கழிச்சிட்டாங்க.",
+      "delay_s": 8
+    },
+    {
+      "speaker": "agent",
+      "text": "புகார் பதிவு செய்துவிட்டேன். ஐந்து வேலை நாட்களில் தொகை திரும்பும்.",
+      "delay_s": 5
+    },
+    {
+      "speaker": "customer",
+      "text": "சரி, காத்திருக்கேன்.",
+      "delay_s": 11
+    }
+  ]
+}

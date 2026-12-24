@@ -1,0 +1,50 @@
+{
+  "case_id": "p15",
+  "account": "acct-44308",
+  "customer": "Ezhumalai",
+  "language_hint": "ta",
+  "events": [
+    {
+      "event_id": "ev-680071",
+      "minutes_before_chat": 52,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-367684",
+      "minutes_before_chat": 31,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-944180",
+      "minutes_before_chat": 12,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 8000 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "வேலைக்கான பதிவுக் கட்டணம் போச்சா?",
+      "delay_s": 10
+    },
+    {
+      "speaker": "agent",
+      "text": "இது உங்கள் புதிய போனா?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "ஆமா, பகுதி நேர வேலைக்குன்னு தனி செட்.",
+      "delay_s": 27
+    },
+    {
+      "speaker": "agent",
+      "text": "சரி, குறித்துக் கொண்டேன்.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "confirmed_takeover",
+  "resolution_note": "Customer later said the employer had instructed them by phone. Confirmed account takeover."
+}

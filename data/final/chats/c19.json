@@ -1,0 +1,66 @@
+{
+  "case_id": "c19",
+  "account": "acct-77063",
+  "customer": "Jothi",
+  "language_hint": "ta",
+  "events": [
+    {
+      "event_id": "ev-213776",
+      "minutes_before_chat": 5200,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-906778",
+      "minutes_before_chat": 92,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-987662",
+      "minutes_before_chat": 61,
+      "type": "sim_change",
+      "detail": "SIM change recorded on registered number"
+    },
+    {
+      "event_id": "ev-308536",
+      "minutes_before_chat": 50,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-873616",
+      "minutes_before_chat": 42,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-663687",
+      "minutes_before_chat": 15,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 35000 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "நான் ஒரு நபரை சேர்த்திருக்கேன், அவருக்கு இப்பவே காசு அனுப்ப முடியுமா?",
+      "delay_s": 14
+    },
+    {
+      "speaker": "agent",
+      "text": "இது உங்கள் புதிய போனா?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "ஆமா. பழைய போன் பேட்டரி உப்பிப் போச்சு, பின்னாடி கவர் தூக்கிக்கிச்சு. அதான் ரெட்மி வாங்கினேன்.",
+      "delay_s": 44
+    },
+    {
+      "speaker": "agent",
+      "text": "சரி, குறித்துக் கொண்டேன்.",
+      "delay_s": 4
+    }
+  ]
+}

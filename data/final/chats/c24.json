@@ -1,0 +1,76 @@
+{
+  "case_id": "c24",
+  "account": "acct-87046",
+  "customer": "Ekta",
+  "language_hint": "hi",
+  "events": [
+    {
+      "event_id": "ev-618973",
+      "minutes_before_chat": 72,
+      "type": "remote_session",
+      "detail": "screen sharing or remote control active on app session"
+    },
+    {
+      "event_id": "ev-420586",
+      "minutes_before_chat": 63,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-547746",
+      "minutes_before_chat": 46,
+      "type": "sim_change",
+      "detail": "SIM change recorded on registered number"
+    },
+    {
+      "event_id": "ev-454679",
+      "minutes_before_chat": 38,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-984719",
+      "minutes_before_chat": 30,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-566786",
+      "minutes_before_chat": 13,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 110000 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "मेरा एक भुगतान अटका दिख रहा है, ज़रा देखिए।",
+      "delay_s": 12
+    },
+    {
+      "speaker": "agent",
+      "text": "क्या यह आपका नया फ़ोन है?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "जी, नया ही है। पुराना वाला चार्ज करते ही तवे जैसा गरम हो जाता था, डर लगने लगा था।",
+      "delay_s": 48
+    },
+    {
+      "speaker": "agent",
+      "text": "धन्यवाद।",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "तो आज निकल जाएगा न पैसा?",
+      "delay_s": 14
+    },
+    {
+      "speaker": "agent",
+      "text": "जाँच पूरी होते ही चला जाएगा।",
+      "delay_s": 4
+    }
+  ]
+}

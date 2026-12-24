@@ -1,0 +1,60 @@
+{
+  "case_id": "c39",
+  "account": "acct-44545",
+  "customer": "Divya",
+  "language_hint": "hi",
+  "events": [
+    {
+      "event_id": "ev-414346",
+      "minutes_before_chat": 7200,
+      "type": "remote_session",
+      "detail": "screen sharing or remote control active on app session"
+    },
+    {
+      "event_id": "ev-273302",
+      "minutes_before_chat": 7100,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-369411",
+      "minutes_before_chat": 7000,
+      "type": "sim_change",
+      "detail": "SIM change recorded on registered number"
+    },
+    {
+      "event_id": "ev-800779",
+      "minutes_before_chat": 6900,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-298888",
+      "minutes_before_chat": 8,
+      "type": "login",
+      "detail": "login from known device"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "म्यूचुअल फ़ंड की एसआईपी की तारीख़ बदलनी है।",
+      "delay_s": 12
+    },
+    {
+      "speaker": "agent",
+      "text": "क्या यह आपका नया फ़ोन है?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "जी हाँ, पापा ने अपना पुराना वाला मुझे थमा दिया है।",
+      "delay_s": 26
+    },
+    {
+      "speaker": "agent",
+      "text": "धन्यवाद।",
+      "delay_s": 4
+    }
+  ]
+}

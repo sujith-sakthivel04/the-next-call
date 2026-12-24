@@ -1,0 +1,31 @@
+{
+  "case_id": "c44",
+  "account": "acct-53955",
+  "customer": "Nisha",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-211185",
+      "minutes_before_chat": 11,
+      "type": "login",
+      "detail": "login from known device"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Is the branch open this Saturday?",
+      "delay_s": 7
+    },
+    {
+      "speaker": "agent",
+      "text": "Yes, it is open until 1 pm on the first and third Saturdays.",
+      "delay_s": 5
+    },
+    {
+      "speaker": "customer",
+      "text": "Perfect, thank you.",
+      "delay_s": 6
+    }
+  ]
+}

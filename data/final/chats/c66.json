@@ -1,0 +1,42 @@
+{
+  "case_id": "c66",
+  "account": "acct-76128",
+  "customer": "Usha",
+  "language_hint": "ta",
+  "events": [
+    {
+      "event_id": "ev-816615",
+      "minutes_before_chat": 55,
+      "type": "sim_change",
+      "detail": "SIM change recorded on registered number"
+    },
+    {
+      "event_id": "ev-185034",
+      "minutes_before_chat": 47,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "என் கணக்கு இருப்பு எவ்வளவுன்னு சொல்லுங்க.",
+      "delay_s": 10
+    },
+    {
+      "speaker": "agent",
+      "text": "இது உங்கள் புதிய போனா?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "ஆமா, பழைய போன் பேட்டரி புடைச்சுக்கிட்டு வந்துடுச்சு, இப்போ சாம்சங் வெச்சிருக்கேன்.",
+      "delay_s": 29
+    },
+    {
+      "speaker": "agent",
+      "text": "சரிங்க, நன்றி.",
+      "delay_s": 4
+    }
+  ]
+}

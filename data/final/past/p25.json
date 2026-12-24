@@ -1,0 +1,44 @@
+{
+  "case_id": "p25",
+  "account": "acct-87991",
+  "customer": "Aravind",
+  "language_hint": "ta",
+  "events": [
+    {
+      "event_id": "ev-222386",
+      "minutes_before_chat": 2000,
+      "type": "sim_change",
+      "detail": "SIM change recorded on registered number"
+    },
+    {
+      "event_id": "ev-649034",
+      "minutes_before_chat": 1990,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "ரயில் டிக்கெட் ரீஃபண்ட் வரல.",
+      "delay_s": 7
+    },
+    {
+      "speaker": "agent",
+      "text": "இது உங்கள் புதிய போனா?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "ஆமா, ஆன்லைன் தள்ளுபடியில எடுத்தது.",
+      "delay_s": 15
+    },
+    {
+      "speaker": "agent",
+      "text": "நன்றி.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Refund was pending with the railway. Case cleared."
+}

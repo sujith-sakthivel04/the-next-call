@@ -1,0 +1,62 @@
+{
+  "case_id": "p21",
+  "account": "acct-85128",
+  "customer": "Yashoda",
+  "language_hint": "hi",
+  "events": [
+    {
+      "event_id": "ev-803349",
+      "minutes_before_chat": 80,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to INR 200000"
+    },
+    {
+      "event_id": "ev-854459",
+      "minutes_before_chat": 46,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-567188",
+      "minutes_before_chat": 38,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-115325",
+      "minutes_before_chat": 21,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-292970",
+      "minutes_before_chat": 9,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 105000 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "अस्पताल को अग्रिम राशि देनी है, ज़रा जल्दी देखिए।",
+      "delay_s": 10
+    },
+    {
+      "speaker": "agent",
+      "text": "क्या यह आपका नया फ़ोन है?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "हाँ, दामाद ने विदेश से भिजवाया है।",
+      "delay_s": 35
+    },
+    {
+      "speaker": "agent",
+      "text": "जी, धन्यवाद।",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Hospital billing desk and the customer's daughter confirmed the payment. Case cleared."
+}

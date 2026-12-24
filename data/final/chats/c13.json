@@ -1,0 +1,48 @@
+{
+  "case_id": "c13",
+  "account": "acct-68975",
+  "customer": "Indu",
+  "language_hint": "hi",
+  "events": [
+    {
+      "event_id": "ev-936355",
+      "minutes_before_chat": 1300,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-275715",
+      "minutes_before_chat": 42,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-448151",
+      "minutes_before_chat": 35,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "मेरे खाते का नॉमिनी कौन है, बता सकते हैं?",
+      "delay_s": 14
+    },
+    {
+      "speaker": "agent",
+      "text": "क्या यह आपका नया फ़ोन है?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "जी, पुराने सेट की बैटरी ख़तरनाक तरीके से फूल रही थी, तो फेंक दिया।",
+      "delay_s": 44
+    },
+    {
+      "speaker": "agent",
+      "text": "ठीक है, नोट कर लिया।",
+      "delay_s": 4
+    }
+  ]
+}

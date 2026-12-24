@@ -1,0 +1,50 @@
+{
+  "case_id": "p38",
+  "account": "acct-29904",
+  "customer": "Gladys",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-350045",
+      "minutes_before_chat": 62,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-427597",
+      "minutes_before_chat": 45,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to INR 250000"
+    },
+    {
+      "event_id": "ev-141067",
+      "minutes_before_chat": 16,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 172000 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Topping up my trading wallet, any issue?",
+      "delay_s": 9
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Yes, kept apart purely for the markets.",
+      "delay_s": 15
+    },
+    {
+      "speaker": "agent",
+      "text": "Thank you, noted.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "confirmed_takeover",
+  "resolution_note": "An online adviser had been controlling the customer's decisions. Confirmed account takeover."
+}

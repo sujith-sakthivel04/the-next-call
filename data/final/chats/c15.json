@@ -1,0 +1,60 @@
+{
+  "case_id": "c15",
+  "account": "acct-39556",
+  "customer": "Bharathi",
+  "language_hint": "ta",
+  "events": [
+    {
+      "event_id": "ev-166436",
+      "minutes_before_chat": 3100,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-466763",
+      "minutes_before_chat": 3000,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-921752",
+      "minutes_before_chat": 45,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-184269",
+      "minutes_before_chat": 20,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 1100 to saved payee"
+    },
+    {
+      "event_id": "ev-162247",
+      "minutes_before_chat": 4,
+      "type": "login",
+      "detail": "login from known device"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "கேஸ் சிலிண்டர் பணம் ஆட்டோ பே போடணும்.",
+      "delay_s": 12
+    },
+    {
+      "speaker": "agent",
+      "text": "இது உங்கள் புதிய போனா?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "ஆமா, பொங்கல் ஆஃபர்ல ஒரு புது மொபைல் எடுத்தேன்.",
+      "delay_s": 37
+    },
+    {
+      "speaker": "agent",
+      "text": "சரிங்க, நன்றி.",
+      "delay_s": 4
+    }
+  ]
+}

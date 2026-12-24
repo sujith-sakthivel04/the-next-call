@@ -1,0 +1,60 @@
+{
+  "case_id": "c09",
+  "account": "acct-76057",
+  "customer": "Padmini",
+  "language_hint": "ta",
+  "events": [
+    {
+      "event_id": "ev-595083",
+      "minutes_before_chat": 64,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-597042",
+      "minutes_before_chat": 48,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-347413",
+      "minutes_before_chat": 36,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-963604",
+      "minutes_before_chat": 20,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to INR 150000"
+    },
+    {
+      "event_id": "ev-976839",
+      "minutes_before_chat": 8,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 55000 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "ஒரு கம்பெனிக்கு பணம் கட்டணும், உதவி செய்யுங்க.",
+      "delay_s": 13
+    },
+    {
+      "speaker": "agent",
+      "text": "இது உங்கள் புதிய போனா?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "ஆமா. பழைய போன்ல பேசினா எதுவுமே கேக்கல, ஸ்பீக்கர் போயிடுச்சு.",
+      "delay_s": 40
+    },
+    {
+      "speaker": "agent",
+      "text": "சரிங்க, நன்றி.",
+      "delay_s": 4
+    }
+  ]
+}

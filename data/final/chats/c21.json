@@ -1,0 +1,64 @@
+{
+  "case_id": "c21",
+  "account": "acct-92948",
+  "customer": "Rhea",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-786473",
+      "minutes_before_chat": 1400,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-295118",
+      "minutes_before_chat": 45,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-121778",
+      "minutes_before_chat": 20,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-787580",
+      "minutes_before_chat": 9,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 16000 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "I've added my yoga instructor for the monthly class fees, can you check whether they show on the list?",
+      "delay_s": 12
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Yeah. Nothing new would download on the earlier phone, so it's a Vivo now.",
+      "delay_s": 17
+    },
+    {
+      "speaker": "agent",
+      "text": "Okay, I have noted that.",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Are they showing up?",
+      "delay_s": 8
+    },
+    {
+      "speaker": "agent",
+      "text": "Yes, the payee is listed.",
+      "delay_s": 4
+    }
+  ]
+}

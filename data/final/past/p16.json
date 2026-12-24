@@ -1,0 +1,38 @@
+{
+  "case_id": "p16",
+  "account": "acct-81709",
+  "customer": "Urmila",
+  "language_hint": "hi",
+  "events": [
+    {
+      "event_id": "ev-484564",
+      "minutes_before_chat": 27,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "ब्याज का प्रमाणपत्र ईमेल कर देंगे?",
+      "delay_s": 11
+    },
+    {
+      "speaker": "agent",
+      "text": "क्या यह आपका नया फ़ोन है?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "हाँ, पहले वाले का सेल गुब्बारे सा फूल चुका था, मरम्मत वाले ने बदलने को कहा।",
+      "delay_s": 20
+    },
+    {
+      "speaker": "agent",
+      "text": "जी, धन्यवाद।",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Callback to the registered number confirmed; no money moved. Case cleared."
+}

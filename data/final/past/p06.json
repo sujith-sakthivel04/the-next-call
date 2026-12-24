@@ -1,0 +1,44 @@
+{
+  "case_id": "p06",
+  "account": "acct-49803",
+  "customer": "Pankaj",
+  "language_hint": "hi",
+  "events": [
+    {
+      "event_id": "ev-539029",
+      "minutes_before_chat": 39,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-939968",
+      "minutes_before_chat": 15,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 5000 to saved payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "आरडी बंद करनी है।",
+      "delay_s": 10
+    },
+    {
+      "speaker": "agent",
+      "text": "क्या यह आपका नया फ़ोन है?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "हाँ, पुराने का स्पीकर फट गया था।",
+      "delay_s": 16
+    },
+    {
+      "speaker": "agent",
+      "text": "जी, धन्यवाद।",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Transfer to the customer's own account at another bank. Case cleared."
+}

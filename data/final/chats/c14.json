@@ -1,0 +1,60 @@
+{
+  "case_id": "c14",
+  "account": "acct-42382",
+  "customer": "Meenakshi",
+  "language_hint": "ta",
+  "events": [
+    {
+      "event_id": "ev-324235",
+      "minutes_before_chat": 70,
+      "type": "sim_change",
+      "detail": "SIM change recorded on registered number"
+    },
+    {
+      "event_id": "ev-906104",
+      "minutes_before_chat": 52,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-382322",
+      "minutes_before_chat": 40,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-213143",
+      "minutes_before_chat": 32,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-427259",
+      "minutes_before_chat": 11,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 40000 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "புது பயனாளிக்கு இன்னைக்கு அனுப்ப முடியுமா?",
+      "delay_s": 12
+    },
+    {
+      "speaker": "agent",
+      "text": "இது உங்கள் புதிய போனா?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "ஆமா. பழசோட பேட்டரி பெருசா வீங்கி ஸ்கிரீனே மேல வந்துடுச்சு.",
+      "delay_s": 33
+    },
+    {
+      "speaker": "agent",
+      "text": "சரி, குறித்துக் கொண்டேன்.",
+      "delay_s": 4
+    }
+  ]
+}

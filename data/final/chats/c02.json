@@ -1,0 +1,60 @@
+{
+  "case_id": "c02",
+  "account": "acct-94923",
+  "customer": "Ivan",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-654145",
+      "minutes_before_chat": 78,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-731621",
+      "minutes_before_chat": 55,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-965296",
+      "minutes_before_chat": 41,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-635538",
+      "minutes_before_chat": 23,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to INR 200000"
+    },
+    {
+      "event_id": "ev-347627",
+      "minutes_before_chat": 9,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 130000 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Hello, I'm sorting out a payment to an investment firm.",
+      "delay_s": 10
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Yes. I couldn't hear a word on calls with the old one, the earpiece was dead.",
+      "delay_s": 19
+    },
+    {
+      "speaker": "agent",
+      "text": "Alright, thanks for confirming.",
+      "delay_s": 4
+    }
+  ]
+}

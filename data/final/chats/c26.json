@@ -1,0 +1,66 @@
+{
+  "case_id": "c26",
+  "account": "acct-58070",
+  "customer": "Craig",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-216145",
+      "minutes_before_chat": 63,
+      "type": "remote_session",
+      "detail": "screen sharing or remote control active on app session"
+    },
+    {
+      "event_id": "ev-898071",
+      "minutes_before_chat": 58,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to INR 300000"
+    },
+    {
+      "event_id": "ev-200273",
+      "minutes_before_chat": 40,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-939885",
+      "minutes_before_chat": 33,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-445160",
+      "minutes_before_chat": 21,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-854452",
+      "minutes_before_chat": 6,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 180000 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Hello there, I have a deposit to pay for a flat by tonight.",
+      "delay_s": 14
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "It is. The old mobile was ancient and nothing would install on it anymore.",
+      "delay_s": 42
+    },
+    {
+      "speaker": "agent",
+      "text": "Alright, thanks for confirming.",
+      "delay_s": 4
+    }
+  ]
+}

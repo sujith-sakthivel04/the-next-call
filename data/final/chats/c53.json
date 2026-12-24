@@ -1,0 +1,76 @@
+{
+  "case_id": "c53",
+  "account": "acct-96252",
+  "customer": "Martin",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-280496",
+      "minutes_before_chat": 1520,
+      "type": "remote_session",
+      "detail": "screen sharing or remote control active on app session"
+    },
+    {
+      "event_id": "ev-679495",
+      "minutes_before_chat": 1500,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-462538",
+      "minutes_before_chat": 90,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-561621",
+      "minutes_before_chat": 60,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-477711",
+      "minutes_before_chat": 35,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 15000 to new payee"
+    },
+    {
+      "event_id": "ev-152116",
+      "minutes_before_chat": 4,
+      "type": "login",
+      "detail": "login from known device"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "I'm paying a new tutor and want to know whether the transfer went.",
+      "delay_s": 14
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Yes, the screen on the previous one had a green line right across it.",
+      "delay_s": 16
+    },
+    {
+      "speaker": "agent",
+      "text": "Alright, thanks for confirming.",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "So did it go?",
+      "delay_s": 9
+    },
+    {
+      "speaker": "agent",
+      "text": "Yes, it was completed a few minutes ago.",
+      "delay_s": 4
+    }
+  ]
+}

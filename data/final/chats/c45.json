@@ -1,0 +1,48 @@
+{
+  "case_id": "c45",
+  "account": "acct-68922",
+  "customer": "Chirag",
+  "language_hint": "hi",
+  "events": [
+    {
+      "event_id": "ev-924081",
+      "minutes_before_chat": 4500,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-515739",
+      "minutes_before_chat": 4400,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-468746",
+      "minutes_before_chat": 6,
+      "type": "login",
+      "detail": "login from known device"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Demat account ka annual charge kitna lagta hai?",
+      "delay_s": 9
+    },
+    {
+      "speaker": "agent",
+      "text": "Kya ye aapka naya phone hai?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Haan, office ka increment mila to naya le liya.",
+      "delay_s": 18
+    },
+    {
+      "speaker": "agent",
+      "text": "Dhanyavaad.",
+      "delay_s": 4
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "case_id": "p26",
+  "account": "acct-36572",
+  "customer": "Mabel",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-765802",
+      "minutes_before_chat": 76,
+      "type": "sim_change",
+      "detail": "SIM change recorded on registered number"
+    },
+    {
+      "event_id": "ev-376019",
+      "minutes_before_chat": 61,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-548223",
+      "minutes_before_chat": 22,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 57000 to saved payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Has my life certificate been accepted?",
+      "delay_s": 17
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Yes, the verification needed a smarter phone.",
+      "delay_s": 45
+    },
+    {
+      "speaker": "agent",
+      "text": "Alright, thanks for confirming.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "confirmed_takeover",
+  "resolution_note": "An impersonator posing as an official drove the changes. Confirmed account takeover."
+}

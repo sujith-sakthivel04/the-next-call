@@ -1,0 +1,66 @@
+{
+  "case_id": "c17",
+  "account": "acct-93674",
+  "customer": "Victoria",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-681265",
+      "minutes_before_chat": 2000,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-464228",
+      "minutes_before_chat": 90,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to INR 250000"
+    },
+    {
+      "event_id": "ev-829469",
+      "minutes_before_chat": 50,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-840747",
+      "minutes_before_chat": 42,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-886794",
+      "minutes_before_chat": 20,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-836261",
+      "minutes_before_chat": 9,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 160000 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Hi, we have my daughter's engagement this weekend and the caterer wants the balance paid today.",
+      "delay_s": 10
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Yes, my husband surprised me with an iPhone when he got back from Dubai.",
+      "delay_s": 14
+    },
+    {
+      "speaker": "agent",
+      "text": "Thank you, noted.",
+      "delay_s": 4
+    }
+  ]
+}

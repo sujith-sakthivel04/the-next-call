@@ -1,0 +1,38 @@
+{
+  "case_id": "p35",
+  "account": "acct-89163",
+  "customer": "Rosa",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-906795",
+      "minutes_before_chat": 33,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Sorry to bother, how do I set a standing instruction?",
+      "delay_s": 10
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "That's right, the banking software wouldn't run on my seven-year-old device.",
+      "delay_s": 18
+    },
+    {
+      "speaker": "agent",
+      "text": "Okay, I have noted that.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Branch visit with purchase invoice; no payments followed. Case cleared."
+}

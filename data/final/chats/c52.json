@@ -1,0 +1,54 @@
+{
+  "case_id": "c52",
+  "account": "acct-29692",
+  "customer": "Nirmala",
+  "language_hint": "ta",
+  "events": [
+    {
+      "event_id": "ev-849608",
+      "minutes_before_chat": 77,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to INR 150000"
+    },
+    {
+      "event_id": "ev-723467",
+      "minutes_before_chat": 42,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-434405",
+      "minutes_before_chat": 34,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-382945",
+      "minutes_before_chat": 18,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "வணக்கம் மேடம், இன்னைக்கே ஒரு பேமென்ட் முடிக்கணும்.",
+      "delay_s": 12
+    },
+    {
+      "speaker": "agent",
+      "text": "இது உங்கள் புதிய போனா?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "ஆமா. பழைய போன் அவுட்டேட் ஆயிடுச்சு, பேங்கிங் ஆப் சப்போர்ட் இல்லன்னு வந்துச்சு. பையன் கடைக்கு கூட்டிட்டு போய் வாங்கிக் கொடுத்தான்.",
+      "delay_s": 55
+    },
+    {
+      "speaker": "agent",
+      "text": "சரிங்க, நன்றி.",
+      "delay_s": 4
+    }
+  ]
+}

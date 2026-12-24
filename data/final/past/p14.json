@@ -1,0 +1,50 @@
+{
+  "case_id": "p14",
+  "account": "acct-98404",
+  "customer": "Vimala",
+  "language_hint": "ta",
+  "events": [
+    {
+      "event_id": "ev-333015",
+      "minutes_before_chat": 58,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-283666",
+      "minutes_before_chat": 34,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-641147",
+      "minutes_before_chat": 20,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 9000 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "நகைக்கடன் வட்டி கட்டணும், எப்படி?",
+      "delay_s": 14
+    },
+    {
+      "speaker": "agent",
+      "text": "இது உங்கள் புதிய போனா?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "ஆமாங்க, பழசு அநியாயத்துக்கு சூடேறும், பயமா இருந்துச்சு.",
+      "delay_s": 32
+    },
+    {
+      "speaker": "agent",
+      "text": "நன்றி.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Payment went to the bank's own gold loan account. Case cleared."
+}

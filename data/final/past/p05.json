@@ -1,0 +1,44 @@
+{
+  "case_id": "p05",
+  "account": "acct-66804",
+  "customer": "Bimla",
+  "language_hint": "hi",
+  "events": [
+    {
+      "event_id": "ev-901441",
+      "minutes_before_chat": 75,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-341462",
+      "minutes_before_chat": 70,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "नया चेक बुक कब मिलेगा?",
+      "delay_s": 14
+    },
+    {
+      "speaker": "agent",
+      "text": "क्या यह आपका नया फ़ोन है?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "हाँ, पोते ने ज़िद करके दिलाया।",
+      "delay_s": 47
+    },
+    {
+      "speaker": "agent",
+      "text": "ठीक है, नोट कर लिया।",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Customer verified at branch. Case cleared."
+}

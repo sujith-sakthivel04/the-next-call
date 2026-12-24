@@ -1,0 +1,62 @@
+{
+  "case_id": "p32",
+  "account": "acct-58106",
+  "customer": "Omkar",
+  "language_hint": "hi",
+  "events": [
+    {
+      "event_id": "ev-858458",
+      "minutes_before_chat": 84,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to INR 100000"
+    },
+    {
+      "event_id": "ev-934764",
+      "minutes_before_chat": 49,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-466382",
+      "minutes_before_chat": 40,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-559029",
+      "minutes_before_chat": 24,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-589528",
+      "minutes_before_chat": 13,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 52000 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "सुनिए, आज जिनका खाता डाला है उनको रकम पहुँचेगी?",
+      "delay_s": 9
+    },
+    {
+      "speaker": "agent",
+      "text": "क्या यह आपका नया फ़ोन है?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "हाँ भई। पहले वाले हैंडसेट को कंपनी ने अपडेट देना छोड़ दिया था।",
+      "delay_s": 37
+    },
+    {
+      "speaker": "agent",
+      "text": "जी, धन्यवाद।",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "confirmed_takeover",
+  "resolution_note": "Family member escalated the complaint; review established that the customer had been steered by a stranger. Confirmed account takeover."
+}

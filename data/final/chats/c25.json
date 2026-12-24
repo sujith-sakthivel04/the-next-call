@@ -1,0 +1,60 @@
+{
+  "case_id": "c25",
+  "account": "acct-49663",
+  "customer": "Uma",
+  "language_hint": "ta",
+  "events": [
+    {
+      "event_id": "ev-632572",
+      "minutes_before_chat": 3200,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-376638",
+      "minutes_before_chat": 54,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-187016",
+      "minutes_before_chat": 38,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-564001",
+      "minutes_before_chat": 21,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to INR 150000"
+    },
+    {
+      "event_id": "ev-459666",
+      "minutes_before_chat": 8,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 75000 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "ஒருத்தருக்கு பணம் போடணும், லிஸ்ட்ல சேர்த்தாச்சு.",
+      "delay_s": 13
+    },
+    {
+      "speaker": "agent",
+      "text": "இது உங்கள் புதிய போனா?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "ஆமாங்க. அஞ்சு வருஷ பழசு, எதுவும் சப்போர்ட் பண்ணல, மாத்திட்டேன்.",
+      "delay_s": 22
+    },
+    {
+      "speaker": "agent",
+      "text": "சரி, குறித்துக் கொண்டேன்.",
+      "delay_s": 4
+    }
+  ]
+}

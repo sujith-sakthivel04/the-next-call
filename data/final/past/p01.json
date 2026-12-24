@@ -1,0 +1,44 @@
+{
+  "case_id": "p01",
+  "account": "acct-34468",
+  "customer": "Victor",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-600768",
+      "minutes_before_chat": 44,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-608967",
+      "minutes_before_chat": 39,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Need help viewing my safe deposit rent.",
+      "delay_s": 8
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Correct. Previous cell turned into a hand warmer and then began to swell.",
+      "delay_s": 24
+    },
+    {
+      "speaker": "agent",
+      "text": "Alright, thanks for confirming.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Customer produced the service centre report. Case cleared."
+}

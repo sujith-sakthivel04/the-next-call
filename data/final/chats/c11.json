@@ -1,0 +1,76 @@
+{
+  "case_id": "c11",
+  "account": "acct-12685",
+  "customer": "Ethan",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-205681",
+      "minutes_before_chat": 80,
+      "type": "remote_session",
+      "detail": "screen sharing or remote control active on app session"
+    },
+    {
+      "event_id": "ev-440431",
+      "minutes_before_chat": 66,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-713198",
+      "minutes_before_chat": 49,
+      "type": "sim_change",
+      "detail": "SIM change recorded on registered number"
+    },
+    {
+      "event_id": "ev-293427",
+      "minutes_before_chat": 40,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-441032",
+      "minutes_before_chat": 31,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-971813",
+      "minutes_before_chat": 12,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 150000 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Morning. Is anything blocking today's payment?",
+      "delay_s": 8
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Correct, new one. The old mobile was getting burning hot and the battery had started bulging.",
+      "delay_s": 38
+    },
+    {
+      "speaker": "agent",
+      "text": "Alright, thanks for confirming.",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "So it goes?",
+      "delay_s": 11
+    },
+    {
+      "speaker": "agent",
+      "text": "Only the first-day limit for a new payee.",
+      "delay_s": 4
+    }
+  ]
+}

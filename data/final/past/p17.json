@@ -1,0 +1,62 @@
+{
+  "case_id": "p17",
+  "account": "acct-50590",
+  "customer": "Winston",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-632657",
+      "minutes_before_chat": 92,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to INR 250000"
+    },
+    {
+      "event_id": "ev-472521",
+      "minutes_before_chat": 54,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-371692",
+      "minutes_before_chat": 45,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-142632",
+      "minutes_before_chat": 22,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-882798",
+      "minutes_before_chat": 12,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 150000 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Hello, the college admission fee is due, please look at my transfer.",
+      "delay_s": 13
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Yes, a colleague sold me hers when she bought a fancier one.",
+      "delay_s": 19
+    },
+    {
+      "speaker": "agent",
+      "text": "Alright, thanks for confirming.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "College confirmed receipt of the admission fee; customer verified in person. Case cleared."
+}

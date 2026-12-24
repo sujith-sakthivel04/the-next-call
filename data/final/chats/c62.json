@@ -1,0 +1,60 @@
+{
+  "case_id": "c62",
+  "account": "acct-16204",
+  "customer": "Yamuna",
+  "language_hint": "ta",
+  "events": [
+    {
+      "event_id": "ev-167636",
+      "minutes_before_chat": 2700,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-971978",
+      "minutes_before_chat": 75,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to INR 100000"
+    },
+    {
+      "event_id": "ev-381867",
+      "minutes_before_chat": 40,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-616732",
+      "minutes_before_chat": 32,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-434858",
+      "minutes_before_chat": 16,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "டைலருக்கு பணம் குடுக்க அவரை சேர்த்தேன், தெரியுதா?",
+      "delay_s": 9
+    },
+    {
+      "speaker": "agent",
+      "text": "இது உங்கள் புதிய போனா?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "ஆமா, பழைய போன் பஸ்ல எங்கேயோ தொலைஞ்சு போச்சு.",
+      "delay_s": 20
+    },
+    {
+      "speaker": "agent",
+      "text": "சரிங்க, நன்றி.",
+      "delay_s": 4
+    }
+  ]
+}

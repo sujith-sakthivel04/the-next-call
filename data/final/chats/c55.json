@@ -1,0 +1,66 @@
+{
+  "case_id": "c55",
+  "account": "acct-10658",
+  "customer": "Kamal",
+  "language_hint": "hi",
+  "events": [
+    {
+      "event_id": "ev-201329",
+      "minutes_before_chat": 54,
+      "type": "remote_session",
+      "detail": "screen sharing or remote control active on app session"
+    },
+    {
+      "event_id": "ev-373885",
+      "minutes_before_chat": 49,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to INR 300000"
+    },
+    {
+      "event_id": "ev-543993",
+      "minutes_before_chat": 36,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-841095",
+      "minutes_before_chat": 30,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-908610",
+      "minutes_before_chat": 12,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-419401",
+      "minutes_before_chat": 5,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 175000 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Car booking ke liye dealer ko add kiya hai, ek baar check karo.",
+      "delay_s": 13
+    },
+    {
+      "speaker": "agent",
+      "text": "Kya ye aapka naya phone hai?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Haan, beti ne pehli salary se gift kiya hai.",
+      "delay_s": 56
+    },
+    {
+      "speaker": "agent",
+      "text": "Theek hai, note kar liya.",
+      "delay_s": 4
+    }
+  ]
+}

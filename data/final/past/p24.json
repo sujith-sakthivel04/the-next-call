@@ -1,0 +1,44 @@
+{
+  "case_id": "p24",
+  "account": "acct-18024",
+  "customer": "Trilok",
+  "language_hint": "hi",
+  "events": [
+    {
+      "event_id": "ev-477316",
+      "minutes_before_chat": 52,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-713505",
+      "minutes_before_chat": 30,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "पीपीएफ़ में जमा कैसे करूँ?",
+      "delay_s": 9
+    },
+    {
+      "speaker": "agent",
+      "text": "क्या यह आपका नया फ़ोन है?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "जी, पिछले मोबाइल पर बैंकिंग चलना बंद हो चुका था क्योंकि वो बहुत पुराना पड़ गया था।",
+      "delay_s": 26
+    },
+    {
+      "speaker": "agent",
+      "text": "धन्यवाद।",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "The payee was the customer's own provident fund account. Case cleared."
+}

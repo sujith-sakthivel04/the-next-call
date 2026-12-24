@@ -1,0 +1,60 @@
+{
+  "case_id": "c34",
+  "account": "acct-79758",
+  "customer": "Latha",
+  "language_hint": "ta",
+  "events": [
+    {
+      "event_id": "ev-330085",
+      "minutes_before_chat": 81,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-678919",
+      "minutes_before_chat": 53,
+      "type": "sim_change",
+      "detail": "SIM change recorded on registered number"
+    },
+    {
+      "event_id": "ev-974554",
+      "minutes_before_chat": 47,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-251951",
+      "minutes_before_chat": 38,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-257010",
+      "minutes_before_chat": 20,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 70000 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "வணக்கம், என் பேமென்ட் பெண்டிங்னு காட்டுது.",
+      "delay_s": 11
+    },
+    {
+      "speaker": "agent",
+      "text": "இது உங்கள் புதிய போனா?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "ஆமா. அந்த பழைய செட் சார்ஜ் போட்டா கொதிக்குது, பேட்டரி வீங்கிடுச்சு, பயந்து போய் மாத்தினேன்.",
+      "delay_s": 59
+    },
+    {
+      "speaker": "agent",
+      "text": "சரி, குறித்துக் கொண்டேன்.",
+      "delay_s": 4
+    }
+  ]
+}

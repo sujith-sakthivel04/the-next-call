@@ -1,0 +1,38 @@
+{
+  "case_id": "p22",
+  "account": "acct-78288",
+  "customer": "Oviya",
+  "language_hint": "ta",
+  "events": [
+    {
+      "event_id": "ev-405971",
+      "minutes_before_chat": 44,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "லாக்கர் கட்டணம் எவ்வளவு?",
+      "delay_s": 11
+    },
+    {
+      "speaker": "agent",
+      "text": "இது உங்கள் புதிய போனா?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "ஆமா, தீபாவளி போனஸ்ல வாங்கினது.",
+      "delay_s": 23
+    },
+    {
+      "speaker": "agent",
+      "text": "சரிங்க, நன்றி.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Customer verified at branch. Case cleared."
+}

@@ -1,0 +1,64 @@
+{
+  "case_id": "c36",
+  "account": "acct-67466",
+  "customer": "Tarun",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-609662",
+      "minutes_before_chat": 700,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-564733",
+      "minutes_before_chat": 48,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-953186",
+      "minutes_before_chat": 25,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-455821",
+      "minutes_before_chat": 10,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 12000 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Could you check that my gym fee went through to the new payee?",
+      "delay_s": 9
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "It is. My last mobile ran so hot in my pocket that I gave up on it.",
+      "delay_s": 52
+    },
+    {
+      "speaker": "agent",
+      "text": "Thank you, noted.",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Did the fee reach them?",
+      "delay_s": 12
+    },
+    {
+      "speaker": "agent",
+      "text": "Yes, it was successful.",
+      "delay_s": 4
+    }
+  ]
+}

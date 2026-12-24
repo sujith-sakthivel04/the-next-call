@@ -1,0 +1,54 @@
+{
+  "case_id": "c41",
+  "account": "acct-91984",
+  "customer": "Farhan",
+  "language_hint": "hi",
+  "events": [
+    {
+      "event_id": "ev-409783",
+      "minutes_before_chat": 58,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-484364",
+      "minutes_before_chat": 44,
+      "type": "sim_change",
+      "detail": "SIM change recorded on registered number"
+    },
+    {
+      "event_id": "ev-142752",
+      "minutes_before_chat": 36,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-607096",
+      "minutes_before_chat": 28,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Hello, naye beneficiary ko paise kab bhej sakte hain?",
+      "delay_s": 7
+    },
+    {
+      "speaker": "agent",
+      "text": "Kya ye aapka naya phone hai?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Haan. Purane phone ki battery phool gayi thi, isliye Oppo le liya.",
+      "delay_s": 13
+    },
+    {
+      "speaker": "agent",
+      "text": "Dhanyavaad.",
+      "delay_s": 4
+    }
+  ]
+}

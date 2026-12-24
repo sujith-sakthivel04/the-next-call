@@ -1,0 +1,33 @@
+{
+  "case_id": "p18",
+  "account": "acct-36587",
+  "customer": "Ramesh",
+  "language_hint": "ta",
+  "events": [
+    {
+      "event_id": "ev-907363",
+      "minutes_before_chat": 30,
+      "type": "login",
+      "detail": "login from known device"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "நிதி அறிக்கை அனுப்புங்க.",
+      "delay_s": 8
+    },
+    {
+      "speaker": "agent",
+      "text": "பதிவு செய்த மின்னஞ்சலுக்கு அனுப்பியுள்ளேன்.",
+      "delay_s": 5
+    },
+    {
+      "speaker": "customer",
+      "text": "கிடைச்சுது.",
+      "delay_s": 12
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Routine request. Case cleared."
+}

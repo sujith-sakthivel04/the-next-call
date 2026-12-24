@@ -1,0 +1,76 @@
+{
+  "case_id": "c08",
+  "account": "acct-22862",
+  "customer": "Jaya",
+  "language_hint": "hi",
+  "events": [
+    {
+      "event_id": "ev-607069",
+      "minutes_before_chat": 3500,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-877089",
+      "minutes_before_chat": 68,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to INR 150000"
+    },
+    {
+      "event_id": "ev-809919",
+      "minutes_before_chat": 45,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-783799",
+      "minutes_before_chat": 37,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-829467",
+      "minutes_before_chat": 22,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-315424",
+      "minutes_before_chat": 10,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 50000 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "नए ठेकेदार को पहली किस्त देनी है, क्या हो जाएगी?",
+      "delay_s": 11
+    },
+    {
+      "speaker": "agent",
+      "text": "क्या यह आपका नया फ़ोन है?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "हाँ जी। पुराना हाथ से गिरा और स्क्रीन चूर-चूर हो गई, अब वनप्लस ले लिया।",
+      "delay_s": 32
+    },
+    {
+      "speaker": "agent",
+      "text": "जी, धन्यवाद।",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "तो किस्त आज जाएगी?",
+      "delay_s": 8
+    },
+    {
+      "speaker": "agent",
+      "text": "जी, सीमा के भीतर जा सकती है।",
+      "delay_s": 4
+    }
+  ]
+}

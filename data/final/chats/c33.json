@@ -1,0 +1,70 @@
+{
+  "case_id": "c33",
+  "account": "acct-66956",
+  "customer": "Revathy",
+  "language_hint": "ta",
+  "events": [
+    {
+      "event_id": "ev-764745",
+      "minutes_before_chat": 8200,
+      "type": "remote_session",
+      "detail": "screen sharing or remote control active on app session"
+    },
+    {
+      "event_id": "ev-413251",
+      "minutes_before_chat": 8100,
+      "type": "sim_change",
+      "detail": "SIM change recorded on registered number"
+    },
+    {
+      "event_id": "ev-401168",
+      "minutes_before_chat": 8000,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-730284",
+      "minutes_before_chat": 30,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-667899",
+      "minutes_before_chat": 16,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 32000 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "ஸ்கூல் ஃபீஸ் அனுப்ப புதுசா பள்ளியை சேர்த்தேன், சரியா இருக்கா?",
+      "delay_s": 15
+    },
+    {
+      "speaker": "agent",
+      "text": "இது உங்கள் புதிய போனா?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "ஆமா, பழைய போன்ல இடம் பத்தல, போட்டோவெல்லாம் நிரம்பிடுச்சு.",
+      "delay_s": 48
+    },
+    {
+      "speaker": "agent",
+      "text": "சரி, குறித்துக் கொண்டேன்.",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "அப்போ பணம் அனுப்பலாமா?",
+      "delay_s": 33
+    },
+    {
+      "speaker": "agent",
+      "text": "அனுப்பலாம், பயனாளி பதிவாகியுள்ளது.",
+      "delay_s": 4
+    }
+  ]
+}

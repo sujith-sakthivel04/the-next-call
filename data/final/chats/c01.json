@@ -1,0 +1,66 @@
+{
+  "case_id": "c01",
+  "account": "acct-47581",
+  "customer": "Zubaida",
+  "language_hint": "ta",
+  "events": [
+    {
+      "event_id": "ev-541732",
+      "minutes_before_chat": 75,
+      "type": "remote_session",
+      "detail": "screen sharing or remote control active on app session"
+    },
+    {
+      "event_id": "ev-259415",
+      "minutes_before_chat": 58,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-796226",
+      "minutes_before_chat": 47,
+      "type": "sim_change",
+      "detail": "SIM change recorded on registered number"
+    },
+    {
+      "event_id": "ev-564164",
+      "minutes_before_chat": 38,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-655402",
+      "minutes_before_chat": 30,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-758853",
+      "minutes_before_chat": 11,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 65000 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "வீட்டு ஓனரை புதுசா பயனாளியா சேர்த்திருக்கேன், இந்த மாச வாடகையும் முன்பணமும் சேர்த்து எவ்வளவு வரைக்கும் அனுப்பலாம்?",
+      "delay_s": 11
+    },
+    {
+      "speaker": "agent",
+      "text": "இது உங்கள் புதிய போனா?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "ஆமா, பையன் சிங்கப்பூர்ல இருந்து வரும்போது வாங்கிட்டு வந்தான், சிம்மும் புதுசு போட்டுக்கிட்டேன்.",
+      "delay_s": 27
+    },
+    {
+      "speaker": "agent",
+      "text": "சரி, குறித்துக் கொண்டேன்.",
+      "delay_s": 4
+    }
+  ]
+}

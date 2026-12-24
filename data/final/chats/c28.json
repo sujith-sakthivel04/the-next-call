@@ -1,0 +1,70 @@
+{
+  "case_id": "c28",
+  "account": "acct-84747",
+  "customer": "Velu",
+  "language_hint": "ta",
+  "events": [
+    {
+      "event_id": "ev-200480",
+      "minutes_before_chat": 65,
+      "type": "remote_session",
+      "detail": "screen sharing or remote control active on app session"
+    },
+    {
+      "event_id": "ev-568352",
+      "minutes_before_chat": 52,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to INR 250000"
+    },
+    {
+      "event_id": "ev-631071",
+      "minutes_before_chat": 40,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-762713",
+      "minutes_before_chat": 24,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-839526",
+      "minutes_before_chat": 9,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 140000 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "பெரிய தொகை அனுப்ப லிமிட் கூட்டிக் கொடுங்க.",
+      "delay_s": 12
+    },
+    {
+      "speaker": "agent",
+      "text": "இது உங்கள் புதிய போனா?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "ஆமா. முந்தினது அடிக்கடி சூடாகி ஆஃப் ஆயிடும், அதான்.",
+      "delay_s": 36
+    },
+    {
+      "speaker": "agent",
+      "text": "சரிங்க, நன்றி.",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "லிமிட் கூடுச்சா?",
+      "delay_s": 20
+    },
+    {
+      "speaker": "agent",
+      "text": "கோரிக்கை ஏற்கப்பட்டது.",
+      "delay_s": 4
+    }
+  ]
+}

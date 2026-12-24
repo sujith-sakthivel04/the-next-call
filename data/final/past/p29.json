@@ -1,0 +1,50 @@
+{
+  "case_id": "p29",
+  "account": "acct-26098",
+  "customer": "Loganathan",
+  "language_hint": "ta",
+  "events": [
+    {
+      "event_id": "ev-397314",
+      "minutes_before_chat": 80,
+      "type": "sim_change",
+      "detail": "SIM change recorded on registered number"
+    },
+    {
+      "event_id": "ev-563667",
+      "minutes_before_chat": 65,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-438153",
+      "minutes_before_chat": 20,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 91000 to saved payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "பென்ஷன் சான்றிதழ் புதுப்பிச்சாச்சா?",
+      "delay_s": 15
+    },
+    {
+      "speaker": "agent",
+      "text": "இது உங்கள் புதிய போனா?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "ஆமா, கேஒய்சி-க்கு புதுசு வேணும்னு ஆச்சு.",
+      "delay_s": 51
+    },
+    {
+      "speaker": "agent",
+      "text": "நன்றி.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "confirmed_takeover",
+  "resolution_note": "An impersonator posing as a pension officer drove the changes. Confirmed account takeover."
+}

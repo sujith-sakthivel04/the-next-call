@@ -1,0 +1,42 @@
+{
+  "case_id": "c63",
+  "account": "acct-50202",
+  "customer": "Selena",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-693209",
+      "minutes_before_chat": 450,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-814853",
+      "minutes_before_chat": 24,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Hi, my accountant is asking for this year's home loan interest statement, could you send a copy across?",
+      "delay_s": 11
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Yes, the battery on the old one swelled like a little pillow, so it had to go.",
+      "delay_s": 13
+    },
+    {
+      "speaker": "agent",
+      "text": "Okay, I have noted that.",
+      "delay_s": 4
+    }
+  ]
+}

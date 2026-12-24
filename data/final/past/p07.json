@@ -1,0 +1,44 @@
+{
+  "case_id": "p07",
+  "account": "acct-35674",
+  "customer": "Xenia",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-869018",
+      "minutes_before_chat": 50,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to INR 200000"
+    },
+    {
+      "event_id": "ev-375558",
+      "minutes_before_chat": 20,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 160000 to saved payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Can I pre-pay part of my loan from the app?",
+      "delay_s": 10
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Yep, my six-year-old handset finally died.",
+      "delay_s": 17
+    },
+    {
+      "speaker": "agent",
+      "text": "Alright, thanks for confirming.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Loan part-payment to the bank itself. Case cleared."
+}

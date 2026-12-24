@@ -1,0 +1,66 @@
+{
+  "case_id": "c46",
+  "account": "acct-73839",
+  "customer": "Chetan",
+  "language_hint": "hi",
+  "events": [
+    {
+      "event_id": "ev-988110",
+      "minutes_before_chat": 57,
+      "type": "remote_session",
+      "detail": "screen sharing or remote control active on app session"
+    },
+    {
+      "event_id": "ev-117709",
+      "minutes_before_chat": 50,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to INR 150000"
+    },
+    {
+      "event_id": "ev-626017",
+      "minutes_before_chat": 35,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-754368",
+      "minutes_before_chat": 29,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-484249",
+      "minutes_before_chat": 17,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-991175",
+      "minutes_before_chat": 9,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 45000 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Bhaiya, ek party ko aaj paise bhejne hain, account add kar diya hai.",
+      "delay_s": 8
+    },
+    {
+      "speaker": "agent",
+      "text": "Kya ye aapka naya phone hai?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Haan ji. Purana wala phone bahut outdated tha, uspe app support hi band ho gaya.",
+      "delay_s": 51
+    },
+    {
+      "speaker": "agent",
+      "text": "Theek hai, note kar liya.",
+      "delay_s": 4
+    }
+  ]
+}

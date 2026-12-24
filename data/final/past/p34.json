@@ -1,0 +1,38 @@
+{
+  "case_id": "p34",
+  "account": "acct-38611",
+  "customer": "Nigel",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-109860",
+      "minutes_before_chat": 600,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "A cheque I deposited still hasn't cleared.",
+      "delay_s": 9
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Yes, picked it up at the airport duty free.",
+      "delay_s": 12
+    },
+    {
+      "speaker": "agent",
+      "text": "Thank you, noted.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Callback confirmed. Case cleared."
+}

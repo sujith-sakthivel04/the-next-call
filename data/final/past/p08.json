@@ -1,0 +1,62 @@
+{
+  "case_id": "p08",
+  "account": "acct-39410",
+  "customer": "Nathan",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-249776",
+      "minutes_before_chat": 110,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to INR 200000"
+    },
+    {
+      "event_id": "ev-717834",
+      "minutes_before_chat": 58,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-106385",
+      "minutes_before_chat": 46,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-844321",
+      "minutes_before_chat": 27,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-679511",
+      "minutes_before_chat": 15,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 125000 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Afternoon, just verifying whether my freshly listed recipient is ready.",
+      "delay_s": 16
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Indeed. Operating system on my former device was far behind and banking refused to load.",
+      "delay_s": 21
+    },
+    {
+      "speaker": "agent",
+      "text": "Thank you, noted.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "confirmed_takeover",
+  "resolution_note": "Customer phoned three days later about the missing money and said a caller had dictated each step. Confirmed account takeover."
+}

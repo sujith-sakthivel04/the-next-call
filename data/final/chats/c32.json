@@ -1,0 +1,58 @@
+{
+  "case_id": "c32",
+  "account": "acct-59978",
+  "customer": "Pallavi",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-283110",
+      "minutes_before_chat": 700,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-176875",
+      "minutes_before_chat": 22,
+      "type": "login_failed",
+      "detail": "3 failed password attempts on known device"
+    },
+    {
+      "event_id": "ev-952138",
+      "minutes_before_chat": 14,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "I forgot my app password and reset it just now. Is everything fine?",
+      "delay_s": 10
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Yes, my parents bought it for my birthday.",
+      "delay_s": 45
+    },
+    {
+      "speaker": "agent",
+      "text": "Thank you, noted.",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "So the account is okay?",
+      "delay_s": 18
+    },
+    {
+      "speaker": "agent",
+      "text": "The reset went through and the account is active.",
+      "delay_s": 4
+    }
+  ]
+}

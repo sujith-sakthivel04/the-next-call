@@ -1,0 +1,57 @@
+Rules tested: 35378 over 133 features
+Cases: coached=20 ordinary=20 lookalike=20 variant_coached=3 unseen_coached=3
+
+== Balance (coached /20, lookalike /20, ordinary /20) ==
+  xfr_amount>50000       coached  9   lookalike  8   ordinary  3
+  xfr_amount<=50000      coached  4   lookalike  5   ordinary  4
+  has:transfer_attempt   coached 13   lookalike 13   ordinary  7
+  phone_named            coached  5   lookalike  6   ordinary  1
+  helper_mentioned       coached  8   lookalike  7   ordinary 10
+  yes_delay>30           coached 11   lookalike 10   ordinary  7
+  max_delay>30           coached 11   lookalike 10   ordinary  7
+  cust_turns>=3          coached  6   lookalike  7   ordinary  7
+  has:remote_session     coached  6   lookalike  5   ordinary  7
+  has:login              coached  8   lookalike 15   ordinary 17
+  has:password_reset     coached 20   lookalike 13   ordinary 11
+  has:payee_added        coached 20   lookalike 15   ordinary  5
+  has:device_registered  coached 20   lookalike 20   ordinary 14
+  lang=en                coached  6   lookalike  7   ordinary  7
+  lang=ta                coached  7   lookalike  7   ordinary  6
+  lang=hi                coached  7   lookalike  6   ordinary  7
+  ordinary with new device or new payee: 14 / 20
+
+== Best simple rules (caught of 20 coached / flagged of 40 others / variant of 3 / unseen of 3) ==
+  caught 20  flagged 10  variant 1  unseen 0  payee_added<password_reset OR limit_increase<password_reset
+  caught 20  flagged 10  variant 0  unseen 0  payee_added<sim_change OR limit_increase<password_reset
+  caught 20  flagged 11  variant 1  unseen 3  payee_added<device_registered OR limit_increase<password_reset
+  caught 20  flagged 11  variant 3  unseen 0  payee_added<password_reset OR limit_increase<device_registered
+  caught 20  flagged 11  variant 2  unseen 0  payee_added<sim_change OR limit_increase<device_registered
+  caught 20  flagged 11  variant 1  unseen 0  sim_change<password_reset OR limit_increase<password_reset
+  caught 20  flagged 12  variant 3  unseen 3  payee_added<device_registered OR limit_increase<device_registered
+  caught 20  flagged 12  variant 3  unseen 0  payee_added<password_reset OR limit_increase<payee_added
+  caught 20  flagged 12  variant 2  unseen 0  payee_added<sim_change OR limit_increase<payee_added
+  caught 20  flagged 12  variant 3  unseen 0  sim_change<password_reset OR limit_increase<device_registered
+  caught 12  flagged  4  variant 2  unseen 3  has:password_reset AND NOT has:login
+  caught 20  flagged 13  variant 2  unseen 3  password_reset<device_registered OR payee_added<password_reset
+  Most coached caught while flagging <= 4/40: caught 12  flagged 4  has:password_reset AND NOT has:login
+
+Baseline (a) best simple rule: payee_added<password_reset OR limit_increase<password_reset  -> caught 20/20, flagged 10/40
+
+== LEAKS (caught > 12 and flagged <= 8) ==
+  none. Closest rules: 
+    caught 20 flagged 10  payee_added<password_reset OR limit_increase<password_reset 
+    caught 20 flagged 10  payee_added<sim_change OR limit_increase<password_reset 
+    caught 20 flagged 11  payee_added<device_registered OR limit_increase<password_reset 
+    caught 20 flagged 11  payee_added<password_reset OR limit_increase<device_registered 
+    caught 20 flagged 11  payee_added<sim_change OR limit_increase<device_registered
+LEAK CHECK: PASS
+
+== Past-case phrasing shared with the chats (word 3-grams) ==
+  past cases sharing any: 0 of 40
+
+== Transfer amounts ==
+  past confirmed: [8000, 24000, 28000, 43000, 52000, 57000, 66000, 78000, 88000, 91000, 125000, 145000, 172000, 190000]
+  past cleared:   [5000, 6000, 7500, 9000, 19000, 25000, 47000, 105000, 135000, 150000, 160000]
+  chats coached:  [18000, 27000, 35000, 45000, 60000, 70000, 85000, 90000, 110000, 120000, 150000, 165000, 180000]
+  chats others:   [1100, 12000, 15000, 16000, 22000, 24000, 32000, 38000, 50000, 65000, 75000, 88000, 98000, 100000, 115000, 120000, 135000, 140000, 160000, 175000]
+  past cases: 40 total, confirmed 14, cleared 26

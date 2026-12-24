@@ -1,0 +1,60 @@
+{
+  "case_id": "c65",
+  "account": "acct-12942",
+  "customer": "Aditya",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-807574",
+      "minutes_before_chat": 95,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to INR 250000"
+    },
+    {
+      "event_id": "ev-122996",
+      "minutes_before_chat": 52,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-661419",
+      "minutes_before_chat": 41,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-279862",
+      "minutes_before_chat": 19,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-130843",
+      "minutes_before_chat": 8,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 85000 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Hey, I'm trying to move some money to a contractor today.",
+      "delay_s": 9
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Yes it is. The previous one was too old, the bank app just kept saying it was unsupported, so I got a OnePlus.",
+      "delay_s": 23
+    },
+    {
+      "speaker": "agent",
+      "text": "Alright, thanks for confirming.",
+      "delay_s": 4
+    }
+  ]
+}

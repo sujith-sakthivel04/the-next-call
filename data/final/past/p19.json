@@ -1,0 +1,44 @@
+{
+  "case_id": "p19",
+  "account": "acct-46431",
+  "customer": "Trevor",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-223225",
+      "minutes_before_chat": 35,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-555840",
+      "minutes_before_chat": 29,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Why was my standing order skipped?",
+      "delay_s": 11
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Yes, got it through the staff discount.",
+      "delay_s": 14
+    },
+    {
+      "speaker": "agent",
+      "text": "Alright, thanks for confirming.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Balance was short on the due date. Case cleared."
+}

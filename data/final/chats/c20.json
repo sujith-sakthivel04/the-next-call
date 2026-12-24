@@ -1,0 +1,48 @@
+{
+  "case_id": "c20",
+  "account": "acct-92362",
+  "customer": "Leela",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-771990",
+      "minutes_before_chat": 2900,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-847993",
+      "minutes_before_chat": 2800,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-912917",
+      "minutes_before_chat": 7,
+      "type": "login",
+      "detail": "login from known device"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Could you help me download the tax deduction certificate?",
+      "delay_s": 8
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "It is. My grandson insisted I stop using the keypad one.",
+      "delay_s": 52
+    },
+    {
+      "speaker": "agent",
+      "text": "Thank you, noted.",
+      "delay_s": 4
+    }
+  ]
+}

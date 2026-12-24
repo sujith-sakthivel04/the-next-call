@@ -1,0 +1,66 @@
+{
+  "case_id": "c29",
+  "account": "acct-50959",
+  "customer": "Ezhil",
+  "language_hint": "ta",
+  "events": [
+    {
+      "event_id": "ev-702647",
+      "minutes_before_chat": 3300,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-692275",
+      "minutes_before_chat": 100,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to INR 200000"
+    },
+    {
+      "event_id": "ev-204663",
+      "minutes_before_chat": 61,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-461718",
+      "minutes_before_chat": 49,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-254648",
+      "minutes_before_chat": 26,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-424634",
+      "minutes_before_chat": 12,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 120000 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "இன்னைக்கு ஒருத்தருக்கு பெரிய தொகை அனுப்பணும், வரம்பு ஓகேவா?",
+      "delay_s": 11
+    },
+    {
+      "speaker": "agent",
+      "text": "இது உங்கள் புதிய போனா?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "ஆமாங்க. பழைய மொபைல்ல அப்டேட் வர்றதே நின்னுடுச்சு, பேங்க் ஆப் திறக்கவே மாட்டேங்குது, அதான் மாத்தினேன்.",
+      "delay_s": 47
+    },
+    {
+      "speaker": "agent",
+      "text": "சரிங்க, நன்றி.",
+      "delay_s": 4
+    }
+  ]
+}

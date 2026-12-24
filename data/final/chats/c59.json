@@ -1,0 +1,54 @@
+{
+  "case_id": "c59",
+  "account": "acct-96277",
+  "customer": "Thangam",
+  "language_hint": "ta",
+  "events": [
+    {
+      "event_id": "ev-381833",
+      "minutes_before_chat": 2200,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-229030",
+      "minutes_before_chat": 40,
+      "type": "remote_session",
+      "detail": "screen sharing or remote control active on app session"
+    },
+    {
+      "event_id": "ev-295349",
+      "minutes_before_chat": 33,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-204225",
+      "minutes_before_chat": 30,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "என் ஆர்.டி தவணை எப்போ பிடிப்பீங்க?",
+      "delay_s": 10
+    },
+    {
+      "speaker": "agent",
+      "text": "இது உங்கள் புதிய போனா?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "ஆமா, பழைய மாடல்ல ஆப் அப்டேட் ஆகவே இல்ல, அதனால புதுசு.",
+      "delay_s": 49
+    },
+    {
+      "speaker": "agent",
+      "text": "சரிங்க, நன்றி.",
+      "delay_s": 4
+    }
+  ]
+}

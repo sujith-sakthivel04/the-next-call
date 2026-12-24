@@ -1,0 +1,66 @@
+{
+  "case_id": "c61",
+  "account": "acct-25984",
+  "customer": "Devika",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-805127",
+      "minutes_before_chat": 2900,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-309989",
+      "minutes_before_chat": 74,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-945214",
+      "minutes_before_chat": 52,
+      "type": "sim_change",
+      "detail": "SIM change recorded on registered number"
+    },
+    {
+      "event_id": "ev-438916",
+      "minutes_before_chat": 43,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-451304",
+      "minutes_before_chat": 36,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-578500",
+      "minutes_before_chat": 14,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 90000 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Hi, the person I added as a payee, can I send them money now?",
+      "delay_s": 10
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Yes. The battery in my last one puffed up.",
+      "delay_s": 17
+    },
+    {
+      "speaker": "agent",
+      "text": "Okay, I have noted that.",
+      "delay_s": 4
+    }
+  ]
+}

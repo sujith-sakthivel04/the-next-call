@@ -1,0 +1,44 @@
+{
+  "case_id": "p31",
+  "account": "acct-25292",
+  "customer": "Sekar",
+  "language_hint": "ta",
+  "events": [
+    {
+      "event_id": "ev-589797",
+      "minutes_before_chat": 41,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-249415",
+      "minutes_before_chat": 36,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "பென்ஷன் வரவு ஆச்சான்னு பார்க்கணும்.",
+      "delay_s": 12
+    },
+    {
+      "speaker": "agent",
+      "text": "இது உங்கள் புதிய போனா?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "ஆமா, பழைய கருவில புது பதிப்பு இறங்கவே இல்லை, வேற எடுத்துட்டேன்.",
+      "delay_s": 30
+    },
+    {
+      "speaker": "agent",
+      "text": "சரி, குறித்துக் கொண்டேன்.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Customer verified in person at the home branch. Case cleared."
+}

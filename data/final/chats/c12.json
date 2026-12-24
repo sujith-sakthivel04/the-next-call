@@ -1,0 +1,76 @@
+{
+  "case_id": "c12",
+  "account": "acct-77025",
+  "customer": "Xavier",
+  "language_hint": "ta",
+  "events": [
+    {
+      "event_id": "ev-677313",
+      "minutes_before_chat": 60,
+      "type": "remote_session",
+      "detail": "screen sharing or remote control active on app session"
+    },
+    {
+      "event_id": "ev-921348",
+      "minutes_before_chat": 55,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to INR 200000"
+    },
+    {
+      "event_id": "ev-775863",
+      "minutes_before_chat": 41,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-759450",
+      "minutes_before_chat": 35,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-792809",
+      "minutes_before_chat": 19,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-103447",
+      "minutes_before_chat": 7,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 100000 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "வணக்கம், நிலம் வாங்க முன்பணம் அனுப்பணும், லிமிட் சரியா?",
+      "delay_s": 12
+    },
+    {
+      "speaker": "agent",
+      "text": "இது உங்கள் புதிய போனா?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "ஆமா, கம்பெனியில ஆண்டு விழாவுக்கு எல்லாருக்கும் ஒரு போன் கொடுத்தாங்க.",
+      "delay_s": 46
+    },
+    {
+      "speaker": "agent",
+      "text": "நன்றி.",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "இன்னைக்கு அனுப்பிடலாம்ல?",
+      "delay_s": 24
+    },
+    {
+      "speaker": "agent",
+      "text": "வரம்புக்குள் அனுப்பலாம்.",
+      "delay_s": 4
+    }
+  ]
+}

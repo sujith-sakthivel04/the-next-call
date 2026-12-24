@@ -1,0 +1,60 @@
+{
+  "case_id": "c57",
+  "account": "acct-79361",
+  "customer": "Feroz",
+  "language_hint": "hi",
+  "events": [
+    {
+      "event_id": "ev-577115",
+      "minutes_before_chat": 80000,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-862592",
+      "minutes_before_chat": 79000,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-871226",
+      "minutes_before_chat": 45,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to INR 300000"
+    },
+    {
+      "event_id": "ev-614778",
+      "minutes_before_chat": 20,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 135000 to saved payee"
+    },
+    {
+      "event_id": "ev-158533",
+      "minutes_before_chat": 6,
+      "type": "login",
+      "detail": "login from known device"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "बिजली बिल भरने के लिए लिमिट थोड़ी बढ़ानी पड़ेगी।",
+      "delay_s": 8
+    },
+    {
+      "speaker": "agent",
+      "text": "क्या यह आपका नया फ़ोन है?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "हाँ, दो महीने से यही चला रहा हूँ, पिछले का कैमरा बेकार था।",
+      "delay_s": 35
+    },
+    {
+      "speaker": "agent",
+      "text": "जी, धन्यवाद।",
+      "delay_s": 4
+    }
+  ]
+}

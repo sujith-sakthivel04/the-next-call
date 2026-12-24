@@ -1,0 +1,60 @@
+{
+  "case_id": "c23",
+  "account": "acct-35953",
+  "customer": "Oscar",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-548381",
+      "minutes_before_chat": 20000,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-300970",
+      "minutes_before_chat": 52,
+      "type": "remote_session",
+      "detail": "screen sharing or remote control active on app session"
+    },
+    {
+      "event_id": "ev-586504",
+      "minutes_before_chat": 40,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to INR 250000"
+    },
+    {
+      "event_id": "ev-698744",
+      "minutes_before_chat": 25,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-454959",
+      "minutes_before_chat": 12,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 98000 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Please raise my limit, I'm buying a two-wheeler this week.",
+      "delay_s": 13
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Yes. Had it about a fortnight, it was on sale online.",
+      "delay_s": 22
+    },
+    {
+      "speaker": "agent",
+      "text": "Okay, I have noted that.",
+      "delay_s": 4
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "case_id": "c60",
+  "account": "acct-77326",
+  "customer": "Garima",
+  "language_hint": "hi",
+  "events": [
+    {
+      "event_id": "ev-729787",
+      "minutes_before_chat": 105,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-388678",
+      "minutes_before_chat": 64,
+      "type": "sim_change",
+      "detail": "SIM change recorded on registered number"
+    },
+    {
+      "event_id": "ev-491296",
+      "minutes_before_chat": 55,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-365174",
+      "minutes_before_chat": 44,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-743090",
+      "minutes_before_chat": 18,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 165000 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "आज घर का बयाना देना है, खाता जोड़ दिया है।",
+      "delay_s": 15
+    },
+    {
+      "speaker": "agent",
+      "text": "क्या यह आपका नया फ़ोन है?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "हाँ। वो वाला बहुत गरम होता था और बैटरी उभर आई थी। भतीजा बाज़ार से दूसरा ले आया।",
+      "delay_s": 54
+    },
+    {
+      "speaker": "agent",
+      "text": "धन्यवाद।",
+      "delay_s": 4
+    }
+  ]
+}

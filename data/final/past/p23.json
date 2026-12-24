@@ -1,0 +1,62 @@
+{
+  "case_id": "p23",
+  "account": "acct-71293",
+  "customer": "Quincy",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-711991",
+      "minutes_before_chat": 95,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-973025",
+      "minutes_before_chat": 60,
+      "type": "sim_change",
+      "detail": "SIM change recorded on registered number"
+    },
+    {
+      "event_id": "ev-776932",
+      "minutes_before_chat": 51,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-734805",
+      "minutes_before_chat": 40,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-306222",
+      "minutes_before_chat": 19,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 145000 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Evening. Any reason my outgoing instruction would be held?",
+      "delay_s": 18
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Affirmative. Former device used to scorch my palm and its cell had ballooned.",
+      "delay_s": 23
+    },
+    {
+      "speaker": "agent",
+      "text": "Alright, thanks for confirming.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "confirmed_takeover",
+  "resolution_note": "Funds were drained to a mule account. Customer acknowledged following a caller's directions. Confirmed account takeover."
+}

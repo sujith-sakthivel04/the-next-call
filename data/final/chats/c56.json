@@ -1,0 +1,31 @@
+{
+  "case_id": "c56",
+  "account": "acct-12117",
+  "customer": "Murugan",
+  "language_hint": "ta",
+  "events": [
+    {
+      "event_id": "ev-164394",
+      "minutes_before_chat": 8,
+      "type": "login",
+      "detail": "login from known device"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "என் டெபிட் கார்டு காலாவதி ஆகப்போகுது, புதுசு எப்ப வரும்?",
+      "delay_s": 10
+    },
+    {
+      "speaker": "agent",
+      "text": "புதிய அட்டை பத்து நாட்களில் உங்கள் முகவரிக்கு வரும்.",
+      "delay_s": 5
+    },
+    {
+      "speaker": "customer",
+      "text": "சரிங்க, ரொம்ப நன்றி.",
+      "delay_s": 9
+    }
+  ]
+}

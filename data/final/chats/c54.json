@@ -1,0 +1,42 @@
+{
+  "case_id": "c54",
+  "account": "acct-57527",
+  "customer": "Quentin",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-664003",
+      "minutes_before_chat": 600,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-317810",
+      "minutes_before_chat": 28,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Hi, I paid off my personal loan last month and I still can't work out where the closure letter is kept.",
+      "delay_s": 9
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Yes, my old Android was stuck on a version your app had dropped, so I upgraded at last.",
+      "delay_s": 41
+    },
+    {
+      "speaker": "agent",
+      "text": "Alright, thanks for confirming.",
+      "delay_s": 4
+    }
+  ]
+}

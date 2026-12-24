@@ -1,0 +1,54 @@
+{
+  "case_id": "c35",
+  "account": "acct-82682",
+  "customer": "Harsh",
+  "language_hint": "hi",
+  "events": [
+    {
+      "event_id": "ev-344901",
+      "minutes_before_chat": 900,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-502583",
+      "minutes_before_chat": 35,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-439576",
+      "minutes_before_chat": 28,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-210020",
+      "minutes_before_chat": 15,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "मेरा क्रेडिट स्कोर ऐप में क्यों नहीं दिख रहा?",
+      "delay_s": 8
+    },
+    {
+      "speaker": "agent",
+      "text": "क्या यह आपका नया फ़ोन है?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "हाँ, पुराने फ़ोन का सिस्टम इतना पीछे था कि आपका नया वर्ज़न उस पर चढ़ता ही नहीं था।",
+      "delay_s": 15
+    },
+    {
+      "speaker": "agent",
+      "text": "धन्यवाद।",
+      "delay_s": 4
+    }
+  ]
+}

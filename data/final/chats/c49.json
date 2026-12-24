@@ -1,0 +1,60 @@
+{
+  "case_id": "c49",
+  "account": "acct-81683",
+  "customer": "Ilango",
+  "language_hint": "ta",
+  "events": [
+    {
+      "event_id": "ev-340851",
+      "minutes_before_chat": 120,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to INR 300000"
+    },
+    {
+      "event_id": "ev-468237",
+      "minutes_before_chat": 55,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-634807",
+      "minutes_before_chat": 45,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-380773",
+      "minutes_before_chat": 23,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-502111",
+      "minutes_before_chat": 10,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 27000 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "ஹலோ, என் லிமிட் கூட்ட ரிக்வெஸ்ட் போட்டிருந்தேன், என்ன ஆச்சு?",
+      "delay_s": 7
+    },
+    {
+      "speaker": "agent",
+      "text": "இது உங்கள் புதிய போனா?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "ஆமா. அந்த பழசுல சாஃப்ட்வேர் அப்டேட் கிடைக்கல, அதனால விவோ ஒண்ணு எடுத்தாச்சு.",
+      "delay_s": 28
+    },
+    {
+      "speaker": "agent",
+      "text": "சரி, குறித்துக் கொண்டேன்.",
+      "delay_s": 4
+    }
+  ]
+}

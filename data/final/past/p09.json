@@ -1,0 +1,62 @@
+{
+  "case_id": "p09",
+  "account": "acct-33320",
+  "customer": "Ponni",
+  "language_hint": "ta",
+  "events": [
+    {
+      "event_id": "ev-669942",
+      "minutes_before_chat": 77,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-939892",
+      "minutes_before_chat": 57,
+      "type": "sim_change",
+      "detail": "SIM change recorded on registered number"
+    },
+    {
+      "event_id": "ev-240185",
+      "minutes_before_chat": 48,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-589299",
+      "minutes_before_chat": 39,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-320871",
+      "minutes_before_chat": 17,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 88000 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "நான் பதிவு செஞ்ச நபருக்கு தொகை போயிருச்சான்னு பாருங்களேன்.",
+      "delay_s": 13
+    },
+    {
+      "speaker": "agent",
+      "text": "இது உங்கள் புதிய போனா?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "ஆமா, முன்ன கையில இருந்த கருவியோட மின்கலம் பருத்து வெடிக்கிற மாதிரி ஆச்சு.",
+      "delay_s": 25
+    },
+    {
+      "speaker": "agent",
+      "text": "சரி, குறித்துக் கொண்டேன்.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "confirmed_takeover",
+  "resolution_note": "Customer disputed the debit the next morning and described being talked through the changes. Confirmed account takeover."
+}

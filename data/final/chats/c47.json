@@ -1,0 +1,54 @@
+{
+  "case_id": "c47",
+  "account": "acct-28142",
+  "customer": "Jagdish",
+  "language_hint": "hi",
+  "events": [
+    {
+      "event_id": "ev-433828",
+      "minutes_before_chat": 82,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-174311",
+      "minutes_before_chat": 60,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-635049",
+      "minutes_before_chat": 45,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-847028",
+      "minutes_before_chat": 25,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to INR 300000"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "नमस्ते, एक योजना में पैसा लगाना है, लिमिट देख लीजिए।",
+      "delay_s": 9
+    },
+    {
+      "speaker": "agent",
+      "text": "क्या यह आपका नया फ़ोन है?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "हाँ जी। पुराने में सामने वाले की आवाज़ ही नहीं आती थी।",
+      "delay_s": 27
+    },
+    {
+      "speaker": "agent",
+      "text": "धन्यवाद।",
+      "delay_s": 4
+    }
+  ]
+}

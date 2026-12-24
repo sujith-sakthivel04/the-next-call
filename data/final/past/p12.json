@@ -1,0 +1,39 @@
+{
+  "case_id": "p12",
+  "account": "acct-33210",
+  "customer": "Waseem",
+  "language_hint": "hi",
+  "events": [
+    {
+      "event_id": "ev-464638",
+      "minutes_before_chat": 30,
+      "type": "login_failed",
+      "detail": "3 failed password attempts on known device"
+    },
+    {
+      "event_id": "ev-827395",
+      "minutes_before_chat": 20,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "यूपीआई पिन बदलना है।",
+      "delay_s": 9
+    },
+    {
+      "speaker": "agent",
+      "text": "ऐप की सेटिंग में 'पिन बदलें' चुनिए।",
+      "delay_s": 5
+    },
+    {
+      "speaker": "customer",
+      "text": "हो गया, शुक्रिया।",
+      "delay_s": 18
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Routine reset. Case cleared."
+}

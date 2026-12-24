@@ -1,0 +1,70 @@
+{
+  "case_id": "c31",
+  "account": "acct-28755",
+  "customer": "Kannan",
+  "language_hint": "ta",
+  "events": [
+    {
+      "event_id": "ev-474883",
+      "minutes_before_chat": 68,
+      "type": "remote_session",
+      "detail": "screen sharing or remote control active on app session"
+    },
+    {
+      "event_id": "ev-184502",
+      "minutes_before_chat": 55,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-139142",
+      "minutes_before_chat": 41,
+      "type": "sim_change",
+      "detail": "SIM change recorded on registered number"
+    },
+    {
+      "event_id": "ev-642920",
+      "minutes_before_chat": 35,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-353990",
+      "minutes_before_chat": 27,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "அவசரமா ஒரு தொகை அனுப்பணும், ஏதாவது தடை இருக்கா?",
+      "delay_s": 9
+    },
+    {
+      "speaker": "agent",
+      "text": "இது உங்கள் புதிய போனா?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "ஆமாங்க, புதுசுதான். முந்தின மொபைல் ரொம்ப சூடாகி கையில பிடிக்கவே முடியல.",
+      "delay_s": 21
+    },
+    {
+      "speaker": "agent",
+      "text": "சரிங்க, நன்றி.",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "சரி, எவ்வளவு வரைக்கும் அனுப்பலாம்?",
+      "delay_s": 26
+    },
+    {
+      "speaker": "agent",
+      "text": "புதிய பயனாளிக்கு முதல் நாள் குறைந்த வரம்பு.",
+      "delay_s": 4
+    }
+  ]
+}

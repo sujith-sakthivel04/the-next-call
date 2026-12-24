@@ -1,0 +1,62 @@
+{
+  "case_id": "p13",
+  "account": "acct-37323",
+  "customer": "Alka",
+  "language_hint": "hi",
+  "events": [
+    {
+      "event_id": "ev-669295",
+      "minutes_before_chat": 88,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-777868",
+      "minutes_before_chat": 59,
+      "type": "sim_change",
+      "detail": "SIM change recorded on registered number"
+    },
+    {
+      "event_id": "ev-195788",
+      "minutes_before_chat": 49,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-844782",
+      "minutes_before_chat": 41,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-109065",
+      "minutes_before_chat": 16,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 135000 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "मकान की रजिस्ट्री का पैसा वकील को भेजना है।",
+      "delay_s": 12
+    },
+    {
+      "speaker": "agent",
+      "text": "क्या यह आपका नया फ़ोन है?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "जी हाँ, तबादले के बाद नया नंबर और मोबाइल दोनों लिए।",
+      "delay_s": 28
+    },
+    {
+      "speaker": "agent",
+      "text": "जी, धन्यवाद।",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Transfer order and branch visit confirmed; lawyer verified. Case cleared."
+}

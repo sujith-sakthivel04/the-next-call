@@ -1,0 +1,54 @@
+{
+  "case_id": "c37",
+  "account": "acct-69758",
+  "customer": "Howard",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-798468",
+      "minutes_before_chat": 60,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to INR 200000"
+    },
+    {
+      "event_id": "ev-443202",
+      "minutes_before_chat": 37,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-343990",
+      "minutes_before_chat": 18,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-923685",
+      "minutes_before_chat": 7,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 95000 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Hi, I need to get a builder paid before the weekend.",
+      "delay_s": 9
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Yes. The old one couldn't be updated any further and the app refused to start.",
+      "delay_s": 25
+    },
+    {
+      "speaker": "agent",
+      "text": "Okay, I have noted that.",
+      "delay_s": 4
+    }
+  ]
+}
