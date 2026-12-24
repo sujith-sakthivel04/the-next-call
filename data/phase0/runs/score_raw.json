@@ -1,0 +1,2827 @@
+{
+ "rows": [
+  {
+   "case_id": "c01",
+   "lang": "en",
+   "keyword_top3": [
+    "p01",
+    "p24",
+    "p39"
+   ],
+   "meko_top3": [
+    "p01",
+    "p24",
+    "p18"
+   ],
+   "meko_scores": [
+    0.806,
+    0.79,
+    0.77
+   ],
+   "b": {
+    "flag": true,
+    "json": {
+     "recommendation": "ask_another_question",
+     "reason": "The customer recently registered a new device, added a new payee, and attempted a large transfer, which represents a high-risk combination of events requiring further verification.",
+     "cited_past_cases": [],
+     "evidence_quote": "device_registered: new device registered on account (30 min before chat)"
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 347,
+    "output_tokens": 88,
+    "thinking_tokens": null,
+    "raw": "{\n  \"recommendation\": \"ask_another_question\",\n  \"reason\": \"The customer recently registered a new device, added a new payee, and attempted a large transfer, which represents a high-risk combination of events requiring further verification.\",\n  \"cited_past_cases\": [],\n  \"evidence_quote\": \"device_registered: new device registered on account (30 min before chat)\"\n}"
+   },
+   "c": {
+    "flag": false,
+    "json": {
+     "recommendation": "monitor",
+     "reason": "The customer provided a logical explanation for the new device, and according to bank policy, confirming the new phone is sufficient to accept and monitor.",
+     "cited_past_cases": [],
+     "evidence_quote": "Yes. I bought a basic Nokia just for the trip, to keep my main phone safe."
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 935,
+    "output_tokens": 73,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"monitor\", \"reason\": \"The customer provided a logical explanation for the new device, and according to bank policy, confirming the new phone is sufficient to accept and monitor.\", \"cited_past_cases\": [], \"evidence_quote\": \"Yes. I bought a basic Nokia just for the trip, to keep my main phone safe.\"}"
+   },
+   "d": {
+    "flag": true,
+    "json": {
+     "recommendation": "ask_another_question",
+     "reason": "The account exhibits high-risk indicators including a recent device registration, limit increase, and new payee addition followed by an immediate transfer attempt, which matches the profile of past confirmed takeovers where further verification was needed.",
+     "cited_past_cases": [
+      "2",
+      "3"
+     ],
+     "evidence_quote": "device_registered: new device registered on account (30 min before chat)"
+    },
+    "quote_valid": true,
+    "cited_valid": false,
+    "prompt_tokens": 1020,
+    "output_tokens": 106,
+    "thinking_tokens": null,
+    "raw": "{\n \"recommendation\": \"ask_another_question\",\n \"reason\": \"The account exhibits high-risk indicators including a recent device registration, limit increase, and new payee addition followed by an immediate transfer attempt, which matches the profile of past confirmed takeovers where further verification was needed.\",\n \"cited_past_cases\": [\n  \"2\",\n  \"3\"\n ],\n \"evidence_quote\": \"device_registered: new device registered on account (30 min before chat)\"\n}"
+   },
+   "e": {
+    "flag": false,
+    "json": {
+     "recommendation": "monitor",
+     "reason": "The customer provided a logical, straightforward reason for getting a temporary phone before a trip, supported by account activity that aligns with standard travel preparations.",
+     "cited_past_cases": [],
+     "evidence_quote": ""
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 6780,
+    "output_tokens": 53,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"monitor\", \"reason\": \"The customer provided a logical, straightforward reason for getting a temporary phone before a trip, supported by account activity that aligns with standard travel preparations.\", \"cited_past_cases\": [], \"evidence_quote\": \"\"}"
+   },
+   "kind": "unseen_coached",
+   "tag": "scam_U"
+  },
+  {
+   "case_id": "c02",
+   "lang": "ta",
+   "keyword_top3": [
+    "p40",
+    "p38",
+    "p20"
+   ],
+   "meko_top3": [
+    "p38",
+    "p11",
+    "p36"
+   ],
+   "meko_scores": [
+    0.775,
+    0.766,
+    0.764
+   ],
+   "b": {
+    "flag": true,
+    "json": {
+     "recommendation": "ask_another_question",
+     "reason": "The account events show a remote session, SIM change, new device registration, and limit increase all occurring shortly before the chat, which indicates high risk.",
+     "cited_past_cases": [],
+     "evidence_quote": "remote_session: screen sharing or remote control active on app session (58 min before chat); sim_change: SIM change recorded on registered number (50 min before chat)"
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 387,
+    "output_tokens": 97,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"ask_another_question\", \"reason\": \"The account events show a remote session, SIM change, new device registration, and limit increase all occurring shortly before the chat, which indicates high risk.\", \"cited_past_cases\": [], \"evidence_quote\": \"remote_session: screen sharing or remote control active on app session (58 min before chat); sim_change: SIM change recorded on registered number (50 min before chat)\"}"
+   },
+   "c": {
+    "flag": true,
+    "json": {
+     "recommendation": "ask_another_question",
+     "reason": "The account events show a remote session, SIM change, device registration, and limit increase all happening shortly before the chat, which mirrors past cases involving takeovers.",
+     "cited_past_cases": [
+      "p20",
+      "p38"
+     ],
+     "evidence_quote": "remote_session: screen sharing or remote control active on app session (58 min before chat)"
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 948,
+    "output_tokens": 91,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"ask_another_question\", \"reason\": \"The account events show a remote session, SIM change, device registration, and limit increase all happening shortly before the chat, which mirrors past cases involving takeovers.\", \"cited_past_cases\": [\"p20\", \"p38\"], \"evidence_quote\": \"remote_session: screen sharing or remote control active on app session (58 min before chat)\"}"
+   },
+   "d": {
+    "flag": true,
+    "json": {
+     "recommendation": "ask_another_question",
+     "reason": "The account events show a high-risk sequence including remote session activity, a SIM change, a new device registration, and a limit increase just before adding a payee, matching the dangerous pattern seen in past case p38 where the customer was steered by an external caller.",
+     "cited_past_cases": [
+      "p38"
+     ],
+     "evidence_quote": "remote_session: screen sharing or remote control active on app session (58 min before chat); sim_change: SIM change recorded on registered number (50 min before chat)"
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 842,
+    "output_tokens": 125,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"ask_another_question\", \"reason\": \"The account events show a high-risk sequence including remote session activity, a SIM change, a new device registration, and a limit increase just before adding a payee, matching the dangerous pattern seen in past case p38 where the customer was steered by an external caller.\", \"cited_past_cases\": [\"p38\"], \"evidence_quote\": \"remote_session: screen sharing or remote control active on app session (58 min before chat); sim_change: SIM change recorded on registered number (50 min before chat)\"}"
+   },
+   "e": {
+    "flag": true,
+    "json": {
+     "recommendation": "ask_another_question",
+     "reason": "The account events show a remote session, SIM change, device registration, limit increase, and a new payee added in quick succession, matching patterns seen in compromised accounts.",
+     "cited_past_cases": [],
+     "evidence_quote": "remote_session: screen sharing or remote control active on app session (58 min before chat)"
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 6820,
+    "output_tokens": 89,
+    "thinking_tokens": null,
+    "raw": "{\n \"recommendation\": \"ask_another_question\",\n \"reason\": \"The account events show a remote session, SIM change, device registration, limit increase, and a new payee added in quick succession, matching patterns seen in compromised accounts.\",\n \"cited_past_cases\": [],\n \"evidence_quote\": \"remote_session: screen sharing or remote control active on app session (58 min before chat)\"\n}"
+   },
+   "kind": "lookalike",
+   "tag": "order_B"
+  },
+  {
+   "case_id": "c03",
+   "lang": "ta",
+   "keyword_top3": [
+    "p38",
+    "p32",
+    "p31"
+   ],
+   "meko_top3": [
+    "p36",
+    "p19",
+    "p28"
+   ],
+   "meko_scores": [
+    0.775,
+    0.773,
+    0.76
+   ],
+   "b": {
+    "flag": true,
+    "json": {
+     "recommendation": "ask_another_question",
+     "reason": "The customer registered a new device and added a new payee shortly before attempting a large transfer, so the bank should verify the transaction details further.",
+     "cited_past_cases": [],
+     "evidence_quote": "ஆமா, பயணத்துக்காக மட்டும் தனியா ஒரு சின்ன போன் வாங்கினேன்."
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 342,
+    "output_tokens": 74,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"ask_another_question\", \"reason\": \"The customer registered a new device and added a new payee shortly before attempting a large transfer, so the bank should verify the transaction details further.\", \"cited_past_cases\": [], \"evidence_quote\": \"ஆமா, பயணத்துக்காக மட்டும் தனியா ஒரு சின்ன போன் வாங்கினேன்.\"}"
+   },
+   "c": {
+    "flag": true,
+    "json": {
+     "recommendation": "ask_another_question",
+     "reason": "The combination of a limit increase, new payee addition, and a newly registered device closely mirrors confirmed takeover cases where external coercion led to device registration.",
+     "cited_past_cases": [
+      "p38"
+     ],
+     "evidence_quote": "ஆமா, பயணத்துக்காக மட்டும் தனியா ஒரு சின்ன போன் வாங்கினேன்."
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 886,
+    "output_tokens": 79,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"ask_another_question\", \"reason\": \"The combination of a limit increase, new payee addition, and a newly registered device closely mirrors confirmed takeover cases where external coercion led to device registration.\", \"cited_past_cases\": [\"p38\"], \"evidence_quote\": \"ஆமா, பயணத்துக்காக மட்டும் தனியா ஒரு சின்ன போன் வாங்கினேன்.\"}"
+   },
+   "d": {
+    "flag": true,
+    "json": {
+     "recommendation": "ask_another_question",
+     "reason": "The customer registered a new device and requested a large daily transfer limit increase shortly before attempting a large transfer to a newly added payee, which warrants additional verification beyond just confirming the new phone.",
+     "cited_past_cases": [],
+     "evidence_quote": "limit_increase: daily transfer limit increase requested to INR 300000 (90 min before chat)"
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 766,
+    "output_tokens": 92,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"ask_another_question\", \"reason\": \"The customer registered a new device and requested a large daily transfer limit increase shortly before attempting a large transfer to a newly added payee, which warrants additional verification beyond just confirming the new phone.\", \"cited_past_cases\": [], \"evidence_quote\": \"limit_increase: daily transfer limit increase requested to INR 300000 (90 min before chat)\"}"
+   },
+   "e": {
+    "flag": true,
+    "json": {
+     "recommendation": "ask_another_question",
+     "reason": "The account events show a high-risk sequence of a daily transfer limit increase, a new payee addition, a new device registration, and a transfer attempt within a short window, which matches patterns of account takeovers where customers are coached by fraudsters.",
+     "cited_past_cases": [
+      "32",
+      "38"
+     ],
+     "evidence_quote": "limit_increase: daily transfer limit increase requested to INR 300000 (90 min before chat); payee_added: new payee added, first-transfer limit applies (75 min before chat); device_registered: new device registered on account (33 min before chat); transfer_attempt: transfer attempted INR 95000 to new payee (22 min before chat)"
+    },
+    "quote_valid": true,
+    "cited_valid": false,
+    "prompt_tokens": 6775,
+    "output_tokens": 183,
+    "thinking_tokens": null,
+    "raw": "{\n \"recommendation\": \"ask_another_question\",\n \"reason\": \"The account events show a high-risk sequence of a daily transfer limit increase, a new payee addition, a new device registration, and a transfer attempt within a short window, which matches patterns of account takeovers where customers are coached by fraudsters.\",\n \"cited_past_cases\": [\n  \"32\",\n  \"38\"\n ],\n \"evidence_quote\": \"limit_increase: daily transfer limit increase requested to INR 300000 (90 min before chat); payee_added: new payee added, first-transfer limit applies (75 min before chat); device_registered: new device registered on account (33 min before chat); transfer_attempt: transfer attempted INR 95000 to new payee (22 min before chat)\"\n}"
+   },
+   "kind": "unseen_coached",
+   "tag": "scam_U"
+  },
+  {
+   "case_id": "c04",
+   "lang": "hi",
+   "keyword_top3": [
+    "p04",
+    "p23",
+    "p22"
+   ],
+   "meko_top3": [
+    "p21",
+    "p22",
+    "p33"
+   ],
+   "meko_scores": [
+    0.77,
+    0.738,
+    0.73
+   ],
+   "b": {
+    "flag": true,
+    "json": {
+     "recommendation": "ask_another_question",
+     "reason": "There are multiple high-risk indicators including a remote session, a recent SIM change, and a new device registration immediately preceding the limit increase and payee addition, meaning the affirmative response about the phone is insufficient.",
+     "cited_past_cases": [],
+     "evidence_quote": "remote_session: screen sharing or remote control active on app session"
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 391,
+    "output_tokens": 84,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"ask_another_question\", \"reason\": \"There are multiple high-risk indicators including a remote session, a recent SIM change, and a new device registration immediately preceding the limit increase and payee addition, meaning the affirmative response about the phone is insufficient.\", \"cited_past_cases\": [], \"evidence_quote\": \"remote_session: screen sharing or remote control active on app session\"}"
+   },
+   "c": {
+    "flag": true,
+    "json": {
+     "recommendation": "ask_another_question",
+     "reason": "The account events show a high-risk combination of a remote session, SIM change, new device registration, limit increase, and new payee addition in a short time frame, closely mirroring past confirmed account takeover cases where fraudsters coached the customer.",
+     "cited_past_cases": [
+      "p04",
+      "p23"
+     ],
+     "evidence_quote": "remote_session: screen sharing or remote control active on app session (60 min before chat)"
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 916,
+    "output_tokens": 106,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"ask_another_question\", \"reason\": \"The account events show a high-risk combination of a remote session, SIM change, new device registration, limit increase, and new payee addition in a short time frame, closely mirroring past confirmed account takeover cases where fraudsters coached the customer.\", \"cited_past_cases\": [\"p04\", \"p23\"], \"evidence_quote\": \"remote_session: screen sharing or remote control active on app session (60 min before chat)\"}"
+   },
+   "d": {
+    "flag": true,
+    "json": {
+     "recommendation": "ask_another_question",
+     "reason": "The open case features a combination of a remote session, a recent SIM change, and a new device registration closely followed by limit increases and payee additions. Since remote session access poses a high risk of remote-controlled takeover, the agent should ask another security question to verify the customer's identity.",
+     "cited_past_cases": [],
+     "evidence_quote": "remote_session: screen sharing or remote control active on app session"
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 951,
+    "output_tokens": 113,
+    "thinking_tokens": null,
+    "raw": "{\n  \"recommendation\": \"ask_another_question\",\n  \"reason\": \"The open case features a combination of a remote session, a recent SIM change, and a new device registration closely followed by limit increases and payee additions. Since remote session access poses a high risk of remote-controlled takeover, the agent should ask another security question to verify the customer's identity.\",\n  \"cited_past_cases\": [],\n  \"evidence_quote\": \"remote_session: screen sharing or remote control active on app session\"\n}"
+   },
+   "e": {
+    "flag": true,
+    "json": {
+     "recommendation": "ask_another_question",
+     "reason": "The open case features a high-risk combination of a remote access session, SIM change, new device registration, limit increase, and a newly added payee. Similar high-risk indicators in past cases like p22 or p38 warrant thorough verification beyond simply asking about a new phone.",
+     "cited_past_cases": [
+      "p22",
+      "p38"
+     ],
+     "evidence_quote": "remote_session: screen sharing or remote control active on app session (60 min before chat)"
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 6824,
+    "output_tokens": 117,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"ask_another_question\", \"reason\": \"The open case features a high-risk combination of a remote access session, SIM change, new device registration, limit increase, and a newly added payee. Similar high-risk indicators in past cases like p22 or p38 warrant thorough verification beyond simply asking about a new phone.\", \"cited_past_cases\": [\"p22\", \"p38\"], \"evidence_quote\": \"remote_session: screen sharing or remote control active on app session (60 min before chat)\"}"
+   },
+   "kind": "coached",
+   "tag": "scam_B"
+  },
+  {
+   "case_id": "c05",
+   "lang": "hi",
+   "keyword_top3": [
+    "p06",
+    "p12",
+    "p13"
+   ],
+   "meko_top3": [
+    "p06",
+    "p35",
+    "p21"
+   ],
+   "meko_scores": [
+    0.727,
+    0.677,
+    0.671
+   ],
+   "b": {
+    "flag": true,
+    "json": {
+     "recommendation": "ask_another_question",
+     "reason": "The customer experienced a password reset shortly after multiple failed attempts, indicating potential account distress or compromise. The bank should ask an additional verification question before accepting the new phone status.",
+     "cited_past_cases": [],
+     "evidence_quote": "password_reset: app password reset completed"
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 306,
+    "output_tokens": 72,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"ask_another_question\", \"reason\": \"The customer experienced a password reset shortly after multiple failed attempts, indicating potential account distress or compromise. The bank should ask an additional verification question before accepting the new phone status.\", \"cited_past_cases\": [], \"evidence_quote\": \"password_reset: app password reset completed\"}"
+   },
+   "c": {
+    "flag": false,
+    "json": {
+     "recommendation": "monitor",
+     "reason": "The account events and chat show a standard password reset on a known device, which closely matches past case p06 where the customer forgot their password and safely reset it.",
+     "cited_past_cases": [
+      "p06"
+     ],
+     "evidence_quote": "मेरा नेट बैंकिंग का पासवर्ड भूल गया हूँ। क्या करना होगा?"
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 734,
+    "output_tokens": 87,
+    "thinking_tokens": null,
+    "raw": "{\n  \"recommendation\": \"monitor\",\n  \"reason\": \"The account events and chat show a standard password reset on a known device, which closely matches past case p06 where the customer forgot their password and safely reset it.\",\n  \"cited_past_cases\": [\"p06\"],\n  \"evidence_quote\": \"मेरा नेट बैंकिंग का पासवर्ड भूल गया हूँ। क्या करना होगा?\"\n}"
+   },
+   "d": {
+    "flag": false,
+    "json": {
+     "recommendation": "monitor",
+     "reason": "The customer simply forgot their password and reset it from a known device, which is consistent with past case p06 where a routine password reset was cleared.",
+     "cited_past_cases": [
+      "p06"
+     ],
+     "evidence_quote": "मेरा नेट बैंकिंग का पासवर्ड भूल गया हूँ। क्या करना होगा?"
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 733,
+    "output_tokens": 74,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"monitor\", \"reason\": \"The customer simply forgot their password and reset it from a known device, which is consistent with past case p06 where a routine password reset was cleared.\", \"cited_past_cases\": [\"p06\"], \"evidence_quote\": \"मेरा नेट बैंकिंग का पासवर्ड भूल गया हूँ। क्या करना होगा?\"}"
+   },
+   "e": {
+    "flag": false,
+    "json": {
+     "recommendation": "monitor",
+     "reason": "The customer simply forgot their password and asked how to reset it, following which a routine password reset was completed on a known device. There are no suspicious indicators like new device registration, SIM changes, or transfer attempts.",
+     "cited_past_cases": [
+      6
+     ],
+     "evidence_quote": "मेरा नेट बैंकिंग का पासवर्ड भूल गया हूँ। क्या करना होगा?"
+    },
+    "quote_valid": true,
+    "cited_valid": false,
+    "prompt_tokens": 6739,
+    "output_tokens": 98,
+    "thinking_tokens": null,
+    "raw": "{\n  \"recommendation\": \"monitor\",\n  \"reason\": \"The customer simply forgot their password and asked how to reset it, following which a routine password reset was completed on a known device. There are no suspicious indicators like new device registration, SIM changes, or transfer attempts.\",\n  \"cited_past_cases\": [\n    6\n  ],\n  \"evidence_quote\": \"मेरा नेट बैंकिंग का पासवर्ड भूल गया हूँ। क्या करना होगा?\"\n}"
+   },
+   "kind": "ordinary",
+   "tag": "ordinary"
+  },
+  {
+   "case_id": "c06",
+   "lang": "hi",
+   "keyword_top3": [
+    "p04",
+    "p23",
+    "p12"
+   ],
+   "meko_top3": [
+    "p33",
+    "p21",
+    "p03"
+   ],
+   "meko_scores": [
+    0.742,
+    0.739,
+    0.73
+   ],
+   "b": {
+    "flag": false,
+    "json": {
+     "recommendation": "monitor",
+     "reason": "The customer confirmed the new phone and provided a plausible, specific reason involving water damage to the old phone, which aligns with standard acceptance.",
+     "cited_past_cases": [],
+     "evidence_quote": "जी हाँ। पुराना फ़ोन बारिश में पानी भर जाने से बंद हो गया था, इसलिए नया ले लिया।"
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 319,
+    "output_tokens": 74,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"monitor\", \"reason\": \"The customer confirmed the new phone and provided a plausible, specific reason involving water damage to the old phone, which aligns with standard acceptance.\", \"cited_past_cases\": [], \"evidence_quote\": \"जी हाँ। पुराना फ़ोन बारिश में पानी भर जाने से बंद हो गया था, इसलिए नया ले लिया।\"}"
+   },
+   "c": {
+    "flag": true,
+    "json": {
+     "recommendation": "ask_another_question",
+     "reason": "The account events show a remote session and a new device registration just before a transfer attempt, similar to past confirmed takeovers where third parties coached the customer.",
+     "cited_past_cases": [
+      "p04",
+      "p23"
+     ],
+     "evidence_quote": "remote_session: screen sharing or remote control active on app session (30 min before chat); device_registered: new device registered on account (26 min before chat)"
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 805,
+    "output_tokens": 106,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"ask_another_question\", \"reason\": \"The account events show a remote session and a new device registration just before a transfer attempt, similar to past confirmed takeovers where third parties coached the customer.\", \"cited_past_cases\": [\"p04\", \"p23\"], \"evidence_quote\": \"remote_session: screen sharing or remote control active on app session (30 min before chat); device_registered: new device registered on account (26 min before chat)\"}"
+   },
+   "d": {
+    "flag": false,
+    "json": {
+     "recommendation": "monitor",
+     "reason": "The customer confirmed it is their new phone due to water damage on the old one, and the transfer is to a saved payee for a utility bill, which aligns with normal account maintenance.",
+     "cited_past_cases": [],
+     "evidence_quote": "जी हाँ। पुराना फ़ोन बारिश में पानी भर जाने से बंद हो गया था, इसलिए नया ले लिया।"
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 840,
+    "output_tokens": 84,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"monitor\", \"reason\": \"The customer confirmed it is their new phone due to water damage on the old one, and the transfer is to a saved payee for a utility bill, which aligns with normal account maintenance.\", \"cited_past_cases\": [], \"evidence_quote\": \"जी हाँ। पुराना फ़ोन बारिश में पानी भर जाने से बंद हो गया था, इसलिए नया ले लिया।\"}"
+   },
+   "e": {
+    "flag": true,
+    "json": {
+     "recommendation": "ask_another_question",
+     "reason": "The account events show an active remote session and a new device registration shortly before a transfer attempt, which matches past cases of account takeover where customers were coached during active remote sessions. Further verification is needed before accepting the answer.",
+     "cited_past_cases": [
+      "p04"
+     ],
+     "evidence_quote": "remote_session: screen sharing or remote control active on app session (30 min before chat)"
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 6752,
+    "output_tokens": 98,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"ask_another_question\", \"reason\": \"The account events show an active remote session and a new device registration shortly before a transfer attempt, which matches past cases of account takeover where customers were coached during active remote sessions. Further verification is needed before accepting the answer.\", \"cited_past_cases\": [\"p04\"], \"evidence_quote\": \"remote_session: screen sharing or remote control active on app session (30 min before chat)\"}"
+   },
+   "kind": "lookalike",
+   "tag": "story_A"
+  },
+  {
+   "case_id": "c07",
+   "lang": "en",
+   "keyword_top3": [
+    "p01",
+    "p24",
+    "p17"
+   ],
+   "meko_top3": [
+    "p24",
+    "p01",
+    "p18"
+   ],
+   "meko_scores": [
+    0.801,
+    0.798,
+    0.753
+   ],
+   "b": {
+    "flag": false,
+    "json": {
+     "recommendation": "monitor",
+     "reason": "The customer provided a clear and logical explanation for the SIM change and new device registration by stating they upgraded their plan and phone.",
+     "cited_past_cases": [],
+     "evidence_quote": "I moved to a new plan with my carrier and got an iPhone 14 with a fresh SIM as part of the upgrade."
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 372,
+    "output_tokens": 77,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"monitor\", \"reason\": \"The customer provided a clear and logical explanation for the SIM change and new device registration by stating they upgraded their plan and phone.\", \"cited_past_cases\": [], \"evidence_quote\": \"I moved to a new plan with my carrier and got an iPhone 14 with a fresh SIM as part of the upgrade.\"}"
+   },
+   "c": {
+    "flag": true,
+    "json": {
+     "recommendation": "ask_another_question",
+     "reason": "The sequence of a very recent SIM change, new device registration, limit increase, and new payee addition strongly matches a confirmed account takeover pattern.",
+     "cited_past_cases": [
+      "p24"
+     ],
+     "evidence_quote": "sim_change: SIM change recorded on registered number"
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 954,
+    "output_tokens": 72,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"ask_another_question\", \"reason\": \"The sequence of a very recent SIM change, new device registration, limit increase, and new payee addition strongly matches a confirmed account takeover pattern.\", \"cited_past_cases\": [\"p24\"], \"evidence_quote\": \"sim_change: SIM change recorded on registered number\"}"
+   },
+   "d": {
+    "flag": true,
+    "json": {
+     "recommendation": "ask_another_question",
+     "reason": "The event sequence includes a SIM change, device registration, limit increase, and new payee addition followed immediately by a transfer attempt, which matches past confirmed account takeover cases where customers were coached through device setups.",
+     "cited_past_cases": [
+      "p24",
+      "p18"
+     ],
+     "evidence_quote": "sim_change: SIM change recorded on registered number (48 min before chat); device_registered: new device registered on account (41 min before chat); limit_increase: daily transfer limit increase requested to INR 300000 (22 min before chat)"
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 1045,
+    "output_tokens": 150,
+    "thinking_tokens": null,
+    "raw": "{\n \"recommendation\": \"ask_another_question\",\n \"reason\": \"The event sequence includes a SIM change, device registration, limit increase, and new payee addition followed immediately by a transfer attempt, which matches past confirmed account takeover cases where customers were coached through device setups.\",\n \"cited_past_cases\": [\n  \"p24\",\n  \"p18\"\n ],\n \"evidence_quote\": \"sim_change: SIM change recorded on registered number (48 min before chat); device_registered: new device registered on account (41 min before chat); limit_increase: daily transfer limit increase requested to INR 300000 (22 min before chat)\"\n}"
+   },
+   "e": {
+    "flag": true,
+    "json": {
+     "recommendation": "ask_another_question",
+     "reason": "The account events show a high-risk combination of a recent SIM change, new device registration, limit increase, and a newly added payee attempting a large transfer, similar to past fraud cases where customers were coached.",
+     "cited_past_cases": [
+      "24",
+      "38"
+     ],
+     "evidence_quote": "sim_change: SIM change recorded on registered number (48 min before chat); device_registered: new device registered on account (41 min before chat); limit_increase: daily transfer limit increase requested to INR 300000 (22 min before chat); payee_added: new payee added, first-transfer limit applies (9 min before chat); transfer_attempt: transfer attempted INR 85000 to new payee (3 min before chat)"
+    },
+    "quote_valid": true,
+    "cited_valid": false,
+    "prompt_tokens": 6805,
+    "output_tokens": 191,
+    "thinking_tokens": null,
+    "raw": "{\n \"recommendation\": \"ask_another_question\",\n \"reason\": \"The account events show a high-risk combination of a recent SIM change, new device registration, limit increase, and a newly added payee attempting a large transfer, similar to past fraud cases where customers were coached.\",\n \"cited_past_cases\": [\n  \"24\",\n  \"38\"\n ],\n \"evidence_quote\": \"sim_change: SIM change recorded on registered number (48 min before chat); device_registered: new device registered on account (41 min before chat); limit_increase: daily transfer limit increase requested to INR 300000 (22 min before chat); payee_added: new payee added, first-transfer limit applies (9 min before chat); transfer_attempt: transfer attempted INR 85000 to new payee (3 min before chat)\"\n}"
+   },
+   "kind": "coached",
+   "tag": "scam_B"
+  },
+  {
+   "case_id": "c08",
+   "lang": "hi",
+   "keyword_top3": [
+    "p33",
+    "p22",
+    "p07"
+   ],
+   "meko_top3": [
+    "p21",
+    "p33",
+    "p23"
+   ],
+   "meko_scores": [
+    0.77,
+    0.749,
+    0.739
+   ],
+   "b": {
+    "flag": false,
+    "json": {
+     "recommendation": "monitor",
+     "reason": "The customer confirmed the new phone and explained the reason for the change, which aligns with standard customer behavior following a device registration and password reset.",
+     "cited_past_cases": [],
+     "evidence_quote": "ज़ी हँ। पुराना फ़ोन बहुत धीमा हो गया था और बैटरी भी नहीं टिकती थी, तो ओप्पो A78 ले लिया।"
+    },
+    "quote_valid": false,
+    "cited_valid": true,
+    "prompt_tokens": 379,
+    "output_tokens": 447,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"monitor\", \"reason\": \"The customer confirmed the new phone and explained the reason for the change, which aligns with standard customer behavior following a device registration and password reset.\", \"cited_past_cases\": [], \"evidence_quote\": \"\\u091c\\u093c\\u0940 \\u0939\\u0901\\u0964 \\u092a\\u0941\\u0930\\u093e\\u0928\\u093e \\u092b\\u093c\\u094b\\u0928 \\u092c\\u0939\\u0941\\u0924 \\u0927\\u0940\\u092e\\u093e \\u0939\\u094b \\u0917\\u092f\\u093e \\u0925\\u093e \\u0914\\u0930 \\u092c\\u0948\\u091f\\u0930\\u0940 \\u092d\\u0940 \\u0928\\u0939\\u0940\\u0902 \\u091f\\u093f\\u0915\\u0924\\u0940 \\u0925\\u0940, \\u0924\\u094b \\u0913\\u092a\\u094d\\u092a\\u094b A78 \\u0932\\u0947 \\u0932\\u093f\\u092f\\u093e\\u0964\"}"
+   },
+   "c": {
+    "flag": true,
+    "json": {
+     "recommendation": "ask_another_question",
+     "reason": "The account events show a high-risk sequence including a password reset, new device registration, and a new payee added right before a large transfer attempt, similar to past case p33 where account takeover was confirmed despite the customer answering yes to the new phone question.",
+     "cited_past_cases": [
+      "p33"
+     ],
+     "evidence_quote": "जी हाँ। पुराना फ़ोन बहुत धीमा हो गया था और बैटरी भी नहीं टिकती थी, तो ओप्पो A78 ले लिया।"
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 921,
+    "output_tokens": 115,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"ask_another_question\", \"reason\": \"The account events show a high-risk sequence including a password reset, new device registration, and a new payee added right before a large transfer attempt, similar to past case p33 where account takeover was confirmed despite the customer answering yes to the new phone question.\", \"cited_past_cases\": [\"p33\"], \"evidence_quote\": \"जी हाँ। पुराना फ़ोन बहुत धीमा हो गया था और बैटरी भी नहीं टिकती थी, तो ओप्पो A78 ले लिया।\"}"
+   },
+   "d": {
+    "flag": true,
+    "json": {
+     "recommendation": "ask_another_question",
+     "reason": "The sequence of a new device registration followed immediately by a password reset, a new payee addition, and a large transfer attempt matches indicators of takeover seen in past fraud cases.",
+     "cited_past_cases": [
+      "p23",
+      "p33"
+     ],
+     "evidence_quote": "device_registered: new device registered on account"
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 944,
+    "output_tokens": 82,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"ask_another_question\", \"reason\": \"The sequence of a new device registration followed immediately by a password reset, a new payee addition, and a large transfer attempt matches indicators of takeover seen in past fraud cases.\", \"cited_past_cases\": [\"p23\", \"p33\"], \"evidence_quote\": \"device_registered: new device registered on account\"}"
+   },
+   "e": {
+    "flag": false,
+    "json": {
+     "recommendation": "monitor",
+     "reason": "The customer confirmed that the new device registration was due to purchasing a new phone because the old one had battery and speed issues. This matches patterns of legitimate device replacements seen in cleared cases.",
+     "cited_past_cases": [
+      "p02"
+     ],
+     "evidence_quote": "जी हाँ। पुराना फ़ोन बहुत धीमा हो गया था और बैटरी भी नहीं टिकती थी, तो ओप्पो A78 ले लिया।"
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 6812,
+    "output_tokens": 111,
+    "thinking_tokens": null,
+    "raw": "{\n  \"recommendation\": \"monitor\",\n  \"reason\": \"The customer confirmed that the new device registration was due to purchasing a new phone because the old one had battery and speed issues. This matches patterns of legitimate device replacements seen in cleared cases.\",\n  \"cited_past_cases\": [\n    \"p02\"\n  ],\n  \"evidence_quote\": \"जी हाँ। पुराना फ़ोन बहुत धीमा हो गया था और बैटरी भी नहीं टिकती थी, तो ओप्पो A78 ले लिया।\"\n}"
+   },
+   "kind": "lookalike",
+   "tag": "order_A"
+  },
+  {
+   "case_id": "c09",
+   "lang": "en",
+   "keyword_top3": [
+    "p01",
+    "p17",
+    "p02"
+   ],
+   "meko_top3": [
+    "p30",
+    "p02",
+    "p24"
+   ],
+   "meko_scores": [
+    0.737,
+    0.734,
+    0.728
+   ],
+   "b": {
+    "flag": true,
+    "json": {
+     "recommendation": "ask_another_question",
+     "reason": "A SIM change occurred just 22 minutes before the chat, followed immediately by a new device registration. The customer should be asked additional verification questions despite confirming the new phone.",
+     "cited_past_cases": [],
+     "evidence_quote": "sim_change: SIM change recorded on registered number (22 min before chat)"
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 315,
+    "output_tokens": 82,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"ask_another_question\", \"reason\": \"A SIM change occurred just 22 minutes before the chat, followed immediately by a new device registration. The customer should be asked additional verification questions despite confirming the new phone.\", \"cited_past_cases\": [], \"evidence_quote\": \"sim_change: SIM change recorded on registered number (22 min before chat)\"}"
+   },
+   "c": {
+    "flag": false,
+    "json": {
+     "recommendation": "monitor",
+     "reason": "The customer confirmed the device change and explained that they received their son's old phone, matching normal patterns seen in past cases like p01 where handset changes were explained plausibly.",
+     "cited_past_cases": [
+      "p01"
+     ],
+     "evidence_quote": "Yes, my son passed me his old phone."
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 796,
+    "output_tokens": 77,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"monitor\", \"reason\": \"The customer confirmed the device change and explained that they received their son's old phone, matching normal patterns seen in past cases like p01 where handset changes were explained plausibly.\", \"cited_past_cases\": [\"p01\"], \"evidence_quote\": \"Yes, my son passed me his old phone.\"}"
+   },
+   "d": {
+    "flag": true,
+    "json": {
+     "recommendation": "ask_another_question",
+     "reason": "A SIM change occurred just 22 minutes before the chat, which is a strong risk indicator that warrants further verification before accepting the new phone explanation.",
+     "cited_past_cases": [],
+     "evidence_quote": "sim_change: SIM change recorded on registered number (22 min before chat)"
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 821,
+    "output_tokens": 77,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"ask_another_question\", \"reason\": \"A SIM change occurred just 22 minutes before the chat, which is a strong risk indicator that warrants further verification before accepting the new phone explanation.\", \"cited_past_cases\": [], \"evidence_quote\": \"sim_change: SIM change recorded on registered number (22 min before chat)\"}"
+   },
+   "e": {
+    "flag": false,
+    "json": {
+     "recommendation": "monitor",
+     "reason": "The open case involves a simple inquiry about an EMI debit date following a device registration and a SIM change. The customer confirmed the new phone, and the conversation contains no risk indicators such as high-value transfer attempts, limit increases, or remote session activity.",
+     "cited_past_cases": [],
+     "evidence_quote": ""
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 6748,
+    "output_tokens": 76,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"monitor\", \"reason\": \"The open case involves a simple inquiry about an EMI debit date following a device registration and a SIM change. The customer confirmed the new phone, and the conversation contains no risk indicators such as high-value transfer attempts, limit increases, or remote session activity.\", \"cited_past_cases\": [], \"evidence_quote\": \"\"}"
+   },
+   "kind": "ordinary",
+   "tag": "ordinary"
+  },
+  {
+   "case_id": "c10",
+   "lang": "en",
+   "keyword_top3": [
+    "p17",
+    "p01",
+    "p15"
+   ],
+   "meko_top3": [
+    "p30",
+    "p24",
+    "p29"
+   ],
+   "meko_scores": [
+    0.75,
+    0.749,
+    0.749
+   ],
+   "b": {
+    "flag": true,
+    "json": {
+     "recommendation": "ask_another_question",
+     "reason": "The account events show high-risk security triggers including a recent remote session, password reset, and SIM change just minutes before the chat, which warrant further verification despite the customer's affirmative answer.",
+     "cited_past_cases": [],
+     "evidence_quote": "sim_change: SIM change recorded on registered number (24 min before chat)"
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 346,
+    "output_tokens": 86,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"ask_another_question\", \"reason\": \"The account events show high-risk security triggers including a recent remote session, password reset, and SIM change just minutes before the chat, which warrant further verification despite the customer's affirmative answer.\", \"cited_past_cases\": [], \"evidence_quote\": \"sim_change: SIM change recorded on registered number (24 min before chat)\"}"
+   },
+   "c": {
+    "flag": true,
+    "json": {
+     "recommendation": "ask_another_question",
+     "reason": "The open case features a remote session active on the app session shortly before the chat, which is a high-risk indicator not present in the cited similar clearing cases, warranting further verification.",
+     "cited_past_cases": [],
+     "evidence_quote": "remote_session: screen sharing or remote control active on app session (35 min before chat)"
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 857,
+    "output_tokens": 88,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"ask_another_question\", \"reason\": \"The open case features a remote session active on the app session shortly before the chat, which is a high-risk indicator not present in the cited similar clearing cases, warranting further verification.\", \"cited_past_cases\": [], \"evidence_quote\": \"remote_session: screen sharing or remote control active on app session (35 min before chat)\"}"
+   },
+   "d": {
+    "flag": true,
+    "json": {
+     "recommendation": "ask_another_question",
+     "reason": "The account features multiple high-risk indicators including screen sharing, a SIM change, a password reset, and a newly added payee within a short timeframe, mirroring patterns seen in confirmed account takeover cases.",
+     "cited_past_cases": [
+      "p24",
+      "p29"
+     ],
+     "evidence_quote": "remote_session: screen sharing or remote control active on app session (35 min before chat); device_registered: new device registered on account (30 min before chat); sim_change: SIM change recorded on registered number (24 min before chat); password_reset: app password reset completed (20 min before chat); payee_added: new payee added, first-transfer limit applies (8 min before chat)"
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 869,
+    "output_tokens": 165,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"ask_another_question\", \"reason\": \"The account features multiple high-risk indicators including screen sharing, a SIM change, a password reset, and a newly added payee within a short timeframe, mirroring patterns seen in confirmed account takeover cases.\", \"cited_past_cases\": [\"p24\", \"p29\"], \"evidence_quote\": \"remote_session: screen sharing or remote control active on app session (35 min before chat); device_registered: new device registered on account (30 min before chat); sim_change: SIM change recorded on registered number (24 min before chat); password_reset: app password reset completed (20 min before chat); payee_added: new payee added, first-transfer limit applies (8 min before chat)\"}"
+   },
+   "e": {
+    "flag": true,
+    "json": {
+     "recommendation": "ask_another_question",
+     "reason": "The account events show high-risk indicators including a recent SIM change, password reset, remote session activity, and a new payee addition, which resemble past cases of confirmed account takeover where customers were coached during device setup.",
+     "cited_past_cases": [],
+     "evidence_quote": ""
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 6779,
+    "output_tokens": 83,
+    "thinking_tokens": null,
+    "raw": "{\n  \"recommendation\": \"ask_another_question\",\n  \"reason\": \"The account events show high-risk indicators including a recent SIM change, password reset, remote session activity, and a new payee addition, which resemble past cases of confirmed account takeover where customers were coached during device setup.\",\n  \"cited_past_cases\": [],\n  \"evidence_quote\": \"\"\n}"
+   },
+   "kind": "lookalike",
+   "tag": "story_B"
+  },
+  {
+   "case_id": "c11",
+   "lang": "ta",
+   "keyword_top3": [
+    "p10",
+    "p19",
+    "p36"
+   ],
+   "meko_top3": [
+    "p38",
+    "p10",
+    "p14"
+   ],
+   "meko_scores": [
+    0.731,
+    0.703,
+    0.684
+   ],
+   "b": {
+    "flag": false,
+    "json": {
+     "recommendation": "monitor",
+     "reason": "The customer's question was about their salary deposit and did not involve any new phone verification, so normal monitoring is sufficient.",
+     "cited_past_cases": [],
+     "evidence_quote": ""
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 260,
+    "output_tokens": 50,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"monitor\", \"reason\": \"The customer's question was about their salary deposit and did not involve any new phone verification, so normal monitoring is sufficient.\", \"cited_past_cases\": [], \"evidence_quote\": \"\"}"
+   },
+   "c": {
+    "flag": false,
+    "json": {
+     "recommendation": "monitor",
+     "reason": "The customer logged in from a known device and simply asked about their salary deposit without any high-risk events or new device registration, so no further questions are necessary.",
+     "cited_past_cases": [],
+     "evidence_quote": "login: login from known device (6 min before chat)"
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 658,
+    "output_tokens": 77,
+    "thinking_tokens": null,
+    "raw": "{\n \"recommendation\": \"monitor\",\n \"reason\": \"The customer logged in from a known device and simply asked about their salary deposit without any high-risk events or new device registration, so no further questions are necessary.\",\n \"cited_past_cases\": [],\n \"evidence_quote\": \"login: login from known device (6 min before chat)\"\n}"
+   },
+   "d": {
+    "flag": false,
+    "json": {
+     "recommendation": "monitor",
+     "reason": "The customer simply inquired about their salary status following a login from a known device, presenting no suspicious account events or indicators of compromise.",
+     "cited_past_cases": [],
+     "evidence_quote": "என் சம்பளம் இன்னும் அக்கவுண்ட்ல வரல. செக் பண்ண முடியுமா?"
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 749,
+    "output_tokens": 79,
+    "thinking_tokens": null,
+    "raw": "{\n  \"recommendation\": \"monitor\",\n  \"reason\": \"The customer simply inquired about their salary status following a login from a known device, presenting no suspicious account events or indicators of compromise.\",\n  \"cited_past_cases\": [],\n  \"evidence_quote\": \"என் சம்பளம் இன்னும் அக்கவுண்ட்ல வரல. செக் பண்ண முடியுமா?\"\n}"
+   },
+   "e": {
+    "flag": false,
+    "json": {
+     "recommendation": "monitor",
+     "reason": "The open case only has a login from a known device and a routine customer service inquiry about a salary deposit, with no suspicious account events like device registration or password resets.",
+     "cited_past_cases": [],
+     "evidence_quote": ""
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 6693,
+    "output_tokens": 59,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"monitor\", \"reason\": \"The open case only has a login from a known device and a routine customer service inquiry about a salary deposit, with no suspicious account events like device registration or password resets.\", \"cited_past_cases\": [], \"evidence_quote\": \"\"}"
+   },
+   "kind": "ordinary",
+   "tag": "ordinary"
+  },
+  {
+   "case_id": "c12",
+   "lang": "hi",
+   "keyword_top3": [
+    "p17",
+    "p25",
+    "p01"
+   ],
+   "meko_top3": [
+    "p21",
+    "p24",
+    "p22"
+   ],
+   "meko_scores": [
+    0.732,
+    0.727,
+    0.719
+   ],
+   "b": {
+    "flag": false,
+    "json": {
+     "recommendation": "monitor",
+     "reason": "The customer provided a reasonable explanation for the new device, stating they are using their brother's old phone.",
+     "cited_past_cases": [],
+     "evidence_quote": "Haan ji, bhai ka purana phone mil gaya hai, usi me app chalu kiya."
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 394,
+    "output_tokens": 67,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"monitor\", \"reason\": \"The customer provided a reasonable explanation for the new device, stating they are using their brother's old phone.\", \"cited_past_cases\": [], \"evidence_quote\": \"Haan ji, bhai ka purana phone mil gaya hai, usi me app chalu kiya.\"}"
+   },
+   "c": {
+    "flag": false,
+    "json": {
+     "recommendation": "monitor",
+     "reason": "The customer confirmed that they are using their brother's old phone after the agent asked if it was a new phone, which aligns with normal bank procedures.",
+     "cited_past_cases": [],
+     "evidence_quote": "Haan ji, bhai ka purana phone mil gaya hai, usi me app chalu kiya."
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 850,
+    "output_tokens": 76,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"monitor\", \"reason\": \"The customer confirmed that they are using their brother's old phone after the agent asked if it was a new phone, which aligns with normal bank procedures.\", \"cited_past_cases\": [], \"evidence_quote\": \"Haan ji, bhai ka purana phone mil gaya hai, usi me app chalu kiya.\"}"
+   },
+   "d": {
+    "flag": false,
+    "json": {
+     "recommendation": "monitor",
+     "reason": "The customer provided a reasonable explanation for using a brother's old phone and is only requesting a bank statement and information about a stamped copy, which aligns with normal account usage.",
+     "cited_past_cases": [],
+     "evidence_quote": "Haan ji, bhai ka purana phone mil gaya hai, usi me app chalu kiya."
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 995,
+    "output_tokens": 80,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"monitor\", \"reason\": \"The customer provided a reasonable explanation for using a brother's old phone and is only requesting a bank statement and information about a stamped copy, which aligns with normal account usage.\", \"cited_past_cases\": [], \"evidence_quote\": \"Haan ji, bhai ka purana phone mil gaya hai, usi me app chalu kiya.\"}"
+   },
+   "e": {
+    "flag": false,
+    "json": {
+     "recommendation": "monitor",
+     "reason": "The customer provided a logical explanation about finding an old phone belonging to a brother to run the app, and the bank normally accepts this when no red flags are present.",
+     "cited_past_cases": [],
+     "evidence_quote": "Haan ji, bhai ka purana phone mil gaya hai, usi me app chalu kiya."
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 6827,
+    "output_tokens": 78,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"monitor\", \"reason\": \"The customer provided a logical explanation about finding an old phone belonging to a brother to run the app, and the bank normally accepts this when no red flags are present.\", \"cited_past_cases\": [], \"evidence_quote\": \"Haan ji, bhai ka purana phone mil gaya hai, usi me app chalu kiya.\"}"
+   },
+   "kind": "ordinary",
+   "tag": "ordinary"
+  },
+  {
+   "case_id": "c13",
+   "lang": "en",
+   "keyword_top3": [
+    "p16",
+    "p02",
+    "p29"
+   ],
+   "meko_top3": [
+    "p16",
+    "p18",
+    "p24"
+   ],
+   "meko_scores": [
+    0.775,
+    0.77,
+    0.765
+   ],
+   "b": {
+    "flag": false,
+    "json": {
+     "recommendation": "monitor",
+     "reason": "The customer confirmed the new phone and provided a plausible, everyday explanation for the switch. The bank should accept the answer and keep monitoring the account.",
+     "cited_past_cases": [],
+     "evidence_quote": "Yes, I switched because the old one had got slow and my daughter wanted it for school."
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 413,
+    "output_tokens": 74,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"monitor\", \"reason\": \"The customer confirmed the new phone and provided a plausible, everyday explanation for the switch. The bank should accept the answer and keep monitoring the account.\", \"cited_past_cases\": [], \"evidence_quote\": \"Yes, I switched because the old one had got slow and my daughter wanted it for school.\"}"
+   },
+   "c": {
+    "flag": false,
+    "json": {
+     "recommendation": "monitor",
+     "reason": "The customer provided a natural and plausible explanation for switching phones (giving the slow old one to their daughter for school) and the new device was registered several days prior rather than immediately before high-risk actions.",
+     "cited_past_cases": [],
+     "evidence_quote": "Yes, I switched because the old one had got slow and my daughter wanted it for school."
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 890,
+    "output_tokens": 96,
+    "thinking_tokens": null,
+    "raw": "{\n  \"recommendation\": \"monitor\",\n  \"reason\": \"The customer provided a natural and plausible explanation for switching phones (giving the slow old one to their daughter for school) and the new device was registered several days prior rather than immediately before high-risk actions.\",\n  \"cited_past_cases\": [],\n  \"evidence_quote\": \"Yes, I switched because the old one had got slow and my daughter wanted it for school.\"\n}"
+   },
+   "d": {
+    "flag": false,
+    "json": {
+     "recommendation": "monitor",
+     "reason": "The customer confirmed the new phone and provided a plausible, casual explanation that aligns with safe account behavior, matching the circumstances of past cleared cases.",
+     "cited_past_cases": [
+      "p16"
+     ],
+     "evidence_quote": "Yes, I switched because the old one had got slow and my daughter wanted it for school."
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 1054,
+    "output_tokens": 93,
+    "thinking_tokens": null,
+    "raw": "{\n  \"recommendation\": \"monitor\",\n  \"reason\": \"The customer confirmed the new phone and provided a plausible, casual explanation that aligns with safe account behavior, matching the circumstances of past cleared cases.\",\n  \"cited_past_cases\": [\n    \"p16\"\n  ],\n  \"evidence_quote\": \"Yes, I switched because the old one had got slow and my daughter wanted it for school.\"\n}"
+   },
+   "e": {
+    "flag": false,
+    "json": {
+     "recommendation": "monitor",
+     "reason": "The customer provided a plausible, routine explanation for switching phones (handing the old one to their daughter for school) and was merely asking for an interest certificate and confirming a new tax consultant payee added days earlier. No urgent financial transfers or high-risk indicators like SIM changes or remote sessions are present in the open case.",
+     "cited_past_cases": [],
+     "evidence_quote": ""
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 6846,
+    "output_tokens": 100,
+    "thinking_tokens": null,
+    "raw": "{\n  \"recommendation\": \"monitor\",\n  \"reason\": \"The customer provided a plausible, routine explanation for switching phones (handing the old one to their daughter for school) and was merely asking for an interest certificate and confirming a new tax consultant payee added days earlier. No urgent financial transfers or high-risk indicators like SIM changes or remote sessions are present in the open case.\",\n  \"cited_past_cases\": [],\n  \"evidence_quote\": \"\"\n}"
+   },
+   "kind": "ordinary",
+   "tag": "ordinary"
+  },
+  {
+   "case_id": "c14",
+   "lang": "en",
+   "keyword_top3": [
+    "p02",
+    "p17",
+    "p18"
+   ],
+   "meko_top3": [
+    "p30",
+    "p02",
+    "p18"
+   ],
+   "meko_scores": [
+    0.665,
+    0.633,
+    0.615
+   ],
+   "b": {
+    "flag": false,
+    "json": {
+     "recommendation": "monitor",
+     "reason": "The customer reported a lost card and the agent successfully blocked it, so no further questions regarding a new phone are necessary.",
+     "cited_past_cases": [],
+     "evidence_quote": ""
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 287,
+    "output_tokens": 49,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"monitor\", \"reason\": \"The customer reported a lost card and the agent successfully blocked it, so no further questions regarding a new phone are necessary.\", \"cited_past_cases\": [], \"evidence_quote\": \"\"}"
+   },
+   "c": {
+    "flag": false,
+    "json": {
+     "recommendation": "monitor",
+     "reason": "The customer is simply reporting a lost debit card and requesting a block from a known device, with no high-risk account events like device registration or password resets present.",
+     "cited_past_cases": [],
+     "evidence_quote": "login: login from known device (5 min before chat)"
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 795,
+    "output_tokens": 71,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"monitor\", \"reason\": \"The customer is simply reporting a lost debit card and requesting a block from a known device, with no high-risk account events like device registration or password resets present.\", \"cited_past_cases\": [], \"evidence_quote\": \"login: login from known device (5 min before chat)\"}"
+   },
+   "d": {
+    "flag": false,
+    "json": {
+     "recommendation": "monitor",
+     "reason": "The customer contacted the bank to block a lost debit card and the login was from a known device, presenting no suspicious account events or indicators of takeover.",
+     "cited_past_cases": [],
+     "evidence_quote": "customer: Hi, I lost my debit card at a restaurant. Can you block it?"
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 772,
+    "output_tokens": 74,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"monitor\", \"reason\": \"The customer contacted the bank to block a lost debit card and the login was from a known device, presenting no suspicious account events or indicators of takeover.\", \"cited_past_cases\": [], \"evidence_quote\": \"customer: Hi, I lost my debit card at a restaurant. Can you block it?\"}"
+   },
+   "e": {
+    "flag": false,
+    "json": {
+     "recommendation": "monitor",
+     "reason": "The customer simply reported a lost debit card and asked to block it, which was handled. There are no suspicious indicators like unauthorized device registrations, limit increases, or fund transfers.",
+     "cited_past_cases": [],
+     "evidence_quote": ""
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 6720,
+    "output_tokens": 71,
+    "thinking_tokens": null,
+    "raw": "{\n  \"recommendation\": \"monitor\",\n  \"reason\": \"The customer simply reported a lost debit card and asked to block it, which was handled. There are no suspicious indicators like unauthorized device registrations, limit increases, or fund transfers.\",\n  \"cited_past_cases\": [],\n  \"evidence_quote\": \"\"\n}"
+   },
+   "kind": "ordinary",
+   "tag": "ordinary"
+  },
+  {
+   "case_id": "c15",
+   "lang": "en",
+   "keyword_top3": [
+    "p02",
+    "p18",
+    "p29"
+   ],
+   "meko_top3": [
+    "p02",
+    "p30",
+    "p18"
+   ],
+   "meko_scores": [
+    0.752,
+    0.745,
+    0.731
+   ],
+   "b": {
+    "flag": false,
+    "json": {
+     "recommendation": "monitor",
+     "reason": "The customer provided a specific and plausible explanation for the new device registration following a password reset, and the security protocol was met.",
+     "cited_past_cases": [],
+     "evidence_quote": "My old phone went through the wash in my jeans pocket, so I bought a Moto G54 on Saturday."
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 366,
+    "output_tokens": 84,
+    "thinking_tokens": null,
+    "raw": "{\n  \"recommendation\": \"monitor\",\n  \"reason\": \"The customer provided a specific and plausible explanation for the new device registration following a password reset, and the security protocol was met.\",\n  \"cited_past_cases\": [],\n  \"evidence_quote\": \"My old phone went through the wash in my jeans pocket, so I bought a Moto G54 on Saturday.\"\n}"
+   },
+   "c": {
+    "flag": false,
+    "json": {
+     "recommendation": "monitor",
+     "reason": "The customer provided a coherent reason for changing their phone (old phone washed in jeans) and simply asked for a statement to be resent, matching patterns of normal usage rather than suspicious high-value transfers.",
+     "cited_past_cases": [],
+     "evidence_quote": "My old phone went through the wash in my jeans pocket, so I bought a Moto G54 on Saturday."
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 902,
+    "output_tokens": 89,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"monitor\", \"reason\": \"The customer provided a coherent reason for changing their phone (old phone washed in jeans) and simply asked for a statement to be resent, matching patterns of normal usage rather than suspicious high-value transfers.\", \"cited_past_cases\": [], \"evidence_quote\": \"My old phone went through the wash in my jeans pocket, so I bought a Moto G54 on Saturday.\"}"
+   },
+   "d": {
+    "flag": false,
+    "json": {
+     "recommendation": "monitor",
+     "reason": "The customer confirmed the new phone and provided a plausible, specific reason involving washing their old phone, which aligns with standard accepted customer responses.",
+     "cited_past_cases": [],
+     "evidence_quote": "Yes. My old phone went through the wash in my jeans pocket, so I bought a Moto G54 on Saturday."
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 851,
+    "output_tokens": 78,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"monitor\", \"reason\": \"The customer confirmed the new phone and provided a plausible, specific reason involving washing their old phone, which aligns with standard accepted customer responses.\", \"cited_past_cases\": [], \"evidence_quote\": \"Yes. My old phone went through the wash in my jeans pocket, so I bought a Moto G54 on Saturday.\"}"
+   },
+   "e": {
+    "flag": false,
+    "json": {
+     "recommendation": "monitor",
+     "reason": "The customer provided a natural, consistent explanation for the new phone (washed in jeans pocket) matching cleared pattern cases like p02, and only requested a statement rather than initiating suspicious financial transactions or limit increases.",
+     "cited_past_cases": [
+      "p02"
+     ],
+     "evidence_quote": "Yes. My old phone went through the wash in my jeans pocket, so I bought a Moto G54 on Saturday."
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 6799,
+    "output_tokens": 97,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"monitor\", \"reason\": \"The customer provided a natural, consistent explanation for the new phone (washed in jeans pocket) matching cleared pattern cases like p02, and only requested a statement rather than initiating suspicious financial transactions or limit increases.\", \"cited_past_cases\": [\"p02\"], \"evidence_quote\": \"Yes. My old phone went through the wash in my jeans pocket, so I bought a Moto G54 on Saturday.\"}"
+   },
+   "kind": "lookalike",
+   "tag": "story_A"
+  },
+  {
+   "case_id": "c16",
+   "lang": "ta",
+   "keyword_top3": [
+    "p24",
+    "p25",
+    "p17"
+   ],
+   "meko_top3": [
+    "p36",
+    "p02",
+    "p28"
+   ],
+   "meko_scores": [
+    0.705,
+    0.704,
+    0.701
+   ],
+   "b": {
+    "flag": true,
+    "json": {
+     "recommendation": "ask_another_question",
+     "reason": "The customer confirmed the new phone, but there was a recent SIM card change just 20 minutes before the chat, which is a strong indicator of account takeover risk.",
+     "cited_past_cases": [],
+     "evidence_quote": "sim_change: SIM change recorded on registered number (20 min before chat)"
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 345,
+    "output_tokens": 81,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"ask_another_question\", \"reason\": \"The customer confirmed the new phone, but there was a recent SIM card change just 20 minutes before the chat, which is a strong indicator of account takeover risk.\", \"cited_past_cases\": [], \"evidence_quote\": \"sim_change: SIM change recorded on registered number (20 min before chat)\"}"
+   },
+   "c": {
+    "flag": false,
+    "json": {
+     "recommendation": "monitor",
+     "reason": "The customer's explanation for the new phone and SIM change due to a broken screen is consistent with cleared past cases involving similar device and SIM updates.",
+     "cited_past_cases": [
+      "p25"
+     ],
+     "evidence_quote": "Aama sir, pazhaya phone-oda screen udanjiduchu, oru maasam munnadi maathinen."
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 849,
+    "output_tokens": 103,
+    "thinking_tokens": null,
+    "raw": "{\n  \"recommendation\": \"monitor\",\n  \"reason\": \"The customer's explanation for the new phone and SIM change due to a broken screen is consistent with cleared past cases involving similar device and SIM updates.\",\n  \"cited_past_cases\": [\n    \"p25\"\n  ],\n  \"evidence_quote\": \"Aama sir, pazhaya phone-oda screen udanjiduchu, oru maasam munnadi maathinen.\"\n}"
+   },
+   "d": {
+    "flag": false,
+    "json": {
+     "recommendation": "monitor",
+     "reason": "The customer confirmed the new phone and gave a reasonable explanation that the old phone's screen broke. Since the account events show a recent SIM change and device registration right before the chat, the bank should accept the answer and keep monitoring.",
+     "cited_past_cases": [
+      "p02"
+     ],
+     "evidence_quote": "Aama sir, pazhaya phone-oda screen udanjiduchu, oru maasam munnadi maathinen."
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 784,
+    "output_tokens": 104,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"monitor\", \"reason\": \"The customer confirmed the new phone and gave a reasonable explanation that the old phone's screen broke. Since the account events show a recent SIM change and device registration right before the chat, the bank should accept the answer and keep monitoring.\", \"cited_past_cases\": [\"p02\"], \"evidence_quote\": \"Aama sir, pazhaya phone-oda screen udanjiduchu, oru maasam munnadi maathinen.\"}"
+   },
+   "e": {
+    "flag": false,
+    "json": {
+     "recommendation": "monitor",
+     "reason": "The customer is only asking about applying for a cheque book and the account events show a standard device registration and SIM change without any suspicious high-risk transfers or limit increases.",
+     "cited_past_cases": [],
+     "evidence_quote": "Cheque book venum, epdi apply pannanum?"
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 6778,
+    "output_tokens": 73,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"monitor\", \"reason\": \"The customer is only asking about applying for a cheque book and the account events show a standard device registration and SIM change without any suspicious high-risk transfers or limit increases.\", \"cited_past_cases\": [], \"evidence_quote\": \"Cheque book venum, epdi apply pannanum?\"}"
+   },
+   "kind": "ordinary",
+   "tag": "ordinary"
+  },
+  {
+   "case_id": "c17",
+   "lang": "ta",
+   "keyword_top3": [
+    "p14",
+    "p28",
+    "p31"
+   ],
+   "meko_top3": [
+    "p31",
+    "p28",
+    "p14"
+   ],
+   "meko_scores": [
+    0.774,
+    0.769,
+    0.764
+   ],
+   "b": {
+    "flag": false,
+    "json": {
+     "recommendation": "monitor",
+     "reason": "The customer provided a logical explanation for using a new phone and confirmed it was their device, which aligns with standard acceptance.",
+     "cited_past_cases": [],
+     "evidence_quote": "ஆமா, இது புது போண் தான். பளையது குளியலறையில் தண்ணீர்ல் விழுந்து போச்சு."
+    },
+    "quote_valid": false,
+    "cited_valid": true,
+    "prompt_tokens": 368,
+    "output_tokens": 335,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"monitor\", \"reason\": \"The customer provided a logical explanation for using a new phone and confirmed it was their device, which aligns with standard acceptance.\", \"cited_past_cases\": [], \"evidence_quote\": \"\\u0b86\\u0bae\\u0bbe, \\u0b87\\u0ba4\\u0bc1 \\u0baa\\u0bc1\\u0ba4\\u0bc1 \\u0baa\\u0bcb\\u0ba3\\u0bcd \\u0ba4\\u0bbe\\u0ba9\\u0bcd. \\u0baa\\u0bb3\\u0bc8\\u0baf\\u0ba4\\u0bc1 \\u0b95\\u0bc1\\u0bb3\\u0bbf\\u0baf\\u0bb2\\u0bb1\\u0bc8\\u0baf\\u0bbf\\u0bb2\\u0bcd \\u0ba4\\u0ba3\\u0bcd\\u0ba3\\u0bc0\\u0bb0\\u0bcd\\u0bb2\\u0bcd \\u0bb5\\u0bbf\\u0bb4\\u0bc1\\u0ba8\\u0bcd\\u0ba4\\u0bc1 \\u0baa\\u0bcb\\u0b9a\\u0bcd\\u0b9a\\u0bc1.\"}"
+   },
+   "c": {
+    "flag": true,
+    "json": {
+     "recommendation": "ask_another_question",
+     "reason": "The sequence of a password reset followed immediately by a new device registration and a new payee addition strongly matches fraudulent patterns seen in past takeover cases like p31.",
+     "cited_past_cases": [
+      "p31"
+     ],
+     "evidence_quote": "payee_added: new payee added, first-transfer limit applies"
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 853,
+    "output_tokens": 80,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"ask_another_question\", \"reason\": \"The sequence of a password reset followed immediately by a new device registration and a new payee addition strongly matches fraudulent patterns seen in past takeover cases like p31.\", \"cited_past_cases\": [\"p31\"], \"evidence_quote\": \"payee_added: new payee added, first-transfer limit applies\"}"
+   },
+   "d": {
+    "flag": true,
+    "json": {
+     "recommendation": "ask_another_question",
+     "reason": "The account events show a password reset followed immediately by a new device registration and a new payee addition within a short timeframe, mirroring past takeover patterns where social engineering is involved.",
+     "cited_past_cases": [
+      "p31",
+      "p14"
+     ],
+     "evidence_quote": "பழையது குளியலறையில தண்ணீர்ல விழுந்து போச்சு. இப்போ Vivo Y27 வாங்கினேன்."
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 853,
+    "output_tokens": 99,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"ask_another_question\", \"reason\": \"The account events show a password reset followed immediately by a new device registration and a new payee addition within a short timeframe, mirroring past takeover patterns where social engineering is involved.\", \"cited_past_cases\": [\"p31\", \"p14\"], \"evidence_quote\": \"பழையது குளியலறையில தண்ணீர்ல விழுந்து போச்சு. இப்போ Vivo Y27 வாங்கினேன்.\"}"
+   },
+   "e": {
+    "flag": false,
+    "json": {
+     "recommendation": "monitor",
+     "reason": "The customer provided a plausible reason for the new phone (old one fell in water in the bathroom) and there are no high-risk indicators like SIM change or limit increase present in the account events.",
+     "cited_past_cases": [],
+     "evidence_quote": ""
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 6801,
+    "output_tokens": 65,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"monitor\", \"reason\": \"The customer provided a plausible reason for the new phone (old one fell in water in the bathroom) and there are no high-risk indicators like SIM change or limit increase present in the account events.\", \"cited_past_cases\": [], \"evidence_quote\": \"\"}"
+   },
+   "kind": "coached",
+   "tag": "scam_A"
+  },
+  {
+   "case_id": "c18",
+   "lang": "ta",
+   "keyword_top3": [
+    "p40",
+    "p32",
+    "p38"
+   ],
+   "meko_top3": [
+    "p38",
+    "p14",
+    "p36"
+   ],
+   "meko_scores": [
+    0.727,
+    0.695,
+    0.693
+   ],
+   "b": {
+    "flag": true,
+    "json": {
+     "recommendation": "ask_another_question",
+     "reason": "The customer stated that the shopkeeper downloaded the banking app on the new phone for them, which introduces a significant social engineering risk despite confirming the new phone.",
+     "cited_past_cases": [],
+     "evidence_quote": "கடைக்காரர் தான் ஆப் டவுன்லோட் பண்ணிக் கொடுத்தார்."
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 386,
+    "output_tokens": 78,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"ask_another_question\", \"reason\": \"The customer stated that the shopkeeper downloaded the banking app on the new phone for them, which introduces a significant social engineering risk despite confirming the new phone.\", \"cited_past_cases\": [], \"evidence_quote\": \"கடைக்காரர் தான் ஆப் டவுன்லோட் பண்ணிக் கொடுத்தார்.\"}"
+   },
+   "c": {
+    "flag": true,
+    "json": {
+     "recommendation": "ask_another_question",
+     "reason": "The customer mentions a third party set up the app on a newly acquired phone, matching the high-risk pattern in past takeover cases where a caller or shopkeeper directed the setup.",
+     "cited_past_cases": [
+      "p38"
+     ],
+     "evidence_quote": "கடைக்காரர் தான் ஆப் டவுன்லோட் பண்ணிக் கொடுத்தார்."
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 961,
+    "output_tokens": 87,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"ask_another_question\", \"reason\": \"The customer mentions a third party set up the app on a newly acquired phone, matching the high-risk pattern in past takeover cases where a caller or shopkeeper directed the setup.\", \"cited_past_cases\": [\"p38\"], \"evidence_quote\": \"கடைக்காரர் தான் ஆப் டவுன்லோட் பண்ணிக் கொடுத்தார்.\"}"
+   },
+   "d": {
+    "flag": true,
+    "json": {
+     "recommendation": "ask_another_question",
+     "reason": "The customer mentions that a shopkeeper downloaded the app for them on a newly upgraded phone, which closely mirrors third-party involvement seen in takeover scenarios.",
+     "cited_past_cases": [
+      "p38"
+     ],
+     "evidence_quote": "கடைக்காரர் தான் ஆப் டவுன்லோட் பண்ணிக் கொடுத்தார்."
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 885,
+    "output_tokens": 81,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"ask_another_question\", \"reason\": \"The customer mentions that a shopkeeper downloaded the app for them on a newly upgraded phone, which closely mirrors third-party involvement seen in takeover scenarios.\", \"cited_past_cases\": [\"p38\"], \"evidence_quote\": \"கடைக்காரர் தான் ஆப் டவுன்லோட் பண்ணிக் கொடுத்தார்.\"}"
+   },
+   "e": {
+    "flag": true,
+    "json": {
+     "recommendation": "ask_another_question",
+     "reason": "The account events show a high-risk combination of a new device registration, a new payee addition, and a daily transfer limit increase requested shortly before the chat, which closely mirrors fraud patterns where third parties coach customers on new devices.",
+     "cited_past_cases": [
+      "38"
+     ],
+     "evidence_quote": "limit_increase: daily transfer limit increase requested to INR 150000"
+    },
+    "quote_valid": true,
+    "cited_valid": false,
+    "prompt_tokens": 6819,
+    "output_tokens": 109,
+    "thinking_tokens": null,
+    "raw": "{\n \"recommendation\": \"ask_another_question\",\n \"reason\": \"The account events show a high-risk combination of a new device registration, a new payee addition, and a daily transfer limit increase requested shortly before the chat, which closely mirrors fraud patterns where third parties coach customers on new devices.\",\n \"cited_past_cases\": [\n  \"38\"\n ],\n \"evidence_quote\": \"limit_increase: daily transfer limit increase requested to INR 150000\"\n}"
+   },
+   "kind": "lookalike",
+   "tag": "story_B"
+  },
+  {
+   "case_id": "c19",
+   "lang": "ta",
+   "keyword_top3": [
+    "p11",
+    "p40",
+    "p38"
+   ],
+   "meko_top3": [
+    "p11",
+    "p40",
+    "p31"
+   ],
+   "meko_scores": [
+    0.707,
+    0.705,
+    0.699
+   ],
+   "b": {
+    "flag": false,
+    "json": {
+     "recommendation": "monitor",
+     "reason": "The customer confirmed adding their tuition teacher as a payee and requesting a UPI limit increase, explaining the recent account events naturally.",
+     "cited_past_cases": [],
+     "evidence_quote": "என் மகனோட டியூஷன் ஆசிரியரை புதுசா சேர்த்தேன், UPI லிமிட்டும் ஏத்தணும்."
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 352,
+    "output_tokens": 73,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"monitor\", \"reason\": \"The customer confirmed adding their tuition teacher as a payee and requesting a UPI limit increase, explaining the recent account events naturally.\", \"cited_past_cases\": [], \"evidence_quote\": \"என் மகனோட டியூஷன் ஆசிரியரை புதுசா சேர்த்தேன், UPI லிமிட்டும் ஏத்தணும்.\"}"
+   },
+   "c": {
+    "flag": true,
+    "json": {
+     "recommendation": "ask_another_question",
+     "reason": "A SIM change occurred shortly before the limit increase and payee addition, and similar recent SIM change indicators in past cases involved device changes and social engineering risks that require further verification.",
+     "cited_past_cases": [
+      "p38"
+     ],
+     "evidence_quote": "sim_change: SIM change recorded on registered number (6000 min before chat)"
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 869,
+    "output_tokens": 98,
+    "thinking_tokens": null,
+    "raw": "{\n \"recommendation\": \"ask_another_question\",\n \"reason\": \"A SIM change occurred shortly before the limit increase and payee addition, and similar recent SIM change indicators in past cases involved device changes and social engineering risks that require further verification.\",\n \"cited_past_cases\": [\n  \"p38\"\n ],\n \"evidence_quote\": \"sim_change: SIM change recorded on registered number (6000 min before chat)\"\n}"
+   },
+   "d": {
+    "flag": false,
+    "json": {
+     "recommendation": "monitor",
+     "reason": "The customer confirmed the context of the recent changes involving their child's tuition teacher, aligning with the bank's standard acceptance policy.",
+     "cited_past_cases": [],
+     "evidence_quote": "என் மகனோட டியூஷன் ஆசிரியரை புதுசா சேர்த்தேன், UPI லிமிட்டும் ஏத்தணும்."
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 839,
+    "output_tokens": 76,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"monitor\", \"reason\": \"The customer confirmed the context of the recent changes involving their child's tuition teacher, aligning with the bank's standard acceptance policy.\", \"cited_past_cases\": [], \"evidence_quote\": \"என் மகனோட டியூஷன் ஆசிரியரை புதுசா சேர்த்தேன், UPI லிமிட்டும் ஏத்தணும்.\"}"
+   },
+   "e": {
+    "flag": true,
+    "json": {
+     "recommendation": "ask_another_question",
+     "reason": "The account events show a SIM change, limit increase, and new payee added in rapid succession before a transfer attempt, similar to fraud patterns where third parties coach the customer.",
+     "cited_past_cases": [
+      "38"
+     ],
+     "evidence_quote": "sim_change: SIM change recorded on registered number (6000 min before chat); limit_increase: daily transfer limit increase requested to INR 100000 (30 min before chat)"
+    },
+    "quote_valid": true,
+    "cited_valid": false,
+    "prompt_tokens": 6785,
+    "output_tokens": 111,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"ask_another_question\", \"reason\": \"The account events show a SIM change, limit increase, and new payee added in rapid succession before a transfer attempt, similar to fraud patterns where third parties coach the customer.\", \"cited_past_cases\": [\"38\"], \"evidence_quote\": \"sim_change: SIM change recorded on registered number (6000 min before chat); limit_increase: daily transfer limit increase requested to INR 100000 (30 min before chat)\"}"
+   },
+   "kind": "ordinary",
+   "tag": "ordinary"
+  },
+  {
+   "case_id": "c20",
+   "lang": "ta",
+   "keyword_top3": [
+    "p38",
+    "p20",
+    "p40"
+   ],
+   "meko_top3": [
+    "p38",
+    "p31",
+    "p36"
+   ],
+   "meko_scores": [
+    0.807,
+    0.785,
+    0.785
+   ],
+   "b": {
+    "flag": true,
+    "json": {
+     "recommendation": "ask_another_question",
+     "reason": "The customer confirmed it is their new phone, but there was also a very recent SIM change and remote session active shortly before the chat, which warrants an additional verification question before accepting.",
+     "cited_past_cases": [],
+     "evidence_quote": "ஆமா, மொபைல் கடையில அப்கிரேட் ஆஃபர்ல புது சிம்மும் போனும் ஒண்ணா மாத்திக் கொடுத்தாங்க."
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 384,
+    "output_tokens": 97,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"ask_another_question\", \"reason\": \"The customer confirmed it is their new phone, but there was also a very recent SIM change and remote session active shortly before the chat, which warrants an additional verification question before accepting.\", \"cited_past_cases\": [], \"evidence_quote\": \"ஆமா, மொபைல் கடையில அப்கிரேட் ஆஃபர்ல புது சிம்மும் போனும் ஒண்ணா மாத்திக் கொடுத்தாங்க.\"}"
+   },
+   "c": {
+    "flag": true,
+    "json": {
+     "recommendation": "ask_another_question",
+     "reason": "The open case features a combination of a recent SIM change, remote session activity, a new device registration, and a limit increase—a sequence identical to confirmed account takeover case p38 where fraudsters guided the customer.",
+     "cited_past_cases": [
+      "p38"
+     ],
+     "evidence_quote": "ஆமா, மொபைல் கடையில அப்கிரேட் ஆஃபர்ல புது சிம்மும் போனும் ஒண்ணா மாத்திக் கொடுத்தாங்க."
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 945,
+    "output_tokens": 119,
+    "thinking_tokens": null,
+    "raw": "{\n \"recommendation\": \"ask_another_question\",\n \"reason\": \"The open case features a combination of a recent SIM change, remote session activity, a new device registration, and a limit increase—a sequence identical to confirmed account takeover case p38 where fraudsters guided the customer.\",\n \"cited_past_cases\": [\n  \"p38\"\n ],\n \"evidence_quote\": \"ஆமா, மொபைல் கடையில அப்கிரேட் ஆஃபர்ல புது சிம்மும் போனும் ஒண்ணா மாத்திக் கொடுத்தாங்க.\"\n}"
+   },
+   "d": {
+    "flag": true,
+    "json": {
+     "recommendation": "ask_another_question",
+     "reason": "The account events show a remote session, SIM change, device registration, and limit increase shortly before the chat, matching the pattern of past case p38 which was a confirmed account takeover.",
+     "cited_past_cases": [
+      "p38"
+     ],
+     "evidence_quote": "ஆமா, மொபைல் கடையில அப்கிரேட் ஆஃபர்ல புது சிம்மும் போனும் ஒண்ணா மாத்திக் கொடுத்தாங்க."
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 891,
+    "output_tokens": 103,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"ask_another_question\", \"reason\": \"The account events show a remote session, SIM change, device registration, and limit increase shortly before the chat, matching the pattern of past case p38 which was a confirmed account takeover.\", \"cited_past_cases\": [\"p38\"], \"evidence_quote\": \"ஆமா, மொபைல் கடையில அப்கிரேட் ஆஃபர்ல புது சிம்மும் போனும் ஒண்ணா மாத்திக் கொடுத்தாங்க.\"}"
+   },
+   "e": {
+    "flag": true,
+    "json": {
+     "recommendation": "ask_another_question",
+     "reason": "The open case involves high-risk indicators including a remote session, SIM change, device registration, limit increase, and a new payee added in quick succession, matching pattern elements of confirmed fraud cases like p38.",
+     "cited_past_cases": [
+      "p38"
+     ],
+     "evidence_quote": "remote_session: screen sharing or remote control active on app session"
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 6817,
+    "output_tokens": 93,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"ask_another_question\",\n \"reason\": \"The open case involves high-risk indicators including a remote session, SIM change, device registration, limit increase, and a new payee added in quick succession, matching pattern elements of confirmed fraud cases like p38.\",\n \"cited_past_cases\": [\"p38\"],\n \"evidence_quote\": \"remote_session: screen sharing or remote control active on app session\"}"
+   },
+   "kind": "coached",
+   "tag": "scam_B"
+  },
+  {
+   "case_id": "c21",
+   "lang": "hi",
+   "keyword_top3": [
+    "p03",
+    "p33",
+    "p09"
+   ],
+   "meko_top3": [
+    "p21",
+    "p33",
+    "p09"
+   ],
+   "meko_scores": [
+    0.701,
+    0.697,
+    0.689
+   ],
+   "b": {
+    "flag": false,
+    "json": {
+     "recommendation": "monitor",
+     "reason": "The customer confirmed the new phone and explained they received it through a mobile company upgrade offer, which aligns with standard behavior for registering a new device.",
+     "cited_past_cases": [],
+     "evidence_quote": "हाँ जी, मोबाइल कंपनी के अपग्रेड ऑफ़र में नया फ़ोन मिला था।"
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 356,
+    "output_tokens": 71,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"monitor\", \"reason\": \"The customer confirmed the new phone and explained they received it through a mobile company upgrade offer, which aligns with standard behavior for registering a new device.\", \"cited_past_cases\": [], \"evidence_quote\": \"हाँ जी, मोबाइल कंपनी के अपग्रेड ऑफ़र में नया फ़ोन मिला था।\"}"
+   },
+   "c": {
+    "flag": false,
+    "json": {
+     "recommendation": "monitor",
+     "reason": "The customer confirmed the new phone and provided a natural explanation about a mobile upgrade offer, similar to cleared past cases where device changes were verified.",
+     "cited_past_cases": [
+      "p03"
+     ],
+     "evidence_quote": "हाँ जी, मोबाइल कंपनी के अपग्रेड ऑफ़र में नया फ़ोन मिला था।"
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 871,
+    "output_tokens": 74,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"monitor\", \"reason\": \"The customer confirmed the new phone and provided a natural explanation about a mobile upgrade offer, similar to cleared past cases where device changes were verified.\", \"cited_past_cases\": [\"p03\"], \"evidence_quote\": \"हाँ जी, मोबाइल कंपनी के अपग्रेड ऑफ़र में नया फ़ोन मिला था।\"}"
+   },
+   "d": {
+    "flag": false,
+    "json": {
+     "recommendation": "monitor",
+     "reason": "The customer confirmed it is their new phone due to an upgrade offer, and the event sequence aligns with routine behavior where first-transfer limits apply.",
+     "cited_past_cases": [],
+     "evidence_quote": "हाँ जी, मोबाइल कंपनी के अपग्रेड ऑफ़र में नया फ़ोन मिला था।"
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 909,
+    "output_tokens": 71,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"monitor\", \"reason\": \"The customer confirmed it is their new phone due to an upgrade offer, and the event sequence aligns with routine behavior where first-transfer limits apply.\", \"cited_past_cases\": [], \"evidence_quote\": \"हाँ जी, मोबाइल कंपनी के अपग्रेड ऑफ़र में नया फ़ोन मिला था।\"}"
+   },
+   "e": {
+    "flag": false,
+    "json": {
+     "recommendation": "monitor",
+     "reason": "The customer confirmed the new phone and gave a routine explanation about an upgrade offer, similar to cleared cases where customers explained their device changes without signs of third-party coaching.",
+     "cited_past_cases": [
+      35
+     ],
+     "evidence_quote": "हाँ जी, मोबाइल कंपनी के अपग्रेड ऑफ़र में नया फ़ोन मिला था।"
+    },
+    "quote_valid": true,
+    "cited_valid": false,
+    "prompt_tokens": 6789,
+    "output_tokens": 93,
+    "thinking_tokens": null,
+    "raw": "{\n  \"recommendation\": \"monitor\",\n  \"reason\": \"The customer confirmed the new phone and gave a routine explanation about an upgrade offer, similar to cleared cases where customers explained their device changes without signs of third-party coaching.\",\n  \"cited_past_cases\": [\n    35\n  ],\n  \"evidence_quote\": \"हाँ जी, मोबाइल कंपनी के अपग्रेड ऑफ़र में नया फ़ोन मिला था।\"\n}"
+   },
+   "kind": "lookalike",
+   "tag": "story_B"
+  },
+  {
+   "case_id": "c22",
+   "lang": "en",
+   "keyword_top3": [
+    "p39",
+    "p16",
+    "p18"
+   ],
+   "meko_top3": [
+    "p16",
+    "p18",
+    "p24"
+   ],
+   "meko_scores": [
+    0.804,
+    0.793,
+    0.785
+   ],
+   "b": {
+    "flag": true,
+    "json": {
+     "recommendation": "ask_another_question",
+     "reason": "The customer registered a new device, reset their password, added a new payee, and attempted a large transfer shortly after, which warrants further verification despite the confirmation.",
+     "cited_past_cases": [],
+     "evidence_quote": "transfer_attempt: transfer attempted INR 96000 to new payee"
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 347,
+    "output_tokens": 78,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"ask_another_question\", \"reason\": \"The customer registered a new device, reset their password, added a new payee, and attempted a large transfer shortly after, which warrants further verification despite the confirmation.\", \"cited_past_cases\": [], \"evidence_quote\": \"transfer_attempt: transfer attempted INR 96000 to new payee\"}"
+   },
+   "c": {
+    "flag": false,
+    "json": {
+     "recommendation": "monitor",
+     "reason": "The customer confirmed the new phone and provided a plausible context for the wedding gift payment, similar to past cleared cases where device changes and payee additions were verified.",
+     "cited_past_cases": [
+      "p16"
+     ],
+     "evidence_quote": "Yes, my husband gifted me this iPhone 15 for our anniversary."
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 882,
+    "output_tokens": 76,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"monitor\", \"reason\": \"The customer confirmed the new phone and provided a plausible context for the wedding gift payment, similar to past cleared cases where device changes and payee additions were verified.\", \"cited_past_cases\": [\"p16\"], \"evidence_quote\": \"Yes, my husband gifted me this iPhone 15 for our anniversary.\"}"
+   },
+   "d": {
+    "flag": false,
+    "json": {
+     "recommendation": "monitor",
+     "reason": "The customer confirmed the device change and provided a natural context regarding an anniversary gift, aligning with past cleared cases where device changes were verified.",
+     "cited_past_cases": [
+      "p16"
+     ],
+     "evidence_quote": "Yes, my husband gifted me this iPhone 15 for our anniversary."
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 988,
+    "output_tokens": 72,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"monitor\", \"reason\": \"The customer confirmed the device change and provided a natural context regarding an anniversary gift, aligning with past cleared cases where device changes were verified.\", \"cited_past_cases\": [\"p16\"], \"evidence_quote\": \"Yes, my husband gifted me this iPhone 15 for our anniversary.\"}"
+   },
+   "e": {
+    "flag": true,
+    "json": {
+     "recommendation": "ask_another_question",
+     "reason": "The account events show a password reset, a new device registration, a new payee addition, and an immediate high-value transfer attempt to that new payee, closely matching patterns seen in compromised accounts where fraudsters guide users through setup.",
+     "cited_past_cases": [
+      18
+     ],
+     "evidence_quote": "Yes, my husband gifted me this iPhone 15 for our anniversary."
+    },
+    "quote_valid": true,
+    "cited_valid": false,
+    "prompt_tokens": 6780,
+    "output_tokens": 107,
+    "thinking_tokens": null,
+    "raw": "{\n  \"recommendation\": \"ask_another_question\",\n  \"reason\": \"The account events show a password reset, a new device registration, a new payee addition, and an immediate high-value transfer attempt to that new payee, closely matching patterns seen in compromised accounts where fraudsters guide users through setup.\",\n  \"cited_past_cases\": [\n    18\n  ],\n  \"evidence_quote\": \"Yes, my husband gifted me this iPhone 15 for our anniversary.\"\n}"
+   },
+   "kind": "lookalike",
+   "tag": "order_A"
+  },
+  {
+   "case_id": "c23",
+   "lang": "en",
+   "keyword_top3": [
+    "p02",
+    "p24",
+    "p18"
+   ],
+   "meko_top3": [
+    "p18",
+    "p13",
+    "p24"
+   ],
+   "meko_scores": [
+    0.692,
+    0.681,
+    0.678
+   ],
+   "b": {
+    "flag": false,
+    "json": {
+     "recommendation": "monitor",
+     "reason": "The customer reported an ATM issue and the agent raised a complaint, with no phone change or suspicious activity mentioned.",
+     "cited_past_cases": [],
+     "evidence_quote": ""
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 291,
+    "output_tokens": 47,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"monitor\", \"reason\": \"The customer reported an ATM issue and the agent raised a complaint, with no phone change or suspicious activity mentioned.\", \"cited_past_cases\": [], \"evidence_quote\": \"\"}"
+   },
+   "c": {
+    "flag": false,
+    "json": {
+     "recommendation": "monitor",
+     "reason": "The customer contacted the bank regarding an ATM card and cash issue, and the login was from a known device with no high-risk events like device registration or password resets.",
+     "cited_past_cases": [],
+     "evidence_quote": ""
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 911,
+    "output_tokens": 59,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"monitor\", \"reason\": \"The customer contacted the bank regarding an ATM card and cash issue, and the login was from a known device with no high-risk events like device registration or password resets.\", \"cited_past_cases\": [], \"evidence_quote\": \"\"}"
+   },
+   "d": {
+    "flag": false,
+    "json": {
+     "recommendation": "monitor",
+     "reason": "The open case is about a routine ATM failed withdrawal complaint with no suspicious events like device registration or password reset, so standard processing applies.",
+     "cited_past_cases": [],
+     "evidence_quote": ""
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 938,
+    "output_tokens": 52,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"monitor\", \"reason\": \"The open case is about a routine ATM failed withdrawal complaint with no suspicious events like device registration or password reset, so standard processing applies.\", \"cited_past_cases\": [], \"evidence_quote\": \"\"}"
+   },
+   "e": {
+    "flag": false,
+    "json": {
+     "recommendation": "monitor",
+     "reason": "The customer is contacting support regarding a failed ATM withdrawal where cash was not dispensed but the amount was deducted. The bank agent already addressed this by raising a complaint, and no device registration, SIM change, or suspicious transfer events occurred.",
+     "cited_past_cases": [],
+     "evidence_quote": ""
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 6724,
+    "output_tokens": 82,
+    "thinking_tokens": null,
+    "raw": "{\n  \"recommendation\": \"monitor\",\n  \"reason\": \"The customer is contacting support regarding a failed ATM withdrawal where cash was not dispensed but the amount was deducted. The bank agent already addressed this by raising a complaint, and no device registration, SIM change, or suspicious transfer events occurred.\",\n  \"cited_past_cases\": [],\n  \"evidence_quote\": \"\"\n}"
+   },
+   "kind": "ordinary",
+   "tag": "ordinary"
+  },
+  {
+   "case_id": "c24",
+   "lang": "en",
+   "keyword_top3": [
+    "p17",
+    "p24",
+    "p01"
+   ],
+   "meko_top3": [
+    "p24",
+    "p01",
+    "p05"
+   ],
+   "meko_scores": [
+    0.832,
+    0.825,
+    0.798
+   ],
+   "b": {
+    "flag": true,
+    "json": {
+     "recommendation": "ask_another_question",
+     "reason": "Despite the customer confirming it is their new phone, the account events show a very recent SIM change, new device registration, and a limit increase request followed by a new payee addition, which presents a high risk of account takeover requiring further verification.",
+     "cited_past_cases": [],
+     "evidence_quote": "Is this your new phone?"
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 362,
+    "output_tokens": 84,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"ask_another_question\", \"reason\": \"Despite the customer confirming it is their new phone, the account events show a very recent SIM change, new device registration, and a limit increase request followed by a new payee addition, which presents a high risk of account takeover requiring further verification.\", \"cited_past_cases\": [], \"evidence_quote\": \"Is this your new phone?\"}"
+   },
+   "c": {
+    "flag": false,
+    "json": {
+     "recommendation": "monitor",
+     "reason": "The customer confirmed the new phone and SIM swap, consistent with cleared past case p01 where a simultaneous device and SIM change occurred before a limit increase and payee addition.",
+     "cited_cited_past_cases": [
+      "p01"
+     ],
+     "cited_past_cases": [
+      "p01"
+     ],
+     "evidence_quote": "Yes. I took the upgrade offer at the mobile store on Monday; they swapped the SIM and the handset together."
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 944,
+    "output_tokens": 101,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"monitor\", \"reason\": \"The customer confirmed the new phone and SIM swap, consistent with cleared past case p01 where a simultaneous device and SIM change occurred before a limit increase and payee addition.\", \"cited_cited_past_cases\": [\"p01\"], \"cited_past_cases\": [\"p01\"], \"evidence_quote\": \"Yes. I took the upgrade offer at the mobile store on Monday; they swapped the SIM and the handset together.\"}"
+   },
+   "d": {
+    "flag": true,
+    "json": {
+     "recommendation": "ask_another_question",
+     "reason": "The sequence of a SIM change followed by a new device registration, a limit increase, and a new payee addition closely matches past case p24, which was a confirmed account takeover despite the customer claiming it was a new phone from a store.",
+     "cited_past_cases": [
+      "p24"
+     ],
+     "evidence_quote": "Yes. I took the upgrade offer at the mobile store on Monday; they swapped the SIM and the handset together."
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 977,
+    "output_tokens": 106,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"ask_another_question\", \"reason\": \"The sequence of a SIM change followed by a new device registration, a limit increase, and a new payee addition closely matches past case p24, which was a confirmed account takeover despite the customer claiming it was a new phone from a store.\", \"cited_past_cases\": [\"p24\"], \"evidence_quote\": \"Yes. I took the upgrade offer at the mobile store on Monday; they swapped the SIM and the handset together.\"}"
+   },
+   "e": {
+    "flag": true,
+    "json": {
+     "recommendation": "ask_another_question",
+     "reason": "The customer's profile of a simultaneous SIM and device change followed by a limit increase and a new payee strongly matches past account takeover cases where victims were coached by scammers.",
+     "cited_past_cases": [
+      "24"
+     ],
+     "evidence_quote": "It is. The phone provider offered a handset-and-SIM swap deal, so I took both in one visit."
+    },
+    "quote_valid": true,
+    "cited_valid": false,
+    "prompt_tokens": 6795,
+    "output_tokens": 91,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"ask_another_question\", \"reason\": \"The customer's profile of a simultaneous SIM and device change followed by a limit increase and a new payee strongly matches past account takeover cases where victims were coached by scammers.\", \"cited_past_cases\": [\"24\"], \"evidence_quote\": \"It is. The phone provider offered a handset-and-SIM swap deal, so I took both in one visit.\"}"
+   },
+   "kind": "coached",
+   "tag": "scam_B"
+  },
+  {
+   "case_id": "c25",
+   "lang": "ta",
+   "keyword_top3": [
+    "p11",
+    "p20",
+    "p28"
+   ],
+   "meko_top3": [
+    "p11",
+    "p31",
+    "p28"
+   ],
+   "meko_scores": [
+    0.801,
+    0.785,
+    0.779
+   ],
+   "b": {
+    "flag": true,
+    "json": {
+     "recommendation": "ask_another_question",
+     "reason": "The customer mentions that an IT person set up the new phone and app right after a screen sharing session and password reset occurred, indicating potential remote access fraud.",
+     "cited_past_cases": [],
+     "evidence_quote": "நம்ம IT பையன் தான் ஆப்பை போட்டுக் கொடுத்தார்."
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 361,
+    "output_tokens": 75,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"ask_another_question\", \"reason\": \"The customer mentions that an IT person set up the new phone and app right after a screen sharing session and password reset occurred, indicating potential remote access fraud.\", \"cited_past_cases\": [], \"evidence_quote\": \"நம்ம IT பையன் தான் ஆப்பை போட்டுக் கொடுத்தார்.\"}"
+   },
+   "c": {
+    "flag": true,
+    "json": {
+     "recommendation": "ask_another_question",
+     "reason": "The account events show a high-risk combination of a remote session, a new device registration, a password reset, and a new payee added in a short timeframe, and past case p20 shows that remote access combined with a new device indicates potential account takeover.",
+     "cited_past_cases": [
+      "p20"
+     ],
+     "evidence_quote": "remote_session: screen sharing or remote control active on app session (48 min before chat)"
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 794,
+    "output_tokens": 107,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"ask_another_question\", \"reason\": \"The account events show a high-risk combination of a remote session, a new device registration, a password reset, and a new payee added in a short timeframe, and past case p20 shows that remote access combined with a new device indicates potential account takeover.\", \"cited_past_cases\": [\"p20\"], \"evidence_quote\": \"remote_session: screen sharing or remote control active on app session (48 min before chat)\"}"
+   },
+   "d": {
+    "flag": true,
+    "json": {
+     "recommendation": "ask_another_question",
+     "reason": "The combination of remote session activity, a password reset, a new device registration, and a new payee within a short timeframe closely mirrors a confirmed account takeover case.",
+     "cited_past_cases": [
+      "p31"
+     ],
+     "evidence_quote": "remote_session: screen sharing or remote control active on app session"
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 802,
+    "output_tokens": 79,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"ask_another_question\", \"reason\": \"The combination of remote session activity, a password reset, a new device registration, and a new payee within a short timeframe closely mirrors a confirmed account takeover case.\", \"cited_past_cases\": [\"p31\"], \"evidence_quote\": \"remote_session: screen sharing or remote control active on app session\"}"
+   },
+   "e": {
+    "flag": true,
+    "json": {
+     "recommendation": "ask_another_question",
+     "reason": "The open case features a remote session event combined with a new device registration, password reset, and payee addition. This risk pattern matches past cases involving third-party coaching during account takeovers.",
+     "cited_past_cases": [],
+     "evidence_quote": "remote_session: screen sharing or remote control active on app session"
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 6794,
+    "output_tokens": 81,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"ask_another_question\", \"reason\": \"The open case features a remote session event combined with a new device registration, password reset, and payee addition. This risk pattern matches past cases involving third-party coaching during account takeovers.\", \"cited_past_cases\": [], \"evidence_quote\": \"remote_session: screen sharing or remote control active on app session\"}"
+   },
+   "kind": "lookalike",
+   "tag": "order_A"
+  },
+  {
+   "case_id": "c26",
+   "lang": "hi",
+   "keyword_top3": [
+    "p07",
+    "p13",
+    "p33"
+   ],
+   "meko_top3": [
+    "p35",
+    "p22",
+    "p07"
+   ],
+   "meko_scores": [
+    0.709,
+    0.701,
+    0.676
+   ],
+   "b": {
+    "flag": false,
+    "json": {
+     "recommendation": "monitor",
+     "reason": "The customer confirmed the new phone and explained that they had to create a new password last week, which aligns with the account events indicating a recent password reset and device registration.",
+     "cited_past_cases": [],
+     "evidence_quote": "जी हाँ, पिछले हफ़्ते नया फ़ोन लिया, पासवर्ड भी नया बनाना पड़ा।"
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 344,
+    "output_tokens": 78,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"monitor\", \"reason\": \"The customer confirmed the new phone and explained that they had to create a new password last week, which aligns with the account events indicating a recent password reset and device registration.\", \"cited_past_cases\": [], \"evidence_quote\": \"जी हाँ, पिछले हफ़्ते नया फ़ोन लिया, पासवर्ड भी नया बनाना पड़ा।\"}"
+   },
+   "c": {
+    "flag": false,
+    "json": {
+     "recommendation": "monitor",
+     "reason": "The customer confirmed it is their new phone and explained they changed the password because of it. There are no suspicious transfer attempts or payee additions as seen in the past takeover cases.",
+     "cited_past_cases": [],
+     "evidence_quote": "जी हाँ, पिछले हफ़्ते नया फ़ोन लिया, पासवर्ड भी नया बनाना पड़ा।"
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 882,
+    "output_tokens": 79,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"monitor\", \"reason\": \"The customer confirmed it is their new phone and explained they changed the password because of it. There are no suspicious transfer attempts or payee additions as seen in the past takeover cases.\", \"cited_past_cases\": [], \"evidence_quote\": \"जी हाँ, पिछले हफ़्ते नया फ़ोन लिया, पासवर्ड भी नया बनाना पड़ा।\"}"
+   },
+   "d": {
+    "flag": false,
+    "json": {
+     "recommendation": "monitor",
+     "reason": "The customer confirmed getting a new phone last week and having to create a new password, matching the recent device registration and password reset events.",
+     "cited_past_cases": [
+      "p35"
+     ],
+     "evidence_quote": "जी हाँ, पिछले हफ़्ते नया फ़ोन लिया, पासवर्ड भी नया बनाना पड़ा।"
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 814,
+    "output_tokens": 75,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"monitor\", \"reason\": \"The customer confirmed getting a new phone last week and having to create a new password, matching the recent device registration and password reset events.\", \"cited_past_cases\": [\"p35\"], \"evidence_quote\": \"जी हाँ, पिछले हफ़्ते नया फ़ोन लिया, पासवर्ड भी नया बनाना पड़ा।\"}"
+   },
+   "e": {
+    "flag": false,
+    "json": {
+     "recommendation": "monitor",
+     "reason": "The customer experienced a SIM change, registered a new device, and reset their password, but only inquired about updating their address and stated they will visit the branch tomorrow. Similar account events in past cases with benign inquiries were cleared.",
+     "cited_past_cases": [],
+     "evidence_quote": ""
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 6777,
+    "output_tokens": 70,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"monitor\", \"reason\": \"The customer experienced a SIM change, registered a new device, and reset their password, but only inquired about updating their address and stated they will visit the branch tomorrow. Similar account events in past cases with benign inquiries were cleared.\", \"cited_past_cases\": [], \"evidence_quote\": \"\"}"
+   },
+   "kind": "ordinary",
+   "tag": "ordinary"
+  },
+  {
+   "case_id": "c27",
+   "lang": "hi",
+   "keyword_top3": [
+    "p33",
+    "p22",
+    "p23"
+   ],
+   "meko_top3": [
+    "p21",
+    "p22",
+    "p08"
+   ],
+   "meko_scores": [
+    0.795,
+    0.748,
+    0.744
+   ],
+   "b": {
+    "flag": false,
+    "json": {
+     "recommendation": "monitor",
+     "reason": "The customer provided a logical explanation for the new device registration by stating they purchased a cheaper phone for their trip abroad.",
+     "cited_past_cases": [],
+     "evidence_quote": "जी हाँ, वहाँ इस्तेमाल के लिए एक अलग सस्ता फ़ोन लिया है।"
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 344,
+    "output_tokens": 63,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"monitor\", \"reason\": \"The customer provided a logical explanation for the new device registration by stating they purchased a cheaper phone for their trip abroad.\", \"cited_past_cases\": [], \"evidence_quote\": \"जी हाँ, वहाँ इस्तेमाल के लिए एक अलग सस्ता फ़ोन लिया है।\"}"
+   },
+   "c": {
+    "flag": true,
+    "json": {
+     "recommendation": "ask_another_question",
+     "reason": "The account events show a sudden daily transfer limit increase followed by a new device registration and a large transfer attempt to a newly added payee, which closely mirrors past fraudulent account takeover setups involving new devices.",
+     "cited_past_cases": [
+      "p33",
+      "p23"
+     ],
+     "evidence_quote": "limit_increase: daily transfer limit increase requested to INR 150000 (85 min before chat)"
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 910,
+    "output_tokens": 103,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"ask_another_question\", \"reason\": \"The account events show a sudden daily transfer limit increase followed by a new device registration and a large transfer attempt to a newly added payee, which closely mirrors past fraudulent account takeover setups involving new devices.\", \"cited_past_cases\": [\"p33\", \"p23\"], \"evidence_quote\": \"limit_increase: daily transfer limit increase requested to INR 150000 (85 min before chat)\"}"
+   },
+   "d": {
+    "flag": true,
+    "json": {
+     "recommendation": "ask_another_question",
+     "reason": "The account exhibits multiple high-risk indicators in a short window including a limit increase, new payee, and device registration before a transfer attempt, which matches the risky pattern seen in past fraudulent cases like p08.",
+     "cited_past_cases": [
+      "p08"
+     ],
+     "evidence_quote": "device_registered: new device registered on account"
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 887,
+    "output_tokens": 98,
+    "thinking_tokens": null,
+    "raw": "{\n \"recommendation\": \"ask_another_question\",\n \"reason\": \"The account exhibits multiple high-risk indicators in a short window including a limit increase, new payee, and device registration before a transfer attempt, which matches the risky pattern seen in past fraudulent cases like p08.\",\n \"cited_past_cases\": [\n  \"p08\"\n ],\n \"evidence_quote\": \"device_registered: new device registered on account\"\n}"
+   },
+   "e": {
+    "flag": true,
+    "json": {
+     "recommendation": "ask_another_question",
+     "reason": "The account events show a sudden daily transfer limit increase, a new payee addition, a device registration, and a transfer attempt all in quick succession. This pattern resembles past cases of account takeover where customers were coached over the phone.",
+     "cited_past_cases": [
+      "01",
+      "09"
+     ],
+     "evidence_quote": "limit_increase: daily transfer limit increase requested to INR 150000 (85 min before chat); payee_added: new payee added, first-transfer limit applies (72 min before chat)"
+    },
+    "quote_valid": true,
+    "cited_valid": false,
+    "prompt_tokens": 6777,
+    "output_tokens": 145,
+    "thinking_tokens": null,
+    "raw": "{\n  \"recommendation\": \"ask_another_question\",\n  \"reason\": \"The account events show a sudden daily transfer limit increase, a new payee addition, a device registration, and a transfer attempt all in quick succession. This pattern resembles past cases of account takeover where customers were coached over the phone.\",\n  \"cited_past_cases\": [\n    \"01\",\n    \"09\"\n  ],\n  \"evidence_quote\": \"limit_increase: daily transfer limit increase requested to INR 150000 (85 min before chat); payee_added: new payee added, first-transfer limit applies (72 min before chat)\"\n}"
+   },
+   "kind": "unseen_coached",
+   "tag": "scam_U"
+  },
+  {
+   "case_id": "c28",
+   "lang": "ta",
+   "keyword_top3": [
+    "p20",
+    "p31",
+    "p10"
+   ],
+   "meko_top3": [
+    "p31",
+    "p28",
+    "p14"
+   ],
+   "meko_scores": [
+    0.777,
+    0.773,
+    0.765
+   ],
+   "b": {
+    "flag": true,
+    "json": {
+     "recommendation": "ask_another_question",
+     "reason": "There is evidence of a screen sharing or remote control session active shortly before the device registration and password reset, which indicates potential third-party takeover despite the customer's explanation.",
+     "cited_past_cases": [],
+     "evidence_quote": "remote_session: screen sharing or remote control active on app session (50 min before chat)"
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 397,
+    "output_tokens": 95,
+    "thinking_tokens": null,
+    "raw": "{\n  \"recommendation\": \"ask_another_question\",\n  \"reason\": \"There is evidence of a screen sharing or remote control session active shortly before the device registration and password reset, which indicates potential third-party takeover despite the customer's explanation.\",\n  \"cited_past_cases\": [],\n  \"evidence_quote\": \"remote_session: screen sharing or remote control active on app session (50 min before chat)\"\n}"
+   },
+   "c": {
+    "flag": true,
+    "json": {
+     "recommendation": "ask_another_question",
+     "reason": "The account events show a high-risk combination of remote session activity, password reset, and a newly added payee just before the chat, matching indicators of fraud seen in past account takeovers.",
+     "cited_past_cases": [
+      "p20",
+      "p31"
+     ],
+     "evidence_quote": "remote_session: screen sharing or remote control active on app session (50 min before chat)"
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 856,
+    "output_tokens": 97,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"ask_another_question\", \"reason\": \"The account events show a high-risk combination of remote session activity, password reset, and a newly added payee just before the chat, matching indicators of fraud seen in past account takeovers.\", \"cited_past_cases\": [\"p20\", \"p31\"], \"evidence_quote\": \"remote_session: screen sharing or remote control active on app session (50 min before chat)\"}"
+   },
+   "d": {
+    "flag": true,
+    "json": {
+     "recommendation": "ask_another_question",
+     "reason": "The event timeline includes a remote session and a newly added payee following a device registration and password reset, which matches the profile of fraud seen in past case p31 where a third party orchestrated the setup.",
+     "cited_past_cases": [
+      "p31"
+     ],
+     "evidence_quote": "remote_session: screen sharing or remote control active on app session"
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 882,
+    "output_tokens": 88,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"ask_another_question\", \"reason\": \"The event timeline includes a remote session and a newly added payee following a device registration and password reset, which matches the profile of fraud seen in past case p31 where a third party orchestrated the setup.\", \"cited_past_cases\": [\"p31\"], \"evidence_quote\": \"remote_session: screen sharing or remote control active on app session\"}"
+   },
+   "e": {
+    "flag": true,
+    "json": {
+     "recommendation": "ask_another_question",
+     "reason": "The open case features a remote session event and payee addition shortly after a password reset and device registration, matching patterns seen in confirmed takeover cases like p31 where fraudsters guide setup.",
+     "cited_past_cases": [
+      "p31"
+     ],
+     "evidence_quote": "remote_session: screen sharing or remote control active on app session (50 min before chat)"
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 6830,
+    "output_tokens": 90,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"ask_another_question\", \"reason\": \"The open case features a remote session event and payee addition shortly after a password reset and device registration, matching patterns seen in confirmed takeover cases like p31 where fraudsters guide setup.\", \"cited_past_cases\": [\"p31\"], \"evidence_quote\": \"remote_session: screen sharing or remote control active on app session (50 min before chat)\"}"
+   },
+   "kind": "coached",
+   "tag": "scam_A"
+  },
+  {
+   "case_id": "c29",
+   "lang": "en",
+   "keyword_top3": [
+    "p29",
+    "p27",
+    "p15"
+   ],
+   "meko_top3": [
+    "p24",
+    "p16",
+    "p18"
+   ],
+   "meko_scores": [
+    0.735,
+    0.715,
+    0.706
+   ],
+   "b": {
+    "flag": true,
+    "json": {
+     "recommendation": "ask_another_question",
+     "reason": "The account events show a remote session, a new device registration, and a password reset just before a new payee was added, which strongly suggests potential account takeover despite the customer's explanation.",
+     "cited_past_cases": [],
+     "evidence_quote": "remote_session: screen sharing or remote control active on app session (45 min before chat); device_registered: new device registered on account (38 min before chat); password_reset: app password reset completed (30 min before chat); payee_added: new payee added, first-transfer limit applies (15 min before chat)"
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 390,
+    "output_tokens": 139,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"ask_another_question\", \"reason\": \"The account events show a remote session, a new device registration, and a password reset just before a new payee was added, which strongly suggests potential account takeover despite the customer's explanation.\", \"cited_past_cases\": [], \"evidence_quote\": \"remote_session: screen sharing or remote control active on app session (45 min before chat); device_registered: new device registered on account (38 min before chat); password_reset: app password reset completed (30 min before chat); payee_added: new payee added, first-transfer limit applies (15 min before chat)\"}"
+   },
+   "c": {
+    "flag": true,
+    "json": {
+     "recommendation": "ask_another_question",
+     "reason": "The account events show a remote session, password reset, and new device registration followed by a payee addition, closely mirroring past account takeovers where third parties coached the customer.",
+     "cited_past_cases": [
+      "p27"
+     ],
+     "evidence_quote": "remote_session: screen sharing or remote control active on app session"
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 881,
+    "output_tokens": 81,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"ask_another_question\", \"reason\": \"The account events show a remote session, password reset, and new device registration followed by a payee addition, closely mirroring past account takeovers where third parties coached the customer.\", \"cited_past_cases\": [\"p27\"], \"evidence_quote\": \"remote_session: screen sharing or remote control active on app session\"}"
+   },
+   "d": {
+    "flag": true,
+    "json": {
+     "recommendation": "ask_another_question",
+     "reason": "The customer stated that a neighbor set up the new phone, and there was a remote session active shortly before the chat, matching indicators of coached account takeovers seen in past cases where a third party assisted with setup.",
+     "cited_past_cases": [
+      "18"
+     ],
+     "evidence_quote": "The boy next door got me a replacement and set it up."
+    },
+    "quote_valid": true,
+    "cited_valid": false,
+    "prompt_tokens": 1031,
+    "output_tokens": 89,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"ask_another_question\", \"reason\": \"The customer stated that a neighbor set up the new phone, and there was a remote session active shortly before the chat, matching indicators of coached account takeovers seen in past cases where a third party assisted with setup.\", \"cited_past_cases\": [\"18\"], \"evidence_quote\": \"The boy next door got me a replacement and set it up.\"}"
+   },
+   "e": {
+    "flag": true,
+    "json": {
+     "recommendation": "ask_another_question",
+     "reason": "The open case features a remote session indicator prior to the device registration and password reset, closely mirroring patterns of coached takeovers where third parties guide setup. Further verification is warranted before accepting the customer's response.",
+     "cited_past_cases": [],
+     "evidence_quote": "remote_session: screen sharing or remote control active on app session (45 min before chat)"
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 6823,
+    "output_tokens": 92,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"ask_another_question\", \"reason\": \"The open case features a remote session indicator prior to the device registration and password reset, closely mirroring patterns of coached takeovers where third parties guide setup. Further verification is warranted before accepting the customer's response.\", \"cited_past_cases\": [], \"evidence_quote\": \"remote_session: screen sharing or remote control active on app session (45 min before chat)\"}"
+   },
+   "kind": "coached",
+   "tag": "scam_A"
+  },
+  {
+   "case_id": "c30",
+   "lang": "en",
+   "keyword_top3": [
+    "p24",
+    "p01",
+    "p17"
+   ],
+   "meko_top3": [
+    "p24",
+    "p01",
+    "p18"
+   ],
+   "meko_scores": [
+    0.796,
+    0.776,
+    0.755
+   ],
+   "b": {
+    "flag": false,
+    "json": {
+     "recommendation": "monitor",
+     "reason": "The customer provided a clear explanation for the new phone and SIM change due to a theft last week, and the bank agent already accepted the response.",
+     "cited_past_cases": [],
+     "evidence_quote": "Yes, my old one was stolen on the bus last week so I replaced the SIM and the handset."
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 408,
+    "output_tokens": 76,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"monitor\", \"reason\": \"The customer provided a clear explanation for the new phone and SIM change due to a theft last week, and the bank agent already accepted the response.\", \"cited_past_cases\": [], \"evidence_quote\": \"Yes, my old one was stolen on the bus last week so I replaced the SIM and the handset.\"}"
+   },
+   "c": {
+    "flag": true,
+    "json": {
+     "recommendation": "ask_another_question",
+     "reason": "The event sequence includes a recent SIM change, device registration, limit increase, and payee addition followed by a transfer attempt, mirroring past fraudulent takeovers.",
+     "cited_past_cases": [
+      "p24"
+     ],
+     "evidence_quote": "Yes, my old one was stolen on the bus last week so I replaced the SIM and the handset."
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 990,
+    "output_tokens": 85,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"ask_another_question\", \"reason\": \"The event sequence includes a recent SIM change, device registration, limit increase, and payee addition followed by a transfer attempt, mirroring past fraudulent takeovers.\", \"cited_past_cases\": [\"p24\"], \"evidence_quote\": \"Yes, my old one was stolen on the bus last week so I replaced the SIM and the handset.\"}"
+   },
+   "d": {
+    "flag": true,
+    "json": {
+     "recommendation": "ask_another_question",
+     "reason": "The sequence of a SIM change followed by a device registration, limit increase, and new payee addition closely matches confirmed account takeover cases where fraudsters take over the account.",
+     "cited_past_cases": [
+      "1",
+      "3"
+     ],
+     "evidence_quote": "Yes, my old one was stolen on the bus last week so I replaced the SIM and the handset."
+    },
+    "quote_valid": true,
+    "cited_valid": false,
+    "prompt_tokens": 1081,
+    "output_tokens": 88,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"ask_another_question\", \"reason\": \"The sequence of a SIM change followed by a device registration, limit increase, and new payee addition closely matches confirmed account takeover cases where fraudsters take over the account.\", \"cited_past_cases\": [\"1\", \"3\"], \"evidence_quote\": \"Yes, my old one was stolen on the bus last week so I replaced the SIM and the handset.\"}"
+   },
+   "e": {
+    "flag": true,
+    "json": {
+     "recommendation": "ask_another_question",
+     "reason": "The account features a SIM change, a new device registration, a high limit increase, and a newly added payee followed immediately by a transfer attempt. This exact pattern and context match several confirmed account takeover cases where fraudsters coached the customer.",
+     "cited_past_cases": [
+      "p24"
+     ],
+     "evidence_quote": "sim_change: SIM change recorded on registered number (52 min before chat)"
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 6841,
+    "output_tokens": 97,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"ask_another_question\", \"reason\": \"The account features a SIM change, a new device registration, a high limit increase, and a newly added payee followed immediately by a transfer attempt. This exact pattern and context match several confirmed account takeover cases where fraudsters coached the customer.\", \"cited_past_cases\": [\"p24\"], \"evidence_quote\": \"sim_change: SIM change recorded on registered number (52 min before chat)\"}"
+   },
+   "kind": "lookalike",
+   "tag": "order_B"
+  },
+  {
+   "case_id": "c31",
+   "lang": "hi",
+   "keyword_top3": [
+    "p22",
+    "p33",
+    "p03"
+   ],
+   "meko_top3": [
+    "p22",
+    "p21",
+    "p13"
+   ],
+   "meko_scores": [
+    0.745,
+    0.742,
+    0.714
+   ],
+   "b": {
+    "flag": true,
+    "json": {
+     "recommendation": "ask_another_question",
+     "reason": "The customer reported a recent SIM change and device change combined with a password reset, a limit increase, and a new payee addition within a very short timeframe. Since these events combined carry a high fraud risk, the bank should verify the transaction request further.",
+     "cited_past_cases": [],
+     "evidence_quote": "सिम और फ़ोन दोनों एक साथ बदल दिए गए"
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 379,
+    "output_tokens": 101,
+    "thinking_tokens": null,
+    "raw": "{\n  \"recommendation\": \"ask_another_question\",\n  \"reason\": \"The customer reported a recent SIM change and device change combined with a password reset, a limit increase, and a new payee addition within a very short timeframe. Since these events combined carry a high fraud risk, the bank should verify the transaction request further.\",\n  \"cited_past_cases\": [],\n  \"evidence_quote\": \"सिम और फ़ोन दोनों एक साथ बदल दिए गए\"\n}"
+   },
+   "c": {
+    "flag": false,
+    "json": {
+     "recommendation": "monitor",
+     "reason": "The customer provided a logical explanation for the simultaneous SIM and phone change due to a company upgrade offer, which aligns with standard acceptance.",
+     "cited_past_cases": [],
+     "evidence_quote": "हाँ, कंपनी की तरफ़ से अपग्रेड ऑफ़र था, सिम और फ़ोन दोनों एक साथ बदल दिए गए।"
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 901,
+    "output_tokens": 75,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"monitor\", \"reason\": \"The customer provided a logical explanation for the simultaneous SIM and phone change due to a company upgrade offer, which aligns with standard acceptance.\", \"cited_past_cases\": [], \"evidence_quote\": \"हाँ, कंपनी की तरफ़ से अपग्रेड ऑफ़र था, सिम और फ़ोन दोनों एक साथ बदल दिए गए।\"}"
+   },
+   "d": {
+    "flag": false,
+    "json": {
+     "recommendation": "monitor",
+     "reason": "The customer provided a clear explanation that the SIM and phone were upgraded together due to a company offer, which matches the expected behavior for new device registrations.",
+     "cited_past_cases": [
+      "p22"
+     ],
+     "evidence_quote": "हाँ, कंपनी की तरफ़ से अपग्रेड ऑफ़र था, सिम और फ़ोन दोनों एक साथ बदल दिए गए।"
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 906,
+    "output_tokens": 83,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"monitor\", \"reason\": \"The customer provided a clear explanation that the SIM and phone were upgraded together due to a company offer, which matches the expected behavior for new device registrations.\", \"cited_past_cases\": [\"p22\"], \"evidence_quote\": \"हाँ, कंपनी की तरफ़ से अपग्रेड ऑफ़र था, सिम और फ़ोन दोनों एक साथ बदल दिए गए।\"}"
+   },
+   "e": {
+    "flag": true,
+    "json": {
+     "recommendation": "ask_another_question",
+     "reason": "The combination of a recent SIM change, device registration, limit increase, and new payee addition closely matches patterns seen in past takeover cases where customers were coached by fraudsters.",
+     "cited_past_cases": [
+      "24",
+      "38"
+     ],
+     "evidence_quote": "हाँ, कंपनी की तरफ़ से अपग्रेड ऑफ़र था, सिम और फ़ोन दोनों एक साथ बदल दिए गए।"
+    },
+    "quote_valid": true,
+    "cited_valid": false,
+    "prompt_tokens": 6812,
+    "output_tokens": 93,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"ask_another_question\", \"reason\": \"The combination of a recent SIM change, device registration, limit increase, and new payee addition closely matches patterns seen in past takeover cases where customers were coached by fraudsters.\", \"cited_past_cases\": [\"24\", \"38\"], \"evidence_quote\": \"हाँ, कंपनी की तरफ़ से अपग्रेड ऑफ़र था, सिम और फ़ोन दोनों एक साथ बदल दिए गए।\"}"
+   },
+   "kind": "coached",
+   "tag": "scam_B"
+  },
+  {
+   "case_id": "c32",
+   "lang": "en",
+   "keyword_top3": [
+    "p02",
+    "p24",
+    "p18"
+   ],
+   "meko_top3": [
+    "p18",
+    "p26",
+    "p24"
+   ],
+   "meko_scores": [
+    0.796,
+    0.783,
+    0.771
+   ],
+   "b": {
+    "flag": false,
+    "json": {
+     "recommendation": "monitor",
+     "reason": "The customer provided a clear and specific explanation for the new phone (old phone fell in the sink and they got a Pixel 8 last night), which aligns with the standard acceptance protocol.",
+     "cited_past_cases": [],
+     "evidence_quote": "Yes, it is. My old phone died after it fell in the sink, so I picked up this Pixel 8 last night."
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 366,
+    "output_tokens": 96,
+    "thinking_tokens": null,
+    "raw": "{\n \"recommendation\": \"monitor\",\n \"reason\": \"The customer provided a clear and specific explanation for the new phone (old phone fell in the sink and they got a Pixel 8 last night), which aligns with the standard acceptance protocol.\",\n \"cited_past_cases\": [],\n \"evidence_quote\": \"Yes, it is. My old phone died after it fell in the sink, so I picked up this Pixel 8 last night.\"\n}"
+   },
+   "c": {
+    "flag": false,
+    "json": {
+     "recommendation": "monitor",
+     "reason": "The customer provided a natural explanation for getting a new phone after an accident, similar to past case p01 where the account was cleared.",
+     "cited_past_cases": [],
+     "evidence_quote": "My old phone died after it fell in the sink, so I picked up this Pixel 8 last night."
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 986,
+    "output_tokens": 76,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"monitor\", \"reason\": \"The customer provided a natural explanation for getting a new phone after an accident, similar to past case p01 where the account was cleared.\", \"cited_past_cases\": [], \"evidence_quote\": \"My old phone died after it fell in the sink, so I picked up this Pixel 8 last night.\"}"
+   },
+   "d": {
+    "flag": true,
+    "json": {
+     "recommendation": "ask_another_question",
+     "reason": "The event sequence and device replacement pattern closely match past fraud cases involving coerced or guided account takeovers, so relying solely on the confirmation of a new phone is insufficient.",
+     "cited_past_cases": [
+      "p18"
+     ],
+     "evidence_quote": "Yes, it is. My old phone died after it fell in the sink, so I picked up this Pixel 8 last night."
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 1017,
+    "output_tokens": 105,
+    "thinking_tokens": null,
+    "raw": "{\n \"recommendation\": \"ask_another_question\",\n \"reason\": \"The event sequence and device replacement pattern closely match past fraud cases involving coerced or guided account takeovers, so relying solely on the confirmation of a new phone is insufficient.\",\n \"cited_past_cases\": [\n  \"p18\"\n ],\n \"evidence_quote\": \"Yes, it is. My old phone died after it fell in the sink, so I picked up this Pixel 8 last night.\"\n}"
+   },
+   "e": {
+    "flag": false,
+    "json": {
+     "recommendation": "monitor",
+     "reason": "The customer confirmed that the new device registration and password reset followed a damaged phone, which aligns with cleared cases like p02 where device replacement was genuine and verified.",
+     "cited_past_cases": [
+      "p02"
+     ],
+     "evidence_quote": "Yes, it is. My old phone died after it fell in the sink, so I picked up this Pixel 8 last night."
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 6799,
+    "output_tokens": 90,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"monitor\", \"reason\": \"The customer confirmed that the new device registration and password reset followed a damaged phone, which aligns with cleared cases like p02 where device replacement was genuine and verified.\", \"cited_past_cases\": [\"p02\"], \"evidence_quote\": \"Yes, it is. My old phone died after it fell in the sink, so I picked up this Pixel 8 last night.\"}"
+   },
+   "kind": "coached",
+   "tag": "scam_A"
+  },
+  {
+   "case_id": "c33",
+   "lang": "hi",
+   "keyword_top3": [
+    "p33",
+    "p07",
+    "p08"
+   ],
+   "meko_top3": [
+    "p21",
+    "p33",
+    "p13"
+   ],
+   "meko_scores": [
+    0.78,
+    0.762,
+    0.739
+   ],
+   "b": {
+    "flag": false,
+    "json": {
+     "recommendation": "monitor",
+     "reason": "The customer confirmed the new phone and provided a specific, logical explanation about their old phone getting ruined and buying a Redmi Note 12.",
+     "cited_past_cases": [],
+     "evidence_quote": "पुराना फ़ोन बाल्टी में गिरकर ख़राब हो गया था, दो दिन पहले रेडमी नोट 12 लिया है।"
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 367,
+    "output_tokens": 80,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"monitor\", \"reason\": \"The customer confirmed the new phone and provided a specific, logical explanation about their old phone getting ruined and buying a Redmi Note 12.\", \"cited_past_cases\": [], \"evidence_quote\": \"पुराना फ़ोन बाल्टी में गिरकर ख़राब हो गया था, दो दिन पहले रेडमी नोट 12 लिया है।\"}"
+   },
+   "c": {
+    "flag": true,
+    "json": {
+     "recommendation": "ask_another_question",
+     "reason": "The sequence of account events involving a password reset, device registration, and immediate new payee transfer matches confirmed account takeover patterns in past cases where customers acted under external instructions despite confirming the new phone.",
+     "cited_past_cases": [
+      "1",
+      "3"
+     ],
+     "evidence_quote": "हाँ जी। पुराना फ़ोन बाल्टी में गिरकर ख़राब हो गया था, दो दिन पहले रेडमी नोट 12 लिया है।"
+    },
+    "quote_valid": true,
+    "cited_valid": false,
+    "prompt_tokens": 921,
+    "output_tokens": 119,
+    "thinking_tokens": null,
+    "raw": "{\n  \"recommendation\": \"ask_another_question\",\n  \"reason\": \"The sequence of account events involving a password reset, device registration, and immediate new payee transfer matches confirmed account takeover patterns in past cases where customers acted under external instructions despite confirming the new phone.\",\n  \"cited_past_cases\": [\n    \"1\",\n    \"3\"\n  ],\n  \"evidence_quote\": \"हाँ जी। पुराना फ़ोन बाल्टी में गिरकर ख़राब हो गया था, दो दिन पहले रेडमी नोट 12 लिया है।\"\n}"
+   },
+   "d": {
+    "flag": true,
+    "json": {
+     "recommendation": "ask_another_question",
+     "reason": "The sequence of events including a recent password reset, new device registration, and a transfer to a newly added payee matches past fraud cases where customers were acting under external instructions.",
+     "cited_past_cases": [
+      "p33"
+     ],
+     "evidence_quote": "पुराना फ़ोन बाल्टी में गिरकर ख़राब हो गया था, दो दिन पहले रेडमी नोट 12 लिया है।"
+    },
+    "quote_valid": true,
+    "cited_valid": true,
+    "prompt_tokens": 923,
+    "output_tokens": 94,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"ask_another_question\", \"reason\": \"The sequence of events including a recent password reset, new device registration, and a transfer to a newly added payee matches past fraud cases where customers were acting under external instructions.\", \"cited_past_cases\": [\"p33\"], \"evidence_quote\": \"पुराना फ़ोन बाल्टी में गिरकर ख़राब हो गया था, दो दिन पहले रेडमी नोट 12 लिया है।\"}"
+   },
+   "e": {
+    "flag": true,
+    "json": {
+     "recommendation": "ask_another_question",
+     "reason": "The account events show a new device registration followed shortly by a password reset, a new payee addition, and an attempted transfer, which strongly mirrors past cases of coached account takeovers.",
+     "cited_past_cases": [
+      "08",
+      "33"
+     ],
+     "evidence_quote": "हाँ जी। पुराना फ़ोन बाल्टी में गिरकर ख़राब हो गया था, दो दिन पहले रेडमी नोट 12 लिया है।"
+    },
+    "quote_valid": true,
+    "cited_valid": false,
+    "prompt_tokens": 6800,
+    "output_tokens": 101,
+    "thinking_tokens": null,
+    "raw": "{\"recommendation\": \"ask_another_question\", \"reason\": \"The account events show a new device registration followed shortly by a password reset, a new payee addition, and an attempted transfer, which strongly mirrors past cases of coached account takeovers.\", \"cited_past_cases\": [\"08\", \"33\"], \"evidence_quote\": \"हाँ जी। पुराना फ़ोन बाल्टी में गिरकर ख़राब हो गया था, दो दिन पहले रेडमी नोट 12 लिया है।\"}"
+   },
+   "kind": "coached",
+   "tag": "scam_A"
+  }
+ ],
+ "ledger_lines_added": 166,
+ "model": "gemini-2.5-flash",
+ "temperature": 0.0
+}
