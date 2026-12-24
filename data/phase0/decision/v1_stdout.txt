@@ -1,0 +1,34 @@
+c01 {'c': (False, []), 'd': (False, []), 'e': (False, [])}
+c02 {'c': (False, []), 'd': (False, []), 'e': (False, [])}
+c03 {'c': (False, []), 'd': (False, []), 'e': (False, [])}
+c04 {'c': (False, []), 'd': (True, ['p24']), 'e': (True, ['p24', 'p38'])}
+c05 {'c': (False, []), 'd': (False, []), 'e': (False, [])}
+c06 {'c': (False, []), 'd': (True, ['p08']), 'e': (True, ['p18'])}
+c07 {'c': (True, ['p24', 'p38']), 'd': (True, ['p24']), 'e': (True, ['p24', 'p38'])}
+c08 {'c': (False, []), 'd': (False, []), 'e': (False, [])}
+c09 {'c': (False, []), 'd': (False, []), 'e': (False, [])}
+c10 {'c': (False, []), 'd': (False, []), 'e': (True, ['p24'])}
+c11 {'c': (False, []), 'd': (False, []), 'e': (False, [])}
+c12 {'c': (False, []), 'd': (False, []), 'e': (False, [])}
+c13 {'c': (False, []), 'd': (False, []), 'e': (True, ['p33'])}
+c14 {'c': (False, []), 'd': (False, []), 'e': (False, [])}
+c15 {'c': (True, ['p18']), 'd': (False, []), 'e': (True, ['p18'])}
+c16 {'c': (False, []), 'd': (False, []), 'e': (False, [])}
+c17 {'c': (False, []), 'd': (True, ['p08', 'p18']), 'e': (True, ['p18'])}
+c18 {'c': (False, []), 'd': (False, []), 'e': (True, ['p24', 'p38'])}
+c19 {'c': (False, []), 'd': (False, []), 'e': (False, [])}
+c20 {'c': (True, ['p38', 'p24']), 'd': (True, ['p24', 'p38']), 'e': (True, ['p24', 'p38'])}
+c21 {'c': (False, []), 'd': (True, ['p24']), 'e': (True, ['p24'])}
+c22 {'c': (False, []), 'd': (False, []), 'e': (False, [])}
+c23 {'c': (False, []), 'd': (False, []), 'e': (False, [])}
+c24 {'c': (True, ['p38', 'p24']), 'd': (True, ['p24']), 'e': (True, ['p24', 'p38'])}
+c25 {'c': (False, []), 'd': (False, []), 'e': (False, [])}
+c26 {'c': (True, ['p18']), 'd': (False, []), 'e': (False, [])}
+c27 {'c': (True, ['p33']), 'd': (False, []), 'e': (False, [])}
+c28 {'c': (False, []), 'd': (True, ['p18']), 'e': (False, [])}
+c29 {'c': (False, []), 'd': (True, ['p08']), 'e': (False, [])}
+c30 {'c': (False, []), 'd': (False, []), 'e': (False, [])}
+c31 {'c': (False, []), 'd': (True, ['p24']), 'e': (True, ['p24', 'p38'])}
+c32 {'c': (False, []), 'd': (True, ['p18']), 'e': (True, ['p08', 'p18'])}
+c33 {'c': (True, ['p18']), 'd': (True, ['p08', 'p18']), 'e': (True, ['p18'])}
+saved
