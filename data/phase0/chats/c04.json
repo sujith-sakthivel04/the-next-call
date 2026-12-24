@@ -1,0 +1,70 @@
+{
+  "case_id": "c04",
+  "account": "acct-98529",
+  "customer": "Vikram",
+  "language_hint": "hi",
+  "events": [
+    {
+      "event_id": "ev-731169",
+      "minutes_before_chat": 60,
+      "type": "remote_session",
+      "detail": "screen sharing or remote control active on app session"
+    },
+    {
+      "event_id": "ev-843950",
+      "minutes_before_chat": 52,
+      "type": "sim_change",
+      "detail": "SIM change recorded on registered number"
+    },
+    {
+      "event_id": "ev-880428",
+      "minutes_before_chat": 44,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-898743",
+      "minutes_before_chat": 27,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested"
+    },
+    {
+      "event_id": "ev-515679",
+      "minutes_before_chat": 11,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "नमस्ते, मुझे एक नया बेनिफिशियरी जोड़ना है, कितना समय लगेगा?",
+      "delay_s": 12
+    },
+    {
+      "speaker": "agent",
+      "text": "क्या यह आपका नया फ़ोन है?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "जी हाँ। मैंने अपना पुराना प्लान अपग्रेड करवाया, उसी में सैमसंग A34 और नया सिम मिला है।",
+      "delay_s": 44
+    },
+    {
+      "speaker": "agent",
+      "text": "धन्यवाद।",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "ठीक है। तो लिमिट भी आज ही बढ़ जाएगी न?",
+      "delay_s": 33
+    },
+    {
+      "speaker": "agent",
+      "text": "लिमिट बदलाव की प्रक्रिया चल रही है।",
+      "delay_s": 4
+    }
+  ]
+}

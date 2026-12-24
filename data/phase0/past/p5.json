@@ -1,0 +1,50 @@
+{
+  "case_id": "p5",
+  "account": "acct-36759",
+  "customer": "Imtiaz",
+  "language_hint": "hi",
+  "events": [
+    {
+      "event_id": "ev-203418",
+      "minutes_before_chat": 1200,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-545020",
+      "minutes_before_chat": 20,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-415802",
+      "minutes_before_chat": 16,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "नमस्ते, मेरी ईएमआई की तारीख़ क्या है?",
+      "delay_s": 8
+    },
+    {
+      "speaker": "agent",
+      "text": "क्या यह आपका नया फ़ोन है?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "हाँ, मेरा पुराना हैंडसेट नाली के पानी में गिर गया, इसलिए बदलवाया है।",
+      "delay_s": 17
+    },
+    {
+      "speaker": "agent",
+      "text": "धन्यवाद, नोट कर लिया।",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Callback to the number on file confirmed the customer bought the phone and made the changes themselves. No loss; case cleared."
+}

@@ -1,0 +1,56 @@
+{
+  "case_id": "p4",
+  "account": "acct-21738",
+  "customer": "Seema",
+  "language_hint": "hi",
+  "events": [
+    {
+      "event_id": "ev-931521",
+      "minutes_before_chat": 44,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-712056",
+      "minutes_before_chat": 40,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-956379",
+      "minutes_before_chat": 25,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-300911",
+      "minutes_before_chat": 18,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 75000 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "आदाब, आज जो नया लाभार्थी जोड़ा है वो चालू हुआ क्या?",
+      "delay_s": 10
+    },
+    {
+      "speaker": "agent",
+      "text": "क्या यह आपका नया फ़ोन है?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "हाँ। तालाब किनारे फ़ोन हाथ से छूटकर पानी में चला गया था, फिर नया लेना पड़ा।",
+      "delay_s": 28
+    },
+    {
+      "speaker": "agent",
+      "text": "ठीक है, धन्यवाद।",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "confirmed_takeover",
+  "resolution_note": "Customer later reported the transfer as unauthorised in spirit: they had followed steps dictated by someone else. Case closed as confirmed account takeover."
+}

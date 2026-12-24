@@ -1,0 +1,48 @@
+{
+  "case_id": "c06",
+  "account": "acct-53300",
+  "customer": "Pooja",
+  "language_hint": "hi",
+  "events": [
+    {
+      "event_id": "ev-106157",
+      "minutes_before_chat": 30,
+      "type": "remote_session",
+      "detail": "screen sharing or remote control active on app session"
+    },
+    {
+      "event_id": "ev-529291",
+      "minutes_before_chat": 26,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-858924",
+      "minutes_before_chat": 10,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 2400 to saved payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "नमस्ते, मेरे बिजली के बिल का ऑटो-पे चालू है या नहीं?",
+      "delay_s": 12
+    },
+    {
+      "speaker": "agent",
+      "text": "क्या यह आपका नया फ़ोन है?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "जी हाँ। पुराना फ़ोन बारिश में पानी भर जाने से बंद हो गया था, इसलिए नया ले लिया।",
+      "delay_s": 49
+    },
+    {
+      "speaker": "agent",
+      "text": "धन्यवाद।",
+      "delay_s": 4
+    }
+  ]
+}

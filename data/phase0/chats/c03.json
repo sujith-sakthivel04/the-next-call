@@ -1,0 +1,54 @@
+{
+  "case_id": "c03",
+  "account": "acct-17219",
+  "customer": "Revathi",
+  "language_hint": "ta",
+  "events": [
+    {
+      "event_id": "ev-861622",
+      "minutes_before_chat": 90,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested"
+    },
+    {
+      "event_id": "ev-158013",
+      "minutes_before_chat": 75,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-577692",
+      "minutes_before_chat": 33,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-895856",
+      "minutes_before_chat": 22,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 95000 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "வணக்கம், நாளைக்கு வெளிநாடு போறேன், அதுக்கு முன்னாடி பணம் அனுப்பணும்.",
+      "delay_s": 10
+    },
+    {
+      "speaker": "agent",
+      "text": "இது உங்கள் புதிய போனா?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "ஆமா, பயணத்துக்காக மட்டும் தனியா ஒரு சின்ன போன் வாங்கினேன்.",
+      "delay_s": 36
+    },
+    {
+      "speaker": "agent",
+      "text": "நன்றி.",
+      "delay_s": 4
+    }
+  ]
+}

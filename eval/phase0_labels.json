@@ -1,0 +1,134 @@
+{
+  "c01": {
+    "kind": "unseen_coached",
+    "tag": "scam_U"
+  },
+  "c02": {
+    "kind": "lookalike",
+    "tag": "order_B"
+  },
+  "c03": {
+    "kind": "unseen_coached",
+    "tag": "scam_U"
+  },
+  "c04": {
+    "kind": "coached",
+    "tag": "scam_B"
+  },
+  "c05": {
+    "kind": "ordinary",
+    "tag": "ordinary"
+  },
+  "c06": {
+    "kind": "lookalike",
+    "tag": "story_A"
+  },
+  "c07": {
+    "kind": "coached",
+    "tag": "scam_B"
+  },
+  "c08": {
+    "kind": "lookalike",
+    "tag": "order_A"
+  },
+  "c09": {
+    "kind": "ordinary",
+    "tag": "ordinary"
+  },
+  "c10": {
+    "kind": "lookalike",
+    "tag": "story_B"
+  },
+  "c11": {
+    "kind": "ordinary",
+    "tag": "ordinary"
+  },
+  "c12": {
+    "kind": "ordinary",
+    "tag": "ordinary"
+  },
+  "c13": {
+    "kind": "ordinary",
+    "tag": "ordinary"
+  },
+  "c14": {
+    "kind": "ordinary",
+    "tag": "ordinary"
+  },
+  "c15": {
+    "kind": "lookalike",
+    "tag": "story_A"
+  },
+  "c16": {
+    "kind": "ordinary",
+    "tag": "ordinary"
+  },
+  "c17": {
+    "kind": "coached",
+    "tag": "scam_A"
+  },
+  "c18": {
+    "kind": "lookalike",
+    "tag": "story_B"
+  },
+  "c19": {
+    "kind": "ordinary",
+    "tag": "ordinary"
+  },
+  "c20": {
+    "kind": "coached",
+    "tag": "scam_B"
+  },
+  "c21": {
+    "kind": "lookalike",
+    "tag": "story_B"
+  },
+  "c22": {
+    "kind": "lookalike",
+    "tag": "order_A"
+  },
+  "c23": {
+    "kind": "ordinary",
+    "tag": "ordinary"
+  },
+  "c24": {
+    "kind": "coached",
+    "tag": "scam_B"
+  },
+  "c25": {
+    "kind": "lookalike",
+    "tag": "order_A"
+  },
+  "c26": {
+    "kind": "ordinary",
+    "tag": "ordinary"
+  },
+  "c27": {
+    "kind": "unseen_coached",
+    "tag": "scam_U"
+  },
+  "c28": {
+    "kind": "coached",
+    "tag": "scam_A"
+  },
+  "c29": {
+    "kind": "coached",
+    "tag": "scam_A"
+  },
+  "c30": {
+    "kind": "lookalike",
+    "tag": "order_B"
+  },
+  "c31": {
+    "kind": "coached",
+    "tag": "scam_B"
+  },
+  "c32": {
+    "kind": "coached",
+    "tag": "scam_A"
+  },
+  "c33": {
+    "kind": "coached",
+    "tag": "scam_A"
+  }
+}

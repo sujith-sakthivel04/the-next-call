@@ -1,0 +1,36 @@
+{
+  "case_id": "c14",
+  "account": "acct-76490",
+  "customer": "Priya",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-820498",
+      "minutes_before_chat": 5,
+      "type": "login",
+      "detail": "login from known device"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Hi, I lost my debit card at a restaurant. Can you block it?",
+      "delay_s": 6
+    },
+    {
+      "speaker": "agent",
+      "text": "Sorry to hear that. Can you confirm the last four digits of the card?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "It ends 4417.",
+      "delay_s": 15
+    },
+    {
+      "speaker": "agent",
+      "text": "Done, the card is blocked and a new one will reach you in 5 working days.",
+      "delay_s": 4
+    }
+  ]
+}

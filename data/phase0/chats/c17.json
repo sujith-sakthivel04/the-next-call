@@ -1,0 +1,64 @@
+{
+  "case_id": "c17",
+  "account": "acct-75819",
+  "customer": "Mythili",
+  "language_hint": "ta",
+  "events": [
+    {
+      "event_id": "ev-594296",
+      "minutes_before_chat": 2600,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-208049",
+      "minutes_before_chat": 37,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-695387",
+      "minutes_before_chat": 30,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-611563",
+      "minutes_before_chat": 16,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "ஹலோ, நான் இன்னைக்கு ஒரு புதிய கணக்குக்கு பணம் அனுப்ப பதிவு பண்ணேன்.",
+      "delay_s": 13
+    },
+    {
+      "speaker": "agent",
+      "text": "இது உங்கள் புதிய போனா?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "ஆமா, இது புது போன் தான். பழையது குளியலறையில தண்ணீர்ல விழுந்து போச்சு. இப்போ Vivo Y27 வாங்கினேன்.",
+      "delay_s": 41
+    },
+    {
+      "speaker": "agent",
+      "text": "நன்றி, குறித்துக் கொண்டேன்.",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "சரி. அந்த பதிவு முடிஞ்சதா இல்லையா?",
+      "delay_s": 36
+    },
+    {
+      "speaker": "agent",
+      "text": "ஆம், பதிவு முடிந்துவிட்டது.",
+      "delay_s": 4
+    }
+  ]
+}

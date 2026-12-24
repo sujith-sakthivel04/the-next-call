@@ -1,0 +1,54 @@
+{
+  "case_id": "c27",
+  "account": "acct-63393",
+  "customer": "Dinesh",
+  "language_hint": "hi",
+  "events": [
+    {
+      "event_id": "ev-374428",
+      "minutes_before_chat": 85,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested"
+    },
+    {
+      "event_id": "ev-897778",
+      "minutes_before_chat": 72,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-546440",
+      "minutes_before_chat": 31,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-135054",
+      "minutes_before_chat": 19,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 130000 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "नमस्ते, कल विदेश जा रहा हूँ, उससे पहले कुछ ट्रांसफर निपटाने हैं।",
+      "delay_s": 11
+    },
+    {
+      "speaker": "agent",
+      "text": "क्या यह आपका नया फ़ोन है?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "जी हाँ, वहाँ इस्तेमाल के लिए एक अलग सस्ता फ़ोन लिया है।",
+      "delay_s": 21
+    },
+    {
+      "speaker": "agent",
+      "text": "धन्यवाद, नोट कर लिया।",
+      "delay_s": 4
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "case_id": "c11",
+  "account": "acct-62911",
+  "customer": "Vasanthi",
+  "language_hint": "ta",
+  "events": [
+    {
+      "event_id": "ev-721884",
+      "minutes_before_chat": 6,
+      "type": "login",
+      "detail": "login from known device"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "என் சம்பளம் இன்னும் அக்கவுண்ட்ல வரல. செக் பண்ண முடியுமா?",
+      "delay_s": 12
+    },
+    {
+      "speaker": "agent",
+      "text": "உங்கள் கணக்கை பார்க்கிறேன். சம்பள தொகை இன்று மாலைக்குள் வரும்.",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "சரி, நன்றி.",
+      "delay_s": 9
+    }
+  ]
+}

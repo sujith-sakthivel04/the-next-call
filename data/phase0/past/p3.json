@@ -1,0 +1,56 @@
+{
+  "case_id": "p3",
+  "account": "acct-47094",
+  "customer": "Kalai",
+  "language_hint": "ta",
+  "events": [
+    {
+      "event_id": "ev-650467",
+      "minutes_before_chat": 90,
+      "type": "sim_change",
+      "detail": "SIM change recorded on registered number"
+    },
+    {
+      "event_id": "ev-347075",
+      "minutes_before_chat": 80,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-454368",
+      "minutes_before_chat": 50,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested"
+    },
+    {
+      "event_id": "ev-457454",
+      "minutes_before_chat": 14,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "வணக்கம், ஒரு பயனாளியை சேர்த்திருக்கேன், அதோட வரம்பு எவ்வளவு?",
+      "delay_s": 13
+    },
+    {
+      "speaker": "agent",
+      "text": "இது உங்கள் புதிய போனா?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "ஆமா, என் போன் காணாமப் போயிடுச்சு, புது போன் வாங்கி அதே நம்பர் சிம்மை எடுத்தேன்.",
+      "delay_s": 30
+    },
+    {
+      "speaker": "agent",
+      "text": "நன்றி.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Customer visited the branch with ID and the police report for the lost phone. Transfers were to a long-standing relative. Case cleared."
+}

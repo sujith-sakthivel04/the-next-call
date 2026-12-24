@@ -1,0 +1,70 @@
+{
+  "case_id": "c28",
+  "account": "acct-11796",
+  "customer": "Kavitha",
+  "language_hint": "ta",
+  "events": [
+    {
+      "event_id": "ev-498971",
+      "minutes_before_chat": 2200,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-845785",
+      "minutes_before_chat": 50,
+      "type": "remote_session",
+      "detail": "screen sharing or remote control active on app session"
+    },
+    {
+      "event_id": "ev-968893",
+      "minutes_before_chat": 40,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-700603",
+      "minutes_before_chat": 33,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-941695",
+      "minutes_before_chat": 18,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "வணக்கம், என் அக்கவுண்ட்ல புதுசா ஒரு பெனிஃபிஷியரி சேர்த்தேன், அது ஆக்டிவ் ஆயிடுச்சா?",
+      "delay_s": 14
+    },
+    {
+      "speaker": "agent",
+      "text": "இது உங்கள் புதிய போனா?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "ஆமா. பழைய போன் தண்ணீர்ல விழுந்து வேலை செய்யல. தம்பி தான் புது போனை வாங்கி செட் பண்ணிக் கொடுத்தான்.",
+      "delay_s": 52
+    },
+    {
+      "speaker": "agent",
+      "text": "நன்றி.",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "அந்த பெனிஃபிஷியரி இன்னைக்கு வேலை செய்யுமா?",
+      "delay_s": 38
+    },
+    {
+      "speaker": "agent",
+      "text": "பதிவு செய்யப்பட்டுள்ளது. சிறிது நேரத்தில் செயல்படும்.",
+      "delay_s": 4
+    }
+  ]
+}

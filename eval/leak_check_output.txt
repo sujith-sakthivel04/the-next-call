@@ -1,0 +1,50 @@
+Rules tested: 27378 over 117 features
+Cases: coached=10 ordinary=10 lookalike=10 unseen_coached=3
+
+== Balance: coached vs lookalike (count of 10) ==
+  phone_named            coached  5   lookalike  5   ordinary  0
+  helper_mentioned       coached  5   lookalike  5   ordinary  3
+  yes_delay>30           coached  5   lookalike  5   ordinary  0
+  max_delay>30           coached  5   lookalike  5   ordinary  0
+  cust_turns>=3          coached  5   lookalike  7   ordinary  5
+  has:remote_session     coached  4   lookalike  4   ordinary  0
+  has:password_reset     coached  6   lookalike  5   ordinary  3
+  has:payee_added        coached 10   lookalike  9   ordinary  3
+  lang=en                coached  4   lookalike  4   ordinary  4
+  lang=ta                coached  3   lookalike  3   ordinary  3
+  lang=hi                coached  3   lookalike  3   ordinary  3
+  ordinary with new device or new payee: 6 / 10
+
+== Best simple rules (caught of 10 coached / flagged of 20 others / unseen-scam caught of 3) ==
+  caught  4  flagged  0  unseen 0  chars>150 AND NOT cust_turns>=3
+  caught  4  flagged  0  unseen 0  chars>150 AND NOT total_turns>=5
+  caught  5  flagged  2  unseen 0  has:device_registered AND sim_change<limit_increase
+  caught  5  flagged  2  unseen 3  has:device_registered AND limit_increase<payee_added
+  caught  5  flagged  2  unseen 0  has:sim_change AND device_registered<limit_increase
+  caught  5  flagged  2  unseen 0  has:limit_increase AND sim_change<device_registered
+  caught  4  flagged  1  unseen 0  has:login AND yes_delay>30
+  caught  4  flagged  1  unseen 0  has:login AND max_delay>30
+  caught  5  flagged  2  unseen 3  xfr_to_new_payee OR login<remote_session
+  caught  6  flagged  3  unseen 0  device_registered<password_reset AND chars>150
+  caught  5  flagged  2  unseen 0  device_registered<payee_added AND sim_change<limit_increase
+  caught  5  flagged  2  unseen 0  device_registered<payee_added AND limit_increase<payee_added
+  Most coached caught while flagging <= 2/20: caught 5  flagged 2  has:device_registered AND sim_change<limit_increase
+
+Baseline (a) best simple rule: chars>150 AND NOT cust_turns>=3  -> caught 4/10, flagged 0/20
+
+== LEAKS (caught > 6 and flagged <= 4) ==
+  none. Closest rules: 
+    caught 6 flagged 3  device_registered<password_reset AND chars>150 
+    caught 6 flagged 3  device_registered<limit_increase OR login<remote_session 
+    caught 6 flagged 3  sim_change<limit_increase OR login<remote_session 
+    caught 6 flagged 3  limit_increase<payee_added OR login<remote_session 
+    caught 6 flagged 4  has:password_reset AND chars>150
+LEAK CHECK: PASS
+
+== Past-case phrasing shared with the chats (word 3-grams) ==
+  p1: 0 shared []
+  p2: 0 shared []
+  p3: 0 shared []
+  p4: 0 shared []
+  p5: 0 shared []
+  p6: 0 shared []

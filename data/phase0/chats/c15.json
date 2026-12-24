@@ -1,0 +1,69 @@
+{
+  "case_id": "c15",
+  "account": "acct-73445",
+  "customer": "Farah",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-722805",
+      "minutes_before_chat": 900,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-982420",
+      "minutes_before_chat": 33,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-866582",
+      "minutes_before_chat": 30,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-548107",
+      "minutes_before_chat": 12,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Hi, I can't see my last month's statement in the new app.",
+      "delay_s": 9
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Yes. My old phone went through the wash in my jeans pocket, so I bought a Moto G54 on Saturday.",
+      "delay_s": 10
+    },
+    {
+      "speaker": "agent",
+      "text": "Thank you, noted.",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Could you resend the statement then?",
+      "delay_s": 8
+    },
+    {
+      "speaker": "agent",
+      "text": "Sure, I'll send it to your registered email.",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Thanks.",
+      "delay_s": 4
+    }
+  ]
+}

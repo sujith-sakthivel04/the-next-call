@@ -1,0 +1,64 @@
+{
+  "case_id": "c25",
+  "account": "acct-54308",
+  "customer": "Janaki",
+  "language_hint": "ta",
+  "events": [
+    {
+      "event_id": "ev-123718",
+      "minutes_before_chat": 48,
+      "type": "remote_session",
+      "detail": "screen sharing or remote control active on app session"
+    },
+    {
+      "event_id": "ev-951615",
+      "minutes_before_chat": 40,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-938592",
+      "minutes_before_chat": 33,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-911553",
+      "minutes_before_chat": 18,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "வணக்கம், நான் சேர்த்த புதிய பயனாளி எப்போது செயல்படும்?",
+      "delay_s": 11
+    },
+    {
+      "speaker": "agent",
+      "text": "இது உங்கள் புதிய போனா?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "ஆமா. அலுவலகத்துல புது போன் கொடுத்தாங்க. நம்ம IT பையன் தான் ஆப்பை போட்டுக் கொடுத்தார்.",
+      "delay_s": 46
+    },
+    {
+      "speaker": "agent",
+      "text": "நன்றி.",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "சரி, அப்போ பயனாளி இன்னைக்கே வேலை செய்யுமா?",
+      "delay_s": 37
+    },
+    {
+      "speaker": "agent",
+      "text": "ஆம், 24 மணி நேரத்தில்.",
+      "delay_s": 4
+    }
+  ]
+}

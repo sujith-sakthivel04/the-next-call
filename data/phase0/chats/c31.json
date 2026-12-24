@@ -1,0 +1,70 @@
+{
+  "case_id": "c31",
+  "account": "acct-38954",
+  "customer": "Neha",
+  "language_hint": "hi",
+  "events": [
+    {
+      "event_id": "ev-236076",
+      "minutes_before_chat": 70,
+      "type": "sim_change",
+      "detail": "SIM change recorded on registered number"
+    },
+    {
+      "event_id": "ev-961652",
+      "minutes_before_chat": 66,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-156618",
+      "minutes_before_chat": 40,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested"
+    },
+    {
+      "event_id": "ev-375302",
+      "minutes_before_chat": 20,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-383176",
+      "minutes_before_chat": 10,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "नमस्ते, कल मैंने जो भुगतान जोड़ा था उसकी स्थिति देखनी है।",
+      "delay_s": 8
+    },
+    {
+      "speaker": "agent",
+      "text": "क्या यह आपका नया फ़ोन है?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "हाँ, कंपनी की तरफ़ से अपग्रेड ऑफ़र था, सिम और फ़ोन दोनों एक साथ बदल दिए गए।",
+      "delay_s": 13
+    },
+    {
+      "speaker": "agent",
+      "text": "धन्यवाद, नोट कर लिया।",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "अच्छा, तो भुगतान आज हो जाएगा?",
+      "delay_s": 10
+    },
+    {
+      "speaker": "agent",
+      "text": "जी, प्रक्रिया में है।",
+      "delay_s": 4
+    }
+  ]
+}

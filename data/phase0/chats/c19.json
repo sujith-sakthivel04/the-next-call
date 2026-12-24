@@ -1,0 +1,43 @@
+{
+  "case_id": "c19",
+  "account": "acct-29571",
+  "customer": "Deepa",
+  "language_hint": "ta",
+  "events": [
+    {
+      "event_id": "ev-889407",
+      "minutes_before_chat": 6000,
+      "type": "sim_change",
+      "detail": "SIM change recorded on registered number"
+    },
+    {
+      "event_id": "ev-460497",
+      "minutes_before_chat": 30,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested"
+    },
+    {
+      "event_id": "ev-699819",
+      "minutes_before_chat": 26,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "என் மகனோட டியூஷன் ஆசிரியரை புதுசா சேர்த்தேன், UPI லிமிட்டும் ஏத்தணும்.",
+      "delay_s": 15
+    },
+    {
+      "speaker": "agent",
+      "text": "லிமிட் மாற்ற கோரிக்கை பதிவு செய்கிறேன். புதிய பயனாளி 24 மணி நேரத்தில் செயல்படும்.",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "சரி, அப்படியே செய்யுங்க.",
+      "delay_s": 9
+    }
+  ]
+}

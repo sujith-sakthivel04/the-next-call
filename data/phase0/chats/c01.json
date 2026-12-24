@@ -1,0 +1,54 @@
+{
+  "case_id": "c01",
+  "account": "acct-52725",
+  "customer": "Gaurav",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-774960",
+      "minutes_before_chat": 80,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested"
+    },
+    {
+      "event_id": "ev-853972",
+      "minutes_before_chat": 70,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-491872",
+      "minutes_before_chat": 30,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-920117",
+      "minutes_before_chat": 20,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 110000 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Hello, I'm flying out tomorrow and wanted my transfers sorted before I go.",
+      "delay_s": 9
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Yes. I bought a basic Nokia just for the trip, to keep my main phone safe.",
+      "delay_s": 18
+    },
+    {
+      "speaker": "agent",
+      "text": "Thank you, noted.",
+      "delay_s": 4
+    }
+  ]
+}

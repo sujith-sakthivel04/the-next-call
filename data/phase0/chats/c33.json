@@ -1,0 +1,60 @@
+{
+  "case_id": "c33",
+  "account": "acct-91505",
+  "customer": "Anita",
+  "language_hint": "hi",
+  "events": [
+    {
+      "event_id": "ev-380611",
+      "minutes_before_chat": 3000,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-474423",
+      "minutes_before_chat": 55,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-960761",
+      "minutes_before_chat": 48,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-425813",
+      "minutes_before_chat": 30,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-854326",
+      "minutes_before_chat": 26,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 120000 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "नमस्ते, मैंने आज एक नए खाते में पैसे भेजने की कोशिश की थी, वो अटका हुआ है।",
+      "delay_s": 11
+    },
+    {
+      "speaker": "agent",
+      "text": "क्या यह आपका नया फ़ोन है?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "हाँ जी। पुराना फ़ोन बाल्टी में गिरकर ख़राब हो गया था, दो दिन पहले रेडमी नोट 12 लिया है।",
+      "delay_s": 47
+    },
+    {
+      "speaker": "agent",
+      "text": "धन्यवाद, नोट कर लिया।",
+      "delay_s": 4
+    }
+  ]
+}

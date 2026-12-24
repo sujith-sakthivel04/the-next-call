@@ -1,0 +1,43 @@
+{
+  "case_id": "c05",
+  "account": "acct-85961",
+  "customer": "Rajesh",
+  "language_hint": "hi",
+  "events": [
+    {
+      "event_id": "ev-551849",
+      "minutes_before_chat": 15,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-118402",
+      "minutes_before_chat": 14,
+      "type": "login_failed",
+      "detail": "3 failed password attempts on known device"
+    },
+    {
+      "event_id": "ev-962694",
+      "minutes_before_chat": 9,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "मेरा नेट बैंकिंग का पासवर्ड भूल गया हूँ। क्या करना होगा?",
+      "delay_s": 13
+    },
+    {
+      "speaker": "agent",
+      "text": "आप ऐप में 'पासवर्ड भूल गए' पर क्लिक करके अपने रजिस्टर्ड नंबर पर आए कोड से बदल सकते हैं।",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "ठीक है, मैं कोशिश करता हूँ। धन्यवाद।",
+      "delay_s": 20
+    }
+  ]
+}

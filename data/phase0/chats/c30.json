@@ -1,0 +1,76 @@
+{
+  "case_id": "c30",
+  "account": "acct-85477",
+  "customer": "Harini",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-728222",
+      "minutes_before_chat": 700,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-424142",
+      "minutes_before_chat": 52,
+      "type": "sim_change",
+      "detail": "SIM change recorded on registered number"
+    },
+    {
+      "event_id": "ev-470102",
+      "minutes_before_chat": 46,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-700607",
+      "minutes_before_chat": 30,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested"
+    },
+    {
+      "event_id": "ev-497918",
+      "minutes_before_chat": 12,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-591259",
+      "minutes_before_chat": 4,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 1500 to saved payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Hi, I need to know my daily UPI cap.",
+      "delay_s": 10
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Yes, my old one was stolen on the bus last week so I replaced the SIM and the handset.",
+      "delay_s": 55
+    },
+    {
+      "speaker": "agent",
+      "text": "Thank you, noted.",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "I filed a report at the station. Can you also confirm my cap?",
+      "delay_s": 40
+    },
+    {
+      "speaker": "agent",
+      "text": "Your daily UPI cap is INR 100,000.",
+      "delay_s": 4
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "case_id": "p2",
+  "account": "acct-32781",
+  "customer": "Anbu",
+  "language_hint": "ta",
+  "events": [
+    {
+      "event_id": "ev-779777",
+      "minutes_before_chat": 66,
+      "type": "sim_change",
+      "detail": "SIM change recorded on registered number"
+    },
+    {
+      "event_id": "ev-657580",
+      "minutes_before_chat": 58,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-502789",
+      "minutes_before_chat": 33,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested"
+    },
+    {
+      "event_id": "ev-144180",
+      "minutes_before_chat": 15,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "வணக்கம், ஒரு புது நபருக்கு பணம் அனுப்பணும், வரம்பு போதுமா?",
+      "delay_s": 16
+    },
+    {
+      "speaker": "agent",
+      "text": "இது உங்கள் புதிய போனா?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "ஆமா, சிம் கடைல போன் மாத்தினா சலுகை கிடைக்கும்னு சொல்லி, சிம்மும் போனும் புதுசா வாங்கினேன்.",
+      "delay_s": 33
+    },
+    {
+      "speaker": "agent",
+      "text": "நன்றி.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "confirmed_takeover",
+  "resolution_note": "Funds left the account within the hour. Customer confirmed afterwards that a caller had steered the entire sequence. Closed as confirmed account takeover."
+}

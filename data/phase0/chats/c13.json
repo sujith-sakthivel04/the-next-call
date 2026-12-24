@@ -1,0 +1,70 @@
+{
+  "case_id": "c13",
+  "account": "acct-30583",
+  "customer": "Daniel",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-395840",
+      "minutes_before_chat": 12000,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-632496",
+      "minutes_before_chat": 9000,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-213849",
+      "minutes_before_chat": 8900,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-595808",
+      "minutes_before_chat": 7200,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-136093",
+      "minutes_before_chat": 3,
+      "type": "login",
+      "detail": "login from known device"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "I need my interest certificate for last financial year. I also added my tax consultant as a payee this week.",
+      "delay_s": 9
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Yes, I switched because the old one had got slow and my daughter wanted it for school.",
+      "delay_s": 14
+    },
+    {
+      "speaker": "agent",
+      "text": "Thank you, noted. I can send the certificate to your registered email. Shall I go ahead?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Yes please.",
+      "delay_s": 8
+    },
+    {
+      "speaker": "agent",
+      "text": "Sent. It may take a few minutes to arrive.",
+      "delay_s": 4
+    }
+  ]
+}

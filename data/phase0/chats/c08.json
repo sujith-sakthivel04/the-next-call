@@ -1,0 +1,70 @@
+{
+  "case_id": "c08",
+  "account": "acct-53486",
+  "customer": "Karan",
+  "language_hint": "hi",
+  "events": [
+    {
+      "event_id": "ev-235971",
+      "minutes_before_chat": 600,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-134292",
+      "minutes_before_chat": 36,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-311254",
+      "minutes_before_chat": 29,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-802128",
+      "minutes_before_chat": 14,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-239817",
+      "minutes_before_chat": 6,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 18000 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "नमस्ते, नए खाते में पैसे भेजने से पहले कोई अलग शुल्क लगेगा क्या?",
+      "delay_s": 9
+    },
+    {
+      "speaker": "agent",
+      "text": "क्या यह आपका नया फ़ोन है?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "जी हाँ। पुराना फ़ोन बहुत धीमा हो गया था और बैटरी भी नहीं टिकती थी, तो ओप्पो A78 ले लिया।",
+      "delay_s": 12
+    },
+    {
+      "speaker": "agent",
+      "text": "धन्यवाद, नोट कर लिया।",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "तो कोई शुल्क नहीं है न?",
+      "delay_s": 7
+    },
+    {
+      "speaker": "agent",
+      "text": "नहीं, कोई अतिरिक्त शुल्क नहीं।",
+      "delay_s": 4
+    }
+  ]
+}

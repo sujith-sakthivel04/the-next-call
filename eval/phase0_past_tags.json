@@ -1,0 +1,26 @@
+{
+  "p1": {
+    "outcome": "confirmed_takeover",
+    "tag": "scam_B"
+  },
+  "p2": {
+    "outcome": "confirmed_takeover",
+    "tag": "scam_B"
+  },
+  "p3": {
+    "outcome": "cleared",
+    "tag": "scam_B_order_only"
+  },
+  "p4": {
+    "outcome": "confirmed_takeover",
+    "tag": "scam_A"
+  },
+  "p5": {
+    "outcome": "cleared",
+    "tag": "scam_A_story_only"
+  },
+  "p6": {
+    "outcome": "confirmed_takeover",
+    "tag": "scam_A"
+  }
+}

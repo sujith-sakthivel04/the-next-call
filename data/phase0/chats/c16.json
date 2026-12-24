@@ -1,0 +1,53 @@
+{
+  "case_id": "c16",
+  "account": "acct-35789",
+  "customer": "Prakash",
+  "language_hint": "ta",
+  "events": [
+    {
+      "event_id": "ev-590083",
+      "minutes_before_chat": 2500,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-871716",
+      "minutes_before_chat": 20,
+      "type": "sim_change",
+      "detail": "SIM change recorded on registered number"
+    },
+    {
+      "event_id": "ev-448289",
+      "minutes_before_chat": 12,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Cheque book venum, epdi apply pannanum?",
+      "delay_s": 10
+    },
+    {
+      "speaker": "agent",
+      "text": "Idhu ungal puthu phone-a?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Aama sir, pazhaya phone-oda screen udanjiduchu, oru maasam munnadi maathinen.",
+      "delay_s": 24
+    },
+    {
+      "speaker": "agent",
+      "text": "Nandri. Net banking-la Services-la poi cheque book request pannalam. Naan ippo request podalama?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Podunga.",
+      "delay_s": 9
+    }
+  ]
+}

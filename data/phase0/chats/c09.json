@@ -1,0 +1,53 @@
+{
+  "case_id": "c09",
+  "account": "acct-43010",
+  "customer": "Lata",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-190863",
+      "minutes_before_chat": 1800,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-321760",
+      "minutes_before_chat": 22,
+      "type": "sim_change",
+      "detail": "SIM change recorded on registered number"
+    },
+    {
+      "event_id": "ev-835665",
+      "minutes_before_chat": 14,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Hi, I want to check when the next home loan EMI is debited.",
+      "delay_s": 9
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Yes, my son passed me his old phone.",
+      "delay_s": 20
+    },
+    {
+      "speaker": "agent",
+      "text": "Thank you, noted. Your EMI is on the 5th.",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Perfect.",
+      "delay_s": 6
+    }
+  ]
+}

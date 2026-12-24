@@ -1,0 +1,59 @@
+{
+  "case_id": "c26",
+  "account": "acct-72589",
+  "customer": "Manoj",
+  "language_hint": "hi",
+  "events": [
+    {
+      "event_id": "ev-541524",
+      "minutes_before_chat": 9000,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-526821",
+      "minutes_before_chat": 40,
+      "type": "sim_change",
+      "detail": "SIM change recorded on registered number"
+    },
+    {
+      "event_id": "ev-900980",
+      "minutes_before_chat": 35,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-513029",
+      "minutes_before_chat": 30,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "मेरा पता बदल गया है, नया पता अपडेट करवाना है।",
+      "delay_s": 10
+    },
+    {
+      "speaker": "agent",
+      "text": "क्या यह आपका नया फ़ोन है?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "जी हाँ, पिछले हफ़्ते नया फ़ोन लिया, पासवर्ड भी नया बनाना पड़ा।",
+      "delay_s": 16
+    },
+    {
+      "speaker": "agent",
+      "text": "धन्यवाद। पता बदलने के लिए ऐप में केवाईसी अपडेट करना होगा या शाखा आना होगा।",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "मैं कल शाखा आ जाऊँगा।",
+      "delay_s": 12
+    }
+  ]
+}

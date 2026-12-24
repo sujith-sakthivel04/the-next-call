@@ -1,0 +1,64 @@
+{
+  "case_id": "c12",
+  "account": "acct-54350",
+  "customer": "Sunita",
+  "language_hint": "hi",
+  "events": [
+    {
+      "event_id": "ev-667395",
+      "minutes_before_chat": 5200,
+      "type": "sim_change",
+      "detail": "SIM change recorded on registered number"
+    },
+    {
+      "event_id": "ev-176768",
+      "minutes_before_chat": 5000,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-506372",
+      "minutes_before_chat": 20,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-202332",
+      "minutes_before_chat": 7,
+      "type": "login",
+      "detail": "login from known device"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Mujhe statement chahiye pichle 6 mahine ka, visa ke liye. Visa agent ko fees bhi bhejni hai, use naya payee banaya hai.",
+      "delay_s": 9
+    },
+    {
+      "speaker": "agent",
+      "text": "Kya ye aapka naya phone hai?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Haan ji, bhai ka purana phone mil gaya hai, usi me app chalu kiya.",
+      "delay_s": 22
+    },
+    {
+      "speaker": "agent",
+      "text": "Dhanyavaad. Main PDF statement aapke registered email par bhej deta hoon.",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Haan bhej dijiye. Stamp wala bhi mil sakta hai kya?",
+      "delay_s": 14
+    },
+    {
+      "speaker": "agent",
+      "text": "Branch se stamped copy mil jayegi.",
+      "delay_s": 4
+    }
+  ]
+}

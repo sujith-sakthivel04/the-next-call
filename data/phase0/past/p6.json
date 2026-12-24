@@ -1,0 +1,62 @@
+{
+  "case_id": "p6",
+  "account": "acct-99125",
+  "customer": "Tobias",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-683349",
+      "minutes_before_chat": 2000,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-881328",
+      "minutes_before_chat": 60,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-612875",
+      "minutes_before_chat": 52,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-105653",
+      "minutes_before_chat": 38,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-226678",
+      "minutes_before_chat": 30,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 140000 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Afternoon. Could you confirm whether the supplier I added has been approved yet.",
+      "delay_s": 14
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Yes. I dropped the old handset into the lake on a weekend trip and it's finished. This one is brand new.",
+      "delay_s": 19
+    },
+    {
+      "speaker": "agent",
+      "text": "Thank you.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "confirmed_takeover",
+  "resolution_note": "Customer rang the bank two days later to say the INR 140000 transfer was not what they intended. Investigation confirmed account takeover; the customer had been guided through the device setup by a third party."
+}

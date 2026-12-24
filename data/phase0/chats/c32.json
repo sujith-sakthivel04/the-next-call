@@ -1,0 +1,60 @@
+{
+  "case_id": "c32",
+  "account": "acct-79719",
+  "customer": "Meera",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-947010",
+      "minutes_before_chat": 1500,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-126948",
+      "minutes_before_chat": 40,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-550612",
+      "minutes_before_chat": 34,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-170226",
+      "minutes_before_chat": 21,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-355930",
+      "minutes_before_chat": 12,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 96000 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Hi, I added a vendor payment earlier and wanted to check it's gone through.",
+      "delay_s": 8
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Yes, it is. My old phone died after it fell in the sink, so I picked up this Pixel 8 last night.",
+      "delay_s": 9
+    },
+    {
+      "speaker": "agent",
+      "text": "Thank you, noted. Your payment is processing.",
+      "delay_s": 4
+    }
+  ]
+}

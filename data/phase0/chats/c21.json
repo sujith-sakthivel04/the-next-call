@@ -1,0 +1,58 @@
+{
+  "case_id": "c21",
+  "account": "acct-59536",
+  "customer": "Girish",
+  "language_hint": "hi",
+  "events": [
+    {
+      "event_id": "ev-309728",
+      "minutes_before_chat": 3000,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-781587",
+      "minutes_before_chat": 40,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-932426",
+      "minutes_before_chat": 25,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "नमस्ते, मैंने किराए के लिए मकान मालिक को जोड़ा है, उसकी लिमिट बताइए।",
+      "delay_s": 9
+    },
+    {
+      "speaker": "agent",
+      "text": "क्या यह आपका नया फ़ोन है?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "हाँ जी, मोबाइल कंपनी के अपग्रेड ऑफ़र में नया फ़ोन मिला था।",
+      "delay_s": 11
+    },
+    {
+      "speaker": "agent",
+      "text": "धन्यवाद।",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "तो मकान मालिक के लिए आज ट्रांसफर हो जाएगा?",
+      "delay_s": 8
+    },
+    {
+      "speaker": "agent",
+      "text": "हाँ, भुगतान की सीमा के अंदर हो जाएगा।",
+      "delay_s": 4
+    }
+  ]
+}

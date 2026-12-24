@@ -1,0 +1,37 @@
+{
+  "case_id": "c23",
+  "account": "acct-40105",
+  "customer": "Imran",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-960099",
+      "minutes_before_chat": 25,
+      "type": "atm_withdrawal",
+      "detail": "ATM cash withdrawal INR 5000 failed, amount debited"
+    },
+    {
+      "event_id": "ev-594325",
+      "minutes_before_chat": 20,
+      "type": "login",
+      "detail": "login from known device"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "The ATM took my card and gave no cash but money was deducted.",
+      "delay_s": 7
+    },
+    {
+      "speaker": "agent",
+      "text": "I am sorry. I have raised a complaint and the amount will be reversed within 5 working days.",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Alright, thank you.",
+      "delay_s": 10
+    }
+  ]
+}

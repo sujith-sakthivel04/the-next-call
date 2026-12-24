@@ -1,0 +1,60 @@
+{
+  "case_id": "c10",
+  "account": "acct-20810",
+  "customer": "George",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-509494",
+      "minutes_before_chat": 35,
+      "type": "remote_session",
+      "detail": "screen sharing or remote control active on app session"
+    },
+    {
+      "event_id": "ev-880868",
+      "minutes_before_chat": 30,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-283466",
+      "minutes_before_chat": 24,
+      "type": "sim_change",
+      "detail": "SIM change recorded on registered number"
+    },
+    {
+      "event_id": "ev-756562",
+      "minutes_before_chat": 20,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-639833",
+      "minutes_before_chat": 8,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Hello, I'd like to update my email address.",
+      "delay_s": 10
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Yes. I got the phone and SIM changed together under the store's upgrade plan last week.",
+      "delay_s": 41
+    },
+    {
+      "speaker": "agent",
+      "text": "Thank you, noted.",
+      "delay_s": 4
+    }
+  ]
+}
