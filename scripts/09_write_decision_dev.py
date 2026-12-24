@@ -53,6 +53,7 @@ for f in sorted(O.glob("v*_raw.json")):
     summary.append((n, a, ok))
     w(f"### Version {n}: {'TARGET MET' if ok else 'target not met'}\n")
     w("Prompt (system):\n```\n" + raw["system_prompt"] + "\n```\n")
+    if raw.get("order_rule"): w("Order rule: " + raw["order_rule"] + "\n")
     w("| Retrieval | Coached caught /10 | Innocent flagged /20 | Score | Unseen scam flagged /3 (not scored) | Prompt tokens | Output tokens | Past cases missing from output |\n|---|---|---|---|---|---|---|---|")
     for v, name in V.items():
         x = a[v]; w(f"| ({v}) {name} | {x['caught']} | {x['flagged']} | {x['score']} | {sum(1 for _, fl, _ in x['unseen'] if fl)} | {x['tokens']} | {x['out_tokens']} | {x['missing']} |")
@@ -69,13 +70,9 @@ w("\nStages: `retrieval` = no right-scam confirmed case was provided; `reason ma
 w("## Summary table\n")
 w("| Version | Meko caught | Meko flagged | Meko score | Keyword score | All-40 score | Target |\n|---|---|---|---|---|---|---|")
 for n, a, ok in summary: w(f"| v{n} | {a['d']['caught']} | {a['d']['flagged']} | {a['d']['score']} | {a['c']['score']} | {a['e']['score']} | {'met' if ok else 'not met'} |")
+NOTES = {}
+exec(open(R / "scripts" / "decision_notes.py", encoding="utf-8").read()) if (R / "scripts" / "decision_notes.py").exists() else None
 w("\n## Notes\n")
-w("- Version 1 met the development target on its first run, so versions 2 and 3 were not written. Nothing was tuned between runs.")
-w("- This is a development result on data that has been seen several times. It is not a pass of Phase 0 and not a held-out result. 2 of 20 flagged is exactly at the limit.")
-w("- Keyword search's misses are all retrieval failures (6 of 6): the right scam was never in its top 3, so the decision step could not catch them. Where Meko provided the right case, Gemini matched it every time.")
-w("- Both Meko false alarms (c06, c21) are story-only lookalikes where Gemini judged the order as 'the same relative order' although only some events overlap. The prompt says extra events are allowed, and it does not say that all main events of the past case must appear in the open case. That wording gap is the likely cause; this was not tested.")
-w("- Giving Gemini all 40 summaries (e) was worse than the top 3 (8/6 against 10/2), used about 5 times the prompt tokens and about 11 times the output tokens, and included a false alarm caused by an unrelated confirmed case.")
-w("- The 3 unseen-scam chats were not flagged by Meko, as expected since no past case matches them. Keyword flagged one (c27) through a wrong match.")
-w("- No Meko calls were made in this step. Gemini calls: 99 per version (33 chats x c, d, e).")
+for n in sorted(NOTES): w(f"### Version {n}\n"); [w(x) for x in NOTES[n]]; w("")
 p = R / "docs/phase0-decision-dev.md"; s = p.read_text(encoding="utf-8").split("\n## Results by version")[0]
 p.write_text(s + "\n".join(L), encoding="utf-8"); print("\n".join(L[-12:]))

@@ -99,6 +99,8 @@ Stages: `retrieval` = no right-scam confirmed case was provided; `reason match` 
 
 ## Notes
 
+### Version 1
+
 - Version 1 met the development target on its first run, so versions 2 and 3 were not written. Nothing was tuned between runs.
 - This is a development result on data that has been seen several times. It is not a pass of Phase 0 and not a held-out result. 2 of 20 flagged is exactly at the limit.
 - Keyword search's misses are all retrieval failures (6 of 6): the right scam was never in its top 3, so the decision step could not catch them. Where Meko provided the right case, Gemini matched it every time.
