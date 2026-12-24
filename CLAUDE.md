@@ -157,6 +157,20 @@ Reported but not used for the pass decision:
 - Gemini given all 40 past cases, with token counts;
 - the 3 unseen-scam chats, separately.
 
+## Decision design (development, from the Phase 0 retrieval and decision work)
+
+Phase 0 stays recorded as FAIL; the 33 chats are development data. The design being developed:
+
+1. Summarize every case (past and open) with one prompt into short English text: the reason given for
+   the new phone, and the order of events. No names, amounts or language. The summarizer never sees
+   outcomes, notes or labels. Append outcome and resolution note to past-case summaries afterwards.
+2. Meko retrieves the top 3 past-case summaries for an open case.
+3. Gemini compares the open summary with each retrieved past summary, WITHOUT outcomes: `same_reason`,
+   `same_event_order`, `why`.
+4. Plain Python decides: `ask_another_question` only if at least one CONFIRMED past case matches on both
+   reason and event order; otherwise `monitor`. Save which case and which matches caused each flag.
+   A confirmed case in the top 3 is not enough on its own, and a cleared near-miss does not flag.
+
 ## Later phases (only after Phase 0 passes)
 
 | Phase | Dates | Done when |

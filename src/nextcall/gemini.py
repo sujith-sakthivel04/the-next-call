@@ -53,13 +53,13 @@ def user_prompt(open_case_text: str, past_texts: list[str] | None) -> str:
     return s
 
 
-def generate(system: str, user_text: str) -> dict:
+def generate(system: str, user_text: str, json_mode: bool = False) -> dict:
     """Plain-text generation with a caller-supplied system prompt (temperature 0, same model)."""
     for attempt in range(8):
         try:
             r = client().models.generate_content(
                 model=MODEL, contents=user_text,
-                config=types.GenerateContentConfig(system_instruction=system, temperature=TEMPERATURE))
+                config=types.GenerateContentConfig(system_instruction=system, temperature=TEMPERATURE, **({"response_mime_type": "application/json"} if json_mode else {})))
             break
         except Exception as e:
             if attempt == 7 or not any(c in str(e) for c in ("503", "429", "500", "UNAVAILABLE")): raise
