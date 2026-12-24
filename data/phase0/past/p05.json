@@ -1,0 +1,50 @@
+{
+  "case_id": "p05",
+  "account": "acct-93288",
+  "customer": "Peter",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-593943",
+      "minutes_before_chat": 90,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to INR 250000"
+    },
+    {
+      "event_id": "ev-245071",
+      "minutes_before_chat": 35,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-474456",
+      "minutes_before_chat": 14,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 175000 to saved payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "I raised my limit this morning for a property deposit, can you confirm?",
+      "delay_s": 12
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Yes. Under warranty the service centre handed over a different unit, this is the new handset.",
+      "delay_s": 18
+    },
+    {
+      "speaker": "agent",
+      "text": "Thank you.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "confirmed_takeover",
+  "resolution_note": "Customer reported they were told to raise the limit by a caller. Confirmed account takeover."
+}

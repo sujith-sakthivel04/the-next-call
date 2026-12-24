@@ -1,0 +1,50 @@
+{
+  "case_id": "p27",
+  "account": "acct-74694",
+  "customer": "Stefan",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-672607",
+      "minutes_before_chat": 48,
+      "type": "remote_session",
+      "detail": "screen sharing or remote control active on app session"
+    },
+    {
+      "event_id": "ev-449354",
+      "minutes_before_chat": 41,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-826150",
+      "minutes_before_chat": 17,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 22000 to saved payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Hi, quick check on a pending transfer.",
+      "delay_s": 8
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Yes, I won it in the raffle at our residents' association party.",
+      "delay_s": 16
+    },
+    {
+      "speaker": "agent",
+      "text": "Thank you.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "confirmed_takeover",
+  "resolution_note": "Customer reported the transfer was made while a stranger guided them. Confirmed account takeover."
+}

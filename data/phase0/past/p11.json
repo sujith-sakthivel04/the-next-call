@@ -1,0 +1,44 @@
+{
+  "case_id": "p11",
+  "account": "acct-43172",
+  "customer": "Geetha",
+  "language_hint": "ta",
+  "events": [
+    {
+      "event_id": "ev-737496",
+      "minutes_before_chat": 40,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-144003",
+      "minutes_before_chat": 20,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "வணக்கம், புதிய பயனாளி இணைச்சிருக்கேன்.",
+      "delay_s": 10
+    },
+    {
+      "speaker": "agent",
+      "text": "சரி, 24 மணி நேரத்தில் செயல்படும்.",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "பாஸ்வேர்டும் மாத்தினேன்.",
+      "delay_s": 14
+    },
+    {
+      "speaker": "agent",
+      "text": "சரி.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Routine. Case cleared."
+}

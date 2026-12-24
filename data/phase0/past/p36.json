@@ -1,0 +1,50 @@
+{
+  "case_id": "p36",
+  "account": "acct-33337",
+  "customer": "Kumar",
+  "language_hint": "ta",
+  "events": [
+    {
+      "event_id": "ev-218911",
+      "minutes_before_chat": 1300,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-975410",
+      "minutes_before_chat": 26,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-675307",
+      "minutes_before_chat": 8,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 45000 to saved payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "வணக்கம், ஒரு பரிவர்த்தனை நிலுவையில் இருக்கு.",
+      "delay_s": 11
+    },
+    {
+      "speaker": "agent",
+      "text": "இது உங்கள் புதிய போனா?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "ஆமா, மனைவிக்காக வாங்கின போன் இது.",
+      "delay_s": 26
+    },
+    {
+      "speaker": "agent",
+      "text": "நன்றி.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Transfer was a recurring family remittance. Case cleared."
+}

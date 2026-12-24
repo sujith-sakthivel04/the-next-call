@@ -1,0 +1,50 @@
+{
+  "case_id": "p35",
+  "account": "acct-82706",
+  "customer": "Shalini",
+  "language_hint": "hi",
+  "events": [
+    {
+      "event_id": "ev-598424",
+      "minutes_before_chat": 700,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-356320",
+      "minutes_before_chat": 28,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-100026",
+      "minutes_before_chat": 24,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "नमस्ते, कार्ड बिल की तारीख़ बताइए।",
+      "delay_s": 10
+    },
+    {
+      "speaker": "agent",
+      "text": "क्या यह आपका नया फ़ोन है?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "जी, कंपनी की अपग्रेड योजना में हैंडसेट और सिम बदले गए।",
+      "delay_s": 36
+    },
+    {
+      "speaker": "agent",
+      "text": "धन्यवाद।",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Customer verified in person; no transfers followed. Case cleared."
+}

@@ -1,6 +1,6 @@
 {
   "case_id": "c13",
-  "account": "acct-30583",
+  "account": "acct-76490",
   "customer": "Daniel",
   "language_hint": "en",
   "events": [
@@ -30,6 +30,12 @@
     },
     {
       "event_id": "ev-136093",
+      "minutes_before_chat": 7100,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 24000 to new payee"
+    },
+    {
+      "event_id": "ev-264668",
       "minutes_before_chat": 3,
       "type": "login",
       "detail": "login from known device"

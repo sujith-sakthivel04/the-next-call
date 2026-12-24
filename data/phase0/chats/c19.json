@@ -1,26 +1,32 @@
 {
   "case_id": "c19",
-  "account": "acct-29571",
+  "account": "acct-65448",
   "customer": "Deepa",
   "language_hint": "ta",
   "events": [
     {
-      "event_id": "ev-889407",
+      "event_id": "ev-991696",
       "minutes_before_chat": 6000,
       "type": "sim_change",
       "detail": "SIM change recorded on registered number"
     },
     {
-      "event_id": "ev-460497",
+      "event_id": "ev-455251",
       "minutes_before_chat": 30,
       "type": "limit_increase",
-      "detail": "daily transfer limit increase requested"
+      "detail": "daily transfer limit increase requested to INR 100000"
     },
     {
-      "event_id": "ev-699819",
+      "event_id": "ev-993262",
       "minutes_before_chat": 26,
       "type": "payee_added",
       "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-557924",
+      "minutes_before_chat": 20,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 15000 to new payee"
     }
   ],
   "chat": [

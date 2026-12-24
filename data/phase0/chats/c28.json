@@ -1,35 +1,35 @@
 {
   "case_id": "c28",
-  "account": "acct-11796",
+  "account": "acct-88527",
   "customer": "Kavitha",
   "language_hint": "ta",
   "events": [
     {
-      "event_id": "ev-498971",
+      "event_id": "ev-403190",
       "minutes_before_chat": 2200,
       "type": "login",
       "detail": "login from known device"
     },
     {
-      "event_id": "ev-845785",
+      "event_id": "ev-811355",
       "minutes_before_chat": 50,
       "type": "remote_session",
       "detail": "screen sharing or remote control active on app session"
     },
     {
-      "event_id": "ev-968893",
+      "event_id": "ev-144939",
       "minutes_before_chat": 40,
       "type": "device_registered",
       "detail": "new device registered on account"
     },
     {
-      "event_id": "ev-700603",
+      "event_id": "ev-273318",
       "minutes_before_chat": 33,
       "type": "password_reset",
       "detail": "app password reset completed"
     },
     {
-      "event_id": "ev-941695",
+      "event_id": "ev-124915",
       "minutes_before_chat": 18,
       "type": "payee_added",
       "detail": "new payee added, first-transfer limit applies"

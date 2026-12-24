@@ -1,0 +1,56 @@
+{
+  "case_id": "p22",
+  "account": "acct-23148",
+  "customer": "Anjali",
+  "language_hint": "hi",
+  "events": [
+    {
+      "event_id": "ev-147037",
+      "minutes_before_chat": 64,
+      "type": "sim_change",
+      "detail": "SIM change recorded on registered number"
+    },
+    {
+      "event_id": "ev-681418",
+      "minutes_before_chat": 57,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-283632",
+      "minutes_before_chat": 31,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to INR 120000"
+    },
+    {
+      "event_id": "ev-401065",
+      "minutes_before_chat": 12,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "नमस्ते, मेरा नंबर दूसरे शहर में पोर्ट करवाया है, कुछ दिक्कत तो नहीं?",
+      "delay_s": 13
+    },
+    {
+      "speaker": "agent",
+      "text": "क्या यह आपका नया फ़ोन है?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "हाँ जी, शहर बदला तो नंबर और हैंडसेट दोनों नए ले लिए।",
+      "delay_s": 31
+    },
+    {
+      "speaker": "agent",
+      "text": "धन्यवाद।",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Customer relocated for work; employer letter and branch visit confirmed. Case cleared."
+}

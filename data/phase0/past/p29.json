@@ -1,0 +1,55 @@
+{
+  "case_id": "p29",
+  "account": "acct-68426",
+  "customer": "Isabel",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-497983",
+      "minutes_before_chat": 35,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-858903",
+      "minutes_before_chat": 31,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-623290",
+      "minutes_before_chat": 12,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 135000 to saved payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Hi there, just checking one of my business transfers.",
+      "delay_s": 9
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "It is, the shop needed its own line and handset, so I got one for it.",
+      "delay_s": 17
+    },
+    {
+      "speaker": "agent",
+      "text": "Thank you, noted.",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Great, thanks.",
+      "delay_s": 5
+    }
+  ],
+  "outcome": "confirmed_takeover",
+  "resolution_note": "Branch review found the customer was coached by a third party throughout. Confirmed account takeover."
+}

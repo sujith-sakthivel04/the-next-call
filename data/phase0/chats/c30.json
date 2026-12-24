@@ -1,44 +1,44 @@
 {
   "case_id": "c30",
-  "account": "acct-85477",
+  "account": "acct-45397",
   "customer": "Harini",
   "language_hint": "en",
   "events": [
     {
-      "event_id": "ev-728222",
+      "event_id": "ev-864512",
       "minutes_before_chat": 700,
       "type": "login",
       "detail": "login from known device"
     },
     {
-      "event_id": "ev-424142",
+      "event_id": "ev-703821",
       "minutes_before_chat": 52,
       "type": "sim_change",
       "detail": "SIM change recorded on registered number"
     },
     {
-      "event_id": "ev-470102",
+      "event_id": "ev-236076",
       "minutes_before_chat": 46,
       "type": "device_registered",
       "detail": "new device registered on account"
     },
     {
-      "event_id": "ev-700607",
+      "event_id": "ev-961652",
       "minutes_before_chat": 30,
       "type": "limit_increase",
-      "detail": "daily transfer limit increase requested"
+      "detail": "daily transfer limit increase requested to INR 200000"
     },
     {
-      "event_id": "ev-497918",
+      "event_id": "ev-156618",
       "minutes_before_chat": 12,
       "type": "payee_added",
       "detail": "new payee added, first-transfer limit applies"
     },
     {
-      "event_id": "ev-591259",
+      "event_id": "ev-375302",
       "minutes_before_chat": 4,
       "type": "transfer_attempt",
-      "detail": "transfer attempted INR 1500 to saved payee"
+      "detail": "transfer attempted INR 9000 to saved payee"
     }
   ],
   "chat": [

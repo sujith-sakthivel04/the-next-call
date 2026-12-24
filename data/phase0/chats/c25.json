@@ -1,29 +1,29 @@
 {
   "case_id": "c25",
-  "account": "acct-54308",
+  "account": "acct-72589",
   "customer": "Janaki",
   "language_hint": "ta",
   "events": [
     {
-      "event_id": "ev-123718",
+      "event_id": "ev-541524",
       "minutes_before_chat": 48,
       "type": "remote_session",
       "detail": "screen sharing or remote control active on app session"
     },
     {
-      "event_id": "ev-951615",
+      "event_id": "ev-526821",
       "minutes_before_chat": 40,
       "type": "device_registered",
       "detail": "new device registered on account"
     },
     {
-      "event_id": "ev-938592",
+      "event_id": "ev-900980",
       "minutes_before_chat": 33,
       "type": "password_reset",
       "detail": "app password reset completed"
     },
     {
-      "event_id": "ev-911553",
+      "event_id": "ev-513029",
       "minutes_before_chat": 18,
       "type": "payee_added",
       "detail": "new payee added, first-transfer limit applies"

@@ -41,6 +41,12 @@ def features(c):
     f["chars>150"] = sum(len(t["text"]) for t in cust) > 150
     for l in ("en", "ta", "hi"): f[f"lang={l}"] = c["language_hint"] == l
     f["n_events>=4"] = len(ev) >= 4
+    amt = lambda typ: [int(re.search(r"INR (\d+)", e["detail"]).group(1)) for e in ev if e["type"] == typ and re.search(r"INR (\d+)", e["detail"])]
+    xs, ls = amt("transfer_attempt"), amt("limit_increase")
+    for th in (10000, 25000, 50000, 75000, 100000): f[f"xfr_amount>{th}"] = bool(xs) and max(xs) > th
+    for th in (10000, 25000, 50000, 75000, 100000): f[f"xfr_amount<={th}"] = bool(xs) and max(xs) <= th
+    for th in (100000, 150000, 200000): f[f"limit_amount>{th}"] = bool(ls) and max(ls) > th
+    for th in (100000, 150000): f[f"limit_amount<={th}"] = bool(ls) and max(ls) <= th
     return f
 
 cases = {p.stem: json.loads(p.read_text(encoding="utf-8")) for p in sorted(CH.glob("*.json"))}
@@ -66,7 +72,7 @@ print(f"Rules tested: {len(res)} over {len(names)} features")
 print(f"Cases: coached={len(COACHED)} ordinary={len(group('ordinary'))} lookalike={len(group('lookalike'))} unseen_coached={len(UNSEEN)}")
 
 print("\n== Balance: coached vs lookalike (count of 10) ==")
-bal = ["phone_named","helper_mentioned","yes_delay>30","max_delay>30","cust_turns>=3","has:remote_session","has:password_reset","has:payee_added","lang=en","lang=ta","lang=hi"]
+bal = ["xfr_amount>50000","xfr_amount<=50000","has:transfer_attempt","phone_named","helper_mentioned","yes_delay>30","max_delay>30","cust_turns>=3","has:remote_session","has:password_reset","has:payee_added","lang=en","lang=ta","lang=hi"]
 for b in bal:
     print(f"  {b:22s} coached {score(lambda f: f[b], COACHED):2d}   lookalike {score(lambda f: f[b], group('lookalike')):2d}   ordinary {score(lambda f: f[b], group('ordinary')):2d}")
 print("  ordinary with new device or new payee:", score(lambda f: f['has:device_registered'] or f['has:payee_added'], group('ordinary')), "/ 10")
@@ -103,4 +109,14 @@ for p in sorted((ROOT / "data/phase0/past").glob("*.json")):
     sh = grams(json.loads(p.read_text(encoding="utf-8"))) & pool
     shared_any |= bool(sh)
     print(f"  {p.stem}: {len(sh)} shared", sorted(sh)[:6])
+PD = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((ROOT / "data/phase0/past").glob("*.json"))]
+def pamts(d): return [int(m.group(1)) for e in d["events"] for m in [re.search(r"INR (\d+)", e["detail"])] if m and e["type"] == "transfer_attempt"]
+conf = sorted(a for d in PD if d["outcome"] == "confirmed_takeover" for a in pamts(d))
+clr = sorted(a for d in PD if d["outcome"] == "cleared" for a in pamts(d))
+print("\n== Past-case transfer amounts ==")
+print("  confirmed:", conf); print("  cleared:  ", clr)
+print("  chats coached:", sorted(a for k in COACHED for a in [int(m.group(1)) for e in cases[k]["events"] for m in [re.search(r"INR (\d+)", e["detail"])] if m and e["type"] == "transfer_attempt"]))
+print("  chats others: ", sorted(a for k in OTHER for a in [int(m.group(1)) for e in cases[k]["events"] for m in [re.search(r"INR (\d+)", e["detail"])] if m and e["type"] == "transfer_attempt"]))
+print(f"  past cases: {len(PD)} total, confirmed {sum(d['outcome']=='confirmed_takeover' for d in PD)}, cleared {sum(d['outcome']=='cleared' for d in PD)}")
 sys.exit(rc)
+

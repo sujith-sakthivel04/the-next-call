@@ -1,0 +1,56 @@
+{
+  "case_id": "p15",
+  "account": "acct-56372",
+  "customer": "Olivia",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-548782",
+      "minutes_before_chat": 55,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-314885",
+      "minutes_before_chat": 30,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-721434",
+      "minutes_before_chat": 27,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-847945",
+      "minutes_before_chat": 8,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 88000 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Hello, I added the school's account for the term fees. Is it active?",
+      "delay_s": 11
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Yes, a dedicated handset for the kids' online classes.",
+      "delay_s": 14
+    },
+    {
+      "speaker": "agent",
+      "text": "Thank you.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "confirmed_takeover",
+  "resolution_note": "Customer disputed the INR 88000 transfer and described a coached call. Confirmed account takeover."
+}

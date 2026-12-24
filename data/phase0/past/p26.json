@@ -1,0 +1,56 @@
+{
+  "case_id": "p26",
+  "account": "acct-88858",
+  "customer": "Raman",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-788307",
+      "minutes_before_chat": 2400,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-531133",
+      "minutes_before_chat": 50,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-438402",
+      "minutes_before_chat": 43,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-883674",
+      "minutes_before_chat": 22,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 62000 to saved payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Morning. Has the supplier payment I asked about yesterday been released?",
+      "delay_s": 15
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Yes. It's a second handset for the provision shop; the first one stays at home with the family.",
+      "delay_s": 21
+    },
+    {
+      "speaker": "agent",
+      "text": "Thank you.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "confirmed_takeover",
+  "resolution_note": "Customer later disputed the transfer; they said an unknown caller had guided the setup. Confirmed account takeover."
+}

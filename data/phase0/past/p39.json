@@ -1,0 +1,50 @@
+{
+  "case_id": "p39",
+  "account": "acct-69332",
+  "customer": "Marcus",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-435631",
+      "minutes_before_chat": 100,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-670323",
+      "minutes_before_chat": 29,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-203257",
+      "minutes_before_chat": 17,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to INR 100000"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Hi, checking whether my app login is fine.",
+      "delay_s": 8
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Yes, I swapped phones with my sister.",
+      "delay_s": 16
+    },
+    {
+      "speaker": "agent",
+      "text": "Thank you, noted.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Sister confirmed; limit rise was for tuition. Case cleared."
+}

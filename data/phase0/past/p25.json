@@ -1,0 +1,44 @@
+{
+  "case_id": "p25",
+  "account": "acct-22068",
+  "customer": "Anita",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-283868",
+      "minutes_before_chat": 33,
+      "type": "sim_change",
+      "detail": "SIM change recorded on registered number"
+    },
+    {
+      "event_id": "ev-174459",
+      "minutes_before_chat": 28,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Hello, the app asked me to verify.",
+      "delay_s": 9
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Yes, the screen cracked beyond use, hence a new handset along with a new SIM.",
+      "delay_s": 35
+    },
+    {
+      "speaker": "agent",
+      "text": "Thank you.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Customer verified in person. Case cleared."
+}

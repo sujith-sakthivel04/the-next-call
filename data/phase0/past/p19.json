@@ -1,0 +1,50 @@
+{
+  "case_id": "p19",
+  "account": "acct-58325",
+  "customer": "Poorni",
+  "language_hint": "ta",
+  "events": [
+    {
+      "event_id": "ev-100556",
+      "minutes_before_chat": 60,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-881090",
+      "minutes_before_chat": 30,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-214322",
+      "minutes_before_chat": 25,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 8000 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "வணக்கம், கரண்ட் பில் பணம் அனுப்பணும்.",
+      "delay_s": 9
+    },
+    {
+      "speaker": "agent",
+      "text": "பயனாளியை சேர்த்து அனுப்பலாம்.",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "சரி, சேர்த்துட்டேன்.",
+      "delay_s": 14
+    },
+    {
+      "speaker": "agent",
+      "text": "நன்றி.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Ordinary utility payment. Case cleared."
+}

@@ -1,0 +1,39 @@
+{
+  "case_id": "p34",
+  "account": "acct-63793",
+  "customer": "Vince",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-664716",
+      "minutes_before_chat": 50,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to INR 200000"
+    },
+    {
+      "event_id": "ev-401364",
+      "minutes_before_chat": 45,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 150000 to saved payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Hi, I wanted to raise the cap for my annual insurance premium.",
+      "delay_s": 9
+    },
+    {
+      "speaker": "agent",
+      "text": "Done. The new cap is recorded.",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Thanks.",
+      "delay_s": 5
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Annual premium to the long-standing insurer. Case cleared."
+}

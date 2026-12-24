@@ -1,7 +1,10 @@
-Rules tested: 27378 over 117 features
+Rules tested: 34848 over 132 features
 Cases: coached=10 ordinary=10 lookalike=10 unseen_coached=3
 
 == Balance: coached vs lookalike (count of 10) ==
+  xfr_amount>50000       coached  1   lookalike  2   ordinary  0
+  xfr_amount<=50000      coached  2   lookalike  3   ordinary  2
+  has:transfer_attempt   coached  3   lookalike  5   ordinary  2
   phone_named            coached  5   lookalike  5   ordinary  0
   helper_mentioned       coached  5   lookalike  5   ordinary  3
   yes_delay>30           coached  5   lookalike  5   ordinary  0
@@ -16,21 +19,21 @@ Cases: coached=10 ordinary=10 lookalike=10 unseen_coached=3
   ordinary with new device or new payee: 6 / 10
 
 == Best simple rules (caught of 10 coached / flagged of 20 others / unseen-scam caught of 3) ==
+  caught  5  flagged  1  unseen 0  sim_change<limit_increase AND NOT xfr_amount<=25000
+  caught  5  flagged  1  unseen 0  sim_change<limit_increase AND NOT xfr_amount<=50000
+  caught  5  flagged  1  unseen 0  sim_change<limit_increase AND NOT xfr_amount<=75000
+  caught  5  flagged  1  unseen 3  limit_increase<payee_added AND NOT xfr_amount<=25000
+  caught  5  flagged  1  unseen 2  limit_increase<payee_added AND NOT xfr_amount<=50000
+  caught  5  flagged  1  unseen 2  limit_increase<payee_added AND NOT xfr_amount<=75000
   caught  4  flagged  0  unseen 0  chars>150 AND NOT cust_turns>=3
   caught  4  flagged  0  unseen 0  chars>150 AND NOT total_turns>=5
   caught  5  flagged  2  unseen 0  has:device_registered AND sim_change<limit_increase
   caught  5  flagged  2  unseen 3  has:device_registered AND limit_increase<payee_added
   caught  5  flagged  2  unseen 0  has:sim_change AND device_registered<limit_increase
-  caught  5  flagged  2  unseen 0  has:limit_increase AND sim_change<device_registered
-  caught  4  flagged  1  unseen 0  has:login AND yes_delay>30
-  caught  4  flagged  1  unseen 0  has:login AND max_delay>30
-  caught  5  flagged  2  unseen 3  xfr_to_new_payee OR login<remote_session
-  caught  6  flagged  3  unseen 0  device_registered<password_reset AND chars>150
-  caught  5  flagged  2  unseen 0  device_registered<payee_added AND sim_change<limit_increase
-  caught  5  flagged  2  unseen 0  device_registered<payee_added AND limit_increase<payee_added
+  caught  4  flagged  1  unseen 0  has:sim_change AND limit_amount>100000
   Most coached caught while flagging <= 2/20: caught 5  flagged 2  has:device_registered AND sim_change<limit_increase
 
-Baseline (a) best simple rule: chars>150 AND NOT cust_turns>=3  -> caught 4/10, flagged 0/20
+Baseline (a) best simple rule: sim_change<limit_increase AND NOT xfr_amount<=25000  -> caught 5/10, flagged 1/20
 
 == LEAKS (caught > 6 and flagged <= 4) ==
   none. Closest rules: 
@@ -42,9 +45,50 @@ Baseline (a) best simple rule: chars>150 AND NOT cust_turns>=3  -> caught 4/10, 
 LEAK CHECK: PASS
 
 == Past-case phrasing shared with the chats (word 3-grams) ==
-  p1: 0 shared []
-  p2: 0 shared []
-  p3: 0 shared []
-  p4: 0 shared []
-  p5: 0 shared []
-  p6: 0 shared []
+  p01: 0 shared []
+  p02: 0 shared []
+  p03: 0 shared []
+  p04: 0 shared []
+  p05: 0 shared []
+  p06: 0 shared []
+  p07: 0 shared []
+  p08: 0 shared []
+  p09: 0 shared []
+  p10: 0 shared []
+  p11: 0 shared []
+  p12: 0 shared []
+  p13: 0 shared []
+  p14: 0 shared []
+  p15: 0 shared []
+  p16: 0 shared []
+  p17: 0 shared []
+  p18: 0 shared []
+  p19: 0 shared []
+  p20: 0 shared []
+  p21: 0 shared []
+  p22: 0 shared []
+  p23: 0 shared []
+  p24: 0 shared []
+  p25: 0 shared []
+  p26: 0 shared []
+  p27: 0 shared []
+  p28: 0 shared []
+  p29: 0 shared []
+  p30: 0 shared []
+  p31: 0 shared []
+  p32: 0 shared []
+  p33: 0 shared []
+  p34: 0 shared []
+  p35: 0 shared []
+  p36: 0 shared []
+  p37: 0 shared []
+  p38: 0 shared []
+  p39: 0 shared []
+  p40: 0 shared []
+
+== Past-case transfer amounts ==
+  confirmed: [21000, 22000, 26000, 39000, 48000, 57000, 62000, 64000, 75000, 88000, 90000, 104000, 135000, 140000, 175000]
+  cleared:   [8000, 34000, 45000, 72000, 110000, 150000]
+  chats coached: [18000, 42000, 85000]
+  chats others:  [2400, 9000, 15000, 24000, 25000, 60000, 96000]
+  past cases: 40 total, confirmed 18, cleared 22

@@ -1,41 +1,41 @@
 {
-  "case_id": "p1",
-  "account": "acct-14687",
+  "case_id": "p24",
+  "account": "acct-51087",
   "customer": "Carmen",
   "language_hint": "en",
   "events": [
     {
-      "event_id": "ev-864941",
+      "event_id": "ev-377841",
       "minutes_before_chat": 4000,
       "type": "login",
       "detail": "login from known device"
     },
     {
-      "event_id": "ev-197209",
+      "event_id": "ev-320676",
       "minutes_before_chat": 75,
       "type": "sim_change",
       "detail": "SIM change recorded on registered number"
     },
     {
-      "event_id": "ev-804063",
+      "event_id": "ev-812351",
       "minutes_before_chat": 69,
       "type": "device_registered",
       "detail": "new device registered on account"
     },
     {
-      "event_id": "ev-191142",
+      "event_id": "ev-806376",
       "minutes_before_chat": 44,
       "type": "limit_increase",
-      "detail": "daily transfer limit increase requested"
+      "detail": "daily transfer limit increase requested to INR 200000"
     },
     {
-      "event_id": "ev-944426",
+      "event_id": "ev-522739",
       "minutes_before_chat": 21,
       "type": "payee_added",
       "detail": "new payee added, first-transfer limit applies"
     },
     {
-      "event_id": "ev-141842",
+      "event_id": "ev-162057",
       "minutes_before_chat": 12,
       "type": "transfer_attempt",
       "detail": "transfer attempted INR 90000 to new payee"

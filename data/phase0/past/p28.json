@@ -1,0 +1,50 @@
+{
+  "case_id": "p28",
+  "account": "acct-95874",
+  "customer": "Saravanan",
+  "language_hint": "ta",
+  "events": [
+    {
+      "event_id": "ev-226619",
+      "minutes_before_chat": 39,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-915324",
+      "minutes_before_chat": 32,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-399609",
+      "minutes_before_chat": 16,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "வணக்கம், புதுசா சேர்த்த பயனாளி எப்போ ஆக்டிவ்?",
+      "delay_s": 12
+    },
+    {
+      "speaker": "agent",
+      "text": "இது உங்கள் புதிய போனா?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "ஆமா, கண் பார்வை சரியில்லை, அதான் பெரிய திரை உள்ள போன் வாங்கினேன்.",
+      "delay_s": 29
+    },
+    {
+      "speaker": "agent",
+      "text": "நன்றி.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "The payee was the customer's landlord of many years; callback confirmed. Case cleared."
+}

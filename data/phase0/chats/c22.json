@@ -1,38 +1,38 @@
 {
   "case_id": "c22",
-  "account": "acct-19734",
+  "account": "acct-38513",
   "customer": "Nandini",
   "language_hint": "en",
   "events": [
     {
-      "event_id": "ev-638764",
+      "event_id": "ev-960099",
       "minutes_before_chat": 800,
       "type": "login",
       "detail": "login from known device"
     },
     {
-      "event_id": "ev-187397",
+      "event_id": "ev-594325",
       "minutes_before_chat": 38,
       "type": "device_registered",
       "detail": "new device registered on account"
     },
     {
-      "event_id": "ev-972434",
+      "event_id": "ev-898114",
       "minutes_before_chat": 31,
       "type": "password_reset",
       "detail": "app password reset completed"
     },
     {
-      "event_id": "ev-697823",
+      "event_id": "ev-340841",
       "minutes_before_chat": 17,
       "type": "payee_added",
       "detail": "new payee added, first-transfer limit applies"
     },
     {
-      "event_id": "ev-428076",
+      "event_id": "ev-414995",
       "minutes_before_chat": 9,
       "type": "transfer_attempt",
-      "detail": "transfer attempted INR 30000 to new payee"
+      "detail": "transfer attempted INR 96000 to new payee"
     }
   ],
   "chat": [

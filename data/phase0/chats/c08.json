@@ -32,7 +32,7 @@
       "event_id": "ev-239817",
       "minutes_before_chat": 6,
       "type": "transfer_attempt",
-      "detail": "transfer attempted INR 18000 to new payee"
+      "detail": "transfer attempted INR 60000 to new payee"
     }
   ],
   "chat": [

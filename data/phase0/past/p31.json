@@ -1,0 +1,50 @@
+{
+  "case_id": "p31",
+  "account": "acct-91474",
+  "customer": "Sudha",
+  "language_hint": "ta",
+  "events": [
+    {
+      "event_id": "ev-293450",
+      "minutes_before_chat": 60,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-269746",
+      "minutes_before_chat": 33,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-851996",
+      "minutes_before_chat": 28,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "வணக்கம், என் பையன் படிப்புக்கு கட்டணம் செலுத்த ஒரு புதிய நபரை சேர்த்தேன், அதை பாருங்க.",
+      "delay_s": 16
+    },
+    {
+      "speaker": "agent",
+      "text": "இது உங்கள் புதிய போனா?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "ஆமா, பையனோட ஆன்லைன் வகுப்புக்கு தனியா ஒரு போன் வாங்கினேன்.",
+      "delay_s": 34
+    },
+    {
+      "speaker": "agent",
+      "text": "நன்றி.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "confirmed_takeover",
+  "resolution_note": "Customer later said a caller had arranged the new payee and device. Funds were moved out the same hour. Confirmed account takeover."
+}

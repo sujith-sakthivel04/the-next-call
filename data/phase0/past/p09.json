@@ -1,0 +1,56 @@
+{
+  "case_id": "p09",
+  "account": "acct-12910",
+  "customer": "Yusuf",
+  "language_hint": "hi",
+  "events": [
+    {
+      "event_id": "ev-571750",
+      "minutes_before_chat": 300,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-663123",
+      "minutes_before_chat": 75,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to INR 150000"
+    },
+    {
+      "event_id": "ev-586185",
+      "minutes_before_chat": 29,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-748223",
+      "minutes_before_chat": 10,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 39000 to saved payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "नमस्ते, आज सुबह मैंने लिमिट बढ़ाने को कहा था।",
+      "delay_s": 10
+    },
+    {
+      "speaker": "agent",
+      "text": "क्या यह आपका नया फ़ोन है?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "जी, वारंटी में सर्विस सेंटर ने नया सेट दे दिया है।",
+      "delay_s": 24
+    },
+    {
+      "speaker": "agent",
+      "text": "धन्यवाद।",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "confirmed_takeover",
+  "resolution_note": "Customer later confirmed a caller walked them through every step. Confirmed account takeover."
+}

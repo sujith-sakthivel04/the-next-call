@@ -1,0 +1,44 @@
+{
+  "case_id": "p12",
+  "account": "acct-86244",
+  "customer": "Rakesh",
+  "language_hint": "hi",
+  "events": [
+    {
+      "event_id": "ev-848377",
+      "minutes_before_chat": 20,
+      "type": "remote_session",
+      "detail": "screen sharing or remote control active on app session"
+    },
+    {
+      "event_id": "ev-490376",
+      "minutes_before_chat": 15,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to INR 100000"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "नमस्ते, लिमिट बढ़ाने के बारे में पूछना था।",
+      "delay_s": 9
+    },
+    {
+      "speaker": "agent",
+      "text": "आप कितनी लिमिट चाहते हैं?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "एक लाख, बेटा घर से ऐप समझा रहा था।",
+      "delay_s": 25
+    },
+    {
+      "speaker": "agent",
+      "text": "ठीक है, अनुरोध दर्ज किया।",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Son confirmed he was helping the customer from another city. Case cleared."
+}

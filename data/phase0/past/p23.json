@@ -1,0 +1,61 @@
+{
+  "case_id": "p23",
+  "account": "acct-24969",
+  "customer": "Vandana",
+  "language_hint": "hi",
+  "events": [
+    {
+      "event_id": "ev-955382",
+      "minutes_before_chat": 65,
+      "type": "remote_session",
+      "detail": "screen sharing or remote control active on app session"
+    },
+    {
+      "event_id": "ev-617673",
+      "minutes_before_chat": 58,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-914096",
+      "minutes_before_chat": 36,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-296578",
+      "minutes_before_chat": 32,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "नमस्ते, ट्यूशन की फ़ीस के लिए नया लाभार्थी बनाया है।",
+      "delay_s": 13
+    },
+    {
+      "speaker": "agent",
+      "text": "क्या यह आपका नया फ़ोन है?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "हाँ जी, बेटे की पढ़ाई के वास्ते एक अलग सेट आया है।",
+      "delay_s": 45
+    },
+    {
+      "speaker": "agent",
+      "text": "ठीक है।",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "और कुछ नहीं, धन्यवाद।",
+      "delay_s": 9
+    }
+  ],
+  "outcome": "confirmed_takeover",
+  "resolution_note": "Investigation found the setup was driven by a third party during a phone call. Confirmed account takeover."
+}

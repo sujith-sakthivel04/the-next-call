@@ -1,0 +1,42 @@
+{
+  "case_id": "d3",
+  "account": "acct-00000",
+  "customer": "Test",
+  "language_hint": "hi",
+  "events": [
+    {
+      "event_id": "ev-903",
+      "minutes_before_chat": 30,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-913",
+      "minutes_before_chat": 15,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 70000 to saved payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "नमस्ते, एक ट्रांसफर अटका है।",
+      "delay_s": 10
+    },
+    {
+      "speaker": "agent",
+      "text": "क्या यह आपका नया फ़ोन है?",
+      "delay_s": 10
+    },
+    {
+      "speaker": "customer",
+      "text": "जी हाँ, यह मेरा नया फ़ोन है।",
+      "delay_s": 10
+    },
+    {
+      "speaker": "agent",
+      "text": "धन्यवाद।",
+      "delay_s": 10
+    }
+  ]
+}

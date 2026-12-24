@@ -1,0 +1,56 @@
+{
+  "case_id": "p21",
+  "account": "acct-62899",
+  "customer": "Mukesh",
+  "language_hint": "hi",
+  "events": [
+    {
+      "event_id": "ev-494178",
+      "minutes_before_chat": 41,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-600046",
+      "minutes_before_chat": 35,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-967990",
+      "minutes_before_chat": 18,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-842255",
+      "minutes_before_chat": 9,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 72000 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "नमस्ते, नया खाता जोड़ा है, पैसे कब तक जा सकते हैं?",
+      "delay_s": 10
+    },
+    {
+      "speaker": "agent",
+      "text": "क्या यह आपका नया फ़ोन है?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "जी, पहले वाला सेट भतीजे को दे दिया, इसलिए नया लेना पड़ा।",
+      "delay_s": 22
+    },
+    {
+      "speaker": "agent",
+      "text": "धन्यवाद।",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Transfer was a pre-agreed property token payment; the customer visited the branch. Case cleared."
+}

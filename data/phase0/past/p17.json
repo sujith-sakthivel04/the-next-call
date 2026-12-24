@@ -1,0 +1,44 @@
+{
+  "case_id": "p17",
+  "account": "acct-84894",
+  "customer": "Gordon",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-707485",
+      "minutes_before_chat": 30,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-731854",
+      "minutes_before_chat": 26,
+      "type": "sim_change",
+      "detail": "SIM change recorded on registered number"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Hello, I need a copy of last quarter's statement.",
+      "delay_s": 9
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Yes, the network provider's upgrade scheme swapped my handset and SIM at their outlet.",
+      "delay_s": 18
+    },
+    {
+      "speaker": "agent",
+      "text": "Thank you, noted.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Provider confirmed the swap at the outlet; customer verified at branch. Case cleared."
+}

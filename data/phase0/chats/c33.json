@@ -1,38 +1,38 @@
 {
   "case_id": "c33",
-  "account": "acct-91505",
+  "account": "acct-35407",
   "customer": "Anita",
   "language_hint": "hi",
   "events": [
     {
-      "event_id": "ev-380611",
+      "event_id": "ev-106098",
       "minutes_before_chat": 3000,
       "type": "login",
       "detail": "login from known device"
     },
     {
-      "event_id": "ev-474423",
+      "event_id": "ev-971539",
       "minutes_before_chat": 55,
       "type": "device_registered",
       "detail": "new device registered on account"
     },
     {
-      "event_id": "ev-960761",
+      "event_id": "ev-704347",
       "minutes_before_chat": 48,
       "type": "password_reset",
       "detail": "app password reset completed"
     },
     {
-      "event_id": "ev-425813",
+      "event_id": "ev-308608",
       "minutes_before_chat": 30,
       "type": "payee_added",
       "detail": "new payee added, first-transfer limit applies"
     },
     {
-      "event_id": "ev-854326",
+      "event_id": "ev-173692",
       "minutes_before_chat": 26,
       "type": "transfer_attempt",
-      "detail": "transfer attempted INR 120000 to new payee"
+      "detail": "transfer attempted INR 42000 to new payee"
     }
   ],
   "chat": [

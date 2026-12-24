@@ -1,0 +1,50 @@
+{
+  "case_id": "p14",
+  "account": "acct-92554",
+  "customer": "Karthik",
+  "language_hint": "ta",
+  "events": [
+    {
+      "event_id": "ev-125439",
+      "minutes_before_chat": 41,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-605179",
+      "minutes_before_chat": 36,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-509412",
+      "minutes_before_chat": 15,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 48000 to saved payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "வணக்கம், ஒரு சப்ளையருக்கு பணம் அனுப்ப முடியலை, என்னன்னு பாருங்க.",
+      "delay_s": 12
+    },
+    {
+      "speaker": "agent",
+      "text": "இது உங்கள் புதிய போனா?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "ஆமா, கடைக்கு தனியா இன்னொரு போன் வாங்கினேன், பழையது வீட்டுல இருக்கு.",
+      "delay_s": 39
+    },
+    {
+      "speaker": "agent",
+      "text": "நன்றி.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "confirmed_takeover",
+  "resolution_note": "Customer reported funds missing the next morning after following a stranger's directions. Confirmed account takeover."
+}

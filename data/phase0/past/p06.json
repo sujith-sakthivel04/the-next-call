@@ -1,0 +1,45 @@
+{
+  "case_id": "p06",
+  "account": "acct-21142",
+  "customer": "Sarita",
+  "language_hint": "hi",
+  "events": [
+    {
+      "event_id": "ev-950556",
+      "minutes_before_chat": 20,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-749227",
+      "minutes_before_chat": 15,
+      "type": "login_failed",
+      "detail": "3 failed password attempts on known device"
+    },
+    {
+      "event_id": "ev-251969",
+      "minutes_before_chat": 9,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "नमस्ते, पासवर्ड भूल गई, क्या करूँ?",
+      "delay_s": 10
+    },
+    {
+      "speaker": "agent",
+      "text": "ऐप में 'पासवर्ड भूल गए' चुनें।",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "ठीक है।",
+      "delay_s": 12
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Routine reset. Case cleared."
+}

@@ -1,0 +1,42 @@
+{
+  "case_id": "d4",
+  "account": "acct-00000",
+  "customer": "Test",
+  "language_hint": "ta",
+  "events": [
+    {
+      "event_id": "ev-904",
+      "minutes_before_chat": 60,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-914",
+      "minutes_before_chat": 50,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "வணக்கம், என் ஆப் ஓப்பன் ஆகல.",
+      "delay_s": 10
+    },
+    {
+      "speaker": "agent",
+      "text": "இது உங்கள் புதிய போனா?",
+      "delay_s": 10
+    },
+    {
+      "speaker": "customer",
+      "text": "ஆமா, புதுசா வாங்கினது.",
+      "delay_s": 10
+    },
+    {
+      "speaker": "agent",
+      "text": "நன்றி.",
+      "delay_s": 10
+    }
+  ]
+}

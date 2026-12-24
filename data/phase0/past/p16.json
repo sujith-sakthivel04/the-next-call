@@ -1,0 +1,56 @@
+{
+  "case_id": "p16",
+  "account": "acct-61017",
+  "customer": "Wendy",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-157107",
+      "minutes_before_chat": 37,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-618993",
+      "minutes_before_chat": 30,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-745152",
+      "minutes_before_chat": 13,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-302466",
+      "minutes_before_chat": 6,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 34000 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Hi, can the new payee receive money today?",
+      "delay_s": 9
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Yes, my daughter sent me this one from abroad.",
+      "delay_s": 13
+    },
+    {
+      "speaker": "agent",
+      "text": "Thank you, noted.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Daughter confirmed the gift; transfer was to the customer's tax adviser. Case cleared."
+}

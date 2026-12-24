@@ -1,0 +1,44 @@
+{
+  "case_id": "p30",
+  "account": "acct-91275",
+  "customer": "Dilip",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-146698",
+      "minutes_before_chat": 1000,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-760229",
+      "minutes_before_chat": 14,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Hi, one of my cards shows a wrong billing date.",
+      "delay_s": 8
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Yes, a refurbished one from the weekend market.",
+      "delay_s": 12
+    },
+    {
+      "speaker": "agent",
+      "text": "Thank you.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Callback confirmed. Case cleared."
+}

@@ -1,0 +1,50 @@
+{
+  "case_id": "p20",
+  "account": "acct-49735",
+  "customer": "Indira",
+  "language_hint": "ta",
+  "events": [
+    {
+      "event_id": "ev-247757",
+      "minutes_before_chat": 40,
+      "type": "remote_session",
+      "detail": "screen sharing or remote control active on app session"
+    },
+    {
+      "event_id": "ev-266018",
+      "minutes_before_chat": 32,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-303186",
+      "minutes_before_chat": 12,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 57000 to saved payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "வணக்கம், என் ஆப் சரியா வேலை செய்யல.",
+      "delay_s": 9
+    },
+    {
+      "speaker": "agent",
+      "text": "இது உங்கள் புதிய போனா?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "ஆமா, அபார்ட்மெண்ட் லக்கி டிராவுல போன் கெடச்சுது.",
+      "delay_s": 28
+    },
+    {
+      "speaker": "agent",
+      "text": "நன்றி.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "confirmed_takeover",
+  "resolution_note": "Customer said a caller had stayed on the line while they used the app. Confirmed account takeover."
+}

@@ -1,35 +1,35 @@
 {
   "case_id": "c31",
-  "account": "acct-38954",
+  "account": "acct-41991",
   "customer": "Neha",
   "language_hint": "hi",
   "events": [
     {
-      "event_id": "ev-236076",
+      "event_id": "ev-331637",
       "minutes_before_chat": 70,
       "type": "sim_change",
       "detail": "SIM change recorded on registered number"
     },
     {
-      "event_id": "ev-961652",
+      "event_id": "ev-947010",
       "minutes_before_chat": 66,
       "type": "device_registered",
       "detail": "new device registered on account"
     },
     {
-      "event_id": "ev-156618",
+      "event_id": "ev-126948",
       "minutes_before_chat": 40,
       "type": "limit_increase",
-      "detail": "daily transfer limit increase requested"
+      "detail": "daily transfer limit increase requested to INR 100000"
     },
     {
-      "event_id": "ev-375302",
+      "event_id": "ev-550612",
       "minutes_before_chat": 20,
       "type": "payee_added",
       "detail": "new payee added, first-transfer limit applies"
     },
     {
-      "event_id": "ev-383176",
+      "event_id": "ev-170226",
       "minutes_before_chat": 10,
       "type": "password_reset",
       "detail": "app password reset completed"

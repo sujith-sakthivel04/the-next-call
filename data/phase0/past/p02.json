@@ -1,0 +1,50 @@
+{
+  "case_id": "p02",
+  "account": "acct-20033",
+  "customer": "Brenda",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-537133",
+      "minutes_before_chat": 800,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-312307",
+      "minutes_before_chat": 22,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-898395",
+      "minutes_before_chat": 19,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Hi, can I get my account balance please?",
+      "delay_s": 8
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "Yes, my earlier handset was drenched in the monsoon downpour, so I changed it.",
+      "delay_s": 14
+    },
+    {
+      "speaker": "agent",
+      "text": "Thank you, noted.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Customer came to the branch with ID and receipts; no unusual activity followed. Case cleared."
+}

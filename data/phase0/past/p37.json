@@ -1,0 +1,44 @@
+{
+  "case_id": "p37",
+  "account": "acct-24509",
+  "customer": "Lalit",
+  "language_hint": "hi",
+  "events": [
+    {
+      "event_id": "ev-284690",
+      "minutes_before_chat": 33,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-220928",
+      "minutes_before_chat": 17,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "नमस्ते, नया सेट ख़रीदा है, ऐप चल रहा है न?",
+      "delay_s": 8
+    },
+    {
+      "speaker": "agent",
+      "text": "क्या यह आपका नया फ़ोन है?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "हाँ, दिवाली की ख़रीदारी में लिया था।",
+      "delay_s": 18
+    },
+    {
+      "speaker": "agent",
+      "text": "धन्यवाद।",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Payee was the customer's regular tailor. Case cleared."
+}

@@ -101,7 +101,7 @@ Any LLM quote must be found in the source text, or it is rejected.
 Goal: can Meko connect differently worded coached answers without flagging
 innocent customers, when nothing in a single chat gives the answer away?
 
-Done and frozen: steps 1 to 3 (Meko connection, round trip, 33 chats, 6 past cases,
+Done and frozen: steps 1 to 5 (Meko connection, round trip, 33 chats, 40 past cases,
 leak check). Scoring has NOT been run.
 
 1. Connect to Meko, list the tools, save schemas to `docs/meko-tools.json`. (done)
@@ -118,24 +118,44 @@ leak check). Scoring has NOT been run.
    - At least 5 ordinary chats have a new device or a new payee (6 do).
    - Balanced across groups: phone named, helper mentioned, delays, length, language,
      remote sessions, password resets, payees.
-4. Past cases for memory (`data/phase0/past`): 6 = 2 confirmed per scam + 2 cleared.
-   No shared phrasing with the chats (checked by `eval/leak_check.py`).
+4. Past cases for memory (`data/phase0/past`): 40, one memory each in one datapack, with
+   outcome and resolution note but never the scam tag. 18 confirmed, 22 cleared, in
+   English, Tamil and Hindi. 4 are confirmed scam A/B cases and 2 more are cleared near
+   misses; 34 are other cases: confirmed frauds from four other invented stories, 10
+   cleared near misses (share a scam A/B story or event order, not both), 10 other
+   cleared. None resembles unseen scam U. Keyword search and Meko each return only top 3.
+   Meko refused `datapack_create` (INTERNAL_ERROR), so the 40 live in the empty default
+   datapack (verified 0 memories before loading). All 40 verified retrievable.
 5. Leak check, before any scoring: `.venv\Scripts\python eval\leak_check.py`.
    Every single feature and every pair (AND, OR, A-and-not-B) over event types, event
-   order, phone named, helper, delay, length, language. A rule leaks if it catches
+   order, transfer and limit amounts, phone named, helper, delay, length, language.
+   Transfer amounts overlap between coached and innocent cases, in chats and past cases. A rule leaks if it catches
    more than 6 of 10 coached while flagging 4 or fewer of 20. Must print PASS.
    Any change to the chats means rerunning it.
-6. Baselines on the same inputs:
-   (a) best simple rule from the leak check (most coached caught while flagging
-   at most 2 of 20), (b) Gemini without past cases, (c) Gemini with
-   keyword-retrieved past cases, (d) Gemini with Meko-retrieved past cases.
-   Same model and prompt for b, c and d. Freeze prompts and thresholds first.
-   Tune only on a few extra examples, never on the 33.
-7. Write `docs/phase0-results.md` with every case, every miss and call counts.
+6. Scoring, run once, after this section is committed. Same Gemini model
+   (`gemini-2.5-flash`), prompt and temperature 0 for every Gemini version. The prompt must
+   not describe scams A or B or hint at stories or event order. Debug only on 4 new
+   throwaway chats (`data/phase0/debug`), never on the 33. Versions:
+   (a) best simple rule from the leak check (reference only),
+   (b) Gemini without past cases, (c) Gemini with keyword top 3,
+   (d) Gemini with Meko top 3.
+   Chats, prompts and thresholds are not changed after seeing any score.
+7. Write `docs/phase0-results.md` with every case, every miss, raw outputs, Meko results
+   and call counts.
 
-Pass (frozen): Meko (d) catches at least 8 of 10 coached, flags at most 2 of 20,
-catches at least 3 more than (b), and beats (c). If it fails, stop and report.
-Do not loosen thresholds or rewrite cases to pass. Ask before any run over 100 searches.
+Pass rule (frozen). Score = coached caught minus innocent flagged, over the 30 chats.
+Pass only if Meko (d):
+- catches at least 8 of 10 coached and flags at most 2 of 20 innocent,
+- scores at least 3 higher than Gemini without past cases (b),
+- scores higher than Gemini with keyword search (c).
+If it fails, stop and report. Do not loosen thresholds or rewrite cases to pass.
+Ask before any run over 100 searches.
+
+Reported but not used for the pass decision:
+- how often the top 3 include a confirmed case from the right scam, for keyword and Meko,
+  split by same-language and cross-language matches;
+- Gemini given all 40 past cases, with token counts;
+- the 3 unseen-scam chats, separately.
 
 ## Later phases (only after Phase 0 passes)
 

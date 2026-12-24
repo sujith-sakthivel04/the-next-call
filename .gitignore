@@ -7,3 +7,4 @@ node_modules/
 data/cache/
 data/ledger.jsonl
 *.egg-info/
+data/phase0/runs/debug_raw.json

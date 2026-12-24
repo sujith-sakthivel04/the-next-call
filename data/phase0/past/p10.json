@@ -1,0 +1,44 @@
+{
+  "case_id": "p10",
+  "account": "acct-94156",
+  "customer": "Mani",
+  "language_hint": "ta",
+  "events": [
+    {
+      "event_id": "ev-483519",
+      "minutes_before_chat": 5000,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-480298",
+      "minutes_before_chat": 15,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "வணக்கம், என் இ.எம்.ஐ தேதி என்ன?",
+      "delay_s": 10
+    },
+    {
+      "speaker": "agent",
+      "text": "இது உங்கள் புதிய போனா?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "ஆமா, பழைய செல்போன் சமையலறை சிங்க்குள்ள மூழ்கி வேலை செய்யல.",
+      "delay_s": 20
+    },
+    {
+      "speaker": "agent",
+      "text": "நன்றி.",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "cleared",
+  "resolution_note": "Callback to the number on file confirmed the purchase. Case cleared."
+}

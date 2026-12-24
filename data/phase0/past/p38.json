@@ -1,29 +1,29 @@
 {
-  "case_id": "p2",
-  "account": "acct-32781",
+  "case_id": "p38",
+  "account": "acct-24618",
   "customer": "Anbu",
   "language_hint": "ta",
   "events": [
     {
-      "event_id": "ev-779777",
+      "event_id": "ev-176548",
       "minutes_before_chat": 66,
       "type": "sim_change",
       "detail": "SIM change recorded on registered number"
     },
     {
-      "event_id": "ev-657580",
+      "event_id": "ev-844374",
       "minutes_before_chat": 58,
       "type": "device_registered",
       "detail": "new device registered on account"
     },
     {
-      "event_id": "ev-502789",
+      "event_id": "ev-421747",
       "minutes_before_chat": 33,
       "type": "limit_increase",
-      "detail": "daily transfer limit increase requested"
+      "detail": "daily transfer limit increase requested to INR 150000"
     },
     {
-      "event_id": "ev-144180",
+      "event_id": "ev-470435",
       "minutes_before_chat": 15,
       "type": "payee_added",
       "detail": "new payee added, first-transfer limit applies"

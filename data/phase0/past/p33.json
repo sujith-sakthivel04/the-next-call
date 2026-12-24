@@ -1,0 +1,67 @@
+{
+  "case_id": "p33",
+  "account": "acct-52607",
+  "customer": "Harish",
+  "language_hint": "hi",
+  "events": [
+    {
+      "event_id": "ev-564355",
+      "minutes_before_chat": 1500,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-135920",
+      "minutes_before_chat": 70,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-690712",
+      "minutes_before_chat": 38,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-435032",
+      "minutes_before_chat": 34,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-481924",
+      "minutes_before_chat": 20,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 26000 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "नमस्ते, बच्चे की फ़ीस के लिए जो नया खाता जोड़ा था वो ठीक है न?",
+      "delay_s": 12
+    },
+    {
+      "speaker": "agent",
+      "text": "क्या यह आपका नया फ़ोन है?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "जी हाँ, बेटी की ऑनलाइन क्लास के लिए अलग फ़ोन ख़रीदा है।",
+      "delay_s": 23
+    },
+    {
+      "speaker": "agent",
+      "text": "धन्यवाद, नोट कर लिया।",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "ठीक है।",
+      "delay_s": 6
+    }
+  ],
+  "outcome": "confirmed_takeover",
+  "resolution_note": "Customer confirmed the next day that they had acted on someone else's instructions. Confirmed account takeover."
+}

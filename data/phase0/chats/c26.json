@@ -1,29 +1,29 @@
 {
   "case_id": "c26",
-  "account": "acct-72589",
+  "account": "acct-63393",
   "customer": "Manoj",
   "language_hint": "hi",
   "events": [
     {
-      "event_id": "ev-541524",
+      "event_id": "ev-374428",
       "minutes_before_chat": 9000,
       "type": "login",
       "detail": "login from known device"
     },
     {
-      "event_id": "ev-526821",
+      "event_id": "ev-897778",
       "minutes_before_chat": 40,
       "type": "sim_change",
       "detail": "SIM change recorded on registered number"
     },
     {
-      "event_id": "ev-900980",
+      "event_id": "ev-546440",
       "minutes_before_chat": 35,
       "type": "device_registered",
       "detail": "new device registered on account"
     },
     {
-      "event_id": "ev-513029",
+      "event_id": "ev-135054",
       "minutes_before_chat": 30,
       "type": "password_reset",
       "detail": "app password reset completed"

@@ -20,7 +20,7 @@
       "event_id": "ev-937894",
       "minutes_before_chat": 22,
       "type": "limit_increase",
-      "detail": "daily transfer limit increase requested"
+      "detail": "daily transfer limit increase requested to INR 300000"
     },
     {
       "event_id": "ev-274335",

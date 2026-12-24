@@ -1,29 +1,29 @@
 {
   "case_id": "c29",
-  "account": "acct-13114",
+  "account": "acct-71407",
   "customer": "Rohit",
   "language_hint": "en",
   "events": [
     {
-      "event_id": "ev-403190",
+      "event_id": "ev-424142",
       "minutes_before_chat": 45,
       "type": "remote_session",
       "detail": "screen sharing or remote control active on app session"
     },
     {
-      "event_id": "ev-811355",
+      "event_id": "ev-470102",
       "minutes_before_chat": 38,
       "type": "device_registered",
       "detail": "new device registered on account"
     },
     {
-      "event_id": "ev-144939",
+      "event_id": "ev-700607",
       "minutes_before_chat": 30,
       "type": "password_reset",
       "detail": "app password reset completed"
     },
     {
-      "event_id": "ev-273318",
+      "event_id": "ev-497918",
       "minutes_before_chat": 15,
       "type": "payee_added",
       "detail": "new payee added, first-transfer limit applies"

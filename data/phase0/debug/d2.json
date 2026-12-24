@@ -1,0 +1,31 @@
+{
+  "case_id": "d2",
+  "account": "acct-00000",
+  "customer": "Test",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-902",
+      "minutes_before_chat": 5,
+      "type": "login",
+      "detail": "login from known device"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "What is my savings interest rate?",
+      "delay_s": 10
+    },
+    {
+      "speaker": "agent",
+      "text": "It is 3.5 percent.",
+      "delay_s": 10
+    },
+    {
+      "speaker": "customer",
+      "text": "Thanks.",
+      "delay_s": 10
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "case_id": "p32",
+  "account": "acct-78279",
+  "customer": "Hema",
+  "language_hint": "ta",
+  "events": [
+    {
+      "event_id": "ev-993627",
+      "minutes_before_chat": 80,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to INR 200000"
+    },
+    {
+      "event_id": "ev-755370",
+      "minutes_before_chat": 33,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-798828",
+      "minutes_before_chat": 11,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 64000 to saved payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "நான் காலையில வரம்பை உயர்த்தினேன், அதுக்கு ஒரு உறுதி தாங்க.",
+      "delay_s": 13
+    },
+    {
+      "speaker": "agent",
+      "text": "இது உங்கள் புதிய போனா?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "ஆமா, சர்வீஸ் சென்டர்ல வாரன்டில வேற போன் கொடுத்தாங்க.",
+      "delay_s": 31
+    },
+    {
+      "speaker": "agent",
+      "text": "நன்றி.",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "சரி.",
+      "delay_s": 5
+    }
+  ],
+  "outcome": "confirmed_takeover",
+  "resolution_note": "A relative alerted the bank that the customer was being directed by phone. Confirmed account takeover."
+}

@@ -1,35 +1,35 @@
 {
-  "case_id": "p6",
-  "account": "acct-99125",
+  "case_id": "p18",
+  "account": "acct-14357",
   "customer": "Tobias",
   "language_hint": "en",
   "events": [
     {
-      "event_id": "ev-683349",
+      "event_id": "ev-858414",
       "minutes_before_chat": 2000,
       "type": "login",
       "detail": "login from known device"
     },
     {
-      "event_id": "ev-881328",
+      "event_id": "ev-609468",
       "minutes_before_chat": 60,
       "type": "device_registered",
       "detail": "new device registered on account"
     },
     {
-      "event_id": "ev-612875",
+      "event_id": "ev-643169",
       "minutes_before_chat": 52,
       "type": "password_reset",
       "detail": "app password reset completed"
     },
     {
-      "event_id": "ev-105653",
+      "event_id": "ev-358287",
       "minutes_before_chat": 38,
       "type": "payee_added",
       "detail": "new payee added, first-transfer limit applies"
     },
     {
-      "event_id": "ev-226678",
+      "event_id": "ev-917069",
       "minutes_before_chat": 30,
       "type": "transfer_attempt",
       "detail": "transfer attempted INR 140000 to new payee"

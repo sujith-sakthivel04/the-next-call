@@ -1,29 +1,29 @@
 {
-  "case_id": "p3",
-  "account": "acct-47094",
+  "case_id": "p40",
+  "account": "acct-64975",
   "customer": "Kalai",
   "language_hint": "ta",
   "events": [
     {
-      "event_id": "ev-650467",
+      "event_id": "ev-590772",
       "minutes_before_chat": 90,
       "type": "sim_change",
       "detail": "SIM change recorded on registered number"
     },
     {
-      "event_id": "ev-347075",
+      "event_id": "ev-233100",
       "minutes_before_chat": 80,
       "type": "device_registered",
       "detail": "new device registered on account"
     },
     {
-      "event_id": "ev-454368",
+      "event_id": "ev-826625",
       "minutes_before_chat": 50,
       "type": "limit_increase",
-      "detail": "daily transfer limit increase requested"
+      "detail": "daily transfer limit increase requested to INR 100000"
     },
     {
-      "event_id": "ev-457454",
+      "event_id": "ev-390431",
       "minutes_before_chat": 14,
       "type": "payee_added",
       "detail": "new payee added, first-transfer limit applies"

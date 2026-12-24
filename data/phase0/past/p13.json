@@ -1,0 +1,56 @@
+{
+  "case_id": "p13",
+  "account": "acct-68112",
+  "customer": "Rahul",
+  "language_hint": "hi",
+  "events": [
+    {
+      "event_id": "ev-951400",
+      "minutes_before_chat": 900,
+      "type": "login",
+      "detail": "login from known device"
+    },
+    {
+      "event_id": "ev-125782",
+      "minutes_before_chat": 30,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-376421",
+      "minutes_before_chat": 26,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-879174",
+      "minutes_before_chat": 9,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 21000 to saved payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "नमस्ते, दुकान के सप्लायर का भुगतान अटका है।",
+      "delay_s": 10
+    },
+    {
+      "speaker": "agent",
+      "text": "क्या यह आपका नया फ़ोन है?",
+      "delay_s": 4
+    },
+    {
+      "speaker": "customer",
+      "text": "जी, दुकान के काम के लिए दूसरा हैंडसेट लिया है, पहला घर पर ही रहता है।",
+      "delay_s": 27
+    },
+    {
+      "speaker": "agent",
+      "text": "धन्यवाद।",
+      "delay_s": 4
+    }
+  ],
+  "outcome": "confirmed_takeover",
+  "resolution_note": "The transfer was reversed after the customer admitted a caller had told them what to say. Confirmed account takeover."
+}

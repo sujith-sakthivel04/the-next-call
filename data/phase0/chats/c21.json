@@ -1,26 +1,32 @@
 {
   "case_id": "c21",
-  "account": "acct-59536",
+  "account": "acct-19734",
   "customer": "Girish",
   "language_hint": "hi",
   "events": [
     {
-      "event_id": "ev-309728",
+      "event_id": "ev-972434",
       "minutes_before_chat": 3000,
       "type": "login",
       "detail": "login from known device"
     },
     {
-      "event_id": "ev-781587",
+      "event_id": "ev-697823",
       "minutes_before_chat": 40,
       "type": "payee_added",
       "detail": "new payee added, first-transfer limit applies"
     },
     {
-      "event_id": "ev-932426",
+      "event_id": "ev-428076",
       "minutes_before_chat": 25,
       "type": "device_registered",
       "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-850524",
+      "minutes_before_chat": 6,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted INR 25000 to new payee"
     }
   ],
   "chat": [

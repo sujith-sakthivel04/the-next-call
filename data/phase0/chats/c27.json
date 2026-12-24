@@ -1,32 +1,32 @@
 {
   "case_id": "c27",
-  "account": "acct-63393",
+  "account": "acct-11796",
   "customer": "Dinesh",
   "language_hint": "hi",
   "events": [
     {
-      "event_id": "ev-374428",
+      "event_id": "ev-498971",
       "minutes_before_chat": 85,
       "type": "limit_increase",
-      "detail": "daily transfer limit increase requested"
+      "detail": "daily transfer limit increase requested to INR 150000"
     },
     {
-      "event_id": "ev-897778",
+      "event_id": "ev-845785",
       "minutes_before_chat": 72,
       "type": "payee_added",
       "detail": "new payee added, first-transfer limit applies"
     },
     {
-      "event_id": "ev-546440",
+      "event_id": "ev-968893",
       "minutes_before_chat": 31,
       "type": "device_registered",
       "detail": "new device registered on account"
     },
     {
-      "event_id": "ev-135054",
+      "event_id": "ev-700603",
       "minutes_before_chat": 19,
       "type": "transfer_attempt",
-      "detail": "transfer attempted INR 130000 to new payee"
+      "detail": "transfer attempted INR 80000 to new payee"
     }
   ],
   "chat": [

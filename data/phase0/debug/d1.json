@@ -1,0 +1,42 @@
+{
+  "case_id": "d1",
+  "account": "acct-00000",
+  "customer": "Test",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-901",
+      "minutes_before_chat": 40,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-911",
+      "minutes_before_chat": 20,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Hi, is my new payee active yet?",
+      "delay_s": 10
+    },
+    {
+      "speaker": "agent",
+      "text": "Is this your new phone?",
+      "delay_s": 10
+    },
+    {
+      "speaker": "customer",
+      "text": "Yes, it is. I upgraded my handset at the weekend sale.",
+      "delay_s": 10
+    },
+    {
+      "speaker": "agent",
+      "text": "Thank you, noted.",
+      "delay_s": 10
+    }
+  ]
+}
