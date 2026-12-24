@@ -51,3 +51,20 @@ def user_prompt(open_case_text: str, past_texts: list[str] | None) -> str:
     if past_texts is not None:
         s += "\nPAST CASES\n" + ("\n\n".join(f"[{i+1}] {t}" for i, t in enumerate(past_texts)) if past_texts else "(none retrieved)") + "\n"
     return s
+
+
+def generate(system: str, user_text: str) -> dict:
+    """Plain-text generation with a caller-supplied system prompt (temperature 0, same model)."""
+    for attempt in range(8):
+        try:
+            r = client().models.generate_content(
+                model=MODEL, contents=user_text,
+                config=types.GenerateContentConfig(system_instruction=system, temperature=TEMPERATURE))
+            break
+        except Exception as e:
+            if attempt == 7 or not any(c in str(e) for c in ("503", "429", "500", "UNAVAILABLE")): raise
+            time.sleep(min(60, 4 * 2 ** attempt))
+    u = r.usage_metadata
+    with LEDGER.open("a", encoding="utf-8") as f:
+        f.write(json.dumps({"t": time.time(), "tool": "gemini_summarize", "ok": bool(r.text), "note": MODEL}) + "\n")
+    return {"text": (r.text or "").strip(), "prompt_tokens": u.prompt_token_count, "output_tokens": u.candidates_token_count}
