@@ -6,7 +6,7 @@ from pathlib import Path
 from . import db, library, service
 
 SAMPLE = Path(__file__).with_name("sample_data.json")
-TABLES = ("event_log, follow_ups, lesson_status, decisions, approvals, comparisons, memory_switches, lesson_supporting_cases, lessons, "
+TABLES = ("lesson_reports, event_log, follow_ups, lesson_status, decisions, approvals, comparisons, memory_switches, lesson_supporting_cases, lessons, "
           "past_case_outcomes, chat_messages, account_events, cases, meko_memories, agent_runs, "
           "gemini_results")
 

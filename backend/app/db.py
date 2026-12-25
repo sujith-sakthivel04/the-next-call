@@ -1,5 +1,6 @@
 """Connection and plain-SQL migrations. The only setting is DATABASE_URL."""
 import os
+from contextvars import ContextVar
 from pathlib import Path
 
 import psycopg
@@ -7,6 +8,8 @@ from psycopg.rows import dict_row
 
 MIGRATIONS = Path(__file__).resolve().parents[1] / "migrations"
 WRITE_LOCK = 4417
+# The public demo gives each visitor a separate schema (demo.py). None: the database's own, as everywhere else.
+SCHEMA: ContextVar[str | None] = ContextVar("schema", default=None)
 
 
 def database_url() -> str:
@@ -18,7 +21,11 @@ def database_url() -> str:
 
 def connect() -> psycopg.Connection:
     """Used as `with connect() as conn:`; commits on success, rolls back on error."""
-    return psycopg.connect(database_url(), row_factory=dict_row, connect_timeout=5)
+    conn = psycopg.connect(database_url(), row_factory=dict_row, connect_timeout=5)
+    if schema := SCHEMA.get():
+        conn.execute("SELECT set_config('search_path', %s, false)", (schema,))
+        conn.commit()
+    return conn
 
 
 def lock(conn) -> None:

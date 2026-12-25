@@ -1,5 +1,7 @@
 """Stand-ins for Meko and Gemini. Response shapes and Gemini answers come from tests/recorded."""
+import base64
 import copy
+import hashlib
 import json
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -24,7 +26,7 @@ class FakeMeko:
         self.fail = fail                      # name of a tool that should fail
         self.nearest = nearest or list(NEAREST)
         self.calls, self.memories, self.conversations, self.count = [], {}, [], 0
-        self.packs = {}
+        self.packs, self.artifacts = {}, {}
 
     def _id(self, kind):
         self.count += 1
@@ -79,6 +81,14 @@ class FakeMeko:
             text = (HERE.parent / "playbook.md").read_text(encoding="utf-8")
             hit = MEKO[tool]["results"][0]
             return {"results": [{**hit, "chunk_text": text[text.index("## The phone itself"):]}]}
+        if tool == "artifact_put":            # shape assumed from the tool's description, not yet seen live
+            data = base64.b64decode(args["content_base64"])
+            digest = hashlib.sha256(data).hexdigest()
+            self.artifacts[digest] = {**args, "data": data}
+            return {"content_hash": digest, "filename": args["filename"]}
+        if tool == "artifact_get":
+            found = self.artifacts[args["content_hash"]]
+            return {"content_base64": base64.b64encode(found["data"]).decode(), "filename": found["filename"]}
         raise AssertionError(f"unexpected tool {tool}")
 
     @asynccontextmanager

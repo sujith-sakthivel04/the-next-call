@@ -1,5 +1,5 @@
 """Part A: does each Meko feature work? Throwaway data only, no promote, share or delete.
-Run one step at a time:  python backend/checks/meko_check.py datapacks|memory|kb|conversation
+Run one step at a time:  python backend/checks/meko_check.py datapacks|memory|kb|conversation|artifact|learnings
 Raw responses are saved to backend/.cache/meko_check.json (gitignored)."""
 import asyncio, base64, hashlib, json, sys, time, uuid
 from pathlib import Path
@@ -95,10 +95,32 @@ async def conversation(m, s):
     keep(s, f"conversation_get (attempt {attempt + 1})", got)
 
 
+async def artifact(m, s):
+    """Uses the check datapack of the earlier steps. Answers: what does artifact_put return, and is the file the same?"""
+    pack = s["pack_a"]
+    cid, data = await conv(m, pack, "check artifact"), "# Throwaway report\n\nÉté, 新手机.\n".encode()
+    keep(s, "artifact_put", await m.call("artifact_put", {
+        "filename": "check-report.md", "content_base64": base64.b64encode(data).decode(), "content_type": "text/markdown",
+        "conversation_id": cid, "datapack_id": pack, "agent_id": AGENT}))
+    got = keep(s, "artifact_get", await m.call("artifact_get", {
+        "content_hash": hashlib.sha256(data).hexdigest(), "conversation_id": cid, "datapack_id": pack}))
+    print("same bytes back:", base64.b64decode(got.get("content_base64") or "") == data)
+
+
+async def learnings(m, s):
+    """Self-learning counts only context_search. One search, then what the datapack's Self-learning tab says."""
+    pack = s["pack_a"]
+    cid = await conv(m, pack, "check learnings")
+    keep(s, "context_search", await m.call("context_search", {
+        "query": "which question to ask about a cracked phone", "conversation_id": cid, "datapack_id": pack, "limit": 3}))
+    keep(s, "selflearning_status", await m.call("selflearning_status", {"datapack_id": pack, "conversation_id": cid}))
+
+
 async def main(step):
     state = load()
     async with open_meko() as m:
-        await {"datapacks": datapacks, "memory": memory, "kb": kb, "conversation": conversation}[step](m, state)
+        await {"datapacks": datapacks, "memory": memory, "kb": kb, "conversation": conversation,
+               "artifact": artifact, "learnings": learnings}[step](m, state)
 
 
 if __name__ == "__main__":

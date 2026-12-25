@@ -335,7 +335,8 @@ def test_after_a_switch_the_explanation_says_what_no_longer_counts(client, fake)
 CHANGES = [("post", "/events"), ("post", "/cases"), ("post", f"/cases/{ELENA}/follow-up"),
            ("post", f"/cases/{ELENA}/outcome"), ("post", "/lessons/LESSON-1/approve"),
            ("post", "/lessons/LESSON-1/reject"), ("post", "/lessons/LESSON-1/retire"),
-           ("post", "/lessons/LESSON-1/keep"), ("put", "/memories/CASE-3105"), ("post", "/recheck"), ("post", "/reset")]
+           ("post", "/lessons/LESSON-1/keep"), ("post", "/lessons/LESSON-1/report"),
+           ("put", "/memories/CASE-3105"), ("post", "/recheck"), ("post", "/reset")]
 
 
 @pytest.mark.parametrize("header", ["", "Bearer wrong-token-0123456789", "Bearer ", "test-token-0123456789",

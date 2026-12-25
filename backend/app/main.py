@@ -4,7 +4,7 @@ from types import SimpleNamespace
 from typing import Annotated
 
 from fastapi import Depends, FastAPI, Request
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, PlainTextResponse
 
 from . import auth, budget, db, llm, models, seed, service, store, workflow
 from .meko_client import MekoError, open_meko
@@ -105,6 +105,22 @@ def list_lessons():
 def get_lesson(lesson_id: str):
     with db.connect() as conn:
         return service.lesson_view(conn, lesson_id)
+
+
+@app.get("/lessons/{lesson_id}/report", response_class=PlainTextResponse)
+def get_report(lesson_id: str):
+    """The case report as it was saved to Meko."""
+    with db.connect() as conn:
+        found = store.report(conn, lesson_id)
+    if not found:
+        raise service.NotFound(f"No case report was saved for {lesson_id}")
+    return PlainTextResponse(found["content"], media_type="text/markdown; charset=utf-8")
+
+
+@app.post("/lessons/{lesson_id}/report", response_model=models.Lesson)
+async def save_report(lesson_id: str, by: Reviewer):
+    await workflow.save_report(services.open_meko, lesson_id)
+    return get_lesson(lesson_id)
 
 
 @app.get("/checks", response_model=list[models.CheckRecord])

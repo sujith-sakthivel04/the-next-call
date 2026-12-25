@@ -1,7 +1,7 @@
 """What the story, the stream and the API all do: review open cases, publish an approved lesson, take in a new
 case, record a follow-up answer and close a case."""
 from . import db, policy, service, store
-from .agents import account, conversation, learning, review
+from .agents import account, conversation, learning, report, review
 from .agents.base import FAILURES, STOPS, NeedsReading, Run
 from .meko_client import MekoError
 
@@ -79,12 +79,23 @@ async def approve_and_publish(open_meko, model, lesson_id: str, approved_by: str
             raise MekoError("there are no datapacks yet; run backend/story.py first")
         async with open_meko() as meko:
             await learning.publish_lesson(meko, packs, lesson_id)
+            await report.save(meko, packs, lesson_id)
     except STOPS:
         raise
     except FAILURES as e:
         raise PublishFailed(f"{lesson_id} is approved but was NOT published to Meko: {e}. The recommendations "
                             "are unchanged. Approve it again to retry.") from None
     return await review_open_cases(open_meko, model, "something was published")
+
+
+async def save_report(open_meko, lesson_id: str) -> None:
+    """Writes the case report again: after a failure, or when more cases stand behind the lesson."""
+    packs = _packs()
+    with db.connect() as conn:
+        service.lesson_view(conn, lesson_id)          # NotFound if there is no such lesson
+    async with open_meko() as meko:
+        if not await report.save(meko, packs, lesson_id):
+            raise PublishFailed(f"The case report for {lesson_id} was not saved to Meko. Try again.")
 
 
 def _packs() -> dict:

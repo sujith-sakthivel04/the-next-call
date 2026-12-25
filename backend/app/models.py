@@ -116,6 +116,12 @@ class Support(BaseModel):
     enabled: bool
 
 
+class Report(BaseModel):
+    filename: str
+    content_hash: str                  # Meko's id for the artifact
+    created_at: datetime
+
+
 class Lesson(BaseModel):
     id: str
     check_question: str
@@ -126,6 +132,7 @@ class Lesson(BaseModel):
     status: str
     approval: Approval | None
     last_change: LessonChange | None
+    report: Report | None              # the case report saved in Meko; its text: GET /lessons/{id}/report
     incident_count: int
     incidents_needed: int
     supporting_cases: list[Support]

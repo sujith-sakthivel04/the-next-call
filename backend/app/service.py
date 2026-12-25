@@ -113,7 +113,8 @@ def lesson_view(conn, lesson_id: str) -> dict:
               else "approved, needs review" if changed and changed["status"] == "needs_review" else "approved")
     statement = (f'Customers passed “{row["check_question"]}” in earlier cases later confirmed as takeovers, with the '
                  "same kind of reason and the same order of account events. In such a case, ask another question.")
-    return {**row, "statement": statement, "status": status, "approval": approval, "last_change": changed, "incident_count": incidents,
+    return {**row, "statement": statement, "status": status, "approval": approval, "last_change": changed,
+            "report": store.report(conn, lesson_id), "incident_count": incidents,
             "incidents_needed": policy.MIN_INCIDENTS,
             "supporting_cases": [{"case_id": p.id, "incident": p.incident, "enabled": p.enabled}
                                  for p in lesson.supports]}

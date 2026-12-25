@@ -5,7 +5,10 @@ import secrets
 
 from fastapi import Header, HTTPException
 
+from . import db
+
 MIN_TOKEN = 16
+DEMO_VISITOR = "a demo visitor"
 
 
 def _reviewers() -> dict[str, str]:
@@ -20,7 +23,9 @@ def _reviewers() -> dict[str, str]:
 
 
 def reviewer(authorization: str = Header("")) -> str:
-    """The signed-in reviewer's name."""
+    """The signed-in reviewer's name. A visitor of the public demo can only change their own copy."""
+    if db.SCHEMA.get():
+        return DEMO_VISITOR
     known = _reviewers()
     if not known:
         raise HTTPException(503, "No reviewer is set up, so nothing can be changed. Set REVIEWERS, see .env.example.")

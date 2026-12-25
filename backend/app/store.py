@@ -92,6 +92,12 @@ def approval(conn, lesson_id: str) -> dict | None:
     return conn.execute("SELECT * FROM approvals WHERE lesson_id = %s", (lesson_id,)).fetchone()
 
 
+def report(conn, lesson_id: str) -> dict | None:
+    """The newest case report that was saved to Meko."""
+    return conn.execute("SELECT filename, content_hash, created_at, content FROM lesson_reports WHERE lesson_id = %s "
+                        "ORDER BY id DESC LIMIT 1", (lesson_id,)).fetchone()
+
+
 def lesson_status(conn, lesson_id: str) -> dict | None:
     """The newest thing a person decided besides approving it."""
     return conn.execute("SELECT status, reason, changed_by, changed_at FROM lesson_status WHERE lesson_id = %s "
