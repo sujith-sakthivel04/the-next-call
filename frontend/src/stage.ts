@@ -54,9 +54,22 @@ export const phrase: Record<EventType, string> = {
 }
 
 export const shortName: Record<EventType, string> = {
-  SIM_CHANGE: 'SIM',
-  NEW_DEVICE: 'Phone',
-  PASSWORD_RESET: 'Password',
-  NEW_PAYEE: 'Payee',
-  LIMIT_RAISED: 'Limit',
+  SIM_CHANGE: 'SIM changed',
+  NEW_DEVICE: 'New phone',
+  PASSWORD_RESET: 'Password reset',
+  NEW_PAYEE: 'New payee',
+  LIMIT_RAISED: 'Limit raised',
+}
+
+/** When each pass of step 3 starts, in milliseconds. The last snap takes SNAP_MS more. */
+export const PHASE_MS = [1200, 2500, 3800, 5000]
+export const SNAP_MS = 800
+
+const numbers = ['Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten']
+
+/** What the supporting cases say for the lesson. It needs two. */
+export function supportSentence(count: number) {
+  if (count < 2) return `Only ${count} of 2 confirmed cases switched on.`
+  const all = count === 2 ? 'Both were takeovers.' : 'All were takeovers.'
+  return `${numbers[count - 2] ?? count} earlier customers also said yes. ${all}`
 }

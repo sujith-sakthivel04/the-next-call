@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { daniel, elena, lesson, pastCases } from './data'
 import { recommend } from './policy'
-import { arrange, equalPositions, fate, isFaded, type Phase } from './stage'
+import { arrange, equalPositions, fate, isFaded, PHASE_MS, shortName, SNAP_MS, supportSentence, type Phase } from './stage'
 import { initial, reducer, type Action, type State } from './state'
 
 const asks = (s: State) => recommend(elena, lesson, pastCases, s.off, s.approved) === 'ask_another_question'
@@ -73,5 +73,26 @@ describe('the three switches', () => {
     const off = reducer(approved, toggle(id))
     expect(asks(off)).toBe(false)
     expect(asks(reducer(off, toggle(id)))).toBe(true)
+  })
+})
+
+describe('the wording', () => {
+  it('counts the supporting cases, and says when there are too few', () => {
+    expect(supportSentence(2)).toBe('Two earlier customers also said yes. Both were takeovers.')
+    expect(supportSentence(3)).toBe('Three earlier customers also said yes. All were takeovers.')
+    expect(supportSentence(1)).toBe('Only 1 of 2 confirmed cases switched on.')
+  })
+
+  it('labels events in plain words', () => {
+    expect(Object.values(shortName)).toEqual(['SIM changed', 'New phone', 'Password reset', 'New payee', 'Limit raised'])
+  })
+})
+
+describe('step 3 timing', () => {
+  it('takes about six seconds and leaves time to read each caption', () => {
+    const gaps = PHASE_MS.map((ms, i) => ms - (PHASE_MS[i - 1] ?? 0))
+    expect(Math.min(...gaps)).toBeGreaterThanOrEqual(1200)
+    expect(PHASE_MS.at(-1)! + SNAP_MS).toBeGreaterThanOrEqual(5500)
+    expect(PHASE_MS.at(-1)! + SNAP_MS).toBeLessThanOrEqual(6500)
   })
 })

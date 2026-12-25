@@ -22,7 +22,7 @@ export default function TopBar({ step, onStep, onReset }: Props) {
               className={`border-b-2 px-3 py-1 transition-colors duration-200 ${step === i + 1 ? 'border-ink font-semibold' : 'border-transparent'}`}
             >
               {i + 1}
-              <span className="max-md:hidden"> {s.name}</span>
+              <span className={step === i + 1 ? '' : 'max-md:hidden'}> {s.name}</span>
             </button>
           ))}
         </nav>

@@ -9,13 +9,14 @@ import { steps } from './stage'
 import { initial, reducer } from './state'
 import TopBar from './TopBar'
 
-// Pinning needs room, and is motion in itself.
-const PINNED = '(min-width: 64rem) and (min-height: 37rem) and (prefers-reduced-motion: no-preference)'
+// Pinning needs room, and is motion in itself. Smaller windows stack the steps.
+const PINNED = '(min-width: 80rem) and (min-height: 40rem) and (prefers-reduced-motion: no-preference)'
 
 export default function App() {
   const [state, dispatch] = useReducer(reducer, initial)
   const [pick, setPick] = useState<string | null>(null)
   const [step, setStep] = useState(1)
+  const [replay, setReplay] = useState(0)
   const pinned = useMedia(PINNED)
   const track = useRef<HTMLDivElement>(null)
 
@@ -23,11 +24,18 @@ export default function App() {
   const stepHeight = () => track.current!.offsetHeight / steps.length
 
   useEffect(() => {
-    if (!pinned) return
     const follow = () => {
       const header = document.querySelector('header')!.offsetHeight
-      const passed = header - track.current!.getBoundingClientRect().top
-      setStep(Math.min(steps.length, Math.max(1, Math.round(passed / stepHeight()) + 1)))
+      if (pinned) {
+        const passed = header - track.current!.getBoundingClientRect().top
+        setStep(Math.min(steps.length, Math.max(1, Math.round(passed / stepHeight()) + 1)))
+      } else {
+        // Stacked: the step whose section has reached the upper part of the screen.
+        const reached = [...document.querySelectorAll('section[id^="step-"]')].filter(
+          (s) => s.getBoundingClientRect().top < header + innerHeight / 3,
+        )
+        setStep(Math.max(1, reached.length))
+      }
     }
     follow()
     addEventListener('scroll', follow, { passive: true })
@@ -40,6 +48,8 @@ export default function App() {
 
   function goTo(n: number) {
     setStep(n)
+    // Choosing step 3, even when already there, plays it again.
+    if (n === 3) setReplay((r) => r + 1)
     if (!pinned) return document.getElementById(`step-${n}`)!.scrollIntoView()
     const header = document.querySelector('header')!.offsetHeight
     const top = track.current!.getBoundingClientRect().top + scrollY - header
@@ -48,7 +58,7 @@ export default function App() {
   }
 
   const scene = (n: number) => (
-    <Scene step={n} state={state} dispatch={dispatch} pick={pick} onPick={setPick} onStep={goTo} animate={pinned} />
+    <Scene step={n} state={state} dispatch={dispatch} pick={pick} onPick={setPick} onStep={goTo} animate={pinned} replay={replay} />
   )
   const says = (c: typeof elena) =>
     recommend(c, lesson, pastCases, state.off, state.approved) === 'ask_another_question'
@@ -70,9 +80,9 @@ export default function App() {
         {pinned ? (
           <div ref={track} style={{ height: `calc(${steps.length} * (100svh - 3.5rem))` }}>
             <div className="sticky top-14 h-[calc(100svh-3.5rem)]">
-              <div className="page grid h-full grid-cols-[minmax(0,1fr)_240px] gap-x-10 py-[min(3vh,2rem)]">
-                <div className="min-h-0">{scene(step)}</div>
-                <div className="self-end">
+              <div className="page flex h-full flex-col pt-[min(3vh,2rem)] pb-2">
+                <div className="min-h-0 flex-1">{scene(step)}</div>
+                <div className="mt-2">
                   <Notes step={step} />
                 </div>
               </div>

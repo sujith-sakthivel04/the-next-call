@@ -1,5 +1,5 @@
 import { useEffect, useState, useSyncExternalStore } from 'react'
-import { LAST_PHASE, type Phase } from './stage'
+import { LAST_PHASE, PHASE_MS, type Phase } from './stage'
 
 export function useMedia(query: string) {
   return useSyncExternalStore(
@@ -23,20 +23,28 @@ export function useAfter(value: boolean, delay: number) {
   return value && (delay === 0 || later)
 }
 
-/** Plays step 3's passes when the viewer arrives from step 2; otherwise shows the end. */
-export function usePhase(step: number, animate: boolean): Phase {
-  const [seen, setSeen] = useState({ step, from: step })
-  if (seen.step !== step) setSeen({ step, from: seen.step })
-  const play = animate && step === 3 && seen.from < 3
-  const [phase, setPhase] = useState<Phase>(0)
+/**
+ * Plays step 3's passes when the viewer arrives from an earlier step, or asks again
+ * (`replay` goes up). Otherwise it shows the end.
+ */
+export function usePhase(step: number, animate: boolean, replay: number): Phase {
+  const [seen, setSeen] = useState({ step, replay, play: false, run: 0 })
+  if (seen.step !== step || seen.replay !== replay) {
+    const asked = seen.replay !== replay || seen.step < 3
+    setSeen({ step, replay, play: step === 3 && asked, run: seen.run + 1 })
+  }
+  const play = animate && seen.play
+  const [reached, setReached] = useState({ run: 0, phase: 0 as Phase })
 
   useEffect(() => {
     if (!play) return
-    setPhase(0)
-    const timers = [500, 1300, 2100, 2600].map((ms, i) => setTimeout(() => setPhase((i + 1) as Phase), ms))
+    const timers = PHASE_MS.map((ms, i) =>
+      setTimeout(() => setReached({ run: seen.run, phase: (i + 1) as Phase }), ms),
+    )
     return () => timers.forEach(clearTimeout)
-  }, [play, seen])
+  }, [play, seen.run])
 
   if (step < 3) return 0
-  return play ? phase : LAST_PHASE
+  if (!play) return LAST_PHASE
+  return reached.run === seen.run ? reached.phase : 0
 }
