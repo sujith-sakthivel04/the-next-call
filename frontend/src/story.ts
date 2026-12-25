@@ -66,6 +66,7 @@ export interface Story {
     switchable: boolean
     support: string
     canApprove: boolean | null // null: no Approve button
+    canWithdraw?: boolean // the public demo: take the approval away, to give it yourself
     status?: string // the recorded approval
     idle?: string // shown in step 4 while no one is flagged
     ask?: { to: string; question: string }

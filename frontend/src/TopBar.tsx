@@ -1,23 +1,31 @@
 import type { Source } from './api'
 import { steps } from './stage'
 
+export type Page = 'steps' | 'questions' | 'decisions'
+
 interface Props {
   step: number
   onStep: (step: number) => void
   onReset: () => void
   source: Source
   onSource: (source: Source) => void
-  questions: boolean // the questions page is open
-  onQuestions: () => void
+  reset: string | null // null: this source cannot be reset from here
+  page: Page
+  onPage: (page: Page) => void
 }
+
+const pages: [Page, string][] = [
+  ['questions', 'Questions'],
+  ['decisions', 'Decisions'],
+]
 
 const sources: [Source, string][] = [
   ['sample', 'Sample data'],
   ['live', 'Recorded live run'],
 ]
 
-export default function TopBar({ step: current, onStep, onReset, source, onSource, questions, onQuestions }: Props) {
-  const step = questions ? 0 : current // no step is current on the questions page
+export default function TopBar({ step: current, onStep, onReset, source, onSource, reset, page, onPage }: Props) {
+  const step = page === 'steps' ? current : 0 // no step is current on the other pages
   return (
     <header className="sticky top-0 z-10 border-b border-rule bg-paper">
       <div className="page flex min-h-14 flex-wrap items-center gap-x-8 gap-y-1 py-2">
@@ -30,23 +38,26 @@ export default function TopBar({ step: current, onStep, onReset, source, onSourc
               aria-current={step === i + 1 ? 'step' : undefined}
               aria-label={`Step ${i + 1}: ${s.name}`}
               onClick={() => onStep(i + 1)}
-              className={`border-b-2 px-3 py-1 transition-colors duration-200 ${step === i + 1 ? 'border-ink font-semibold' : 'border-transparent'}`}
+              className={`border-b-2 px-2 py-1 transition-colors duration-200 md:px-3 ${step === i + 1 ? 'border-ink font-semibold' : 'border-transparent'}`}
             >
               {i + 1}
-              <span className={step === i + 1 ? '' : 'max-md:hidden'}> {s.name}</span>
+              {/* On a phone the live view has two more pages, so there is no room for a step's name. */}
+              <span className={step === i + 1 && source === 'sample' ? '' : 'max-md:hidden'}> {s.name}</span>
             </button>
           ))}
-          {/* The sample data has no record of how questions did, so there is nothing to show for it. */}
-          {source === 'live' && (
-            <button
-              type="button"
-              aria-current={questions ? 'page' : undefined}
-              onClick={onQuestions}
-              className={`border-b-2 px-3 py-1 transition-colors duration-200 md:ml-4 ${questions ? 'border-ink font-semibold' : 'border-transparent'}`}
-            >
-              Questions
-            </button>
-          )}
+          {/* The sample data has no record of questions or of agents' steps, so there is nothing to show for it. */}
+          {source === 'live' &&
+            pages.map(([id, label], i) => (
+              <button
+                key={id}
+                type="button"
+                aria-current={page === id ? 'page' : undefined}
+                onClick={() => onPage(id)}
+                className={`border-b-2 px-2 py-1 transition-colors duration-200 md:px-3 ${i === 0 ? 'md:ml-4' : ''} ${page === id ? 'border-ink font-semibold' : 'border-transparent'}`}
+              >
+                {label}
+              </button>
+            ))}
         </nav>
         <div role="group" aria-label="Data source" className="ml-auto flex gap-x-4">
           {sources.map(([id, label]) => (
@@ -61,9 +72,9 @@ export default function TopBar({ step: current, onStep, onReset, source, onSourc
             </button>
           ))}
         </div>
-        {/* The recorded run has no reset: the backend's reset would wipe it. */}
-        {source === 'sample' && (
-          <button type="button" onClick={onReset} className="underline underline-offset-4">Reset</button>
+        {/* The recorded run has no reset, since the backend's reset would wipe it. The public demo has copies. */}
+        {reset && (
+          <button type="button" onClick={onReset} className="underline underline-offset-4">{reset}</button>
         )}
       </div>
     </header>

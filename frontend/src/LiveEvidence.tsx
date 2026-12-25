@@ -1,7 +1,7 @@
 // The evidence for the recorded live run, shown as the API returns it: decisions, their closest cases,
 // the review agent's steps, the lessons, the memories behind them and the full chats.
 import {
-  date, dateTime, language, latest, NOT_RECORDED,
+  API, date, dateTime, language, latest, NOT_RECORDED,
   type ApiCase, type ApiExplained, type ApiLesson, type ApiMemory, type ApiMessage, type ApiPast, type Live,
 } from './api'
 import { Switch } from './parts'
@@ -83,6 +83,16 @@ function Lesson({ item, mekoId }: { item: ApiLesson; mekoId?: string }) {
         Approved by {or(item.approval?.approved_by)}, {dateTime(item.approval?.approved_at)}. Separate incidents:{' '}
         {or(item.incident_count)} of {or(item.incidents_needed)} needed. Supporting cases:{' '}
         {item.supporting_cases?.map((s) => s.case_id).join(', ') || NOT_RECORDED}. Meko id: {or(mekoId)}.
+      </p>
+      <p className="text-muted">
+        Case report, saved in Meko as an artifact:{' '}
+        {item.report ? (
+          <a href={`${API}/lessons/${encodeURIComponent(item.id)}/report`} target="_blank" rel="noreferrer" className="underline underline-offset-4">
+            {item.report.filename}
+          </a>
+        ) : (
+          NOT_RECORDED
+        )}
       </p>
       {change && (
         <p className="text-muted">

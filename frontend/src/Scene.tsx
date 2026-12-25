@@ -7,7 +7,6 @@ import { useAfter, useMedia, usePhase } from './hooks'
 import Line from './Line'
 import { Switch } from './parts'
 import { equalPositions, type Phase } from './stage'
-import type { Action } from './state'
 import type { Item, Story } from './story'
 
 const ease = [0.22, 1, 0.36, 1] as const
@@ -21,7 +20,8 @@ interface Props {
   step: number // 1 to 5
   story: Story
   source: Source
-  dispatch: (action: Action) => void
+  onApprove: () => void
+  onWithdraw: () => void
   onToggle: (id: string, on: boolean) => void // switch a memory, or the lesson
   busy: boolean // a switch is being saved
   pick: string | null
@@ -32,7 +32,7 @@ interface Props {
   replay: number // goes up each time step 3 is chosen
 }
 
-export default function Scene({ step, story, source, dispatch, onToggle, busy, pick, onPick, onChoose, onStep, animate, replay }: Props) {
+export default function Scene({ step, story, source, onApprove, onWithdraw, onToggle, busy, pick, onPick, onChoose, onStep, animate, replay }: Props) {
   const reduced = useMedia('(prefers-reduced-motion: reduce)')
   const moves = animate && !reduced
   const phase = usePhase(step, moves, replay)
@@ -200,11 +200,16 @@ export default function Scene({ step, story, source, dispatch, onToggle, busy, p
             {step === 4 && lesson.canApprove !== null && (
               <button
                 type="button"
-                onClick={() => dispatch({ type: 'approve' })}
-                disabled={!lesson.canApprove}
+                onClick={onApprove}
+                disabled={!lesson.canApprove || busy}
                 className="bg-ink px-16 py-3 text-2xl text-paper hover:bg-black disabled:cursor-not-allowed disabled:bg-rule disabled:text-ink"
               >
                 Approve lesson
+              </button>
+            )}
+            {step === 4 && lesson.canWithdraw && (
+              <button type="button" onClick={onWithdraw} disabled={busy} className="underline underline-offset-4">
+                Take the approval away and decide yourself
               </button>
             )}
             {step === 4 && !landed && lesson.idle && <p>{lesson.idle}</p>}

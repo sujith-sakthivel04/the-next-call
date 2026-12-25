@@ -91,6 +91,7 @@ export interface ApiLesson {
   incident_count?: number | null
   incidents_needed?: number | null
   supporting_cases?: { case_id: string; incident?: string; enabled?: boolean }[] | null
+  report?: { filename: string; content_hash: string; created_at?: string | null } | null
 }
 
 /** One of the closest finished cases Meko returned for a decision. Null means it was not recorded. */
@@ -145,9 +146,15 @@ export interface Live {
   lessons: ApiLesson[]
   checks: ApiCheck[]
   explained: Record<string, ApiExplained> // the latest decision of each open case, by case id
+  /** The public demo, where a visitor may approve on a copy of their own. Null everywhere else. */
+  demo?: { changed: boolean } | null
 }
 
-export class ApiError extends Error {}
+export class ApiError extends Error {
+  constructor(message: string, readonly status?: number) {
+    super(message)
+  }
+}
 
 async function call<T>(f: Fetch, path: string, init?: RequestInit): Promise<T> {
   let response: Response
@@ -156,7 +163,7 @@ async function call<T>(f: Fetch, path: string, init?: RequestInit): Promise<T> {
   } catch {
     throw new ApiError('The API did not answer.')
   }
-  if (!response.ok) throw new ApiError(`The API answered ${response.status} for ${path}.`)
+  if (!response.ok) throw new ApiError(`The API answered ${response.status} for ${path}.`, response.status)
   try {
     return (await response.json()) as T
   } catch {
@@ -191,12 +198,19 @@ export function mainLesson({ cases, lessons }: Pick<Live, 'cases' | 'lessons'>):
   return lessons.find((l) => l.approval) ?? lessons[0] ?? null
 }
 
+/** Only the public demo has this address. */
+const demoState = (f: Fetch) =>
+  call<{ changed: boolean }>(f, '/demo').catch((e: ApiError) => {
+    if (e.status === 404) return null
+    throw e
+  })
+
 export async function loadLive(f: Fetch): Promise<Live> {
   const open = list<ApiCase>(await call(f, '/cases'), '/cases')
   if (!open.length) throw new ApiError('The API has no open cases.')
   const cases = await Promise.all(open.map((c) => call<ApiCase>(f, `/cases/${encodeURIComponent(c.id)}`)))
   const past = list<ApiPast>(await call(f, '/past-cases'), '/past-cases')
-  return { cases, past, ...(await derived(f, cases)) }
+  return { cases, past, ...(await derived(f, cases)), demo: await demoState(f) }
 }
 
 /** The only way the screen reaches the API. Sample data never does. */
@@ -220,8 +234,21 @@ export async function switchMemory(f: Fetch, live: Live, id: string, enabled: bo
     return decision ? { ...c, latest_decision: decision, decisions: [...(c.decisions ?? []), decision] } : c
   })
   const past = live.past.map((p) => (p.id === id ? { ...p, enabled } : p))
-  return { cases, past, ...(await derived(f, cases)) }
+  return { cases, past, ...(await derived(f, cases)), demo: live.demo && { changed: true } }
 }
+
+export type DemoAction = 'approve' | 'withdraw' | 'restart'
+
+/** The public demo only: what a visitor does to their own copy. Everything is then read again. */
+export async function changeDemo(f: Fetch, live: Live, action: DemoAction): Promise<Live> {
+  if (!live.demo) throw new ApiError('Only the public demo can do this.')
+  const lesson = mainLesson(live)
+  const path = action === 'approve' ? `/lessons/${encodeURIComponent(lesson?.id ?? '')}/approve` : `/demo/${action}`
+  await call(f, path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' })
+  return loadLive(f)
+}
+
+export const loadDecision = (f: Fetch, id: number) => call<ApiExplained>(f, `/decisions/${id}`)
 
 // ---- conversions ----
 
@@ -329,7 +356,10 @@ function pastItem(id: string, p?: ApiPast): Item {
 function lessonStatus(lesson: ApiLesson | null) {
   if (!lesson) return { headline: 'No lesson is recorded.', line: `Approval: ${NOT_RECORDED}.` }
   const { approval, last_change: change, status } = lesson
-  const line = approval
+  const draft = status === 'draft'
+  const line = draft
+    ? `${lesson.id} is a draft. It needs a person’s approval.`
+    : approval
     ? `${lesson.id}, approved by ${approval.approved_by ?? NOT_RECORDED}, ${dateTime(approval.approved_at)}.`
     : `${lesson.id}. Approval: ${NOT_RECORDED}.`
   const later = change
@@ -342,7 +372,9 @@ function lessonStatus(lesson: ApiLesson | null) {
         ? 'The lesson needs another look.'
         : approval
           ? 'The lesson is approved.'
-          : 'No approval is recorded.'
+          : draft
+            ? 'A person decides.'
+            : 'No approval is recorded.'
   return { headline, line: line + later }
 }
 
@@ -431,12 +463,18 @@ export function liveStory(live: Live, chosenId: string | null): Story {
   const count = lesson?.incident_count
   const needed = lesson?.incidents_needed
   const chosenHasMatch = chosenMatches.size > 0
+  const draft = lesson?.status === 'draft'
+  const nothing = considered.length
+    ? 'No match is named in this decision.'
+    : draft
+      ? 'No lesson is approved, so nothing was searched for or compared.'
+      : 'No closest cases are recorded for this decision.'
   const captions: Record<Phase, string> = {
-    0: `Compare each one with ${nameOf(chosen)}.`,
-    1: 'Different reason: set aside.',
-    2: 'Not counted by the decision: set aside.',
-    3: chosenHasMatch ? 'Same reason, same order.' : 'No match is named in this decision.',
-    4: chosenHasMatch ? 'Spacing removed. Only the order is compared.' : 'No match is named in this decision.',
+    0: considered.length ? `Compare each one with ${nameOf(chosen)}.` : nothing,
+    1: considered.length ? 'Different reason: set aside.' : nothing,
+    2: considered.length ? 'Not counted by the decision: set aside.' : nothing,
+    3: chosenHasMatch ? 'Same reason, same order.' : nothing,
+    4: chosenHasMatch ? 'Spacing removed. Only the order is compared.' : nothing,
   }
 
   return {
@@ -451,7 +489,7 @@ export function liveStory(live: Live, chosenId: string | null): Story {
     headlines: [
       allPassed ? 'Same question. Same answer.' : 'Same question.',
       shownIds.length ? 'The bank has seen this before.' : `Earlier cases: ${NOT_RECORDED}.`,
-      chosenHasMatch ? 'Same reason. Same order.' : 'The closest earlier cases.',
+      chosenHasMatch ? 'Same reason. Same order.' : considered.length ? 'The closest earlier cases.' : 'Nothing was compared.',
       status.headline,
       'Take a memory away.',
     ],
@@ -472,9 +510,10 @@ export function liveStory(live: Live, chosenId: string | null): Story {
           : count >= needed
             ? supportSentence(count)
             : `Only ${count} of ${needed} confirmed cases switched on.`,
-      canApprove: null,
+      canApprove: live.demo && draft ? count != null && needed != null && count >= needed : null,
+      canWithdraw: !!live.demo && !!lesson?.approval,
       status: status.line,
-      idle: flaggedCases.length ? undefined : 'No one is asked another question now.',
+      idle: flaggedCases.length || draft ? undefined : 'No one is asked another question now.',
       ask: flaggedCases.length
         ? { to: joinNames(flaggedNames), question: questions.length === 1 ? questions[0] : NOT_RECORDED }
         : undefined,
@@ -483,8 +522,12 @@ export function liveStory(live: Live, chosenId: string | null): Story {
     notes: [
       'Open cases and chats as the API returns them. All of it is synthetic data.',
       `${past.length} finished cases are on record. Shown: those Meko returned, and those the lesson rests on.`,
-      `Meko returned these for ${nameOf(chosen)}. Scores and reasons were saved during the run. Code checks the order.`,
-      'The approval and the question are as saved. The system only recommends.',
+      !considered.length
+        ? 'The review agent looks for earlier cases only when an approved lesson could apply.'
+        : `Meko returned these for ${nameOf(chosen)}. Scores and reasons were saved during the run. Code checks the order.`,
+      live.demo
+        ? 'Your approval counts in your copy only. The recommendation is worked out from evidence saved in the run.'
+        : 'The approval and the question are as saved. The system only recommends.',
       'Each switch asks the API to recalculate from saved evidence. Meko and Gemini are not called.',
     ],
   }
@@ -572,4 +615,89 @@ export function questionsHeadline({ checks }: Live) {
   if (!checks.length) return `Questions: ${NOT_RECORDED}.`
   if (!worn) return 'No question is wearing out.'
   return worn === 1 ? 'One question is wearing out.' : `${['Two', 'Three', 'Four', 'Five'][worn - 2] ?? worn} questions are wearing out.`
+}
+
+// ---- one decision, step by step ----
+
+export interface DecisionChoice {
+  id: number
+  customer: string
+  result: string
+  when: string
+}
+
+/** The decisions worth opening: for each customer, every time the answer or its reason changed, newest first. */
+export function decisionChoices({ cases }: Live, most = 4): DecisionChoice[] {
+  return cases.flatMap((c) => {
+    const all = [...(c.decisions ?? [])].sort((a, b) => a.id - b.id)
+    const changed = all.filter((d, i) => i === 0 || d.result !== all[i - 1].result || d.reason !== all[i - 1].reason)
+    return changed.reverse().slice(0, most).map((d) => ({
+      id: d.id, customer: nameOf(c), result: results[d.result] ?? d.result, when: dateTime(d.created_at),
+    }))
+  })
+}
+
+export interface Walkthrough {
+  customer: string
+  result: string
+  flagged: boolean
+  item: Item // the open case, for its events
+  question: string
+  passed: string
+  searches: { where: string; query: string }[]
+  closest: { id: string; title: string; outcome: string; score: number | null; reason: string; order: string; why: string; counted: boolean | null }[]
+  rule: string
+  trigger: string
+  ask: { question: string; source: string } | null
+  steps: string[]
+  conversation: string
+  failure: string | null
+}
+
+const places: Record<string, string> = { lessons: 'approved lessons', finished: 'finished cases' }
+
+export function walkthrough(live: Live, explained: ApiExplained): Walkthrough | null {
+  const { decision: d, trace } = explained
+  const c = live.cases.find((x) => x.id === d.case_id)
+  const item = liveStory(live, d.case_id).open.find((x) => x.id === d.case_id)
+  if (!c || !item) return null
+  const steps = trace?.steps ?? []
+  const said = (value: boolean | null | undefined, yes: string, no: string, unknown = NOT_RECORDED) =>
+    value == null ? unknown : value ? yes : no
+  const matched = matchedIds(d)
+  return {
+    customer: nameOf(c),
+    result: results[d.result] ?? d.result,
+    flagged: d.result === 'ask_another_question',
+    item,
+    question: c.check_question ?? `Question ${NOT_RECORDED}`,
+    passed: said(c.passed_check, 'and passed.', 'and did not pass.', `Whether they passed is ${NOT_RECORDED}.`),
+    searches: steps.flatMap((s) => {
+      const memory = s.match(/^memory_search in (\w+) \(limit \d+\): (.+)$/s)
+      if (memory) return { where: places[memory[1]] ?? memory[1], query: memory[2] }
+      const book = s.match(/^knowledgebase_search: (.+)$/s)
+      return book ? { where: 'the fraud playbook', query: book[1] } : []
+    }),
+    closest: (explained.closest ?? []).map((x) => {
+      const p = live.past.find((y) => y.id === x.case_id)
+      return {
+        id: x.case_id,
+        title: pastItem(x.case_id, p).heading,
+        outcome: x.outcome === 'confirmed' ? 'Takeover' : x.outcome === 'cleared' ? 'Genuine' : outcomeName(p),
+        score: x.score ?? null,
+        reason: said(x.same_reason, 'Same reason', 'Different reason', `Reason ${NOT_RECORDED}`),
+        order: said(x.order_matches, 'same order', 'different order', `order ${NOT_RECORDED}`),
+        why: x.why ?? NOT_RECORDED,
+        counted: x.matched ?? (d.evidence?.matched_case_ids || matched.length ? matched.includes(x.case_id) : null),
+      }
+    }),
+    rule: d.reason ?? NOT_RECORDED,
+    trigger: `${d.trigger ?? NOT_RECORDED}, ${dateTime(d.created_at)}`,
+    ask: d.playbook?.question
+      ? { question: d.playbook.question, source: `passage ${d.playbook.chunk_id ?? NOT_RECORDED} of the playbook in Meko` }
+      : null,
+    steps,
+    conversation: d.conversation_id ?? NOT_RECORDED,
+    failure: trace?.failure ?? null,
+  }
 }

@@ -29,8 +29,10 @@ describe('approval', () => {
     const senders = Object.entries(sources).flatMap(([file, code]) =>
       [...code.matchAll(/dispatch\(\{ type: 'approve' \}\)/g)].map(() => file),
     )
-    expect(senders).toEqual(['./Scene.tsx'])
-    expect(sources['./Scene.tsx']).toMatch(/onClick=\{\(\) => dispatch\(\{ type: 'approve' \}\)\}[\s\S]{0,300}Approve lesson/)
+    expect(senders).toEqual(['./App.tsx'])
+    expect(sources['./App.tsx']).toMatch(/onApprove=\{\(\) => \(source === 'sample' \? dispatch/)
+    expect(sources['./Scene.tsx'].match(/onApprove\}/g)).toHaveLength(1)
+    expect(sources['./Scene.tsx']).toMatch(/onClick=\{onApprove\}[\s\S]{0,300}Approve lesson/)
   })
 })
 

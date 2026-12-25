@@ -120,12 +120,14 @@ export function checks(cases: string[]): ApiCheck[] {
 }
 
 /** Behaves like the backend for reads and switches. Switching P-1 or P-2 off unflags everyone. */
-export function fakeApi({ danielFlagged = true } = {}) {
+export function fakeApi({ danielFlagged = true, demo = false } = {}) {
   const calls: string[] = []
   const off = new Set<string>()
+  let draft = false
+  let changed = false
   const decided = new Map<string, ApiDecision>()
   const customers = (first = 1) => {
-    const cases = [openCase('C-1', 'Elena', !off.size), openCase('C-2', 'Daniel', danielFlagged && !off.size)]
+    const cases = [openCase('C-1', 'Elena', !off.size && !draft), openCase('C-2', 'Daniel', danielFlagged && !off.size && !draft)]
     cases.forEach((c, i) => {
       c.latest_decision = { ...c.latest_decision!, id: first + i }
       c.decisions = [c.latest_decision]
@@ -143,11 +145,17 @@ export function fakeApi({ danielFlagged = true } = {}) {
       if (JSON.parse(String(init!.body)).enabled) off.delete(id)
       else off.add(id)
       body = { past_case_id: id, enabled: !off.has(id), decisions: customers(calls.length * 10).map((c) => c.latest_decision) }
+    } else if (demo && method === 'POST' && /^\/(demo\/(withdraw|restart)|lessons\/LESSON-9\/approve)$/.test(path)) {
+      draft = path.endsWith('withdraw')
+      changed = !path.endsWith('restart')
+      if (!changed) off.clear()
+      body = {}
     } else if (method !== 'GET') throw new Error(`The screen must not send ${method} ${path}`)
     else if (path === '/cases') body = customers()
     else if (path.startsWith('/cases/')) body = customers().find((c) => path.endsWith(c.id))
     else if (path === '/past-cases') body = [past('P-1'), past('P-2'), libraryCase].map((p) => ({ ...p, enabled: !off.has(p.id) }))
-    else if (path === '/lessons') body = [{ ...lesson, incident_count: 2 - off.size }]
+    else if (demo && path === '/demo') body = { changed }
+    else if (path === '/lessons') body = [{ ...lesson, incident_count: 2 - off.size, ...(draft && { status: 'draft', approval: null }) }]
     else if (path === '/checks') body = checks(['P-1', 'P-2'].filter((id) => !off.has(id)))
     else if (path.startsWith('/decisions/')) body = explained(decided.get(path.split('/')[2])!)
     else return new Response('{}', { status: 404 })

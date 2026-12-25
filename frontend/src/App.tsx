@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useReducer, useRef, useState } from 'react'
 import { liveStory, type Source } from './api'
+import Decisions from './Decisions'
 import Evidence from './Evidence'
 import { useLive, useMedia } from './hooks'
 import LiveEvidence from './LiveEvidence'
@@ -10,7 +11,7 @@ import Scene from './Scene'
 import { steps } from './stage'
 import { initial, reducer } from './state'
 import { sampleStory } from './story'
-import TopBar from './TopBar'
+import TopBar, { type Page } from './TopBar'
 
 // Pinning needs room, and is motion in itself. Smaller windows stack the steps.
 const PINNED = '(min-width: 80rem) and (min-height: 40rem) and (prefers-reduced-motion: no-preference)'
@@ -22,8 +23,8 @@ export default function App() {
   const [replay, setReplay] = useState(0)
   const [source, setSource] = useState<Source>('sample')
   const [chosen, setChosen] = useState<string | null>(null)
-  const [questions, setQuestions] = useState(false)
-  const after = useRef<number | null>(null) // the step asked for while the questions page was open
+  const [page, setPage] = useState<Page>('steps')
+  const after = useRef<number | null>(null) // the step asked for while another page was open
   const live = useLive(source)
   const pinned = useMedia(PINNED)
   const track = useRef<HTMLDivElement>(null)
@@ -57,20 +58,20 @@ export default function App() {
       removeEventListener('scroll', follow)
       removeEventListener('resize', follow)
     }
-  }, [pinned, ready, questions])
+  }, [pinned, ready, page])
 
   // The steps are back on the page: go to the one that was asked for.
   useLayoutEffect(() => {
-    if (questions || after.current === null) return
+    if (page !== 'steps' || after.current === null) return
     const n = after.current
     after.current = null
     goTo(n)
-  }, [questions])
+  }, [page])
 
   function goTo(n: number) {
-    if (questions) {
+    if (page !== 'steps') {
       after.current = n
-      return setQuestions(false)
+      return setPage('steps')
     }
     setStep(n)
     if (!story) return
@@ -99,7 +100,7 @@ export default function App() {
     setSource(next)
     setPick(null)
     setChosen(null)
-    setQuestions(false)
+    setPage('steps')
     setStep(1)
     scrollTo({ top: 0, behavior: 'instant' })
   }
@@ -110,8 +111,9 @@ export default function App() {
       step={n}
       story={story!}
       source={source}
-      dispatch={dispatch}
       onToggle={onToggle}
+      onApprove={() => (source === 'sample' ? dispatch({ type: 'approve' }) : live.demo('approve'))}
+      onWithdraw={() => live.demo('withdraw')}
       busy={live.busy}
       pick={pick}
       onPick={onPick}
@@ -132,13 +134,15 @@ export default function App() {
         onStep={goTo}
         source={source}
         onSource={onSource}
-        questions={questions}
-        onQuestions={() => {
-          setQuestions(true)
+        page={page}
+        onPage={(next) => {
+          setPage(next)
           scrollTo({ top: 0, behavior: 'instant' })
         }}
+        reset={source === 'sample' ? 'Reset' : live.live?.demo?.changed ? 'Start again' : null}
         onReset={() => {
-          dispatch({ type: 'reset' })
+          if (source === 'sample') dispatch({ type: 'reset' })
+          else live.demo('restart')
           setPick(null)
           goTo(1)
         }}
@@ -146,13 +150,15 @@ export default function App() {
       <main>
         {!story ? (
           <LiveStatus error={live.error} onRetry={live.retry} />
-        ) : questions && live.live ? (
+        ) : page === 'questions' && live.live ? (
           <Questions live={live.live} />
+        ) : page === 'decisions' && live.live ? (
+          <Decisions live={live.live} />
         ) : (
           <>
             {source === 'live' && live.error && (
               <p role="alert" className="page py-2 font-semibold text-changed">
-                The switch could not be confirmed. {live.error} Shown below: the last answers received.{' '}
+                The change could not be confirmed. {live.error} Shown below: the last answers received.{' '}
                 <button type="button" onClick={live.retry} className="underline underline-offset-4">Load again</button>
               </p>
             )}
@@ -186,7 +192,7 @@ export default function App() {
         )}
       </main>
       <p className="sr-only" aria-live="polite">
-        {pinned && story && !questions ? `Step ${step} of ${steps.length}: ${story.headlines[step - 1]}` : ''}
+        {pinned && story && page === 'steps' ? `Step ${step} of ${steps.length}: ${story.headlines[step - 1]}` : ''}
       </p>
       <p className="sr-only" aria-live="polite">
         {story?.open.map((c) => `${c.name}: ${c.result.toLowerCase()}. `).join('')}

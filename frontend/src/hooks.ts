@@ -1,5 +1,5 @@
 import { useEffect, useState, useSyncExternalStore } from 'react'
-import { openSource, switchMemory, type Live, type Source } from './api'
+import { changeDemo, loadDecision, openSource, switchMemory, type ApiExplained, type DemoAction, type Live, type Source } from './api'
 import { LAST_PHASE, PHASE_MS, type Phase } from './stage'
 
 const idle = { live: null, error: null, busy: false }
@@ -70,17 +70,36 @@ export function useLive(source: Source) {
     }
   }, [source, attempt])
 
-  async function toggle(id: string, enabled: boolean) {
+  async function change(work: (before: Live) => Promise<Live>) {
     const before = state.live
     if (!before || state.busy) return
     setState({ live: before, error: null, busy: true })
     try {
-      setState({ ...idle, live: await switchMemory(fetch, before, id, enabled) })
+      setState({ ...idle, live: await work(before) })
     } catch (error) {
-      // The switch may or may not have been saved, so say so and keep what was last received.
+      // The change may or may not have been saved, so say so and keep what was last received.
       setState({ live: before, error: (error as Error).message, busy: false })
     }
   }
 
-  return { ...state, toggle, retry: () => setAttempt((n) => n + 1) }
+  const toggle = (id: string, enabled: boolean) => change((live) => switchMemory(fetch, live, id, enabled))
+  const demo = (action: DemoAction) => change((live) => changeDemo(fetch, live, action))
+  return { ...state, toggle, demo, retry: () => setAttempt((n) => n + 1) }
+}
+
+/** One decision with everything recorded about it, fetched when it is opened. */
+export function useDecision(id: number | undefined) {
+  const [state, setState] = useState<{ id?: number; found?: ApiExplained; error?: string }>({})
+  useEffect(() => {
+    if (id === undefined) return
+    let current = true
+    loadDecision(fetch, id).then(
+      (found) => current && setState({ id, found }),
+      (error: Error) => current && setState({ id, error: error.message }),
+    )
+    return () => {
+      current = false
+    }
+  }, [id])
+  return state.id === id ? state : {}
 }

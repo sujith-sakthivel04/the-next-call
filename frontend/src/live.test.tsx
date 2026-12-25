@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { liveStory, loadLive, mainLesson, matchedIds, openSource, questionsHeadline, switchMemory, type Live, type Source } from './api'
-import { fakeApi } from './live.fixtures'
+import { changeDemo, decisionChoices, liveStory, loadDecision, loadLive, mainLesson, matchedIds, openSource, questionsHeadline, switchMemory, walkthrough, type Live, type Source } from './api'
+import { decision, fakeApi } from './live.fixtures'
 import LiveEvidence from './LiveEvidence'
 import LiveStatus from './LiveStatus'
 import Questions from './Questions'
@@ -13,7 +13,7 @@ const nothing = () => {}
 
 function screen(story: Story, step: number, source: Source = 'live') {
   const html = renderToStaticMarkup(
-    <Scene step={step} story={story} source={source} dispatch={nothing} onToggle={nothing} busy={false}
+    <Scene step={step} story={story} source={source} onApprove={nothing} onWithdraw={nothing} onToggle={nothing} busy={false}
       pick={null} onPick={nothing} onChoose={nothing} onStep={nothing} animate={false} replay={0} />,
   )
   return html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')
@@ -184,6 +184,69 @@ describe('the questions page', () => {
     const live = await loadLive(fakeApi().fetch)
     live.checks[0].situations[0].case_ids = ['P-1', 'P-2', 'X-3', 'X-4', 'X-5', 'X-6']
     expect(questions(live)).toContain('And 2 more: X-5, X-6')
+  })
+})
+
+describe('the public demo', () => {
+  it('lets a visitor take the approval away, give it, and start again', async () => {
+    const api = fakeApi({ demo: true })
+    const first = await loadLive(api.fetch)
+    expect(first.demo).toEqual({ changed: false })
+    expect(screen(liveStory(first, null), 4)).toContain('Take the approval away')
+
+    const without = await changeDemo(api.fetch, first, 'withdraw')
+    const story = liveStory(without, null)
+    expect(story.headlines[3]).toBe('A person decides.')
+    expect(story.lesson.canApprove).toBe(true)
+    expect(story.open.map((c) => c.result)).toEqual(['Keep monitoring', 'Keep monitoring'])
+    expect(screen(story, 4)).toContain('Approve lesson')
+
+    const again = await changeDemo(api.fetch, without, 'approve')
+    expect(liveStory(again, null).open[0].flagged).toBe(true)
+    expect((await changeDemo(api.fetch, again, 'restart')).demo).toEqual({ changed: false })
+  })
+
+  it('cannot approve while one of the two cases is switched off', async () => {
+    const api = fakeApi({ demo: true })
+    const without = await changeDemo(api.fetch, await loadLive(api.fetch), 'withdraw')
+    expect(liveStory(await switchMemory(api.fetch, without, 'P-1', false), null).lesson.canApprove).toBe(false)
+  })
+
+  it('is nowhere else: no button, and nothing is sent', async () => {
+    const api = fakeApi()
+    const live = await loadLive(api.fetch)
+    expect(live.demo).toBeNull()
+    expect(every(liveStory(live, null))).not.toMatch(/Approve lesson|Take the approval away/)
+    await expect(changeDemo(api.fetch, live, 'approve')).rejects.toThrow('Only the public demo')
+    expect(api.calls.every((c) => c.startsWith('GET '))).toBe(true)
+  })
+})
+
+describe('one decision, step by step', () => {
+  it('lists each time a decision changed, and skips repeats', async () => {
+    const live = await loadLive(fakeApi().fetch)
+    const c = live.cases[0]
+    c.decisions = [decision('C-1', false, 1), decision('C-1', false, 2), decision('C-1', true, 3), decision('C-1', true, 4)]
+    expect(decisionChoices(live).filter((d) => d.customer === 'Elena').map((d) => [d.id, d.result])).toEqual([
+      [3, 'Ask another question'], [1, 'Keep monitoring'],
+    ])
+  })
+
+  it('shows searches, scores, what counted and the rule, as saved', async () => {
+    const api = fakeApi()
+    const live = await loadLive(api.fetch)
+    const found = await loadDecision(api.fetch, 1)
+    found.trace!.steps = ['memory_search in finished (limit 3): fake query', 'knowledgebase_search: fake ask', 'other']
+    const w = walkthrough(live, found)!
+    expect(w.searches).toEqual([{ where: 'finished cases', query: 'fake query' }, { where: 'the fraud playbook', query: 'fake ask' }])
+    expect(w.closest.map((c) => [c.id, c.score, c.counted])).toEqual([['P-1', 0.8451, true], ['P-2', 0.8, true], ['lib-7', null, false]])
+    expect([w.customer, w.passed, w.ask?.question]).toEqual(['Elena', 'and passed.', 'Fake follow-up question?'])
+  })
+
+  it('fills nothing in where nothing was saved', async () => {
+    const live = await loadLive(fakeApi().fetch)
+    const w = walkthrough(live, { decision: { id: 1, case_id: 'C-1', result: 'monitor' } })!
+    expect(w).toMatchObject({ rule: 'not recorded', searches: [], closest: [], steps: [], ask: null, conversation: 'not recorded' })
   })
 })
 
