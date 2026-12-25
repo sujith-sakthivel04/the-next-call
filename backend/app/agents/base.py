@@ -15,7 +15,7 @@ class Run:
     agent_id: str
     case_id: str | None
     meko: object
-    packs: dict                        # {"signals": datapack id, "confirmed": datapack id}
+    packs: dict                        # datapack id for signals, finished, lessons, traces
     conversation_id: str | None = None
     message_id: str | None = None
     steps: list[str] = field(default_factory=list)
@@ -28,7 +28,7 @@ class Run:
 
     async def open(self) -> None:
         made = await self.meko.call("conversation_create", {
-            "agent_id": self.agent_id, "datapack_id": self.packs["signals"],
+            "agent_id": self.agent_id, "datapack_id": self.packs["traces"],
             "title": f"{self.agent_id} {self.case_id or ''}".strip()})
         self.conversation_id = made["id"]
         self.step(f"Meko conversation {self.conversation_id}")
@@ -46,13 +46,19 @@ class Run:
         self.step(f"saved memory {added[0]['id']} to {role}: {kind} {subject_id}")
         return added[0]["id"]
 
+    async def search(self, role: str, query: str, limit: int) -> list[dict]:
+        self.step(f"memory_search in {role} (limit {limit}): {query}")
+        return (await self.meko.call("memory_search", {
+            "query": query, "conversation_id": self.conversation_id, "datapack_id": self.packs[role],
+            "agent_id": self.agent_id, "limit": limit})).get("results", [])
+
     async def read_memory(self, role: str, memory_id: str) -> dict:
         return await self.meko.call("memory_get_by_id", {
             "memory_id": memory_id, "conversation_id": self.conversation_id,
             "datapack_id": self.packs[role], "agent_id": self.agent_id})
 
     async def list_memories(self, role: str) -> list[dict]:
-        """Every page: Meko adds notes of its own from saved traces, so there can be many."""
+        """Every page of the datapack."""
         rows, page = [], 1
         while True:
             got = (await self.meko.call("memory_get_all", {
@@ -66,7 +72,7 @@ class Run:
     async def save_trace(self, decided: str, why: str) -> None:
         """The user turn holds only the agent and case id: no labels, drafts or chats."""
         made = await self.meko.call("conversation_add_message", {
-            "conversation_id": self.conversation_id, "agent_id": self.agent_id, "datapack_id": self.packs["signals"],
+            "conversation_id": self.conversation_id, "agent_id": self.agent_id, "datapack_id": self.packs["traces"],
             "input": f"Run {self.agent_id} for {self.case_id or 'the finished cases'}.",
             "output": "\n".join([*self.steps, f"Decided: {decided}"]), "reasoning": why})
         self.message_id = made.get("message_id")

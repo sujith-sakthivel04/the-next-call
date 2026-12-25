@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 
-from . import db, service
+from . import db, library, service
 
 SAMPLE = Path(__file__).with_name("sample_data.json")
 TABLES = ("decisions, approvals, comparisons, memory_switches, lesson_supporting_cases, lessons, "
@@ -10,22 +10,41 @@ TABLES = ("decisions, approvals, comparisons, memory_switches, lesson_supporting
           "gemini_results")
 
 
-def _add_case(conn, case: dict, kind: str, check_question: str) -> None:
+def _add_case(conn, case: dict, kind: str, check_question: str, is_library: bool = False) -> None:
     conn.execute(
-        "INSERT INTO cases (id, kind, name, language, check_question, passed_check, is_sample) "
-        "VALUES (%s, %s, %s, %s, %s, %s, true)",
-        (case["id"], kind, case.get("name"), case["language"], check_question, case["passed_check"]))
+        "INSERT INTO cases (id, kind, name, language, check_question, passed_check, is_sample, is_library) "
+        "VALUES (%s, %s, %s, %s, %s, %s, %s, %s)",
+        (case["id"], kind, case.get("name"), case["language"], check_question, case.get("passed_check"),
+         not is_library, is_library))
     for position, e in enumerate(case["events"]):
-        conn.execute("INSERT INTO account_events (id, case_id, type, occurred_at, detail, position) "
-                     "VALUES (%s, %s, %s, %s, %s, %s)",
-                     (e["id"], case["id"], e["type"], e["occurred_at"], e["detail"], position))
+        conn.execute("INSERT INTO account_events (id, case_id, type, occurred_at, minutes_before_chat, detail, "
+                     "position) VALUES (%s, %s, %s, %s, %s, %s, %s)",
+                     (e["id"], case["id"], e["type"], e.get("occurred_at"), e.get("minutes_before_chat"),
+                      e["detail"], position))
     for position, m in enumerate(case["chat"]):
         conn.execute("INSERT INTO chat_messages (case_id, position, sender, text, english) "
                      "VALUES (%s, %s, %s, %s, %s)",
                      (case["id"], position, m["sender"], m["text"], m["english"]))
 
 
-def reset(conn, sample_lesson: bool = True) -> None:
+def _add_outcome(conn, case_id, incident, outcome, decided_on, note) -> None:
+    conn.execute("INSERT INTO past_case_outcomes (case_id, incident, outcome, decided_on, note) "
+                 "VALUES (%s, %s, %s, %s, %s)", (case_id, incident, outcome, decided_on, note))
+
+
+def _add_library(conn, check_question: str) -> None:
+    """Synthetic library cases of the final test. Whether they passed the check is not known yet."""
+    for d in library.cases():
+        case = {"id": d["case_id"], "language": d["language_hint"],
+                "events": [{**e, "id": e["event_id"]} for e in d["events"]],
+                "chat": [{"sender": "customer" if m["speaker"] == "customer" else "bank", "text": m["text"],
+                          "english": None} for m in d["chat"]]}
+        _add_case(conn, case, "past", check_question, is_library=True)
+        _add_outcome(conn, d["case_id"], f"LIB-{d['case_id']}",
+                     "confirmed" if d["outcome"] == "confirmed_takeover" else "cleared", None, d["resolution_note"])
+
+
+def reset(conn) -> None:
     db.lock(conn)
     data = json.loads(SAMPLE.read_text(encoding="utf-8"))
     conn.execute(f"TRUNCATE {TABLES} RESTART IDENTITY")
@@ -33,18 +52,9 @@ def reset(conn, sample_lesson: bool = True) -> None:
         _add_case(conn, case, "open", data["check_question"])
     for case in data["past_cases"]:
         _add_case(conn, case, "past", data["check_question"])
-        conn.execute("INSERT INTO past_case_outcomes (case_id, incident, outcome, decided_on, note) "
-                     "VALUES (%s, %s, %s, %s, %s)",
-                     (case["id"], case["incident"], case["outcome"], case["decided_on"], case["note"]))
-    if sample_lesson:
-        lesson = data["lesson"]
-        conn.execute("INSERT INTO lessons (id, check_question, next_question, drafted_at, is_sample) "
-                     "VALUES (%s, %s, %s, %s, true)",
-                     (lesson["id"], lesson["check_question"], lesson["next_question"], lesson["drafted_at"]))
-        for case_id in lesson["supporting_case_ids"]:
-            conn.execute("INSERT INTO lesson_supporting_cases (lesson_id, case_id) VALUES (%s, %s)",
-                         (lesson["id"], case_id))
-    service.recheck(conn, "sample data loaded")
+        _add_outcome(conn, case["id"], case["incident"], case["outcome"], case["decided_on"], case["note"])
+    _add_library(conn, data["check_question"])
+    service.decide_saved(conn, "sample data loaded")
 
 
 def seed_if_empty(conn) -> None:

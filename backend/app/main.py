@@ -1,10 +1,12 @@
 """The API. It records recommendations; nothing here blocks, pays or contacts anyone."""
 from contextlib import asynccontextmanager
+from types import SimpleNamespace
 
 from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 
-from . import db, models, seed, service, store
+from . import budget, db, llm, models, seed, service, store, workflow
+from .meko_client import open_meko
 
 
 @asynccontextmanager
@@ -16,6 +18,8 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(title="The Next Call", lifespan=lifespan)
+services = SimpleNamespace(open_meko=open_meko,     # tests put fakes here
+                           model=llm.Gemini(reuse=True))   # identical prompts reuse the saved answer
 
 
 @app.exception_handler(service.NotFound)
@@ -26,6 +30,17 @@ def not_found(request: Request, error: service.NotFound):
 @app.exception_handler(service.Refused)
 def refused(request: Request, error: service.Refused):
     return JSONResponse(status_code=409, content={"detail": str(error)})
+
+
+@app.exception_handler(workflow.PublishFailed)
+def publish_failed(request: Request, error: workflow.PublishFailed):
+    return JSONResponse(status_code=502, content={"detail": str(error)})
+
+
+@app.exception_handler(llm.QuotaExhausted)
+@app.exception_handler(budget.LimitReached)
+def stopped(request: Request, error: Exception):
+    return JSONResponse(status_code=503, content={"detail": f"Stopped: {error}."})
 
 
 @app.get("/health")
@@ -73,9 +88,11 @@ def get_lesson(lesson_id: str):
 
 
 @app.post("/lessons/{lesson_id}/approve", response_model=models.ApproveResult)
-def approve_lesson(lesson_id: str, body: models.ApproveRequest):
+async def approve_lesson(lesson_id: str, body: models.ApproveRequest):
+    decisions = await workflow.approve_and_publish(services.open_meko, services.model, lesson_id,
+                                                   body.approved_by)
     with db.connect() as conn:
-        return service.approve(conn, lesson_id, body.approved_by)
+        return {"lesson": service.lesson_view(conn, lesson_id), "decisions": decisions}
 
 
 @app.put("/memories/{past_case_id}", response_model=models.SwitchResult)
@@ -85,9 +102,11 @@ def switch_memory(past_case_id: str, body: models.SwitchRequest):
 
 
 @app.post("/recheck", response_model=list[models.Decision])
-def recheck():
+async def recheck():
     with db.connect() as conn:
-        return service.recheck(conn, "manual recheck")
+        if not store.datapacks(conn):
+            return service.decide_saved(conn, "manual recheck")
+    return await workflow.review_open_cases(services.open_meko, services.model, "manual recheck")
 
 
 @app.post("/reset")

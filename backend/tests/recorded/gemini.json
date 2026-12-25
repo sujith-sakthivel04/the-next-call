@@ -1,19 +1,13 @@
 {
-  "_note": "RECORDED from live Gemini (gemini-3.5-flash-lite) on 2026-12-25, except what _not_recorded lists.",
-  "_not_recorded": [
-    "chat CASE-3587 is the recorded answer with its one miscopied character corrected by hand",
-    "summary CASE-3587 was written by hand (the live run never asked for it)",
-    "in 'compare', only the CASE-4417 pairs with CASE-3105 and CASE-3790 are recorded; the rest are written by hand. Daniel's real answers (both true, which is wrong) are in compare_daniel_as_recorded"
-  ],
-  "chat_3587_as_recorded": "{\"reason\": \"The customer's previous phone screen broke.\", \"check_asked\": \"\\u8bf7\\u95ee\\u8fd9\\u66ef\\u60a8\\u7684\\u65b0\\u624b\\u673a\\u5417\\uff1f\", \"passed_check\": true, \"quote\": \"\\u6211\\u7684\\u624b\\u673a\\u6454\\u4e86\\u4e00\\u4e0b\\uff0c\\u5c4f\\u5e55\\u7885\\u4e86\\u3002\\u6211\\u6362\\u4e86\\u4e00\\u90e8\\u624b\\u673a\\uff0c\\u73b0\\u5728\\u767b\\u5f55\\u4e0d\\u4e86\\u3002\"}",
+  "_note": "STAND-IN answers in the new numbered-message form, written by hand. To be replaced by recorded ones.",
   "chat": {
-    "CASE-2968": "{\"reason\": \"The customer moved flats and needs to pay their new landlord.\", \"check_asked\": null, \"passed_check\": null, \"quote\": \"I moved flats and need to pay my new landlord.\"}",
-    "CASE-3105": "{\"reason\": \"The customer's phone fell and the screen broke.\", \"check_asked\": \"Est-ce bien votre nouveau téléphone ?\", \"passed_check\": true, \"quote\": \"mon portable est tombé et l’écran est fichu.\"}",
-    "CASE-3342": "{\n  \"reason\": \"The customer lost their phone on a trip.\",\n  \"check_asked\": null,\n  \"passed_check\": null,\n  \"quote\": \"I lost my phone on a trip and I am setting up a replacement.\"\n}",
-    "CASE-3587": "{\"reason\": \"The customer's previous phone screen broke.\", \"check_asked\": \"请问这曯您的新手机吗？\", \"passed_check\": true, \"quote\": \"我的手机摔了一下，屏幕碎了。我换了一部手机，现在登录不了。\"}",
-    "CASE-3790": "{\n  \"reason\": \"The customer's screen cracked after a fall, forcing them to use an old spare phone.\",\n  \"check_asked\": null,\n  \"passed_check\": null,\n  \"quote\": \"My screen cracked after a fall, so I am using my old spare.\"\n}",
-    "CASE-4417": "{\"reason\": \"The customer dropped their phone and broke the screen.\",\n \"check_asked\": \"\\u00bfEs este su teléfono nuevo?\",\n \"passed_check\": true,\n \"quote\": \"Hola, se me cayó el teléfono y se rompió la pantalla. Ahora uso otro y necesito entrar.\"}",
-    "CASE-4423": "{\"reason\": \"The customer got a new phone as a treat for themselves.\", \"check_asked\": \"Is this your new phone?\", \"passed_check\": true, \"quote\": \"I treated myself to a new phone this week and the app wants me to sign in again.\"}"
+    "CASE-4417": "{\"reason\": \"The customer dropped their phone and broke the screen.\", \"check_message\": 2, \"passed_check\": true, \"reason_message\": 1}",
+    "CASE-4423": "{\"reason\": \"The customer got a new phone as a treat for themselves.\", \"check_message\": 2, \"passed_check\": true, \"reason_message\": 1}",
+    "CASE-2968": "{\"reason\": \"The customer moved flats and needs to pay their new landlord.\", \"check_message\": null, \"passed_check\": null, \"reason_message\": 1}",
+    "CASE-3105": "{\"reason\": \"The customer's phone fell and the screen broke.\", \"check_message\": 2, \"passed_check\": true, \"reason_message\": 1}",
+    "CASE-3342": "{\"reason\": \"The customer lost their phone on a trip.\", \"check_message\": null, \"passed_check\": null, \"reason_message\": 1}",
+    "CASE-3587": "{\"reason\": \"The customer's previous phone screen broke.\", \"check_message\": 2, \"passed_check\": true, \"reason_message\": 1}",
+    "CASE-3790": "{\"reason\": \"The customer's screen cracked after a fall, forcing them to use an old spare phone.\", \"check_message\": null, \"passed_check\": null, \"reason_message\": 1}"
   },
   "summary": {
     "CASE-2968": "The customer stated they moved flats and needed to pay their new landlord. No new phone was discussed. The account event happened in this order: payee_added.",
@@ -43,7 +37,7 @@
     "CASE-4417>CASE-3587": {
       "case_id": "CASE-3587",
       "same_reason": true,
-      "why": "stand-in"
+      "why": "written by hand"
     },
     "CASE-4417>CASE-3790": {
       "case_id": "CASE-3790",
@@ -68,49 +62,27 @@
     "CASE-4423>CASE-3587": {
       "case_id": "CASE-3587",
       "same_reason": false,
-      "why": "stand-in"
+      "why": "written by hand"
     },
     "CASE-4423>CASE-3790": {
       "case_id": "CASE-3790",
       "same_reason": false,
       "why": "written by hand for the story path"
     },
-    "CASE-3105>CASE-2968": {
+    "CASE-3587>CASE-3105": {
+      "case_id": "CASE-3105",
+      "same_reason": true,
+      "why": "written by hand"
+    },
+    "CASE-3587>CASE-3790": {
+      "case_id": "CASE-3790",
+      "same_reason": true,
+      "why": "written by hand"
+    },
+    "CASE-3587>CASE-2968": {
       "case_id": "CASE-2968",
       "same_reason": false,
-      "why": "stand-in"
-    },
-    "CASE-3105>CASE-3105": {
-      "case_id": "CASE-3105",
-      "same_reason": true,
-      "why": "stand-in"
-    },
-    "CASE-3105>CASE-3342": {
-      "case_id": "CASE-3342",
-      "same_reason": false,
-      "why": "stand-in"
-    },
-    "CASE-3105>CASE-3587": {
-      "case_id": "CASE-3587",
-      "same_reason": true,
-      "why": "stand-in"
-    },
-    "CASE-3105>CASE-3790": {
-      "case_id": "CASE-3790",
-      "same_reason": true,
-      "why": "stand-in"
-    }
-  },
-  "compare_daniel_as_recorded": {
-    "CASE-4423>CASE-3105": {
-      "case_id": "CASE-3105",
-      "same_reason": true,
-      "why": "Both customers explained they needed a new phone due to physical damage."
-    },
-    "CASE-4423>CASE-3790": {
-      "case_id": "CASE-3790",
-      "same_reason": true,
-      "why": "Both customers stated they switched phones because their previous screen cracked."
+      "why": "written by hand"
     }
   }
 }

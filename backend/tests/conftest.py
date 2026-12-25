@@ -46,3 +46,16 @@ def client(database):
     with TestClient(app) as client:
         assert client.post("/reset").status_code == 200
         yield client
+
+
+@pytest.fixture(autouse=True)
+def no_live_services(monkeypatch, tmp_path):
+    """No test calls Meko or Gemini, or writes to the real ledger or cache."""
+    from app import llm
+    from fakes import FakeGemini
+    from nextcall import gemini, meko
+
+    monkeypatch.setattr(meko, "LEDGER", tmp_path / "ledger.jsonl")
+    monkeypatch.setattr(gemini, "LEDGER", tmp_path / "ledger.jsonl")
+    monkeypatch.setattr(llm, "CACHE", tmp_path / "gemini")
+    monkeypatch.setattr(gemini, "_client", FakeGemini())

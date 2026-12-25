@@ -39,9 +39,24 @@ class Meko:
         return body
 
 
+def _leaf(error: BaseException) -> BaseException:
+    """The MCP client wraps errors raised inside a session in exception groups."""
+    while isinstance(error, BaseExceptionGroup) and len(error.exceptions) == 1:
+        error = error.exceptions[0]
+    return error
+
+
 @asynccontextmanager
 async def open_meko():
     if not meko.KEY:
         raise MekoError("MEKO_API_KEY is not set")
-    async with meko.session({"Authorization": f"Bearer {meko.KEY}"}) as session:
-        yield Meko(session)
+    connected = False
+    try:
+        async with meko.session({"Authorization": f"Bearer {meko.KEY}"}) as session:
+            connected = True
+            yield Meko(session)
+    except Exception as e:
+        error = _leaf(e)
+        if not connected:
+            raise MekoError(f"could not connect to Meko: {type(error).__name__}") from e
+        raise error from None

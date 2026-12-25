@@ -1,0 +1,12 @@
+
+=== Datapacks and playbook
+    datapack nextcall-signals-1798195196: d1115c5a-0072-42fd-84c8-cd67ff378ece
+    datapack nextcall-finished: f02701a0-b14d-4189-a69d-3663f42a0ce4
+    datapack nextcall-lessons: f306022f-2dd6-4d94-ad90-4e03426f17ff
+
+STOPPED: datapack_create failed: {'error': 'FREE_TIER_DATAPACK_LIMIT', 'detail': 'Upgrade to Standard to create a new datapack.'}
+
+=== Calls
+  gemini: 0 this run, 15 in total
+  meko_searches: 0 this run, 8 in total
+  meko_calls: 9 this run, 132 in total

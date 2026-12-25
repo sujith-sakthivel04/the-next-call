@@ -1,10 +1,11 @@
-"""Call limits for this step, counted from the ledger (data/ledger.jsonl, written for every call)."""
+"""Call limits for the current step, counted from the ledger (data/ledger.jsonl, written for every call)."""
 import json
 
 from nextcall import meko
 
-GEMINI_LIMIT = 30
-SEARCH_LIMIT = 40
+# Step 2b allows 25 of each on top of what step 2 had already used.
+BEFORE_STEP = {"gemini": 15, "meko_searches": 8}
+STEP_LIMIT = {"gemini": 25, "meko_searches": 25}
 SEARCH_TOOLS = {"memory_search", "knowledgebase_search", "context_search", "datapack_search"}
 
 
@@ -21,11 +22,15 @@ def used() -> dict:
             "meko_calls": sum(not r["tool"].startswith("gemini") for r in rows)}
 
 
+def _check(key: str, name: str) -> None:
+    if used()[key] >= BEFORE_STEP[key] + STEP_LIMIT[key]:
+        raise LimitReached(f"{name} limit of {STEP_LIMIT[key]} for this step reached")
+
+
 def check_search(tool: str) -> None:
-    if tool in SEARCH_TOOLS and used()["meko_searches"] >= SEARCH_LIMIT:
-        raise LimitReached(f"Meko search limit of {SEARCH_LIMIT} reached")
+    if tool in SEARCH_TOOLS:
+        _check("meko_searches", "Meko search")
 
 
 def check_gemini() -> None:
-    if used()["gemini"] >= GEMINI_LIMIT:
-        raise LimitReached(f"Gemini call limit of {GEMINI_LIMIT} reached")
+    _check("gemini", "Gemini call")

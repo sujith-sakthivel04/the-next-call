@@ -11,9 +11,10 @@ AGENT = "nextcall_account"
 
 def signals(events: list[dict]) -> list[dict]:
     """Oldest first. Times are minutes before the case's latest event (no chat time is stored)."""
-    last = max((e["occurred_at"] for e in events), default=None)
-    return [{"id": e["id"], "type": e["type"], "minutes_before_chat": int((last - e["occurred_at"]).total_seconds() // 60)}
-            for e in events]
+    last = max((e["occurred_at"] for e in events if e["occurred_at"]), default=None)
+    return [{"id": e["id"], "type": e["type"], "minutes_before_chat":
+             e["minutes_before_chat"] if e["minutes_before_chat"] is not None
+             else int((last - e["occurred_at"]).total_seconds() // 60)} for e in events]
 
 
 async def run(meko, packs, case_id: str) -> list[dict]:

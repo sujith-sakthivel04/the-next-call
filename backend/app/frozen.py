@@ -14,10 +14,11 @@ def _events(rows) -> tuple[Event, ...]:
 
 def load(inputs: dict, disabled: set[str]) -> tuple[OpenCase, list[Lesson]]:
     """Rebuild the evidence, applying the memory switches as they are now."""
+    def past(p):
+        return PastCase(**{**p, "events": _events(p["events"]), "enabled": p["id"] not in disabled})
+
     c = inputs["case"]
-    case = OpenCase(c["id"], c["passed_check"], _events(c["events"]),
+    case = OpenCase(c["id"], c["passed_check"], _events(c["events"]), tuple(past(p) for p in c["retrieved"]),
                     {k: Comparison(**v) for k, v in c["comparisons"].items()}, c["failure"])
-    lessons = [Lesson(l["id"], tuple(PastCase(**{**p, "events": _events(p["events"]),
-                                                  "enabled": p["id"] not in disabled}) for p in l["supports"]),
-                      l["approval_id"]) for l in inputs["lessons"]]
+    lessons = [Lesson(l["id"], tuple(past(p) for p in l["supports"]), l["approval_id"]) for l in inputs["lessons"]]
     return case, lessons

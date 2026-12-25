@@ -1,4 +1,4 @@
-"""Conversation agent: reads the raw chat with Gemini. A quote that is not in the chat is rejected."""
+"""Conversation agent: reads the raw chat with Gemini. Gemini points at messages by number; code copies them."""
 import json
 
 from nextcall import gemini, summarize
@@ -8,31 +8,42 @@ from .account import signals
 from .base import FAILURES, STOPS, Run
 
 AGENT = "nextcall_conversation"
-PROMPT = """You read one bank support chat. Report only what the chat says.
+PROMPT = """You read one bank support chat. Its messages are numbered. Report only what the chat says. Never copy or retype a message: give its number.
 
 Reply with JSON only:
 {"reason": the reason the customer gave for having a new phone, one short sentence in English, or null if none was given,
- "check_asked": the question the bank asked to verify the customer, copied from the chat, or null,
+ "check_message": the number of the bank message that asks the customer to verify the new phone, or null,
  "passed_check": true if the customer answered that question yes and the bank accepted or did not object, false if the customer did not, null if the bank asked no question,
- "quote": the customer's own words giving the reason, copied exactly from one customer message in its original language, or null}"""
+ "reason_message": the number of the customer message that gives the reason, or null}"""
+
+
+def numbered(chat: list[dict]) -> str:
+    return "\n".join(f"{n}. {m['sender']}: {m['text']}" for n, m in enumerate(chat, 1))
+
+
+def _message(chat: list[dict], number, sender: str) -> str | None:
+    """The message with that number, copied exactly. Anything else is a failed reading."""
+    if number is None:
+        return None
+    if type(number) is not int or not 1 <= number <= len(chat) or chat[number - 1]["sender"] != sender:
+        raise llm.GeminiError(f"invalid message number: {number!r} is not a {sender} message in this chat")
+    return chat[number - 1]["text"]
 
 
 def checked(text: str, chat: list[dict]) -> dict:
-    """Parse Gemini's answer. Raises GeminiError if unreadable or if the quote is not in the chat."""
     try:
         found = json.loads(text)
-        found = {k: found[k] for k in ("reason", "check_asked", "passed_check", "quote")}
+        found = {k: found[k] for k in ("reason", "check_message", "passed_check", "reason_message")}
     except (ValueError, KeyError, TypeError):
         raise llm.GeminiError("Gemini's chat reading was not in the expected form") from None
     if found["passed_check"] not in (True, False, None):
         raise llm.GeminiError("Gemini's passed_check was not true, false or null")
-    quote = found["quote"]
-    if quote and not any(quote in m["text"] for m in chat if m["sender"] == "customer"):
-        raise llm.GeminiError("quote rejected: it is not in the chat")
-    return found
+    return {**found, "quote": _message(chat, found["reason_message"], "customer"),
+            "check_asked": _message(chat, found["check_message"], "bank")}
 
 
-async def run(meko, packs, model, case_id: str) -> dict | None:
+async def run(meko, packs, model, case_id: str, saved_summary: str | None = None) -> dict | None:
+    """saved_summary: a library case already has one, so only the chat is read."""
     agent = Run(AGENT, case_id, meko, packs)
     with db.connect() as conn:
         chat = store.chat(conn, case_id)
@@ -41,27 +52,34 @@ async def run(meko, packs, model, case_id: str) -> dict | None:
     try:
         await agent.open()
         agent.step(f"received the chat for {case_id}: {len(chat)} messages")
-        raw = "\n".join(f"{m['sender']}: {m['text']}" for m in chat)
+        raw = numbered(chat)
         read = model.run("chat", [PROMPT, raw], lambda: gemini.generate(PROMPT, raw, json_mode=True))
         agent.step(llm.model_line(read))
         with db.connect() as conn:
             llm.save_result(conn, "chat", case_id, read)
         finding = checked(read["text"], chat)
-        types = {e["id"]: e for e in events}
-        case = {"events": [{**s, "detail": types[s["id"]]["detail"]} for s in signals(events)],
-                "chat": [{"speaker": m["sender"], "text": m["text"]} for m in chat]}
-        summary = model.run("summary", [summarize.PROMPT, summarize.render(case)], lambda: summarize.summarize(case))
-        agent.step(llm.model_line(summary))
-        with db.connect() as conn:
-            llm.save_result(conn, "summary", case_id, summary)
-        if not summary["text"]:
-            raise llm.GeminiError("Gemini returned an empty summary")
-        finding["summary"] = summary["text"]
+        if saved_summary:
+            finding["summary"] = saved_summary
+        else:
+            types = {e["id"]: e for e in events}
+            case = {"events": [{**s, "detail": types[s["id"]]["detail"]} for s in signals(events)],
+                    "chat": [{"speaker": m["sender"], "text": m["text"]} for m in chat]}
+            summary = model.run("summary", [summarize.PROMPT, summarize.render(case)],
+                                lambda: summarize.summarize(case))
+            agent.step(llm.model_line(summary))
+            with db.connect() as conn:
+                llm.save_result(conn, "summary", case_id, summary)
+            if not summary["text"]:
+                raise llm.GeminiError("Gemini returned an empty summary")
+            finding["summary"] = summary["text"]
         agent.step(f"reason: {finding['reason']} | passed check: {finding['passed_check']} | quote: {finding['quote']}")
         agent.step(f"summary: {finding['summary']}")
         await agent.add_memory("signals", "chat_finding", case_id, f"Chat finding for {case_id}: {finding['summary']}",
                                json.dumps({"kind": "chat_finding", "case_id": case_id, **finding}, ensure_ascii=False))
-        await agent.save_trace("finding saved", "The quote was found word for word in a customer message."
+        with db.connect() as conn:
+            conn.execute("UPDATE cases SET passed_check = %s WHERE id = %s AND is_library",
+                         (finding["passed_check"], case_id))
+        await agent.save_trace("finding saved", "The quote is the numbered customer message, copied by code."
                                if finding["quote"] else "The chat gave no quotable reason.")
     except FAILURES as e:
         failure, finding = str(e), None

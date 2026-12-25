@@ -1,7 +1,7 @@
 """SQL reads and writes. No decisions are made here."""
 from psycopg.types.json import Jsonb
 
-from .policy import Comparison, Event, Lesson, OpenCase, PastCase
+from .policy import Event, Lesson, PastCase
 
 NOT_COMPARED = "not compared yet"
 
@@ -15,8 +15,8 @@ def case(conn, case_id: str) -> dict | None:
 
 
 def events(conn, case_id: str) -> list[dict]:
-    return conn.execute("SELECT id, type, occurred_at, detail FROM account_events "
-                        "WHERE case_id = %s ORDER BY occurred_at, position", (case_id,)).fetchall()
+    return conn.execute("SELECT id, type, occurred_at, minutes_before_chat, detail FROM account_events "
+                        "WHERE case_id = %s ORDER BY occurred_at, minutes_before_chat DESC, position", (case_id,)).fetchall()
 
 
 def chat(conn, case_id: str) -> list[dict]:
@@ -30,7 +30,7 @@ def decisions(conn, case_id: str) -> list[dict]:
 
 def past_cases(conn) -> list[dict]:
     return conn.execute(
-        "SELECT c.id, c.language, c.passed_check, c.is_sample, o.incident, o.outcome, o.decided_on, o.note, "
+        "SELECT c.id, c.language, c.passed_check, c.is_sample, c.is_library, o.incident, o.outcome, o.decided_on, o.note, "
         "coalesce(s.enabled, true) AS enabled "
         "FROM cases c JOIN past_case_outcomes o ON o.case_id = c.id "
         "LEFT JOIN memory_switches s ON s.past_case_id = c.id ORDER BY c.id").fetchall()
@@ -81,27 +81,33 @@ def approval(conn, lesson_id: str) -> dict | None:
     return conn.execute("SELECT * FROM approvals WHERE lesson_id = %s", (lesson_id,)).fetchone()
 
 
-def _events(conn, case_id) -> tuple[Event, ...]:
-    return tuple(Event(e["id"], e["type"], e["occurred_at"].timestamp() / 60) for e in events(conn, case_id))
+def policy_events(conn, case_id) -> tuple[Event, ...]:
+    return tuple(Event(e["id"], e["type"], -e["minutes_before_chat"] if e["minutes_before_chat"] is not None
+                       else e["occurred_at"].timestamp() / 60) for e in events(conn, case_id))
 
 
 def policy_lessons(conn) -> list[Lesson]:
+    """For the lesson view only. Recommendations use the lessons the review agent finds in Meko."""
     past = {p["id"]: p for p in past_cases(conn)}
     result = []
     for lesson_id in lesson_ids(conn):
         supports = tuple(
             PastCase(i, past[i]["incident"], past[i]["outcome"] == "confirmed", past[i]["passed_check"],
-                     _events(conn, i), past[i]["enabled"])
+                     policy_events(conn, i), past[i]["enabled"])
             for i in supporting_ids(conn, lesson_id))
         found = approval(conn, lesson_id)
         result.append(Lesson(lesson_id, supports, found and found["id"]))
     return result
 
 
-def policy_case(conn, row: dict) -> OpenCase:
-    comparisons = {past_id: Comparison(c["id"], past_id, c["same_reason"])
-                   for past_id, c in latest_comparisons(conn, row["id"]).items()}
-    return OpenCase(row["id"], row["passed_check"], _events(conn, row["id"]), comparisons)
+def datapacks(conn) -> dict[str, str]:
+    return {r["role"]: r["datapack_id"] for r in conn.execute("SELECT role, datapack_id FROM meko_datapacks")}
+
+
+def memory_of(conn, kind: str, subject_id: str) -> str | None:
+    row = conn.execute("SELECT meko_id FROM meko_memories WHERE kind = %s AND subject_id = %s",
+                       (kind, subject_id)).fetchone()
+    return row and row["meko_id"]
 
 
 def add_decision(conn, case_id, decision, trigger, **extra) -> dict:

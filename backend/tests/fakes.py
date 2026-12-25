@@ -6,20 +6,25 @@ from pathlib import Path
 from types import SimpleNamespace
 
 from app.meko_client import MekoError   # first: makes nextcall importable
+from app.agents import conversation
 from nextcall import compare, summarize
 
 HERE = Path(__file__).parent
 MEKO = json.loads((HERE / "recorded" / "meko.json").read_text(encoding="utf-8"))
 GEMINI = json.loads((HERE / "recorded" / "gemini.json").read_text(encoding="utf-8"))
 SAMPLE = json.loads((HERE.parent / "app" / "sample_data.json").read_text(encoding="utf-8"))
+NEAREST = ["CASE-3105", "CASE-3587", "CASE-3790", "CASE-2968"]
 
 
 class FakeMeko:
-    """Behaves as the live checks showed: text stored as sent, metadata on get-by-id and search."""
+    """Behaves as the live checks showed: text stored as sent, metadata on get-by-id and search.
+    Search order is not real ranking: finished cases come back in the order given by `nearest`."""
 
-    def __init__(self, fail: str | None = None):
+    def __init__(self, fail: str | None = None, nearest: list[str] | None = None):
         self.fail = fail                      # name of a tool that should fail
+        self.nearest = nearest or list(NEAREST)
         self.calls, self.memories, self.conversations, self.count = [], {}, [], 0
+        self.packs = {}
 
     def _id(self, kind):
         self.count += 1
@@ -27,6 +32,13 @@ class FakeMeko:
 
     def _reply(self, tool, **changes):
         return {**copy.deepcopy(MEKO.get(tool, {})), **changes}
+
+    def in_pack(self, role):
+        return {i: m for i, m in self.memories.items() if m["pack"] == self.packs[role]}
+
+    def _rank(self, item):
+        case_id = item[1]["metadata"].get("case_id")
+        return self.nearest.index(case_id) if case_id in self.nearest else len(self.nearest)
 
     async def call(self, tool, args):
         self.calls.append((tool, args))
@@ -38,7 +50,9 @@ class FakeMeko:
         if tool == "datapack_list":
             return []
         if tool == "datapack_create":
-            return self._reply(tool, datapack_id=self._id("pack"), name=args["name"])
+            made = self._id("pack")
+            self.packs[args["name"].split("-")[1]] = made
+            return self._reply(tool, datapack_id=made, name=args["name"])
         if tool == "memory_add":
             memory_id = self._id("memory")
             self.memories[memory_id] = {"pack": args["datapack_id"], "text": args["text"],
@@ -52,8 +66,9 @@ class FakeMeko:
             m = self.memories[args["memory_id"]]
             return self._reply(tool, id=args["memory_id"], memory=m["text"], metadata=m["metadata"])
         if tool == "memory_search":
-            return {"results": [{"id": i, "memory": m["text"], "metadata": m["metadata"]}
-                                for i, m in self.memories.items() if m["pack"] == args["datapack_id"]]}
+            here = [(i, m) for i, m in self.memories.items() if m["pack"] == args["datapack_id"]]
+            return {"results": [{"id": i, "memory": m["text"], "metadata": m["metadata"], "score": 0.5}
+                                for i, m in sorted(here, key=self._rank)[:args["limit"]]]}
         if tool == "conversation_add_message":
             return self._reply(tool, message_id=self._id("message"))
         if tool == "knowledgebase_upload_document":
@@ -72,16 +87,18 @@ class FakeMeko:
 
 
 class FakeGemini:
-    """The google client's shape, answering from the recorded file."""
+    """The google client's shape, answering from the saved file."""
 
-    def __init__(self, fail: bool = False, chat_override: dict | None = None):
-        self.fail, self.override, self.models = fail, chat_override or {}, self
+    def __init__(self, fail: bool = False, chat_override: dict | None = None, compare_override: dict | None = None):
+        self.fail, self.models = fail, self
+        self.chats = chat_override or {}
+        self.pairs = {**GEMINI["compare"], **(compare_override or {})}
 
-    def _case_in(self, contents):
+    def _case_by_chat(self, contents):
         for case in SAMPLE["open_cases"] + SAMPLE["past_cases"]:
-            if next(m["text"] for m in case["chat"] if m["sender"] == "customer") in contents:
+            if contents == conversation.numbered(case["chat"]):
                 return case["id"]
-        raise AssertionError("unknown chat")
+        return None
 
     def generate_content(self, model, contents, config):
         if self.fail:
@@ -91,12 +108,19 @@ class FakeGemini:
             open_summary = contents.split("OPEN CASE\n")[1].split("\n\nPAST CASES")[0]
             open_id = next(k for k, v in GEMINI["summary"].items() if v == open_summary)
             past = [line[1:line.index("]")] for line in contents.split("PAST CASES\n")[1].split("\n")
-                    if line.startswith("[CASE")]
-            text = json.dumps([GEMINI["compare"][f"{open_id}>{p}"] for p in past])
+                    if line.startswith("[")]
+            text = json.dumps([self.pairs.get(f"{open_id}>{p}", {"case_id": p, "same_reason": False, "why": "-"})
+                               for p in past])
         elif system == summarize.PROMPT:
-            text = GEMINI["summary"][self._case_in(contents)]
-        else:
-            case_id = self._case_in(contents)
-            text = self.override.get(case_id, GEMINI["chat"][case_id])
+            case = next(c for c in SAMPLE["open_cases"] + SAMPLE["past_cases"]
+                        if next(m["text"] for m in c["chat"] if m["sender"] == "customer") in contents)
+            text = GEMINI["summary"][case["id"]]
+        elif case_id := self._case_by_chat(contents):
+            text = self.chats.get(case_id, GEMINI["chat"][case_id])
+        else:                                 # a library chat
+            text = self.chats.get("library", json.dumps(
+                {"reason": "r", "check_message": None, "passed_check": True, "reason_message": None}))
         return SimpleNamespace(text=text, model_version=model,
                                usage_metadata=SimpleNamespace(prompt_token_count=0, candidates_token_count=0))
+
+

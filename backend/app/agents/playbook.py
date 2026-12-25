@@ -18,7 +18,7 @@ async def upload(meko, packs, post=None) -> str:
     data = PLAYBOOK.read_bytes()
     ticket = await meko.call("knowledgebase_upload_document", {
         "filename": PLAYBOOK.name, "size": len(data), "content_hash": hashlib.sha256(data).hexdigest(),
-        "conversation_id": agent.conversation_id, "datapack_id": packs["confirmed"],
+        "conversation_id": agent.conversation_id, "datapack_id": packs["lessons"],
         "content_head_base64": base64.b64encode(data[:3072]).decode()})
     if not ticket.get("already_uploaded"):
         status = await (post or _post)(ticket["url"], ticket.get("fields") or {}, data)
@@ -26,7 +26,7 @@ async def upload(meko, packs, post=None) -> str:
             raise MekoError(f"playbook upload was refused with status {status}")
     for _ in range(30):
         state = await meko.call("knowledgebase_document_status", {
-            "document_key": ticket["key"], "conversation_id": agent.conversation_id, "datapack_id": packs["confirmed"]})
+            "document_key": ticket["key"], "conversation_id": agent.conversation_id, "datapack_id": packs["lessons"]})
         if state.get("state") == "completed":
             return ticket["key"]
         if state.get("state") == "failed":

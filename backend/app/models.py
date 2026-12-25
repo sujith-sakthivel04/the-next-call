@@ -31,7 +31,8 @@ class CaseSummary(BaseModel):
 class Event(BaseModel):
     id: str
     type: str
-    occurred_at: datetime
+    occurred_at: datetime | None
+    minutes_before_chat: int | None
     detail: str
 
 
@@ -65,9 +66,10 @@ class PastCase(BaseModel):
     language: str
     passed_check: bool | None
     is_sample: bool
+    is_library: bool
     incident: str
     outcome: Literal["confirmed", "cleared"]
-    decided_on: date
+    decided_on: date | None
     note: str
     enabled: bool
     events: list[Event]

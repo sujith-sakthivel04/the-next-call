@@ -1,11 +1,13 @@
-"""Creates this run's two datapacks. Old ones are left alone (nothing is ever deleted), so a later
+"""Creates this run's four datapacks. Old ones are left alone (nothing is ever deleted), so a later
 run adds a time suffix to get clean ones."""
 import time
 
 from .. import db
 
 ROLES = {"signals": ("nextcall-signals", "Raw findings from the account and conversation agents."),
-         "confirmed": ("nextcall-confirmed", "Finished past cases, approved lessons and the playbook.")}
+         "finished": ("nextcall-finished", "Finished past cases, with synthetic library cases."),
+         "lessons": ("nextcall-lessons", "Approved lessons and the fraud playbook."),
+         "traces": ("nextcall-traces", "What each agent run did. Meko's own notes stay here.")}
 
 
 async def create(meko) -> dict:

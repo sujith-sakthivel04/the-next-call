@@ -26,3 +26,21 @@ Things to know:
   for CASE-4417", taken from the trace turns. They held no labels or draft lessons. `nextcall-confirmed`
   held only the 5 the app saved, because every trace conversation is in the signals datapack. The app
   reads every page of `memory_get_all` and ignores anything without its own metadata.
+
+## Datapack limit (25 Dec 2026, step 2b)
+
+The free tier refuses an 11th datapack: `datapack_create` returns `FREE_TIER_DATAPACK_LIMIT`. The account
+held 7 before the step 2b live run; the run created 3 and was refused the 4th. No delete tool was used.
+
+| Datapack | Memories |
+|---|---|
+| `meko_default_datapack` (Phase 0 past cases) | 40 |
+| `nextcall-phase0-summaries-1798127526` | 40 |
+| `nextcall-final-global-1798186375` (final test) | 80 |
+| `nextcall-check-327e31-a` | 2 |
+| `nextcall-check-327e31-b` (one throwaway knowledge base note) | 0 |
+| `nextcall-signals` (step 2) | 34 |
+| `nextcall-confirmed` (step 2) | 5 |
+| `nextcall-signals-1798195196`, `nextcall-finished`, `nextcall-lessons` (step 2b, empty) | 0 |
+
+So `story.py` cannot make four fresh datapacks for every run on this plan.

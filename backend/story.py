@@ -10,11 +10,12 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from app import budget, db, llm, seed, service, store   # noqa: E402
-from app.agents import account, conversation, datapacks, learning, playbook, review   # noqa: E402
+from app import budget, db, llm, seed, service, store, workflow   # noqa: E402
+from app.agents import account, conversation, datapacks, learning, loader, playbook   # noqa: E402
 from app.meko_client import MekoError, open_meko   # noqa: E402
 
 ELENA, DANIEL, FRENCH, UNRELATED = "CASE-4417", "CASE-4423", "CASE-3105", "CASE-2968"
+NEWLY_CONFIRMED = "CASE-3587"
 
 
 def title(text: str) -> None:
@@ -33,7 +34,7 @@ def show() -> dict:
     return {case_id: d["result"] for case_id, (_, d) in latest.items()}
 
 
-async def story(open_session, model, approver, post=None) -> list[tuple[str, dict]]:
+async def story(open_session, model, approver, post=None, wait: float = 15) -> list[tuple[str, dict]]:
     """Returns the open cases' results after each stage."""
     stages = []
 
@@ -42,8 +43,8 @@ async def story(open_session, model, approver, post=None) -> list[tuple[str, dic
 
     with db.connect() as conn:
         db.migrate(conn)
-        seed.reset(conn, sample_lesson=False)
-        past_ids = [p["id"] for p in store.past_cases(conn)]
+        seed.reset(conn)
+        sample_past = [p["id"] for p in store.past_cases(conn) if not p["is_library"]]
         open_ids = [c["id"] for c in store.cases(conn, "open")]
 
     async with open_session() as meko:
@@ -51,53 +52,48 @@ async def story(open_session, model, approver, post=None) -> list[tuple[str, dic
         packs = await datapacks.create(meko)
         print(f"    playbook document key: {await playbook.upload(meko, packs, post)}")
 
-        title("Past cases loaded")
-        for case_id in past_ids:
-            events = await account.run(meko, packs, case_id)
-            finding = await conversation.run(meko, packs, model, case_id)
-            await learning.publish_past_case(meko, packs, case_id, finding, events)
+        title("Past cases loaded: sample cases, then 80 synthetic library cases")
+        for case_id in sample_past:
+            if case_id != NEWLY_CONFIRMED:
+                await account.run(meko, packs, case_id)
+                finding = await conversation.run(meko, packs, model, case_id)
+                await learning.publish_past_case(meko, packs, case_id, finding)
+        await loader.load_library(meko, packs)
+        await asyncio.sleep(wait)          # indexing can lag; the final test waited the same
 
         title("Open cases read by the account and conversation agents")
         for case_id in open_ids:
             await account.run(meko, packs, case_id)
             await conversation.run(meko, packs, model, case_id)
 
-        title("Lesson drafted")
-        lesson_id = await learning.draft(meko, packs, model)
-        print(f"  draft: {lesson_id or 'none'}")
-
-    async def review_all(notice):
-        for case_id in open_ids:
-            async with open_session() as fresh:   # a new Meko session for every review
-                await review.run(fresh, packs, model, case_id, notice)
-
     title("Review before approval")
-    await review_all("nothing new")
+    await workflow.review_open_cases(open_session, model, "nothing new")
     stage("before approval")
 
-    title("Lesson approved")
-    if not lesson_id:
-        print("  There is no draft to approve.")
-    elif name := approver(lesson_id):
-        with db.connect() as conn:
-            service.record_approval(conn, lesson_id, name)
-        print(f"  {lesson_id} approved by {name}")
-        async with open_session() as meko:
-            await learning.publish_lesson(meko, packs, lesson_id)
-    else:
-        print("  Not approved.")
+    title(f"{NEWLY_CONFIRMED} is newly confirmed: the learning agent runs")
+    async with open_session() as meko:
+        await account.run(meko, packs, NEWLY_CONFIRMED)
+        finding = await conversation.run(meko, packs, model, NEWLY_CONFIRMED)
+        lesson_id = await learning.confirmed(meko, packs, model, NEWLY_CONFIRMED, finding)
+    print(f"  draft: {lesson_id or 'none'}")
 
-    title("Recheck")
-    await review_all("something was published")
+    title("Lesson approved, published and rechecked")
+    name = lesson_id and approver(lesson_id)
+    if not name:
+        print("  Nothing approved." if lesson_id else "  There is no draft to approve.")
+        await workflow.review_open_cases(open_session, model, "nothing new")
+    else:
+        print(f"  {lesson_id} approved by {name}")
+        await workflow.approve_and_publish(open_session, model, lesson_id, name)
     stage("after approval")
 
-    for name, past_id, enabled in (("French case switched off", FRENCH, False),
-                                   ("Unrelated case switched off", UNRELATED, False),
-                                   ("Extra check: French case back on, unrelated still off", FRENCH, True)):
-        title(f"{name} ({past_id}); recalculated from saved evidence, no model call")
+    for label, past_id, enabled in (("French case switched off", FRENCH, False),
+                                    ("Unrelated case switched off", UNRELATED, False),
+                                    ("Extra check: French case back on, unrelated still off", FRENCH, True)):
+        title(f"{label} ({past_id}); recalculated from saved evidence, no model call")
         with db.connect() as conn:
             service.switch_memory(conn, past_id, enabled)
-        stage(name)
+        stage(label)
     return stages
 
 
@@ -120,7 +116,7 @@ async def main() -> int:
     except (llm.QuotaExhausted, budget.LimitReached) as e:
         print(f"\nSTOPPED: {e}. Nothing after this point ran.")
         code = 2
-    except MekoError as e:
+    except (MekoError, workflow.PublishFailed) as e:
         print(f"\nSTOPPED: {e}")
         code = 1
     end = budget.used()
