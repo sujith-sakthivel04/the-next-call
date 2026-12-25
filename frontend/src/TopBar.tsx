@@ -28,7 +28,7 @@ export default function TopBar({ step: current, onStep, onReset, source, onSourc
   const step = page === 'steps' ? current : 0 // no step is current on the other pages
   return (
     <header className="sticky top-0 z-10 border-b border-rule bg-paper">
-      <div className="page flex min-h-14 flex-wrap items-center gap-x-8 gap-y-1 py-2">
+      <div className="page flex min-h-14 flex-wrap items-center gap-x-5 gap-y-1 min-[1400px]:gap-x-8 py-2">
         <h1 className="text-xl font-semibold">The Next Call</h1>
         <nav aria-label="Steps and pages" className="flex gap-x-1 max-md:order-last max-md:w-full max-md:justify-between">
           {steps.map((s, i) => (
@@ -38,7 +38,7 @@ export default function TopBar({ step: current, onStep, onReset, source, onSourc
               aria-current={step === i + 1 ? 'step' : undefined}
               aria-label={`Step ${i + 1}: ${s.name}`}
               onClick={() => onStep(i + 1)}
-              className={`border-b-2 px-2 py-1 transition-colors duration-200 md:px-3 ${step === i + 1 ? 'border-ink font-semibold' : 'border-transparent'}`}
+              className={`border-b-2 px-2 py-1 transition-colors duration-200 min-[1400px]:px-3 ${step === i + 1 ? 'border-ink font-semibold' : 'border-transparent'}`}
             >
               {i + 1}
               {/* On a phone the live view has two more pages, so there is no room for a step's name. */}
@@ -53,7 +53,7 @@ export default function TopBar({ step: current, onStep, onReset, source, onSourc
                 type="button"
                 aria-current={page === id ? 'page' : undefined}
                 onClick={() => onPage(id)}
-                className={`border-b-2 px-2 py-1 transition-colors duration-200 md:px-3 ${i === 0 ? 'md:ml-4' : ''} ${page === id ? 'border-ink font-semibold' : 'border-transparent'}`}
+                className={`border-b-2 px-2 py-1 transition-colors duration-200 min-[1400px]:px-3 ${i === 0 ? 'md:ml-4' : ''} ${page === id ? 'border-ink font-semibold' : 'border-transparent'}`}
               >
                 {label}
               </button>
