@@ -1,12 +1,20 @@
+import type { Source } from './api'
 import { steps } from './stage'
 
 interface Props {
   step: number
   onStep: (step: number) => void
   onReset: () => void
+  source: Source
+  onSource: (source: Source) => void
 }
 
-export default function TopBar({ step, onStep, onReset }: Props) {
+const sources: [Source, string][] = [
+  ['sample', 'Sample data'],
+  ['live', 'Recorded live run'],
+]
+
+export default function TopBar({ step, onStep, onReset, source, onSource }: Props) {
   return (
     <header className="sticky top-0 z-10 border-b border-rule bg-paper">
       <div className="page flex min-h-14 flex-wrap items-center gap-x-8 gap-y-1 py-2">
@@ -26,8 +34,23 @@ export default function TopBar({ step, onStep, onReset }: Props) {
             </button>
           ))}
         </nav>
-        <p className="ml-auto font-bold">Sample data</p>
-        <button type="button" onClick={onReset} className="underline underline-offset-4">Reset</button>
+        <div role="group" aria-label="Data source" className="ml-auto flex gap-x-4">
+          {sources.map(([id, label]) => (
+            <button
+              key={id}
+              type="button"
+              aria-pressed={source === id}
+              onClick={() => onSource(id)}
+              className={`border-b-2 py-1 ${source === id ? 'border-ink font-bold' : 'border-transparent text-muted'}`}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+        {/* The recorded run has no reset: the backend's reset would wipe it. */}
+        {source === 'sample' && (
+          <button type="button" onClick={onReset} className="underline underline-offset-4">Reset</button>
+        )}
       </div>
     </header>
   )
