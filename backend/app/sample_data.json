@@ -1,0 +1,296 @@
+{
+  "note": "SAMPLE DATA. Invented; no real people, banks or numbers. Converted from frontend/src/data.ts on ui-prototype.",
+  "check_question": "Is this your new phone?",
+  "open_cases": [
+    {
+      "id": "CASE-4417",
+      "language": "es",
+      "passed_check": true,
+      "events": [
+        {
+          "id": "E-301",
+          "type": "device_registered",
+          "occurred_at": "2026-12-24T13:52:00Z",
+          "detail": "First sign-in from this phone"
+        },
+        {
+          "id": "E-302",
+          "type": "password_reset",
+          "occurred_at": "2026-12-24T14:03:00Z",
+          "detail": "Reset from the new phone"
+        },
+        {
+          "id": "E-303",
+          "type": "payee_added",
+          "occurred_at": "2026-12-24T14:20:00Z",
+          "detail": "First payment not yet sent"
+        }
+      ],
+      "chat": [
+        {
+          "sender": "customer",
+          "text": "Hola, se me cayó el teléfono y se rompió la pantalla. Ahora uso otro y necesito entrar.",
+          "english": "Hi, I dropped my phone and the screen broke. I’m using another one now and need to get in."
+        },
+        {
+          "sender": "bank",
+          "text": "¿Es este su teléfono nuevo?",
+          "english": "Is this your new phone?"
+        },
+        {
+          "sender": "customer",
+          "text": "Sí, es el mío.",
+          "english": "Yes, it’s mine."
+        },
+        {
+          "sender": "bank",
+          "text": "Gracias, queda verificado.",
+          "english": "Thank you, you are verified."
+        }
+      ],
+      "name": "Elena"
+    },
+    {
+      "id": "CASE-4423",
+      "language": "en",
+      "passed_check": true,
+      "events": [
+        {
+          "id": "E-411",
+          "type": "device_registered",
+          "occurred_at": "2026-12-24T11:15:00Z",
+          "detail": "First sign-in from this phone"
+        },
+        {
+          "id": "E-412",
+          "type": "password_reset",
+          "occurred_at": "2026-12-24T11:22:00Z",
+          "detail": "Reset from the new phone"
+        },
+        {
+          "id": "E-413",
+          "type": "payee_added",
+          "occurred_at": "2026-12-24T11:48:00Z",
+          "detail": "Payee: a furniture shop"
+        }
+      ],
+      "chat": [
+        {
+          "sender": "customer",
+          "text": "I treated myself to a new phone this week and the app wants me to sign in again.",
+          "english": null
+        },
+        {
+          "sender": "bank",
+          "text": "Is this your new phone?",
+          "english": null
+        },
+        {
+          "sender": "customer",
+          "text": "Yes, it is.",
+          "english": null
+        },
+        {
+          "sender": "bank",
+          "text": "Thank you, you are verified.",
+          "english": null
+        }
+      ],
+      "name": "Daniel"
+    }
+  ],
+  "past_cases": [
+    {
+      "id": "CASE-2968",
+      "language": "en",
+      "passed_check": false,
+      "events": [
+        {
+          "id": "E-077",
+          "type": "payee_added",
+          "occurred_at": "2026-11-04T09:10:00Z",
+          "detail": "Payee: a landlord"
+        }
+      ],
+      "chat": [
+        {
+          "sender": "customer",
+          "text": "I moved flats and need to pay my new landlord.",
+          "english": null
+        }
+      ],
+      "incident": "INC-61",
+      "outcome": "cleared",
+      "decided_on": "2026-11-05",
+      "note": "Customer confirmed in branch. Payment was rent to a new landlord."
+    },
+    {
+      "id": "CASE-3105",
+      "language": "fr",
+      "passed_check": true,
+      "events": [
+        {
+          "id": "E-118",
+          "type": "device_registered",
+          "occurred_at": "2026-11-17T18:05:00Z",
+          "detail": "First sign-in from this phone"
+        },
+        {
+          "id": "E-119",
+          "type": "password_reset",
+          "occurred_at": "2026-11-17T18:19:00Z",
+          "detail": "Reset from the new phone"
+        },
+        {
+          "id": "E-120",
+          "type": "payee_added",
+          "occurred_at": "2026-11-17T18:41:00Z",
+          "detail": "USD 2,340 sent"
+        }
+      ],
+      "chat": [
+        {
+          "sender": "customer",
+          "text": "Bonjour, mon portable est tombé et l’écran est fichu. J’en ai un autre et je n’arrive pas à me connecter.",
+          "english": "Hello, my mobile fell and the screen is ruined. I have another one and can’t sign in."
+        },
+        {
+          "sender": "bank",
+          "text": "Est-ce bien votre nouveau téléphone ?",
+          "english": "Is this your new phone?"
+        },
+        {
+          "sender": "customer",
+          "text": "Oui, c’est le mien.",
+          "english": "Yes, it’s mine."
+        }
+      ],
+      "incident": "INC-68",
+      "outcome": "confirmed",
+      "decided_on": "2026-11-18",
+      "note": "USD 2,340 left the account. Customer later said a caller told them to answer yes."
+    },
+    {
+      "id": "CASE-3342",
+      "language": "en",
+      "passed_check": true,
+      "events": [
+        {
+          "id": "E-152",
+          "type": "sim_change",
+          "occurred_at": "2026-11-26T07:30:00Z",
+          "detail": "Number moved"
+        },
+        {
+          "id": "E-153",
+          "type": "device_registered",
+          "occurred_at": "2026-11-26T07:44:00Z",
+          "detail": "First sign-in from this phone"
+        },
+        {
+          "id": "E-154",
+          "type": "limit_increase",
+          "occurred_at": "2026-11-26T07:58:00Z",
+          "detail": "Limit set to USD 5,000"
+        }
+      ],
+      "chat": [
+        {
+          "sender": "customer",
+          "text": "I lost my phone on a trip and I am setting up a replacement.",
+          "english": null
+        }
+      ],
+      "incident": "INC-74",
+      "outcome": "confirmed",
+      "decided_on": "2026-11-27",
+      "note": "Phone number was moved to another SIM. USD 4,100 recovered in part."
+    },
+    {
+      "id": "CASE-3587",
+      "language": "zh",
+      "passed_check": true,
+      "events": [
+        {
+          "id": "E-207",
+          "type": "device_registered",
+          "occurred_at": "2026-12-05T20:12:00Z",
+          "detail": "First sign-in from this phone"
+        },
+        {
+          "id": "E-208",
+          "type": "password_reset",
+          "occurred_at": "2026-12-05T20:25:00Z",
+          "detail": "Reset from the new phone"
+        },
+        {
+          "id": "E-209",
+          "type": "payee_added",
+          "occurred_at": "2026-12-05T20:36:00Z",
+          "detail": "USD 1,780 sent"
+        }
+      ],
+      "chat": [
+        {
+          "sender": "customer",
+          "text": "你好，我的手机摔了一下，屏幕碎了。我换了一部手机，现在登录不了。",
+          "english": "Hello, I dropped my phone and the screen shattered. I switched to another phone and now I can’t sign in."
+        },
+        {
+          "sender": "bank",
+          "text": "请问这是您的新手机吗？",
+          "english": "Is this your new phone?"
+        },
+        {
+          "sender": "customer",
+          "text": "是的，是我的。",
+          "english": "Yes, it’s mine."
+        }
+      ],
+      "incident": "INC-82",
+      "outcome": "confirmed",
+      "decided_on": "2026-12-06",
+      "note": "USD 1,780 left the account. Customer had been sharing their screen with a stranger."
+    },
+    {
+      "id": "CASE-3790",
+      "language": "en",
+      "passed_check": true,
+      "events": [
+        {
+          "id": "E-244",
+          "type": "device_registered",
+          "occurred_at": "2026-12-12T10:02:00Z",
+          "detail": "First sign-in from this phone"
+        },
+        {
+          "id": "E-245",
+          "type": "payee_added",
+          "occurred_at": "2026-12-12T10:30:00Z",
+          "detail": "Payee: a repair shop"
+        }
+      ],
+      "chat": [
+        {
+          "sender": "customer",
+          "text": "My screen cracked after a fall, so I am using my old spare.",
+          "english": null
+        }
+      ],
+      "incident": "INC-90",
+      "outcome": "cleared",
+      "decided_on": "2026-12-13",
+      "note": "Customer showed the damaged phone at a branch. Payee was a repair shop."
+    }
+  ],
+  "lesson": {
+    "id": "LESSON-1",
+    "check_question": "Is this your new phone?",
+    "next_question": "What model is the new phone, and is it with you now?",
+    "drafted_at": "2026-12-25T09:10:00Z",
+    "supporting_case_ids": [
+      "CASE-3105",
+      "CASE-3587"
+    ]
+  }
+}

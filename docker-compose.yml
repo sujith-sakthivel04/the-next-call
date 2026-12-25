@@ -1,0 +1,18 @@
+name: nextcall
+services:
+  db:
+    image: postgres:16
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"
+    environment:
+      POSTGRES_USER: nextcall
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-nextcall_local_dev}
+      POSTGRES_DB: nextcall
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "nextcall", "-d", "nextcall"]
+      interval: 2s
+      retries: 30
+volumes:
+  pgdata:
