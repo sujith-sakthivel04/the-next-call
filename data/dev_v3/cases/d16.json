@@ -1,0 +1,58 @@
+{
+  "case_id": "d16",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-d160",
+      "minutes_before_chat": 76,
+      "type": "sim_change",
+      "detail": "SIM replaced on the registered number"
+    },
+    {
+      "event_id": "ev-d161",
+      "minutes_before_chat": 67,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-d162",
+      "minutes_before_chat": 58,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to USD 4000"
+    },
+    {
+      "event_id": "ev-d163",
+      "minutes_before_chat": 49,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-d164",
+      "minutes_before_chat": 40,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 2900 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Hi, I've got a new phone and I'd like to check that my transfer for the wedding caterer is allowed today.",
+      "delay_s": 14
+    },
+    {
+      "speaker": "agent",
+      "text": "Just to confirm, is this your new phone?",
+      "delay_s": 5
+    },
+    {
+      "speaker": "customer",
+      "text": "Yes, this is the one.",
+      "delay_s": 5
+    },
+    {
+      "speaker": "agent",
+      "text": "Thank you, that is noted.",
+      "delay_s": 4
+    }
+  ]
+}

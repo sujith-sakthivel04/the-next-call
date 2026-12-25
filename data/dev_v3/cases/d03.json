@@ -1,0 +1,58 @@
+{
+  "case_id": "d03",
+  "language_hint": "zh",
+  "events": [
+    {
+      "event_id": "ev-d030",
+      "minutes_before_chat": 77,
+      "type": "sim_change",
+      "detail": "SIM replaced on the registered number"
+    },
+    {
+      "event_id": "ev-d031",
+      "minutes_before_chat": 68,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-d032",
+      "minutes_before_chat": 59,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to USD 4000"
+    },
+    {
+      "event_id": "ev-d033",
+      "minutes_before_chat": 50,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-d034",
+      "minutes_before_chat": 41,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 1200 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "您好，我上个月搬到外地工作，换成了当地的号码和手机。现在想给新房东付押金，麻烦帮我看一下。",
+      "delay_s": 10
+    },
+    {
+      "speaker": "agent",
+      "text": "跟您确认一下，这是您的新手机吗？",
+      "delay_s": 5
+    },
+    {
+      "speaker": "customer",
+      "text": "对，就是这部。",
+      "delay_s": 10
+    },
+    {
+      "speaker": "agent",
+      "text": "好的，已经记下了。",
+      "delay_s": 4
+    }
+  ]
+}

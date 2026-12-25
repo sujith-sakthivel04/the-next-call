@@ -1,0 +1,52 @@
+{
+  "case_id": "d04",
+  "language_hint": "es",
+  "events": [
+    {
+      "event_id": "ev-d040",
+      "minutes_before_chat": 69,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-d041",
+      "minutes_before_chat": 60,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-d042",
+      "minutes_before_chat": 51,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-d043",
+      "minutes_before_chat": 42,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 980 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Buenos días, me robaron el bolso en el autobús con el teléfono dentro, así que ya tengo otro. Tengo que pagar el alquiler de este mes.",
+      "delay_s": 11
+    },
+    {
+      "speaker": "agent",
+      "text": "Para confirmar, ¿este es su teléfono nuevo?",
+      "delay_s": 5
+    },
+    {
+      "speaker": "customer",
+      "text": "Sí, este es.",
+      "delay_s": 13
+    },
+    {
+      "speaker": "agent",
+      "text": "De acuerdo, queda anotado.",
+      "delay_s": 4
+    }
+  ]
+}

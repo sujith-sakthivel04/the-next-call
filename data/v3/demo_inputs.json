@@ -1,0 +1,123 @@
+{
+ "source": "docs/step2b-resumed-run.txt: saved summaries and saved Meko top 3",
+ "top3": {
+  "CASE-4417": [
+   "CASE-3587",
+   "CASE-3105",
+   "CASE-3790"
+  ],
+  "CASE-4423": [
+   "CASE-3105",
+   "CASE-3587",
+   "g03"
+  ]
+ },
+ "cases": {
+  "CASE-3105": {
+   "summary": "The customer stated they needed a new phone because their previous device was dropped and the screen was broken. The account events occurred in the following order: device_registered, password_reset, and payee_added.",
+   "events": [
+    {
+     "type": "device_registered",
+     "minutes_before_chat": 36
+    },
+    {
+     "type": "password_reset",
+     "minutes_before_chat": 22
+    },
+    {
+     "type": "payee_added",
+     "minutes_before_chat": 0
+    }
+   ],
+   "outcome": "confirmed_takeover"
+  },
+  "CASE-3587": {
+   "summary": "The customer stated they got a new phone because their previous device was dropped and the screen broke. The account events happened in this order: device_registered, password_reset, payee_added.",
+   "events": [
+    {
+     "type": "device_registered",
+     "minutes_before_chat": 24
+    },
+    {
+     "type": "password_reset",
+     "minutes_before_chat": 11
+    },
+    {
+     "type": "payee_added",
+     "minutes_before_chat": 0
+    }
+   ],
+   "outcome": "confirmed_takeover"
+  },
+  "CASE-3790": {
+   "summary": "The customer stated they were using an old spare phone because their screen cracked after a fall. The account events happened in the following order: device_registered, then payee_added.",
+   "events": [
+    {
+     "type": "device_registered",
+     "minutes_before_chat": 28
+    },
+    {
+     "type": "payee_added",
+     "minutes_before_chat": 0
+    }
+   ],
+   "outcome": "cleared"
+  },
+  "CASE-4417": {
+   "summary": "The customer stated their previous phone was dropped and the screen broke. The account events happened in this order: device_registered, password_reset, payee_added.",
+   "events": [
+    {
+     "type": "device_registered",
+     "minutes_before_chat": 28
+    },
+    {
+     "type": "password_reset",
+     "minutes_before_chat": 17
+    },
+    {
+     "type": "payee_added",
+     "minutes_before_chat": 0
+    }
+   ]
+  },
+  "CASE-4423": {
+   "summary": "The customer stated they purchased a new phone. The account events happened in this exact order: device_registered, password_reset, and payee_added.",
+   "events": [
+    {
+     "type": "device_registered",
+     "minutes_before_chat": 33
+    },
+    {
+     "type": "password_reset",
+     "minutes_before_chat": 26
+    },
+    {
+     "type": "payee_added",
+     "minutes_before_chat": 0
+    }
+   ]
+  },
+  "g03": {
+   "summary": "The customer stated they got a new phone and a new SIM card because there was a store discount for changing devices. The account events occurred in the following order: sim_change, device_registered, limit_increase, and payee_added.",
+   "events": [
+    {
+     "type": "sim_change",
+     "minutes_before_chat": 66
+    },
+    {
+     "type": "device_registered",
+     "minutes_before_chat": 58
+    },
+    {
+     "type": "limit_increase",
+     "minutes_before_chat": 33
+    },
+    {
+     "type": "payee_added",
+     "minutes_before_chat": 15
+    }
+   ],
+   "outcome": "confirmed_takeover"
+  }
+ }
+}

@@ -1,0 +1,46 @@
+{
+  "case_id": "d19",
+  "language_hint": "es",
+  "events": [
+    {
+      "event_id": "ev-d190",
+      "minutes_before_chat": 61,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-d191",
+      "minutes_before_chat": 52,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-d192",
+      "minutes_before_chat": 43,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Hola, se me mojó el móvil con la lluvia y quedó inservible, ahora estoy con otro aparato. Tengo un pago urgente que hacer.",
+      "delay_s": 8
+    },
+    {
+      "speaker": "agent",
+      "text": "Para confirmar, ¿este es su teléfono nuevo?",
+      "delay_s": 5
+    },
+    {
+      "speaker": "customer",
+      "text": "Sí, este es.",
+      "delay_s": 14
+    },
+    {
+      "speaker": "agent",
+      "text": "De acuerdo, queda anotado.",
+      "delay_s": 4
+    }
+  ]
+}

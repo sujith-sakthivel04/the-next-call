@@ -1,0 +1,52 @@
+{
+  "case_id": "d14",
+  "language_hint": "es",
+  "events": [
+    {
+      "event_id": "ev-d140",
+      "minutes_before_chat": 72,
+      "type": "sim_change",
+      "detail": "SIM replaced on the registered number"
+    },
+    {
+      "event_id": "ev-d141",
+      "minutes_before_chat": 63,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-d142",
+      "minutes_before_chat": 54,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to USD 2000"
+    },
+    {
+      "event_id": "ev-d143",
+      "minutes_before_chat": 45,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Hola, la empresa donde empecé a trabajar me entregó un teléfono con un número de trabajo. Quiero pagar la matrícula de un curso.",
+      "delay_s": 12
+    },
+    {
+      "speaker": "agent",
+      "text": "Para confirmar, ¿este es su teléfono nuevo?",
+      "delay_s": 5
+    },
+    {
+      "speaker": "customer",
+      "text": "Sí, este es.",
+      "delay_s": 10
+    },
+    {
+      "speaker": "agent",
+      "text": "De acuerdo, queda anotado.",
+      "delay_s": 4
+    }
+  ]
+}

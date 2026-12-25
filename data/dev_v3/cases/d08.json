@@ -1,0 +1,52 @@
+{
+  "case_id": "d08",
+  "language_hint": "zh",
+  "events": [
+    {
+      "event_id": "ev-d080",
+      "minutes_before_chat": 66,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-d081",
+      "minutes_before_chat": 57,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-d082",
+      "minutes_before_chat": 48,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-d083",
+      "minutes_before_chat": 39,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 2100 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "你好，原来那部手机掉进洗衣盆里泡坏了，开不了机，我现在用另一部。今天有一笔钱急着要转。",
+      "delay_s": 15
+    },
+    {
+      "speaker": "agent",
+      "text": "跟您确认一下，这是您的新手机吗？",
+      "delay_s": 5
+    },
+    {
+      "speaker": "customer",
+      "text": "对，就是这部。",
+      "delay_s": 14
+    },
+    {
+      "speaker": "agent",
+      "text": "好的，已经记下了。",
+      "delay_s": 4
+    }
+  ]
+}

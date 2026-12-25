@@ -1,0 +1,46 @@
+{
+  "case_id": "d10",
+  "language_hint": "fr",
+  "events": [
+    {
+      "event_id": "ev-d100",
+      "minutes_before_chat": 59,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-d101",
+      "minutes_before_chat": 50,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-d102",
+      "minutes_before_chat": 41,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Bonsoir, j'ai un nouveau téléphone et j'aimerais ajouter le compte de l'auto-école pour les leçons de mon fils.",
+      "delay_s": 8
+    },
+    {
+      "speaker": "agent",
+      "text": "Pour confirmer, c'est bien votre nouveau téléphone ?",
+      "delay_s": 5
+    },
+    {
+      "speaker": "customer",
+      "text": "Oui, c'est celui-là.",
+      "delay_s": 9
+    },
+    {
+      "speaker": "agent",
+      "text": "Très bien, c'est noté.",
+      "delay_s": 4
+    }
+  ]
+}

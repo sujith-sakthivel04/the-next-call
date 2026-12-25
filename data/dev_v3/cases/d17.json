@@ -1,0 +1,52 @@
+{
+  "case_id": "d17",
+  "language_hint": "zh",
+  "events": [
+    {
+      "event_id": "ev-d170",
+      "minutes_before_chat": 68,
+      "type": "login",
+      "detail": "app login"
+    },
+    {
+      "event_id": "ev-d171",
+      "minutes_before_chat": 59,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-d172",
+      "minutes_before_chat": 50,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-d173",
+      "minutes_before_chat": 41,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "你好，旧手机电池鼓包了，充不进电，我就换了一部。想把这个月的物业费交给新的收款账户。",
+      "delay_s": 15
+    },
+    {
+      "speaker": "agent",
+      "text": "跟您确认一下，这是您的新手机吗？",
+      "delay_s": 5
+    },
+    {
+      "speaker": "customer",
+      "text": "对，就是这部。",
+      "delay_s": 8
+    },
+    {
+      "speaker": "agent",
+      "text": "好的，已经记下了。",
+      "delay_s": 4
+    }
+  ]
+}

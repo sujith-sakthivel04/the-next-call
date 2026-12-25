@@ -1,0 +1,64 @@
+{
+  "case_id": "d13",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-d130",
+      "minutes_before_chat": 89,
+      "type": "login",
+      "detail": "app login"
+    },
+    {
+      "event_id": "ev-d131",
+      "minutes_before_chat": 80,
+      "type": "sim_change",
+      "detail": "SIM replaced on the registered number"
+    },
+    {
+      "event_id": "ev-d132",
+      "minutes_before_chat": 71,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-d133",
+      "minutes_before_chat": 62,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to USD 5000"
+    },
+    {
+      "event_id": "ev-d134",
+      "minutes_before_chat": 53,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-d135",
+      "minutes_before_chat": 44,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 3200 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Hi, the network shop offered me an upgrade to a newer handset with a fresh SIM, so I swapped over this morning. I need to move some money before five.",
+      "delay_s": 11
+    },
+    {
+      "speaker": "agent",
+      "text": "Just to confirm, is this your new phone?",
+      "delay_s": 5
+    },
+    {
+      "speaker": "customer",
+      "text": "Yes, this is the one.",
+      "delay_s": 7
+    },
+    {
+      "speaker": "agent",
+      "text": "Thank you, that is noted.",
+      "delay_s": 4
+    }
+  ]
+}

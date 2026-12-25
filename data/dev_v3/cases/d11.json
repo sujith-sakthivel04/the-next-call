@@ -1,0 +1,58 @@
+{
+  "case_id": "d11",
+  "language_hint": "es",
+  "events": [
+    {
+      "event_id": "ev-d110",
+      "minutes_before_chat": 78,
+      "type": "sim_change",
+      "detail": "SIM replaced on the registered number"
+    },
+    {
+      "event_id": "ev-d111",
+      "minutes_before_chat": 69,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-d112",
+      "minutes_before_chat": 60,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to USD 4500"
+    },
+    {
+      "event_id": "ev-d113",
+      "minutes_before_chat": 51,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-d114",
+      "minutes_before_chat": 42,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 2750 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Buenas tardes, en la tienda de la compañía me ofrecieron renovar el equipo y la tarjeta SIM por uno mejor, y lo cambié ayer. Necesito hacer una transferencia hoy.",
+      "delay_s": 9
+    },
+    {
+      "speaker": "agent",
+      "text": "Para confirmar, ¿este es su teléfono nuevo?",
+      "delay_s": 5
+    },
+    {
+      "speaker": "customer",
+      "text": "Sí, este es.",
+      "delay_s": 12
+    },
+    {
+      "speaker": "agent",
+      "text": "De acuerdo, queda anotado.",
+      "delay_s": 4
+    }
+  ]
+}

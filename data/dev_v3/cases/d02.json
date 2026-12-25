@@ -1,0 +1,52 @@
+{
+  "case_id": "d02",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-d020",
+      "minutes_before_chat": 67,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-d021",
+      "minutes_before_chat": 58,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-d022",
+      "minutes_before_chat": 49,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-d023",
+      "minutes_before_chat": 40,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 1850 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Hi there, my last handset took a full mug of tea and never switched on again, so I've moved to another one. I have a payment to get out today.",
+      "delay_s": 9
+    },
+    {
+      "speaker": "agent",
+      "text": "Just to confirm, is this your new phone?",
+      "delay_s": 5
+    },
+    {
+      "speaker": "customer",
+      "text": "Yes, this is the one.",
+      "delay_s": 7
+    },
+    {
+      "speaker": "agent",
+      "text": "Thank you, that is noted.",
+      "delay_s": 4
+    }
+  ]
+}

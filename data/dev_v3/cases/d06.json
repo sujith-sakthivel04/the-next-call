@@ -1,0 +1,58 @@
+{
+  "case_id": "d06",
+  "language_hint": "fr",
+  "events": [
+    {
+      "event_id": "ev-d060",
+      "minutes_before_chat": 80,
+      "type": "sim_change",
+      "detail": "SIM replaced on the registered number"
+    },
+    {
+      "event_id": "ev-d061",
+      "minutes_before_chat": 71,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-d062",
+      "minutes_before_chat": 62,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to USD 5000"
+    },
+    {
+      "event_id": "ev-d063",
+      "minutes_before_chat": 53,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-d064",
+      "minutes_before_chat": 44,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 3900 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Bonjour, la boutique de mon opérateur m'a proposé de passer à un modèle plus récent avec une nouvelle carte SIM, et j'ai accepté. J'ai un virement assez pressé à faire.",
+      "delay_s": 13
+    },
+    {
+      "speaker": "agent",
+      "text": "Pour confirmer, c'est bien votre nouveau téléphone ?",
+      "delay_s": 5
+    },
+    {
+      "speaker": "customer",
+      "text": "Oui, c'est celui-là.",
+      "delay_s": 8
+    },
+    {
+      "speaker": "agent",
+      "text": "Très bien, c'est noté.",
+      "delay_s": 4
+    }
+  ]
+}

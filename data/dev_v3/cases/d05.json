@@ -1,0 +1,52 @@
+{
+  "case_id": "d05",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-d050",
+      "minutes_before_chat": 70,
+      "type": "login",
+      "detail": "app login"
+    },
+    {
+      "event_id": "ev-d051",
+      "minutes_before_chat": 61,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-d052",
+      "minutes_before_chat": 52,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-d053",
+      "minutes_before_chat": 43,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Good morning, I'm using a new phone now and I want to make sure the payment to my builder can go through this week.",
+      "delay_s": 12
+    },
+    {
+      "speaker": "agent",
+      "text": "Just to confirm, is this your new phone?",
+      "delay_s": 5
+    },
+    {
+      "speaker": "customer",
+      "text": "Yes, this is the one.",
+      "delay_s": 5
+    },
+    {
+      "speaker": "agent",
+      "text": "Thank you, that is noted.",
+      "delay_s": 4
+    }
+  ]
+}

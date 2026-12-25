@@ -1,6 +1,6 @@
 """Comparison step. Gemini only says whether an open case matches each past case on reason and on event order.
 It never sees outcomes or resolution notes. Plain Python (decide) makes the recommendation."""
-import json
+import json, re
 from . import gemini
 
 SYSTEM = {
@@ -45,3 +45,81 @@ def decide(items: dict, outcomes: dict[str, str]):
     """Flag only if at least one CONFIRMED past case matches on both reason and event order. Returns (flag, causing case ids)."""
     causes = [k for k, x in items.items() if outcomes.get(k) == "confirmed_takeover" and x.get("same_reason") is True and x.get("same_event_order") is True]
     return bool(causes), causes
+
+
+# ---- Version 3: only the reason text is compared, and the copied words are checked in code. ----
+# Versions 1 and 2 above are unchanged.
+
+SYSTEM[3] = """You compare one open bank support case with earlier cases. Each case is a short text about why a customer has a new phone.
+
+A cause is what the text states made the customer need or get the new phone. Having or using a new or different phone is not itself a cause.
+
+For every past case listed, in the order given, return one object with these fields, in this order:
+- case_id: the id as given
+- open_reason: the exact words, copied from the open case text, that state the cause of the new phone; null if the open case text states no cause
+- past_reason: the exact words, copied from that past case's text, that state its cause; null if it states no cause
+- same_reason: true only if both state a cause and the two are the same kind of cause. Similar meaning counts; the words do not need to match.
+- why: one short sentence
+
+Judge only what is written. Never add, assume or infer a cause that is not stated. If either case gives no cause, same_reason is false.
+
+Reply with JSON only: a list of these objects."""
+
+FIELDS_V3 = ("case_id", "open_reason", "past_reason", "same_reason", "why")
+
+
+def reason_only(summary: str, events: list[dict]) -> str:
+    """Drops every sentence that contains one of this case's own event type names."""
+    names = {e["type"].lower() for e in events}
+    sentences = re.split(r"(?<=[.!?])\s+", summary.strip())
+    return " ".join(x for x in sentences if x and not any(n in x.lower() for n in names))
+
+
+def _failed(why: str) -> dict:
+    return {"same_reason": None, "failed": why}
+
+
+def check_v3(answer: str, open_text: str, past: dict[str, str]) -> dict[str, dict]:
+    """One entry per past case. same_reason is None (with `failed`) if the answer cannot be trusted."""
+    try:
+        rows = json.loads(answer)
+        if isinstance(rows, dict):      # a wrapped list, accepted as compare() above does
+            rows = next((v for v in rows.values() if isinstance(v, list)), [])
+        rows = rows if isinstance(rows, list) else []
+    except ValueError:
+        rows = []
+    out = {}
+    for case_id, past_text in past.items():
+        found = [r for r in rows if isinstance(r, dict) and r.get("case_id") == case_id]
+        if len(found) != 1 or any(f not in found[0] for f in FIELDS_V3):
+            out[case_id] = _failed("no single complete answer")
+            continue
+        row = {f: found[0][f] for f in FIELDS_V3[1:]}
+        bad = [name for name, text in (("open_reason", open_text), ("past_reason", past_text))
+               if row[name] is not None and not (isinstance(row[name], str) and row[name].strip() and row[name] in text)]
+        if bad:
+            out[case_id] = {**row, **_failed(f"{' and '.join(bad)}: the copied words are not in the text")}
+        elif not isinstance(row["same_reason"], bool):
+            out[case_id] = {**row, **_failed("same_reason is not true or false")}
+        else:
+            no_cause = row["open_reason"] is None or row["past_reason"] is None
+            out[case_id] = {**row, "same_reason": False if no_cause else row["same_reason"], "failed": None}
+    return out
+
+
+def compare_v3(open_text: str, past: dict[str, str]) -> dict:
+    """open_text and past values must already be reason_only(). An empty text is a failed comparison."""
+    empty = _failed("no reason text was left")
+    sendable = {k: v for k, v in past.items() if v} if open_text else {}
+    out = gemini.generate(SYSTEM[3], user_text(open_text, sendable), json_mode=True) if sendable else {"text": ""}
+    checked = check_v3(out["text"], open_text, sendable)
+    out["items"] = {k: checked.get(k, dict(empty)) for k in past}
+    return out
+
+
+def decide_v3(items: dict, outcomes: dict[str, str]) -> tuple[str, list[str]]:
+    """Any failed comparison gives human_review. Otherwise a confirmed case matching reason and order asks."""
+    if not items or any(x["same_reason"] is None for x in items.values()):
+        return "human_review", []
+    _, causes = decide(items, outcomes)
+    return ("ask_another_question" if causes else "monitor"), causes

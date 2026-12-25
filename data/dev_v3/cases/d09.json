@@ -1,0 +1,58 @@
+{
+  "case_id": "d09",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-d090",
+      "minutes_before_chat": 76,
+      "type": "login",
+      "detail": "app login"
+    },
+    {
+      "event_id": "ev-d091",
+      "minutes_before_chat": 67,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-d092",
+      "minutes_before_chat": 58,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-d093",
+      "minutes_before_chat": 49,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-d094",
+      "minutes_before_chat": 40,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 450 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Hello, my daughter took over my old phone for her school work, so I am set up on a different one. I'd like to pay the plumber.",
+      "delay_s": 16
+    },
+    {
+      "speaker": "agent",
+      "text": "Just to confirm, is this your new phone?",
+      "delay_s": 5
+    },
+    {
+      "speaker": "customer",
+      "text": "Yes, this is the one.",
+      "delay_s": 6
+    },
+    {
+      "speaker": "agent",
+      "text": "Thank you, that is noted.",
+      "delay_s": 4
+    }
+  ]
+}

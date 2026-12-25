@@ -1,0 +1,46 @@
+{
+  "case_id": "d07",
+  "language_hint": "es",
+  "events": [
+    {
+      "event_id": "ev-d070",
+      "minutes_before_chat": 63,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-d071",
+      "minutes_before_chat": 54,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-d072",
+      "minutes_before_chat": 45,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Hola, le escribo desde mi teléfono nuevo. Quiero mandar a mi hermano su parte del regalo de nuestros padres.",
+      "delay_s": 14
+    },
+    {
+      "speaker": "agent",
+      "text": "Para confirmar, ¿este es su teléfono nuevo?",
+      "delay_s": 5
+    },
+    {
+      "speaker": "customer",
+      "text": "Sí, este es.",
+      "delay_s": 11
+    },
+    {
+      "speaker": "agent",
+      "text": "De acuerdo, queda anotado.",
+      "delay_s": 4
+    }
+  ]
+}
