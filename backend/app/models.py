@@ -202,6 +202,7 @@ class OutcomeResult(BaseModel):
     drafted_lesson_ids: list[str]
     lessons_sent_back: list[str]
     decisions: list[Decision]
+    not_shared: str | None = None      # why this case did not go to the shared memory
 
 
 class NewEvent(BaseModel):

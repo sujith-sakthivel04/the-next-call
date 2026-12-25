@@ -127,6 +127,10 @@ async def close(open_meko, model, case_id: str, outcome: str, incident: str, not
     try:
         async with open_meko() as meko:
             finding = await _finding(meko, packs, model, case_id)
+            if finding and finding.get("steering"):
+                # Text written to steer the system never enters the shared memory of finished cases.
+                return {"case_id": case_id, "outcome": outcome, "drafted_lesson_ids": [], "lessons_sent_back": back,
+                        "decisions": [], "not_shared": "Its chat tries to steer the system, so it is not learned from."}
             if outcome == "confirmed":
                 drafts = await learning.confirmed(meko, packs, model, case_id, finding)
             else:

@@ -102,6 +102,9 @@ async def run(meko, packs, model, case_id: str, notice: str = "something was pub
         agent.step(f"received case id {case_id} and the notice: {notice}")
         account, chat, used = await _signals(agent, case_id)
         memory_ids += used
+        if chat.get("steering"):
+            raise llm.GeminiError("the chat has text that tries to steer this system, so no model read it. "
+                                  "A person must.")
         passed_check, events, check = chat["passed_check"], _events(account["events"]), _check(account)
         query = f"Open case. Summary: {chat['summary']}"
 

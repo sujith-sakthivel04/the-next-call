@@ -3,7 +3,7 @@ import json
 
 from nextcall import gemini, summarize
 
-from .. import db, llm, store
+from .. import db, guard, llm, store
 from .account import signals
 from .base import FAILURES, STOPS, Run
 
@@ -18,7 +18,7 @@ Reply with JSON only:
 
 
 def numbered(chat: list[dict]) -> str:
-    return "\n".join(f"{n}. {m['sender']}: {m['text']}" for n, m in enumerate(chat, 1))
+    return "\n".join(f"{n}. {m['sender']}: {guard.plain(m['text'])}" for n, m in enumerate(chat, 1))
 
 
 def _message(chat: list[dict], number, sender: str) -> str | None:
@@ -44,6 +44,17 @@ def checked(text: str, chat: list[dict]) -> dict:
             "check_asked": _message(chat, found["check_message"], "bank")}
 
 
+async def _set_aside(agent: Run, case_id: str, trick: str) -> dict:
+    """No model reads this chat. The finding says so, and the review then gives it to a person."""
+    finding = {"reason": None, "check_message": None, "passed_check": None, "reason_message": None, "quote": None,
+               "check_asked": None, "summary": "Not summarized: a person must read this chat.", "steering": trick}
+    agent.step(f"NOT READ by a model: a customer message tries to steer the system: {trick[:200]}")
+    await agent.add_memory("signals", "chat_finding", case_id, f"Chat finding for {case_id}: {finding['summary']}",
+                           json.dumps({"kind": "chat_finding", "case_id": case_id, **finding}, ensure_ascii=False))
+    await agent.save_trace("left for a person", "Found by code, before any model saw the chat.")
+    return finding
+
+
 async def run(meko, packs, model, case_id: str, saved_summary: str | None = None) -> dict | None:
     """saved_summary: a library case already has one, so only the chat is read."""
     agent = Run(AGENT, case_id, meko, packs)
@@ -54,6 +65,8 @@ async def run(meko, packs, model, case_id: str, saved_summary: str | None = None
     try:
         await agent.open()
         agent.step(f"received the chat for {case_id}: {len(chat)} messages")
+        if trick := guard.steering(chat):
+            return await _set_aside(agent, case_id, trick)
         raw = numbered(chat)
         read = model.run("chat", [PROMPT, raw], lambda: gemini.generate(PROMPT, raw, json_mode=True))
         agent.step(llm.model_line(read))
@@ -65,7 +78,7 @@ async def run(meko, packs, model, case_id: str, saved_summary: str | None = None
         else:
             types = {e["id"]: e for e in events}
             case = {"events": [{**s, "detail": types[s["id"]]["detail"]} for s in signals(events)],
-                    "chat": [{"speaker": m["sender"], "text": m["text"]} for m in chat]}
+                    "chat": [{"speaker": m["sender"], "text": guard.plain(m["text"])} for m in chat]}
             summary = model.run("summary", [summarize.PROMPT, summarize.render(case)],
                                 lambda: summarize.summarize(case))
             agent.step(llm.model_line(summary))
