@@ -199,3 +199,27 @@ Expected: 66 `memory_search`, 80 `memory_add`; Gemini `gemini_summarize` covers 
 - Ledger counts above include only calls since the freeze tag. `gemini_summarize` shows 345, one more than the 344 expected: the extra call is my one-word quota check made after the tag, not part of the run.
 - The 3 variant chats (events swapped or missing) were flagged by No memory (3 of 3) but by none of the memory versions. The order rule needs all of a past case's kept events in the same sequence, so swapped or missing events cannot match. That is a designed weakness of the rule, not an error in the run.
 - The 3 unseen-scam chats were flagged by No memory in 2 of 3 and by no memory version, as expected when no confirmed past case exists.
+
+## Added notes (written after the results; no score, raw output, code or tag was changed)
+
+### Note 1: Gemini's reply left out cases in the All 80 version
+
+The saved `missing` field lists past cases that Gemini's reply did not mention. Missing cases were counted as no match. This version was not a pass rule. Keyword (top 3) and Meko (top 3) had no missing cases in any chat.
+
+| Chat | Kind / tag | Language | Past cases missing (of 80) | All 80 flag |
+|---|---|---|---|---|
+| c08 | lookalike / order_C | es | 71 (the reply covered only 9 cases) | not flagged |
+| c21 | lookalike / story_C | en | 1 (g10) | not flagged |
+| c25 | lookalike / story_C | es | 1 (g10) | not flagged |
+| c37 | variant_coached / variant_C_missing_password (not scored) | en | 1 (g10) | not flagged |
+| c48 | lookalike / order_D | en | 1 (g10) | not flagged |
+| c57 | ordinary | zh | 1 (g10) | not flagged |
+| c66 | lookalike / story_D | es | 1 (g10) | not flagged |
+
+7 chats, 77 missing judgements in total. `g10` is a cleared near-miss case. None of the missing cases was a confirmed case of the right scam for its chat, and none of the 7 chats is a scored coached chat. So the missing cases cannot explain a miss. They could only have hidden a false alarm, which means All 80's 0 of 40 false alarms may be slightly understated. I have not tested that, and I do not know why the reply for `c08` stopped at 9 cases.
+
+### Note 2: which model actually answered
+
+We requested `gemini-2.5-flash` for every Gemini call, with temperature 0. The run itself did not save the `model_version` field from the responses, so it is not recorded for any chat. This check was made afterwards (25 Dec 2026, 14:11 IST): one small call with the same model name and temperature 0 returned `model_version: gemini-3.5-flash-lite`.
+
+So the name we requested and the model that answered a call made after the run differ. The earlier quota error during the debug check also named `gemini-3.5-flash-lite`, which is consistent with this. I cannot prove that the final run, or the Phase 0 and development runs, were served by that model, because `model_version` was not saved then. Wherever this document or earlier documents say `gemini-2.5-flash`, that is the name we requested, not a verified model identity. The call is recorded in the local ledger as `gemini_model_check`.
