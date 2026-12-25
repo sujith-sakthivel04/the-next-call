@@ -189,7 +189,7 @@ export default function Scene({ step, story, source, dispatch, onToggle, busy, p
       {step >= 4 && (
         <div className="mt-auto shrink-0 border-t-2 border-ink pt-3">
           <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-2">
-            <p className={`max-w-4xl font-light text-[length:clamp(1.25rem,min(1.8vw,3vh),1.875rem)] leading-snug ${lesson.off ? 'text-muted line-through' : ''}`}>
+            <p className={`${source === 'live' ? 'max-w-7xl' : 'max-w-4xl'} font-light text-[length:clamp(1.25rem,min(1.8vw,3vh),1.875rem)] leading-snug ${lesson.off ? 'text-muted line-through' : ''}`}>
               {lesson.text}
             </p>
             {step === 5 && lesson.switchable && <Switch name="the lesson" on={!lesson.off} onToggle={() => onToggle(lesson.id, lesson.off)} />}

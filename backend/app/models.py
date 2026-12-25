@@ -235,6 +235,7 @@ class Situation(BaseModel):
     event_order: list[str]
     incidents: int
     case_ids: list[str]
+    wearing_out: bool                  # fooled in enough separate takeovers, in this event order, for a lesson
 
 
 class CheckRecord(BaseModel):

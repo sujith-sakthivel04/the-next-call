@@ -7,6 +7,8 @@ interface Props {
   onReset: () => void
   source: Source
   onSource: (source: Source) => void
+  questions: boolean // the questions page is open
+  onQuestions: () => void
 }
 
 const sources: [Source, string][] = [
@@ -14,12 +16,13 @@ const sources: [Source, string][] = [
   ['live', 'Recorded live run'],
 ]
 
-export default function TopBar({ step, onStep, onReset, source, onSource }: Props) {
+export default function TopBar({ step: current, onStep, onReset, source, onSource, questions, onQuestions }: Props) {
+  const step = questions ? 0 : current // no step is current on the questions page
   return (
     <header className="sticky top-0 z-10 border-b border-rule bg-paper">
       <div className="page flex min-h-14 flex-wrap items-center gap-x-8 gap-y-1 py-2">
         <h1 className="text-xl font-semibold">The Next Call</h1>
-        <nav aria-label="Steps" className="flex gap-x-1 max-md:order-last max-md:w-full max-md:justify-between">
+        <nav aria-label="Steps and pages" className="flex gap-x-1 max-md:order-last max-md:w-full max-md:justify-between">
           {steps.map((s, i) => (
             <button
               key={s.name}
@@ -33,6 +36,17 @@ export default function TopBar({ step, onStep, onReset, source, onSource }: Prop
               <span className={step === i + 1 ? '' : 'max-md:hidden'}> {s.name}</span>
             </button>
           ))}
+          {/* The sample data has no record of how questions did, so there is nothing to show for it. */}
+          {source === 'live' && (
+            <button
+              type="button"
+              aria-current={questions ? 'page' : undefined}
+              onClick={onQuestions}
+              className={`border-b-2 px-3 py-1 transition-colors duration-200 md:ml-4 ${questions ? 'border-ink font-semibold' : 'border-transparent'}`}
+            >
+              Questions
+            </button>
+          )}
         </nav>
         <div role="group" aria-label="Data source" className="ml-auto flex gap-x-4">
           {sources.map(([id, label]) => (

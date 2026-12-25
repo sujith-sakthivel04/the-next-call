@@ -1,10 +1,11 @@
-import { useEffect, useReducer, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useReducer, useRef, useState } from 'react'
 import { liveStory, type Source } from './api'
 import Evidence from './Evidence'
 import { useLive, useMedia } from './hooks'
 import LiveEvidence from './LiveEvidence'
 import LiveStatus from './LiveStatus'
 import Notes from './Notes'
+import Questions from './Questions'
 import Scene from './Scene'
 import { steps } from './stage'
 import { initial, reducer } from './state'
@@ -21,6 +22,8 @@ export default function App() {
   const [replay, setReplay] = useState(0)
   const [source, setSource] = useState<Source>('sample')
   const [chosen, setChosen] = useState<string | null>(null)
+  const [questions, setQuestions] = useState(false)
+  const after = useRef<number | null>(null) // the step asked for while the questions page was open
   const live = useLive(source)
   const pinned = useMedia(PINNED)
   const track = useRef<HTMLDivElement>(null)
@@ -54,9 +57,21 @@ export default function App() {
       removeEventListener('scroll', follow)
       removeEventListener('resize', follow)
     }
-  }, [pinned, ready])
+  }, [pinned, ready, questions])
+
+  // The steps are back on the page: go to the one that was asked for.
+  useLayoutEffect(() => {
+    if (questions || after.current === null) return
+    const n = after.current
+    after.current = null
+    goTo(n)
+  }, [questions])
 
   function goTo(n: number) {
+    if (questions) {
+      after.current = n
+      return setQuestions(false)
+    }
     setStep(n)
     if (!story) return
     // Choosing step 3, even when already there, plays it again.
@@ -84,6 +99,7 @@ export default function App() {
     setSource(next)
     setPick(null)
     setChosen(null)
+    setQuestions(false)
     setStep(1)
     scrollTo({ top: 0, behavior: 'instant' })
   }
@@ -116,6 +132,11 @@ export default function App() {
         onStep={goTo}
         source={source}
         onSource={onSource}
+        questions={questions}
+        onQuestions={() => {
+          setQuestions(true)
+          scrollTo({ top: 0, behavior: 'instant' })
+        }}
         onReset={() => {
           dispatch({ type: 'reset' })
           setPick(null)
@@ -125,6 +146,8 @@ export default function App() {
       <main>
         {!story ? (
           <LiveStatus error={live.error} onRetry={live.retry} />
+        ) : questions && live.live ? (
+          <Questions live={live.live} />
         ) : (
           <>
             {source === 'live' && live.error && (
@@ -163,7 +186,7 @@ export default function App() {
         )}
       </main>
       <p className="sr-only" aria-live="polite">
-        {pinned && story ? `Step ${step} of ${steps.length}: ${story.headlines[step - 1]}` : ''}
+        {pinned && story && !questions ? `Step ${step} of ${steps.length}: ${story.headlines[step - 1]}` : ''}
       </p>
       <p className="sr-only" aria-live="polite">
         {story?.open.map((c) => `${c.name}: ${c.result.toLowerCase()}. `).join('')}

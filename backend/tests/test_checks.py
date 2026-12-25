@@ -203,11 +203,14 @@ def test_two_failures_of_the_new_question_become_a_lesson_about_it(client, fake,
 def test_check_records_count_incidents_and_say_what_is_unknown(client, fake):
     first = record(client, ORIGINAL_CHECK)
     assert first["status"] == "wearing out" and first["lesson_ids"] == ["LESSON-1"]
-    assert first["situations"][0] == {"event_order": list(FULL), "incidents": 2, "case_ids": ["CASE-3105", NEW]}
+    assert first["situations"][0] == {"event_order": list(FULL), "incidents": 2, "case_ids": ["CASE-3105", NEW],
+                                      "wearing_out": True}
+    assert not any(s["wearing_out"] for s in first["situations"][1:])
     assert first["answer_unknown"] == 80                                  # library chats nobody has read yet
     assert record(client, CALL_Q)["status"] == "never asked"
     client.put("/memories/CASE-3105", json={"enabled": False})
-    assert record(client, ORIGINAL_CHECK)["situations"][0]["incidents"] == 1
+    alone = record(client, ORIGINAL_CHECK)["situations"][0]
+    assert (alone["incidents"], alone["wearing_out"]) == (1, False)
 
 
 def test_a_new_example_joins_the_lesson_and_counts_even_if_the_first_two_are_not_found(client, fake, monkeypatch):

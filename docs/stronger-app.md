@@ -37,6 +37,12 @@ version 2, unchanged; moving to version 3 is separate work.
 
 Changes need the header `Authorization: Bearer <token>`.
 
+## The screen
+
+The recorded live run shows Meko's scores, the saved reasons, the event-order checks, the review agent's
+steps and what each Meko memory holds. The Questions page draws `GET /checks`: which questions takeovers
+got past, and with which events. To run it, see `frontend/live/README.md`.
+
 ## The stream, live
 
     python backend/stream.py --gemini-limit 200 --search-limit 200

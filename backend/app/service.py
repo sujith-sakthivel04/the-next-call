@@ -111,7 +111,7 @@ def lesson_view(conn, lesson_id: str) -> dict:
               else "approved, not published" if not store.memory_of(conn, "lesson", lesson_id)
               else "approved, not enough support" if incidents < policy.MIN_INCIDENTS
               else "approved, needs review" if changed and changed["status"] == "needs_review" else "approved")
-    statement = (f'Customers passed "{row["check_question"]}" in earlier cases later confirmed as takeovers, with the '
+    statement = (f'Customers passed “{row["check_question"]}” in earlier cases later confirmed as takeovers, with the '
                  "same kind of reason and the same order of account events. In such a case, ask another question.")
     return {**row, "statement": statement, "status": status, "approval": approval, "last_change": changed, "incident_count": incidents,
             "incidents_needed": policy.MIN_INCIDENTS,
@@ -267,7 +267,8 @@ def _record(question: str, past: list, lesson_ids: list[str]) -> dict:
         order = tuple(e.type for e in sorted(p.events, key=lambda e: e.at) if e.type in KEPT)
         situations.setdefault(order, []).append(p)
     grouped = sorted(({"event_order": list(order), "incidents": len({p.incident for p in cases}),
-                       "case_ids": [p.id for p in cases]} for order, cases in situations.items()),
+                       "case_ids": [p.id for p in cases],
+                       "wearing_out": len({p.incident for p in cases}) >= policy.MIN_INCIDENTS} for order, cases in situations.items()),
                      key=lambda s: -s["incidents"])
     worst = grouped[0]["incidents"] if grouped else 0
     return {

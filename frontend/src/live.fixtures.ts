@@ -1,6 +1,6 @@
 // A fake API for the tests: the shapes the backend returns, trimmed, with made-up content.
 // Text is deliberately unlike the sample data, so a test can tell the two apart.
-import type { ApiCase, ApiDecision, ApiLesson, ApiPast } from './api'
+import type { ApiCase, ApiCheck, ApiDecision, ApiExplained, ApiLesson, ApiPast } from './api'
 
 const event = (id: string, type: string, time: string) => ({ id, type, occurred_at: `2026-12-24T${time}:00Z`, detail: '' })
 const events = (prefix: string) => [
@@ -39,18 +39,30 @@ export function openCase(id: string, name: string, flagged: boolean): ApiCase {
       { sender: 'customer', text: `${name} fake story.`, english: null },
       { sender: 'customer', text: `${name} fake yes.`, english: null },
     ],
-    comparisons: [
-      { past_case_id: 'P-1', status: 'compared', same_reason: true, why: 'fake why', source: 'fake model' },
-      { past_case_id: 'P-2', status: 'compared', same_reason: true, why: 'fake why', source: 'fake model' },
-      { past_case_id: 'lib-7', status: 'compared', same_reason: false, why: 'fake why', source: 'fake model' },
-    ],
+    reading: { reason: `${name} fake reading.`, quote: `${name} fake story.` },
+    follow_ups: [],
     decisions: [decision(id, flagged)],
+  }
+}
+
+export function explained(d: ApiDecision): ApiExplained {
+  const close = { outcome: 'confirmed', same_reason: true, order_matches: true, why: 'fake why', source: 'fake model', matched: null }
+  return {
+    decision: d,
+    closest: [
+      { ...close, case_id: 'P-1', score: 0.8451 },
+      { ...close, case_id: 'P-2', score: 0.8 },
+      { ...close, case_id: 'lib-7', score: null, same_reason: false, order_matches: false },
+    ],
+    trace: { agent_id: 'fake agent', message_id: 'fake message', steps: ['fake first step', 'fake second step'], failure: null, created_at: '2026-12-25T11:33:00Z' },
+    memories: [{ meko_id: `memory-${d.case_id}`, role: 'signals', kind: 'chat_finding', subject_id: d.case_id }],
   }
 }
 
 const past = (id: string): ApiPast => ({
   id,
   language: 'en',
+  check_question: 'Fake check question?',
   passed_check: true,
   is_library: false,
   outcome: 'confirmed',
@@ -58,7 +70,12 @@ const past = (id: string): ApiPast => ({
   note: `${id} fake note`,
   enabled: true,
   events: events(`${id}-e`),
-  chat: [{ sender: 'customer', text: `${id} fake chat.`, english: null }],
+  chat: [
+    { sender: 'customer', text: `${id} fake chat.`, english: null },
+    { sender: 'bank', text: 'Fake check question?', english: null },
+    { sender: 'customer', text: `${id} fake yes.`, english: null },
+  ],
+  reading: { reason: `${id} fake reading.`, quote: `${id} fake chat.` },
 })
 
 export const libraryCase: ApiPast = {
@@ -72,6 +89,7 @@ export const lesson: ApiLesson = {
   id: 'LESSON-9',
   check_question: 'Fake check question?',
   next_question: 'Fake follow-up question?',
+  statement: 'Fake lesson statement.',
   status: 'approved',
   approval: { approved_by: 'A fake approver', approved_at: '2026-12-25T11:32:00Z' },
   incident_count: 2,
@@ -79,14 +97,42 @@ export const lesson: ApiLesson = {
   supporting_cases: [{ case_id: 'P-1' }, { case_id: 'P-2' }],
 }
 
+const never: ApiCheck = {
+  question: 'Fake follow-up question?', status: 'never asked', asked: 0, passed_in_takeovers: 0, stopped_takeovers: 0,
+  passed_by_innocent: 0, failed_by_innocent: 0, answer_unknown: 0, situations: [], lesson_ids: [],
+}
+
+export function checks(cases: string[]): ApiCheck[] {
+  const worn = cases.length > 1
+  return [
+    {
+      ...never,
+      question: 'Fake check question?',
+      status: worn ? 'wearing out' : 'fooled once',
+      asked: cases.length + 1,
+      passed_in_takeovers: cases.length,
+      answer_unknown: 1,
+      situations: [{ event_order: ['device_registered', 'password_reset', 'payee_added'], incidents: cases.length, case_ids: cases, wearing_out: worn }],
+      lesson_ids: ['LESSON-9'],
+    },
+    never,
+  ]
+}
+
 /** Behaves like the backend for reads and switches. Switching P-1 or P-2 off unflags everyone. */
 export function fakeApi({ danielFlagged = true } = {}) {
   const calls: string[] = []
   const off = new Set<string>()
-  const customers = () => [
-    openCase('C-1', 'Elena', !off.size),
-    openCase('C-2', 'Daniel', danielFlagged && !off.size),
-  ]
+  const decided = new Map<string, ApiDecision>()
+  const customers = (first = 1) => {
+    const cases = [openCase('C-1', 'Elena', !off.size), openCase('C-2', 'Daniel', danielFlagged && !off.size)]
+    cases.forEach((c, i) => {
+      c.latest_decision = { ...c.latest_decision!, id: first + i }
+      c.decisions = [c.latest_decision]
+      decided.set(String(first + i), c.latest_decision)
+    })
+    return cases
+  }
   const fetch = async (url: string | URL | Request, init?: RequestInit) => {
     const path = String(url).replace(/^\/api/, '')
     const method = init?.method ?? 'GET'
@@ -96,12 +142,14 @@ export function fakeApi({ danielFlagged = true } = {}) {
       const id = path.split('/')[2]
       if (JSON.parse(String(init!.body)).enabled) off.delete(id)
       else off.add(id)
-      body = { past_case_id: id, enabled: !off.has(id), decisions: customers().map((c) => ({ ...c.latest_decision!, id: calls.length })) }
+      body = { past_case_id: id, enabled: !off.has(id), decisions: customers(calls.length * 10).map((c) => c.latest_decision) }
     } else if (method !== 'GET') throw new Error(`The screen must not send ${method} ${path}`)
     else if (path === '/cases') body = customers()
     else if (path.startsWith('/cases/')) body = customers().find((c) => path.endsWith(c.id))
     else if (path === '/past-cases') body = [past('P-1'), past('P-2'), libraryCase].map((p) => ({ ...p, enabled: !off.has(p.id) }))
-    else if (path === '/lessons/LESSON-9') body = { ...lesson, incident_count: 2 - off.size }
+    else if (path === '/lessons') body = [{ ...lesson, incident_count: 2 - off.size }]
+    else if (path === '/checks') body = checks(['P-1', 'P-2'].filter((id) => !off.has(id)))
+    else if (path.startsWith('/decisions/')) body = explained(decided.get(path.split('/')[2])!)
     else return new Response('{}', { status: 404 })
     return new Response(JSON.stringify(body))
   }

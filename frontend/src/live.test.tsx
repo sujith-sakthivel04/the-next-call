@@ -1,9 +1,10 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { liveStory, loadLive, openSource, switchMemory, type Live, type Source } from './api'
+import { liveStory, loadLive, mainLesson, matchedIds, openSource, questionsHeadline, switchMemory, type Live, type Source } from './api'
 import { fakeApi } from './live.fixtures'
 import LiveEvidence from './LiveEvidence'
 import LiveStatus from './LiveStatus'
+import Questions from './Questions'
 import Scene from './Scene'
 import { initial } from './state'
 import { sampleStory, type Story } from './story'
@@ -18,6 +19,7 @@ function screen(story: Story, step: number, source: Source = 'live') {
   return html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')
 }
 const every = (story: Story) => [1, 2, 3, 4, 5].map((n) => screen(story, n)).join(' ')
+const questions = (live: Live) => renderToStaticMarkup(<Questions live={live} />).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')
 const evidence = (live: Live) => renderToStaticMarkup(<LiveEvidence live={live} busy={false} onToggle={nothing} />)
 
 /** Words that exist only in the sample data or were written for it. */
@@ -47,12 +49,14 @@ describe('missing data', () => {
   const bare: Live = {
     cases: [{ id: 'C-1' }, { id: 'C-2' }],
     past: [],
-    lesson: null,
+    lessons: [],
+    checks: [],
+    explained: {},
   }
 
   it('shows "not recorded" and fills nothing in', () => {
     const story = liveStory(bare, null)
-    const text = every(story) + evidence(bare)
+    const text = every(story) + evidence(bare) + questions(bare)
     for (const part of ['Name not recorded', 'Decision not recorded', 'not recorded', 'Lesson: not recorded']) {
       expect(text).toContain(part)
     }
@@ -69,11 +73,20 @@ describe('missing data', () => {
     expect(screen(story, 3)).toContain('Outcome not recorded')
   })
 
-  it('says the score is not recorded, and shows one if the API starts sending it', async () => {
+  it('shows a score, reason and order only where they are recorded', async () => {
     const live = await loadLive(fakeApi().fetch)
-    expect(screen(liveStory(live, null), 3)).toContain('Score not recorded')
-    live.cases[0].comparisons![0].score = 0.8451
-    expect(screen(liveStory(live, null), 3)).toContain('Score 0.845')
+    const step3 = (l: Live) => screen(liveStory(l, null), 3).replaceAll('\u00a0', ' ')
+    expect(step3(live)).toContain('Same reason, same order. Meko score 0.845.')
+    Object.assign(live.explained['C-1'].closest![0], { score: null, same_reason: null, order_matches: null })
+    expect(step3(live)).toContain('Reason not recorded, order not recorded. Meko score not recorded.')
+    expect(step3({ ...live, explained: {} })).not.toContain('0.8')
+  })
+
+  it('shows the whole chat as the quote if the chat was not read', async () => {
+    const live = await loadLive(fakeApi().fetch)
+    expect(liveStory(live, null).open[0].quote.text).toBe('Elena fake story.')
+    live.cases[0].reading = null
+    expect(liveStory(live, null).open[0].quote.text).toBe('Elena fake story. Elena fake yes.')
   })
 
   it('shows a library case, which has no date', async () => {
@@ -92,7 +105,7 @@ describe('Daniel flagged, as in the saved run', () => {
     expect(step4).toContain('Ask Elena and Daniel: “Fake follow-up question?”')
     expect(step4).not.toContain('Keep monitoring')
     expect(step4).not.toContain('She was told to')
-    expect(step4).toContain('Approved by A fake approver, 25 Dec 11:32 UTC.')
+    expect(step4).toContain('LESSON-9, approved by A fake approver, 25 Dec 11:32 UTC.')
     expect(step4).not.toContain('Approve lesson')
   })
 
@@ -101,6 +114,76 @@ describe('Daniel flagged, as in the saved run', () => {
     expect(story.chosen).toBe('C-2')
     expect(screen(story, 3)).toContain('Spacing removed. Only the order is compared.')
     expect(story.notes[2]).toContain('returned these for Daniel')
+  })
+})
+
+describe('why a decision was made', () => {
+  it('uses the matched cases the decision records, and its reason only for older decisions', async () => {
+    const [{ latest_decision: old }] = (await loadLive(fakeApi().fetch)).cases
+    expect(matchedIds(old!)).toEqual(['P-1', 'P-2'])
+    expect(matchedIds({ ...old!, evidence: { ...old!.evidence, matched_case_ids: ['P-2'] } })).toEqual(['P-2'])
+    expect(matchedIds({ ...old!, evidence: { ...old!.evidence, matched_case_ids: [] } })).toEqual([])
+  })
+
+  it('shows the agent’s steps, the reading, the lesson and what each memory holds', async () => {
+    const html = evidence(await loadLive(fakeApi().fetch))
+    for (const text of ['in 2 steps', 'fake second step', 'Elena fake reading.', 'Fake lesson statement.', 'Chat reading of C-1', 'score 0.845'])
+      expect(html).toContain(text)
+  })
+
+  it('sets a case aside for its order, by what the API says', async () => {
+    const live = await loadLive(fakeApi({ danielFlagged: false }).fetch)
+    live.cases[1].latest_decision!.evidence!.matched_case_ids = []
+    live.explained['C-2'].closest![0].order_matches = false
+    const [first] = liveStory(live, 'C-2').considered
+    expect(first.aside).toEqual({ pass: 2, label: 'Different order' })
+  })
+
+  it('tells the lesson the newest decision used, and says if it is no longer in use', async () => {
+    const live = await loadLive(fakeApi().fetch)
+    live.lessons.unshift({ id: 'LESSON-1', statement: 'Another lesson.' })
+    expect(mainLesson(live)?.id).toBe('LESSON-9')
+    Object.assign(live.lessons[1], { status: 'retired', last_change: { status: 'retired', reason: 'Fake doubt.', changed_by: 'B' } })
+    const step4 = liveStory(live, null)
+    expect(step4.headlines[3]).toBe('The lesson was retired.')
+    expect(step4.lesson.status).toContain('Retired by B: Fake doubt.')
+  })
+})
+
+describe('the questions page', () => {
+  it('shows which question is wearing out, and what is suggested instead', async () => {
+    const live = await loadLive(fakeApi().fetch)
+    const text = questions(live)
+    for (const part of ['One question is wearing out.', 'Wearing out', '2 takeovers got past it', '1 finished case with the answer not recorded',
+      '2 separate takeovers with New phone, then Password reset, then New payee', 'P-1 fake yes.', 'LESSON-9 covers it: approved.',
+      'Suggested now for Elena and Daniel']) expect(text).toContain(part)
+  })
+
+  it('follows the switches', async () => {
+    const api = fakeApi()
+    const text = questions(await switchMemory(api.fetch, await loadLive(api.fetch), 'P-1', false))
+    expect(text).toContain('No question is wearing out.')
+    expect(text).toContain('Fooled once')
+    expect(text).not.toContain('Suggested now')
+  })
+
+  it('takes the verdict from the API, never from the counts', async () => {
+    const live = await loadLive(fakeApi().fetch)
+    live.checks[0].status = 'no recorded failure'
+    expect(questionsHeadline(live)).toBe('No question is wearing out.')
+  })
+
+  it('does not pass off the reason as the answer', async () => {
+    const live = await loadLive(fakeApi().fetch)
+    live.past[0].chat = live.past[0].chat!.slice(0, 1)
+    expect(questions(live)).toContain('Exact words not recorded')
+    expect(questions(live)).not.toContain('P-1 fake chat.')
+  })
+
+  it('names the cases that do not fit', async () => {
+    const live = await loadLive(fakeApi().fetch)
+    live.checks[0].situations[0].case_ids = ['P-1', 'P-2', 'X-3', 'X-4', 'X-5', 'X-6']
+    expect(questions(live)).toContain('And 2 more: X-5, X-6')
   })
 })
 
