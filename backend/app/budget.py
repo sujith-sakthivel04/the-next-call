@@ -22,6 +22,13 @@ def used() -> dict:
             "meko_calls": sum(not r["tool"].startswith("gemini") for r in rows)}
 
 
+def start_step(gemini: int, meko_searches: int) -> None:
+    """Sets the limits for one run, counted from now."""
+    now = used()
+    for key, limit in (("gemini", gemini), ("meko_searches", meko_searches)):
+        BEFORE_STEP[key], STEP_LIMIT[key] = now[key], limit
+
+
 def _check(key: str, name: str) -> None:
     if used()[key] >= BEFORE_STEP[key] + STEP_LIMIT[key]:
         raise LimitReached(f"{name} limit of {STEP_LIMIT[key]} for this step reached")

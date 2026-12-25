@@ -1,7 +1,7 @@
 """SQL reads and writes. No decisions are made here."""
 from psycopg.types.json import Jsonb
 
-from .policy import Event, Lesson, PastCase
+from .policy import Event, FollowUp, Lesson, PastCase
 
 NOT_COMPARED = "not compared yet"
 
@@ -24,13 +24,20 @@ def chat(conn, case_id: str) -> list[dict]:
                         "WHERE case_id = %s ORDER BY position", (case_id,)).fetchall()
 
 
+def follow_ups(conn, case_id: str) -> list[dict]:
+    """Oldest first."""
+    return conn.execute("SELECT question, passed, note, recorded_by, recorded_at FROM follow_ups WHERE case_id = %s "
+                        "ORDER BY id", (case_id,)).fetchall()
+
+
 def decisions(conn, case_id: str) -> list[dict]:
     return conn.execute("SELECT * FROM decisions WHERE case_id = %s ORDER BY id", (case_id,)).fetchall()
 
 
 def past_cases(conn) -> list[dict]:
     return conn.execute(
-        "SELECT c.id, c.language, c.passed_check, c.is_sample, c.is_library, o.incident, o.outcome, o.decided_on, o.note, "
+        "SELECT c.id, c.language, c.check_question, c.passed_check, c.is_sample, c.is_library, o.incident, o.outcome, "
+        "o.decided_on, o.decided_by, o.note, "
         "coalesce(s.enabled, true) AS enabled "
         "FROM cases c JOIN past_case_outcomes o ON o.case_id = c.id "
         "LEFT JOIN memory_switches s ON s.past_case_id = c.id ORDER BY c.id").fetchall()
@@ -81,22 +88,46 @@ def approval(conn, lesson_id: str) -> dict | None:
     return conn.execute("SELECT * FROM approvals WHERE lesson_id = %s", (lesson_id,)).fetchone()
 
 
+def lesson_status(conn, lesson_id: str) -> dict | None:
+    """The newest thing a person decided besides approving it."""
+    return conn.execute("SELECT status, reason, changed_by, changed_at FROM lesson_status WHERE lesson_id = %s "
+                        "ORDER BY id DESC LIMIT 1", (lesson_id,)).fetchone()
+
+
+def retired_ids(conn) -> set[str]:
+    """Rejected and retired lessons: neither may ever support a recommendation."""
+    return {r["lesson_id"] for r in conn.execute(
+        "SELECT DISTINCT ON (lesson_id) lesson_id, status FROM lesson_status ORDER BY lesson_id, id DESC")
+        if r["status"] in ("rejected", "retired")}
+
+
+def policy_follow_ups(conn, case_id) -> tuple[FollowUp, ...]:
+    return tuple(FollowUp(f["question"], f["passed"]) for f in follow_ups(conn, case_id))
+
+
+def policy_past(conn, row: dict) -> PastCase:
+    """row: one of past_cases()."""
+    return PastCase(row["id"], row["incident"], row["outcome"] == "confirmed", row["passed_check"],
+                    policy_events(conn, row["id"]), row["enabled"], row["check_question"],
+                    policy_follow_ups(conn, row["id"]))
+
+
 def policy_events(conn, case_id) -> tuple[Event, ...]:
     return tuple(Event(e["id"], e["type"], -e["minutes_before_chat"] if e["minutes_before_chat"] is not None
                        else e["occurred_at"].timestamp() / 60) for e in events(conn, case_id))
 
 
 def policy_lessons(conn) -> list[Lesson]:
-    """For the lesson view only. Recommendations use the lessons the review agent finds in Meko."""
+    """For the lesson view, and to skip cases no lesson can apply to. Recommendations use the lessons the
+    review agent finds in Meko."""
     past = {p["id"]: p for p in past_cases(conn)}
+    retired = retired_ids(conn)
     result = []
     for lesson_id in lesson_ids(conn):
-        supports = tuple(
-            PastCase(i, past[i]["incident"], past[i]["outcome"] == "confirmed", past[i]["passed_check"],
-                     policy_events(conn, i), past[i]["enabled"])
-            for i in supporting_ids(conn, lesson_id))
+        supports = tuple(policy_past(conn, past[i]) for i in supporting_ids(conn, lesson_id))
         found = approval(conn, lesson_id)
-        result.append(Lesson(lesson_id, supports, found and found["id"]))
+        result.append(Lesson(lesson_id, supports, found and found["id"], lesson(conn, lesson_id)["check_question"],
+                             lesson_id in retired))
     return result
 
 

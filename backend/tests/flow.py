@@ -38,7 +38,8 @@ async def up_to_draft(fake, library=False):
     for case_id in (ELENA, DANIEL, NEW):
         await account.run(fake, packs, case_id)
         finding = await conversation.run(fake, packs, model, case_id)
-    return packs, model, await learning.confirmed(fake, packs, model, NEW, finding)
+    drafts = await learning.confirmed(fake, packs, model, NEW, finding)
+    return packs, model, drafts[0] if drafts else None
 
 
 async def up_to_published(fake, **kwargs):

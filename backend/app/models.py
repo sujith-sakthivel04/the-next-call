@@ -1,9 +1,11 @@
 """API request and response shapes."""
 from datetime import date, datetime
-from typing import Literal
+from typing import Annotated, Literal
 
-from pydantic import BaseModel, Field
+from pydantic import AwareDatetime, BaseModel, Field, StringConstraints
 
+Text = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=500)]
+Id = Annotated[str, StringConstraints(pattern=r"^[A-Za-z0-9._-]{1,64}$")]
 Result = Literal["monitor", "ask_another_question", "human_review"]
 
 
@@ -52,7 +54,17 @@ class Comparison(BaseModel):
     source: str | None
 
 
+class FollowUp(BaseModel):
+    question: str
+    passed: bool
+    note: str
+    recorded_by: str
+    recorded_at: datetime
+
+
 class CaseDetail(CaseSummary):
+    kind: Literal["open", "past"]
+    follow_ups: list[FollowUp]
     check_question: str
     passed_check: bool | None
     events: list[Event]
@@ -67,6 +79,8 @@ class PastCase(BaseModel):
     passed_check: bool | None
     is_sample: bool
     is_library: bool
+    check_question: str
+    decided_by: str | None
     incident: str
     outcome: Literal["confirmed", "cleared"]
     decided_on: date | None
@@ -80,6 +94,13 @@ class Approval(BaseModel):
     id: int
     approved_by: str
     approved_at: datetime
+
+
+class LessonChange(BaseModel):
+    status: Literal["rejected", "needs_review", "kept", "retired"]
+    reason: str
+    changed_by: str
+    changed_at: datetime
 
 
 class Support(BaseModel):
@@ -96,25 +117,93 @@ class Lesson(BaseModel):
     is_sample: bool
     status: str
     approval: Approval | None
+    last_change: LessonChange | None
     incident_count: int
     incidents_needed: int
     supporting_cases: list[Support]
 
 
-class ApproveRequest(BaseModel):
-    approved_by: str = Field(min_length=1, max_length=100, pattern=r"\S")
+class Reason(BaseModel):
+    reason: Text
 
 
 class SwitchRequest(BaseModel):
     enabled: bool
 
 
-class ApproveResult(BaseModel):
-    lesson: Lesson
-    decisions: list[Decision]
-
-
 class SwitchResult(BaseModel):
     past_case_id: str
     enabled: bool
     decisions: list[Decision]
+
+
+class LessonResult(BaseModel):
+    lesson: Lesson
+    decisions: list[Decision]
+
+
+class FollowUpRequest(BaseModel):
+    question: Text                     # must be the one suggested now, so a stale screen cannot record a wrong one
+    passed: bool
+    note: str = Field("", max_length=2000)
+
+
+class OutcomeRequest(BaseModel):
+    outcome: Literal["confirmed", "cleared"]
+    incident: Id                       # reports of one incident share it and count once
+    note: Text
+
+
+class OutcomeResult(BaseModel):
+    case_id: str
+    outcome: Literal["confirmed", "cleared"]
+    drafted_lesson_ids: list[str]
+    lessons_sent_back: list[str]
+    decisions: list[Decision]
+
+
+class NewEvent(BaseModel):
+    id: Id
+    account_id: Id
+    type: Annotated[str, StringConstraints(pattern=r"^[a-z_]{1,40}$")]
+    occurred_at: AwareDatetime
+    detail: str = Field("", max_length=500)
+
+
+class EventBatch(BaseModel):
+    events: list[NewEvent] = Field(min_length=1, max_length=2000)
+
+
+class NewMessage(BaseModel):
+    sender: Literal["bank", "customer"]
+    text: Annotated[str, StringConstraints(min_length=1, max_length=2000)]
+
+
+class NewCase(BaseModel):
+    id: Id
+    account_id: Id
+    name: str | None = Field(None, max_length=100)
+    language: Literal["en", "es", "fr", "zh"]
+    check_question: Text
+    contacted_at: AwareDatetime
+    chat: list[NewMessage] = Field(min_length=1, max_length=100)
+
+
+class Situation(BaseModel):
+    event_order: list[str]
+    incidents: int
+    case_ids: list[str]
+
+
+class CheckRecord(BaseModel):
+    question: str
+    status: Literal["never asked", "no recorded failure", "fooled once", "fooled in different situations",
+                    "wearing out"]
+    asked: int
+    passed_in_takeovers: int
+    stopped_takeovers: int
+    passed_by_innocent: int
+    failed_by_innocent: int
+    answer_unknown: int
+    situations: list[Situation]
+    lesson_ids: list[str]

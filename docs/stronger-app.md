@@ -1,0 +1,56 @@
+# What branch app-stronger adds
+
+Built and tested with stand-ins for Meko and Gemini. **Not yet run live.** The comparison step is still
+version 2, unchanged; moving to version 3 is separate work.
+
+## What is new
+
+- **Lessons are about one check.** A lesson only applies to a case whose latest question is the one the lesson is
+  about. Evidence saved earlier is read as "Is this your new phone?", the only check that existed.
+- **Follow-up answers and outcomes.** A person records whether the customer passed the suggested question, and
+  later whether the case was a takeover. A failed follow-up gives `human_review`.
+- **Questions can be fooled too.** A question passed in one confirmed takeover with the same event order is no
+  longer suggested in that situation. After two, the learning agent drafts a lesson about it, which needs
+  approval like any other. If no question is left, a person takes over.
+- **New examples join a lesson.** A later confirmed case that matches an approved lesson is added to its support
+  automatically, without a new approval, and says so in its Meko metadata. Without this, newer cases push the
+  first two out of the 3 closest and the lesson stops working.
+- **Track record.** `GET /checks` counts, for each question, how often it was passed in takeovers, by event order.
+- **Fewer calls.** A case that no published lesson can apply to is decided by code, with no search or comparison.
+- **Control.** Every change needs a reviewer's token (`REVIEWERS` in `.env`). Drafts can be rejected and approved
+  lessons retired. When a customer that a lesson flagged is cleared, the lesson is marked for review.
+- **Event stream.** `scripts/16_make_stream.py` writes 2,000 events, 48 support contacts and 16 planted takeovers.
+  `backend/stream.py` plays them in time order and scores the result.
+
+## API
+
+| Method and path | What it does |
+|---|---|
+| `GET /checks`, `GET /lessons` | Track record of each question; all lessons |
+| `POST /events` | Add account events (up to 2,000 at once) |
+| `POST /cases` | A support contact becomes a case, with the account's last 48 hours of events |
+| `POST /cases/{id}/follow-up` | `{"question", "passed", "note"}` |
+| `POST /cases/{id}/outcome` | `{"outcome": "confirmed" or "cleared", "incident", "note"}` |
+| `POST /lessons/{id}/approve` | No body any more: the name comes from the token |
+| `POST /lessons/{id}/reject`, `/retire`, `/keep` | `{"reason"}` |
+
+Changes need the header `Authorization: Bearer <token>`.
+
+## The stream, live
+
+    python backend/stream.py --gemini-limit 200 --search-limit 200
+
+It wipes the app database and needs four empty datapacks. The stand-in run used about 150 Gemini calls, retries
+not included. If the quota ends, continue with `--resume`. Results go to `data/stream/runs/`.
+
+The stand-in tests use a reader that is never wrong and a made-up search order. Their catch counts check the
+code. They are not results and must not be quoted.
+
+## Known limits
+
+- Only the 3 closest finished cases are compared, as in the final test. Many similar innocent cases can push a
+  confirmed one out, so some takeovers are missed even with a lesson.
+- Two lessons about the same pattern can exist if their cases never appear together in a search.
+- "Without shared memory" catches nothing by design, because the policy only acts on lessons. The fairer
+  comparison in the score is the event-order rule, which asks everyone with a known order.
+- The stream was written by the same author as the code. It is a demonstration, not an independent test.

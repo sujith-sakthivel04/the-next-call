@@ -35,6 +35,23 @@ def show() -> dict:
     return {case_id: d["result"] for case_id, (_, d) in latest.items()}
 
 
+async def load_past(meko, packs, model, post=None, wait: float = 15, leave_out=frozenset()) -> None:
+    """The playbook, the sample past cases and the library."""
+    title("Playbook")
+    print(f"    playbook document key: {await playbook.upload(meko, packs, post)}")
+
+    title("Past cases loaded: sample cases, then 80 synthetic library cases")
+    with db.connect() as conn:
+        sample_past = [p["id"] for p in store.past_cases(conn) if p["is_sample"]]
+    for case_id in sample_past:
+        if case_id not in leave_out:
+            await account.run(meko, packs, case_id)
+            finding = await conversation.run(meko, packs, model, case_id)
+            await learning.publish_past_case(meko, packs, case_id, finding)
+    await loader.load_library(meko, packs)
+    await asyncio.sleep(wait)          # indexing can lag; the final test waited the same
+
+
 async def story(open_session, model, approver, post=None, wait: float = 15) -> list[tuple[str, dict]]:
     """Returns the open cases' results after each stage."""
     stages = []
@@ -52,21 +69,10 @@ async def story(open_session, model, approver, post=None, wait: float = 15) -> l
 
     with db.connect() as conn:
         seed.reset(conn)
-        sample_past = [p["id"] for p in store.past_cases(conn) if not p["is_library"]]
         open_ids = [c["id"] for c in store.cases(conn, "open")]
 
     async with open_session() as meko:
-        title("Playbook")
-        print(f"    playbook document key: {await playbook.upload(meko, packs, post)}")
-
-        title("Past cases loaded: sample cases, then 80 synthetic library cases")
-        for case_id in sample_past:
-            if case_id != NEWLY_CONFIRMED:
-                await account.run(meko, packs, case_id)
-                finding = await conversation.run(meko, packs, model, case_id)
-                await learning.publish_past_case(meko, packs, case_id, finding)
-        await loader.load_library(meko, packs)
-        await asyncio.sleep(wait)          # indexing can lag; the final test waited the same
+        await load_past(meko, packs, model, post, wait, leave_out={NEWLY_CONFIRMED})
 
         title("Open cases read by the account and conversation agents")
         for case_id in open_ids:
@@ -90,7 +96,8 @@ async def from_confirmation(open_session, model, approver, packs, stage) -> None
         if not saved:
             await account.run(meko, packs, NEWLY_CONFIRMED)
         finding = await conversation.run(meko, packs, model, NEWLY_CONFIRMED)
-        lesson_id = await learning.confirmed(meko, packs, model, NEWLY_CONFIRMED, finding)
+        drafts = await learning.confirmed(meko, packs, model, NEWLY_CONFIRMED, finding)
+    lesson_id = drafts[0] if drafts else None      # the sample case was asked one question: at most one draft
     print(f"  draft: {lesson_id or 'none'}")
 
     title("Lesson approved, published and rechecked")
@@ -151,7 +158,7 @@ async def main() -> int:
     except (llm.QuotaExhausted, budget.LimitReached) as e:
         print(f"\nSTOPPED: {e}. Nothing after this point ran.")
         code = 2
-    except (MekoError, NeedsReading, workflow.PublishFailed) as e:
+    except (MekoError, llm.GeminiError, NeedsReading, workflow.PublishFailed) as e:
         print(f"\nSTOPPED: {e}")
         code = 1
     end = budget.used()

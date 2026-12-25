@@ -38,12 +38,13 @@ def database():
 
 
 @pytest.fixture
-def client(database):
+def client(database, monkeypatch):
     from fastapi.testclient import TestClient
 
     from app.main import app
 
-    with TestClient(app) as client:
+    monkeypatch.setenv("REVIEWERS", "Test Reviewer=test-token-0123456789")
+    with TestClient(app, headers={"Authorization": "Bearer test-token-0123456789"}) as client:
         assert client.post("/reset").status_code == 200
         with psycopg.connect(database) as conn:
             conn.execute("DELETE FROM meko_datapacks")

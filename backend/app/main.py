@@ -1,12 +1,16 @@
 """The API. It records recommendations; nothing here blocks, pays or contacts anyone."""
 from contextlib import asynccontextmanager
 from types import SimpleNamespace
+from typing import Annotated
 
-from fastapi import FastAPI, Request
+from fastapi import Depends, FastAPI, Request
 from fastapi.responses import JSONResponse
 
-from . import budget, db, llm, models, seed, service, store, workflow
-from .meko_client import open_meko
+from . import auth, budget, db, llm, models, seed, service, store, workflow
+from .meko_client import MekoError, open_meko
+
+
+Reviewer = Annotated[str, Depends(auth.reviewer)]
 
 
 @asynccontextmanager
@@ -32,8 +36,9 @@ def refused(request: Request, error: service.Refused):
     return JSONResponse(status_code=409, content={"detail": str(error)})
 
 
+@app.exception_handler(MekoError)
 @app.exception_handler(workflow.PublishFailed)
-def publish_failed(request: Request, error: workflow.PublishFailed):
+def publish_failed(request: Request, error: Exception):
     return JSONResponse(status_code=502, content={"detail": str(error)})
 
 
@@ -68,9 +73,10 @@ def list_cases():
 def get_case(case_id: str):
     with db.connect() as conn:
         row = store.case(conn, case_id)
-        if row is None or row["kind"] != "open":
-            raise service.NotFound(f"No open case {case_id}")
+        if row is None or (row["kind"] != "open" and not store.decisions(conn, case_id)):
+            raise service.NotFound(f"No case {case_id} with a history here")   # other past cases: /past-cases
         return {**_summary(conn, row), "events": store.events(conn, case_id), "chat": store.chat(conn, case_id),
+                "follow_ups": store.follow_ups(conn, case_id),
                 "comparisons": store.comparison_view(conn, case_id), "decisions": store.decisions(conn, case_id)}
 
 
@@ -81,28 +87,86 @@ def list_past_cases():
                 for p in store.past_cases(conn)]
 
 
+@app.get("/lessons", response_model=list[models.Lesson])
+def list_lessons():
+    with db.connect() as conn:
+        return [service.lesson_view(conn, i) for i in store.lesson_ids(conn)]
+
+
 @app.get("/lessons/{lesson_id}", response_model=models.Lesson)
 def get_lesson(lesson_id: str):
     with db.connect() as conn:
         return service.lesson_view(conn, lesson_id)
 
 
-@app.post("/lessons/{lesson_id}/approve", response_model=models.ApproveResult)
-async def approve_lesson(lesson_id: str, body: models.ApproveRequest):
-    decisions = await workflow.approve_and_publish(services.open_meko, services.model, lesson_id,
-                                                   body.approved_by)
+@app.get("/checks", response_model=list[models.CheckRecord])
+def list_checks():
+    """How each question the bank asks has done so far."""
+    with db.connect() as conn:
+        return service.check_records(conn)
+
+
+@app.post("/events")
+def add_events(body: models.EventBatch, by: Reviewer):
+    with db.connect() as conn:
+        added = service.add_events(conn, [e.model_dump() for e in body.events])
+    return {"received": len(body.events), "added": added}
+
+
+@app.post("/cases", response_model=models.Decision, status_code=201)
+async def new_case(body: models.NewCase, by: Reviewer):
+    """A customer contacted support. The case takes the account's recent events from the stream."""
+    return await workflow.take_in(services.open_meko, services.model, body.model_dump())
+
+
+@app.post("/cases/{case_id}/follow-up", response_model=models.Decision)
+async def follow_up(case_id: str, body: models.FollowUpRequest, by: Reviewer):
+    return await workflow.follow_up(services.open_meko, services.model, case_id, body.question, body.passed,
+                                    body.note, by)
+
+
+@app.post("/cases/{case_id}/outcome", response_model=models.OutcomeResult)
+async def close_case(case_id: str, body: models.OutcomeRequest, by: Reviewer):
+    return await workflow.close(services.open_meko, services.model, case_id, body.outcome, body.incident,
+                                body.note, by)
+
+
+@app.post("/lessons/{lesson_id}/approve", response_model=models.LessonResult)
+async def approve_lesson(lesson_id: str, by: Reviewer):
+    decisions = await workflow.approve_and_publish(services.open_meko, services.model, lesson_id, by)
     with db.connect() as conn:
         return {"lesson": service.lesson_view(conn, lesson_id), "decisions": decisions}
 
 
+def _change(lesson_id: str, status: str, reason: str, by: str) -> dict:
+    with db.connect() as conn:
+        decisions = service.change_lesson(conn, lesson_id, status, reason, by)
+        return {"lesson": service.lesson_view(conn, lesson_id), "decisions": decisions}
+
+
+@app.post("/lessons/{lesson_id}/reject", response_model=models.LessonResult)
+def reject_lesson(lesson_id: str, body: models.Reason, by: Reviewer):
+    return _change(lesson_id, "rejected", body.reason, by)
+
+
+@app.post("/lessons/{lesson_id}/retire", response_model=models.LessonResult)
+def retire_lesson(lesson_id: str, body: models.Reason, by: Reviewer):
+    return _change(lesson_id, "retired", body.reason, by)
+
+
+@app.post("/lessons/{lesson_id}/keep", response_model=models.LessonResult)
+def keep_lesson(lesson_id: str, body: models.Reason, by: Reviewer):
+    return _change(lesson_id, "kept", body.reason, by)
+
+
 @app.put("/memories/{past_case_id}", response_model=models.SwitchResult)
-def switch_memory(past_case_id: str, body: models.SwitchRequest):
+def switch_memory(past_case_id: str, body: models.SwitchRequest, by: Reviewer):
     with db.connect() as conn:
         return service.switch_memory(conn, past_case_id, body.enabled)
 
 
 @app.post("/recheck", response_model=list[models.Decision])
-async def recheck():
+async def recheck(by: Reviewer):
     with db.connect() as conn:
         if not conn.execute("SELECT 1 FROM meko_memories WHERE role = 'signals'").fetchone():
             return service.decide_saved(conn, "manual recheck")
@@ -110,7 +174,7 @@ async def recheck():
 
 
 @app.post("/reset")
-def reset():
+def reset(by: Reviewer):
     with db.connect() as conn:
         seed.reset(conn)
     return {"status": "sample data reloaded"}

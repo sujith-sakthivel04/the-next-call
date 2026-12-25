@@ -2,6 +2,7 @@
 import asyncio
 import base64
 import hashlib
+import re
 from pathlib import Path
 
 import httpx
@@ -10,6 +11,15 @@ from ..meko_client import MekoError
 from .base import Run
 
 PLAYBOOK = Path(__file__).resolve().parents[2] / "playbook.md"
+
+
+def asks(text: str) -> list[str]:
+    """Every 'Ask:' line, in order."""
+    return [q.strip() for q in re.findall(r"^Ask:[ \t]*(\S.*)$", text, re.M)]
+
+
+def questions() -> list[str]:
+    return asks(PLAYBOOK.read_text(encoding="utf-8"))
 
 
 async def upload(meko, packs, post=None) -> str:

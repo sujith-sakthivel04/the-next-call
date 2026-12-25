@@ -6,7 +6,7 @@ from pathlib import Path
 from . import db, library, service
 
 SAMPLE = Path(__file__).with_name("sample_data.json")
-TABLES = ("decisions, approvals, comparisons, memory_switches, lesson_supporting_cases, lessons, "
+TABLES = ("event_log, follow_ups, lesson_status, decisions, approvals, comparisons, memory_switches, lesson_supporting_cases, lessons, "
           "past_case_outcomes, chat_messages, account_events, cases, meko_memories, agent_runs, "
           "gemini_results")
 
@@ -45,11 +45,12 @@ def _add_library(conn, check_question: str) -> None:
                      "confirmed" if d["outcome"] == "confirmed_takeover" else "cleared", None, d["resolution_note"])
 
 
-def reset(conn) -> None:
+def reset(conn, open_cases: bool = True) -> None:
+    """open_cases=False leaves out Elena and Daniel, for the event stream."""
     db.lock(conn)
     data = json.loads(SAMPLE.read_text(encoding="utf-8"))
     conn.execute(f"TRUNCATE {TABLES} RESTART IDENTITY")
-    for case in data["open_cases"]:
+    for case in data["open_cases"] if open_cases else []:
         _add_case(conn, case, "open", data["check_question"])
     for case in data["past_cases"]:
         _add_case(conn, case, "past", data["check_question"])

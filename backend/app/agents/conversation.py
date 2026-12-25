@@ -79,7 +79,7 @@ async def run(meko, packs, model, case_id: str, saved_summary: str | None = None
         await agent.add_memory("signals", "chat_finding", case_id, f"Chat finding for {case_id}: {finding['summary']}",
                                json.dumps({"kind": "chat_finding", "case_id": case_id, **finding}, ensure_ascii=False))
         with db.connect() as conn:
-            conn.execute("UPDATE cases SET passed_check = %s WHERE id = %s AND is_library",
+            conn.execute("UPDATE cases SET passed_check = %s WHERE id = %s AND NOT is_sample",
                          (finding["passed_check"], case_id))
         await agent.save_trace("finding saved", "The quote is the numbered customer message, copied by code."
                                if finding["quote"] else "The chat gave no quotable reason.")

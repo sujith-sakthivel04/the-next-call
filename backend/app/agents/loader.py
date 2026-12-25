@@ -12,12 +12,15 @@ def past_text(case_id: str, summary: str, outcome: str, note: str) -> str:
     return f"Past case {case_id}. Summary: {summary} Outcome: {oc}. Resolution: {note}"
 
 
-async def add_finished(agent: Run, past: dict, summary: str, events: list[dict], passed_check, reason) -> str:
+async def add_finished(agent: Run, past: dict, summary: str, events: list[dict], passed_check, reason,
+                       follow_ups: list[dict] = (), lessons: list[str] = ()) -> str:
+    """lessons: published lessons that this case is one more example of."""
     return await agent.add_memory(
         "finished", "past_case", past["id"], past_text(past["id"], summary, past["outcome"], past["note"]),
         json.dumps({"kind": "past_case", "case_id": past["id"], "incident": past["incident"],
                     "outcome": past["outcome"], "events": events, "passed_check": passed_check, "reason": reason,
-                    "summary": summary}, ensure_ascii=False))
+                    "check_question": past["check_question"], "follow_ups": list(follow_ups),
+                    "lessons": list(lessons), "summary": summary}, ensure_ascii=False))
 
 
 async def load_library(meko, packs) -> None:

@@ -1,31 +1,40 @@
 """Review agent. It is given a case id and a notice that something was published, nothing else about lessons.
 It finds lessons and the closest finished cases in Meko; policy.py makes the recommendation."""
-import re
+from dataclasses import replace
 
 from nextcall import compare
 
 from .. import db, frozen, llm, policy, store
+from ..meko_client import MekoError
 from .base import FAILURES, STOPS, Run
+from .playbook import asks
 
 AGENT = "nextcall_review"
 CLOSEST = 3                    # as in the final test
 
 
 async def _signals(agent: Run, case_id: str) -> tuple[dict, dict, list[str]]:
-    """The account and chat findings the other agents saved for this case."""
+    """The newest account and chat findings the other agents saved for this case. The account agent saves again
+    after each follow-up answer, so its newest finding is the one with the most answers."""
     rows = await agent.list_memories("signals")
     found, used = {}, []
     for kind, prefix in (("account_signals", f"Account signals for {case_id}:"),
                          ("chat_finding", f"Chat finding for {case_id}:")):
+        best = None
         for row in rows:
             if row.get("data", "").startswith(prefix):
                 meta = (await agent.read_memory("signals", row["id"])).get("metadata") or {}
-                if meta.get("kind") == kind and meta.get("case_id") == case_id:
-                    found[kind] = meta
-                    used.append(row["id"])
-                    break
-        if kind not in found:
+                if meta.get("kind") == kind and meta.get("case_id") == case_id and (
+                        best is None or len(meta.get("follow_ups", ())) > len(best.get("follow_ups", ()))):
+                    best, best_id = meta, row["id"]
+        if best is None:
             raise llm.GeminiError(f"no {kind.replace('_', ' ')} for {case_id} in Meko")
+        found[kind] = best
+        used.append(best_id)
+    with db.connect() as conn:
+        answered = len(store.follow_ups(conn, case_id))
+    if len(found["account_signals"].get("follow_ups", ())) != answered:
+        raise MekoError(f"the latest follow-up answer for {case_id} has not reached Meko")
     return found["account_signals"], found["chat_finding"], used
 
 
@@ -33,21 +42,41 @@ def _events(rows) -> tuple:
     return tuple(policy.Event(e["id"], e["type"], -float(e["minutes_before_chat"])) for e in rows)
 
 
+def _check(meta: dict) -> dict:
+    return {"check_question": meta.get("check_question", policy.ORIGINAL_CHECK),
+            "follow_ups": frozen.follow_ups(meta.get("follow_ups", ()))}
+
+
 def _past(meta: dict) -> policy.PastCase:
     with db.connect() as conn:
         off = meta["case_id"] in store.disabled_ids(conn)
     return policy.PastCase(meta["case_id"], meta["incident"], meta["outcome"] == "confirmed",
-                           meta["passed_check"], _events(meta["events"]), not off)
+                           meta["passed_check"], _events(meta["events"]), not off, **_check(meta))
 
 
-def pick_question(results: list[dict]) -> dict | None:
-    """The first 'Ask:' line of the best passage that has one."""
+def pick_questions(results: list[dict]) -> dict[str, dict]:
+    """Every 'Ask:' line of the passages found, best passage first, with where it came from."""
+    found = {}
     for hit in results:
-        match = re.search(r"Ask:\s*(.+)", hit.get("chunk_text", ""))
-        if match:
-            return {"question": match.group(1).strip(), "passage": hit["chunk_text"],
-                    "chunk_id": str(hit.get("id")), "document_id": str(hit.get("document_id"))}
-    return None
+        for question in asks(hit.get("chunk_text", "")):
+            found.setdefault(question, {"question": question, "passage": hit["chunk_text"],
+                                        "chunk_id": str(hit.get("id")), "document_id": str(hit.get("document_id"))})
+    return found
+
+
+def fooled_in(conn, events: tuple, question: str) -> tuple[str, ...]:
+    """The bank's own record: confirmed takeovers with this event order whose customer passed the question."""
+    return tuple(p["id"] for p in store.past_cases(conn) if p["outcome"] == "confirmed"
+                 and policy.passed(past := store.policy_past(conn, p), question)
+                 and policy.same_order(events, past.events))
+
+
+def _all_on(case: policy.OpenCase, lessons: list) -> tuple:
+    """The same evidence with every memory switched on: what a later switch could turn it into."""
+    def on(items):
+        return tuple(replace(p, enabled=True) for p in items)
+
+    return replace(case, retrieved=on(case.retrieved)), [replace(l, supports=on(l.supports)) for l in lessons]
 
 
 def failed(case_id: str, failure: str) -> dict:
@@ -61,41 +90,58 @@ def failed(case_id: str, failure: str) -> dict:
 async def run(meko, packs, model, case_id: str, notice: str = "something was published") -> dict:
     agent = Run(AGENT, case_id, meko, packs)
     passed_check, events, retrieved, comparisons, lessons = None, (), [], {}, []
-    memory_ids, playbook, stop, failure = [], None, None, None
+    memory_ids, passages, questions, stop, failure = [], {}, [], None, None
+    check = {}
 
     def case(failure=None):
-        return policy.OpenCase(case_id, passed_check, events, tuple(retrieved), comparisons, failure)
+        return policy.OpenCase(case_id, passed_check, events, tuple(retrieved), comparisons, failure,
+                               **check)
 
     try:
         await agent.open()
         agent.step(f"received case id {case_id} and the notice: {notice}")
         account, chat, used = await _signals(agent, case_id)
         memory_ids += used
-        passed_check, events = chat["passed_check"], _events(account["events"])
+        passed_check, events, check = chat["passed_check"], _events(account["events"]), _check(account)
         query = f"Open case. Summary: {chat['summary']}"
 
         for hit in await agent.search("lessons", query, 10):
             meta = hit.get("metadata") or {}
             if meta.get("kind") != "lesson":
                 continue
+            with db.connect() as conn:
+                known, retired = store.lesson(conn, meta["lesson_id"]), store.retired_ids(conn)
+            if not known or meta["lesson_id"] in retired:
+                agent.step(f"ignored {meta['lesson_id']}: " + ("a person took it out of use" if known
+                                                               else "this app has no approval for it"))
+                continue
             memory_ids.append(hit["id"])
             supports = tuple(_past(s) for s in meta["supports"])
-            lessons.append(policy.Lesson(meta["lesson_id"], supports, meta["approval_id"]))
+            lessons.append(policy.Lesson(meta["lesson_id"], supports, meta["approval_id"],
+                                         meta.get("check_question", policy.ORIGINAL_CHECK)))
             agent.step(f"found {meta['lesson_id']} (memory {hit['id']}) with supporting cases "
                        f"{[p.id for p in supports]}")
         agent.step(f"{len(lessons)} approved lessons found")
 
-        if passed_check and lessons:
+        possible = [l.id for l in lessons if policy.can_apply(case(), l)]
+        if lessons and not possible:
+            agent.step("no lesson is about this check and event order, so nothing was searched or compared")
+        if passed_check and possible:
             hits = await agent.search("finished", query, CLOSEST)
             if len(hits) < CLOSEST:
                 raise llm.GeminiError(f"Meko returned {len(hits)} finished cases, not {CLOSEST}")
-            summaries = {}
+            summaries, members = {}, {}
             for hit in hits:
                 meta = hit["metadata"]
                 memory_ids.append(hit["id"])
                 retrieved.append(_past(meta))
                 summaries[meta["case_id"]] = meta["summary"]
+                for lesson_id in meta.get("lessons", ()):
+                    members.setdefault(lesson_id, []).append(retrieved[-1])
                 agent.step(f"Meko returned {meta['case_id']} (score {hit.get('score', 0):.3f}, {meta['outcome']})")
+            # A finished case can belong to a lesson that was published before it.
+            lessons = [replace(l, supports=l.supports + tuple(p for p in members.get(l.id, ()) if p.id not in
+                                                              {s.id for s in l.supports})) for l in lessons]
             out = model.run("compare", [compare.SYSTEM[2], chat["summary"], summaries],
                             lambda: compare.compare(2, chat["summary"], summaries))
             agent.step(llm.model_line(out))
@@ -111,36 +157,45 @@ async def run(meko, packs, model, case_id: str, notice: str = "something was pub
                     agent.step(f"{past.id}: Gemini same reason {same}: {why}")
                     agent.step(f"{past.id}: event order matches (code): {policy.same_order(events, past.events)}")
 
-        if policy.decide(case(), lessons).result == policy.ASK:
+        if policy.decide(*_all_on(case(), lessons)).result == policy.ASK:
             ask = f"Safe follow-up question for a customer who says this is their new phone. {chat['summary']}"
             agent.step(f"knowledgebase_search: {ask}")
-            results = (await agent.meko.call("knowledgebase_search", {
+            passages = pick_questions((await agent.meko.call("knowledgebase_search", {
                 "query": ask, "conversation_id": agent.conversation_id, "datapack_id": packs["lessons"],
-                "agent_id": AGENT, "limit": 3})).get("results", [])
-            playbook = pick_question(results)
-            if not playbook:
+                "agent_id": AGENT, "limit": 5})).get("results", []))
+            if not passages:
                 raise llm.GeminiError("no follow-up question found in the knowledge base")
-            agent.step(f"suggested question: {playbook['question']} (passage {playbook['chunk_id']})")
+            with db.connect() as conn:
+                questions = [policy.Question(q, fooled_in(conn, events, q)) for q in passages]
+            for q in questions:
+                agent.step(f'question "{q.question}": passed in confirmed takeovers {list(q.fooled_in) or "never"}')
     except FAILURES as e:
         failure = str(e)
         agent.step(f"FAILED: {failure}")
         stop = e if isinstance(e, STOPS) else None
 
-    decision = policy.decide(case(failure), lessons)
+    def decide():
+        with db.connect() as conn:
+            off = store.disabled_ids(conn)
+        decision, question = policy.add_question(policy.decide(case(failure), lessons), case(failure), questions, off)
+        return decision, passages[question] if question else None
+
+    decision, playbook = decide()
+    if playbook:
+        agent.step(f"suggested question: {playbook['question']} (passage {playbook['chunk_id']})")
     try:
         if agent.conversation_id:
             await agent.save_trace(decision.result, decision.reason)
     except FAILURES as e:
         failure = str(e)
         agent.step(f"FAILED to save the trace: {failure}")
-        decision, playbook = policy.decide(case(failure), lessons), None
+        decision, playbook = decide()
     with db.connect() as conn:
         agent.record(conn, failure)
         row = store.add_decision(
             conn, case_id, decision, "review agent", conversation_id=agent.conversation_id,
-            inputs={**frozen.dump(case(failure), lessons), "playbook": playbook},
-            memory_ids=list(dict.fromkeys(memory_ids)),
-            playbook=playbook if decision.result == policy.ASK else None)
+            inputs=frozen.dump(case(failure), lessons, questions, passages),
+            memory_ids=list(dict.fromkeys(memory_ids)), playbook=playbook)
     if stop:
         raise stop
     return row

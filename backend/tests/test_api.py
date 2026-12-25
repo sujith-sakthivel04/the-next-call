@@ -21,7 +21,7 @@ def fake(client, monkeypatch):
 
 
 def approve(client, expected=200):
-    response = client.post("/lessons/LESSON-1/approve", json={"approved_by": "test reviewer"})
+    response = client.post("/lessons/LESSON-1/approve")
     assert response.status_code == expected, response.text
     return response.json()
 
@@ -97,7 +97,6 @@ def test_refusals_and_reset(client, fake):
     assert client.get(f"/cases/{CASE_A}").status_code == 404
     assert client.get("/lessons/NOPE").status_code == 404
     assert client.put(f"/memories/{ELENA}", json={"enabled": False}).status_code == 404
-    assert client.post("/lessons/LESSON-1/approve", json={"approved_by": "  "}).status_code == 422
     switch(client, CASE_A, False)
     approve(client, expected=409)                  # one incident left
     client.post("/reset")

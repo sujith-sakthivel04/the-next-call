@@ -1,5 +1,12 @@
 """Database actions that need no Meko or model call. Each only records a recommendation."""
+from datetime import datetime, timedelta, timezone
+
+from nextcall.order import KEPT
+
 from . import db, frozen, policy, store
+from .agents.playbook import questions as playbook_questions
+
+EVENT_WINDOW = timedelta(hours=48)     # a new case gets the account's events from this long before the contact
 
 
 class NotFound(Exception):
@@ -14,20 +21,37 @@ def decide_saved(conn, trigger: str) -> list[dict]:
     """Recompute each open case from the evidence saved with its last decision and today's switches.
     A case with no saved evidence has never been given a lesson."""
     db.lock(conn)
+    off, retired = store.disabled_ids(conn), store.retired_ids(conn)
     made = []
     for row in store.cases(conn, "open"):
         history = store.decisions(conn, row["id"])
         last = history[-1] if history else None
         if last and last["inputs"]:
-            decision = policy.decide(*frozen.load(last["inputs"], store.disabled_ids(conn)))
+            decision, playbook = frozen.decide(last["inputs"], off, retired)
             made.append(store.add_decision(
                 conn, row["id"], decision, trigger, inputs=last["inputs"], memory_ids=last["memory_ids"],
-                conversation_id=last["conversation_id"],
-                playbook=last["inputs"].get("playbook") if decision.result == policy.ASK else None))
+                conversation_id=last["conversation_id"], playbook=playbook))
         else:
-            case = policy.OpenCase(row["id"], row["passed_check"], store.policy_events(conn, row["id"]))
-            made.append(store.add_decision(conn, row["id"], policy.decide(case, []), trigger))
+            made.append(store.add_decision(conn, row["id"], policy.decide(open_case(conn, row), []), trigger))
     return made
+
+
+def open_case(conn, row: dict) -> policy.OpenCase:
+    """The bank's records of a case, with nothing from Meko."""
+    return policy.OpenCase(row["id"], row["passed_check"], store.policy_events(conn, row["id"]),
+                           check_question=row["check_question"], follow_ups=store.policy_follow_ups(conn, row["id"]))
+
+
+def skippable(conn, row: dict) -> policy.Decision | None:
+    """The decision for a case that no published lesson can apply to, or None if it needs a review.
+    Only for a case both agents have read, so that a failed reading is never hidden."""
+    if not all(store.memory_of(conn, kind, row["id"]) for kind in ("account_signals", "chat_finding")):
+        return None
+    case = open_case(conn, row)
+    lessons = [l for l in store.policy_lessons(conn) if store.memory_of(conn, "lesson", l.id)]
+    if case.passed_check is None or any(policy.can_apply(case, l) for l in lessons):
+        return None
+    return policy.decide(case, lessons)
 
 
 def lesson_view(conn, lesson_id: str) -> dict:
@@ -37,10 +61,13 @@ def lesson_view(conn, lesson_id: str) -> dict:
     lesson = next(l for l in store.policy_lessons(conn) if l.id == lesson_id)
     approval = store.approval(conn, lesson_id)
     incidents = policy.incident_count(lesson)
-    status = ("draft" if approval is None
+    changed = store.lesson_status(conn, lesson_id)
+    status = (changed["status"] if changed and changed["status"] in ("rejected", "retired")
+              else "draft" if approval is None
               else "approved, not published" if not store.memory_of(conn, "lesson", lesson_id)
-              else "approved" if incidents >= policy.MIN_INCIDENTS else "approved, not enough support")
-    return {**row, "status": status, "approval": approval, "incident_count": incidents,
+              else "approved, not enough support" if incidents < policy.MIN_INCIDENTS
+              else "approved, needs review" if changed and changed["status"] == "needs_review" else "approved")
+    return {**row, "status": status, "approval": approval, "last_change": changed, "incident_count": incidents,
             "incidents_needed": policy.MIN_INCIDENTS,
             "supporting_cases": [{"case_id": p.id, "incident": p.incident, "enabled": p.enabled}
                                  for p in lesson.supports]}
@@ -50,6 +77,8 @@ def record_approval(conn, lesson_id: str, approved_by: str) -> None:
     """Approving again after a failed publish keeps the first approval, so it can be retried."""
     db.lock(conn)
     view = lesson_view(conn, lesson_id)
+    if view["status"] in ("rejected", "retired"):
+        raise Refused(f"This lesson was {view['status']}. A new confirmed case can draft it again.")
     if store.memory_of(conn, "lesson", lesson_id):
         raise Refused("This lesson is already approved and published.")
     if view["incident_count"] < policy.MIN_INCIDENTS:
@@ -69,3 +98,141 @@ def switch_memory(conn, past_case_id: str, enabled: bool) -> dict:
         (past_case_id, enabled))
     trigger = f"memory {past_case_id} switched {'on' if enabled else 'off'}"
     return {"past_case_id": past_case_id, "enabled": enabled, "decisions": decide_saved(conn, trigger)}
+
+
+def change_lesson(conn, lesson_id: str, status: str, reason: str, by: str) -> list[dict]:
+    """Reject a draft, retire an approved lesson, or keep one that was sent back for review."""
+    db.lock(conn)
+    now = lesson_view(conn, lesson_id)["status"]
+    allowed = {"rejected": now == "draft", "retired": now.startswith("approved"),
+               "kept": now == "approved, needs review"}
+    if not allowed[status]:
+        raise Refused(f"This lesson is {now}, so it cannot be {status}.")
+    _set_status(conn, lesson_id, status, reason, by)
+    return decide_saved(conn, f"{lesson_id} {status}") if status == "retired" else []
+
+
+def _set_status(conn, lesson_id, status, reason, by) -> None:
+    conn.execute("INSERT INTO lesson_status (lesson_id, status, reason, changed_by) VALUES (%s, %s, %s, %s)",
+                 (lesson_id, status, reason, by))
+
+
+def _open(conn, case_id: str) -> dict:
+    row = store.case(conn, case_id)
+    if row is None:
+        raise NotFound(f"No case {case_id}")
+    if row["kind"] != "open":
+        raise Refused(f"{case_id} is closed.")
+    return row
+
+
+def record_follow_up(conn, case_id: str, question: str, passed: bool, note: str, by: str) -> None:
+    """The answer to the question that the latest recommendation suggested. Nothing else can be recorded."""
+    db.lock(conn)
+    _open(conn, case_id)
+    last = store.decisions(conn, case_id)[-1]
+    suggested = last["playbook"]["question"] if last["result"] == policy.ASK and last["playbook"] else None
+    if suggested is None:
+        raise Refused(f"No follow-up question is suggested for {case_id} now.")
+    if question != suggested:
+        raise Refused(f'The question suggested now is "{suggested}".')
+    conn.execute("INSERT INTO follow_ups (case_id, decision_id, question, passed, note, recorded_by) "
+                 "VALUES (%s, %s, %s, %s, %s, %s)", (case_id, last["id"], question, passed, note, by))
+
+
+def close_case(conn, case_id: str, outcome: str, incident: str, note: str, by: str,
+               decided_on=None) -> list[str]:
+    """The bank's own investigation is finished. Returns the lessons sent back for review, which happens when
+    a lesson flagged a customer who turned out to be innocent."""
+    db.lock(conn)
+    _open(conn, case_id)
+    conn.execute("INSERT INTO past_case_outcomes (case_id, incident, outcome, decided_on, note, decided_by) "
+                 "VALUES (%s, %s, %s, %s, %s, %s)",
+                 (case_id, incident, outcome, decided_on or datetime.now(timezone.utc).date(), note, by))
+    conn.execute("UPDATE cases SET kind = 'past' WHERE id = %s", (case_id,))
+    if outcome != "cleared":
+        return []
+    flagged = {i for d in store.decisions(conn, case_id) if d["result"] == policy.ASK
+               for i in d["evidence"].get("applied_lesson_ids", [])}
+    back = [i for i in sorted(flagged) if lesson_view(conn, i)["status"] == "approved"]
+    for lesson_id in back:
+        _set_status(conn, lesson_id, "needs_review", f"{case_id} was flagged by it and later cleared as innocent.", by)
+    return back
+
+
+def add_events(conn, events: list[dict]) -> int:
+    """Adds account events from the bank. The same event sent twice counts once; a changed copy is refused."""
+    new = 0
+    for e in events:
+        row = conn.execute("INSERT INTO event_log (id, account_id, type, occurred_at, detail) VALUES "
+                           "(%(id)s, %(account_id)s, %(type)s, %(occurred_at)s, %(detail)s) "
+                           "ON CONFLICT (id) DO NOTHING RETURNING id", e).fetchone()
+        if row:
+            new += 1
+            continue
+        old = conn.execute("SELECT id, account_id, type, occurred_at, detail FROM event_log WHERE id = %s",
+                           (e["id"],)).fetchone()
+        if old != {k: e[k] for k in old}:
+            raise Refused(f"Event {e['id']} already exists with different contents. None of these events was added.")
+    return new
+
+
+def open_from_stream(conn, case: dict) -> None:
+    """A customer contacted support: the case gets the account's events from the 48 hours before that."""
+    db.lock(conn)
+    if store.case(conn, case["id"]):
+        raise Refused(f"{case['id']} already exists.")
+    events = conn.execute(
+        "SELECT id, type, occurred_at, detail FROM event_log WHERE account_id = %s AND occurred_at <= %s "
+        "AND occurred_at > %s ORDER BY occurred_at, received",
+        (case["account_id"], case["contacted_at"], case["contacted_at"] - EVENT_WINDOW)).fetchall()
+    if not events:
+        raise Refused(f"Account {case['account_id']} has no events in the 48 hours before this contact.")
+    conn.execute("INSERT INTO cases (id, kind, name, language, check_question, account_id, contacted_at) "
+                 "VALUES (%(id)s, 'open', %(name)s, %(language)s, %(check_question)s, %(account_id)s, "
+                 "%(contacted_at)s)", case)
+    for position, e in enumerate(events):
+        conn.execute("INSERT INTO account_events (id, case_id, type, occurred_at, minutes_before_chat, detail, "
+                     "position) VALUES (%s, %s, %s, %s, %s, %s, %s)",
+                     (e["id"], case["id"], e["type"], e["occurred_at"],
+                      int((case["contacted_at"] - e["occurred_at"]).total_seconds() // 60), e["detail"], position))
+    for position, m in enumerate(case["chat"]):
+        conn.execute("INSERT INTO chat_messages (case_id, position, sender, text, english) VALUES (%s, %s, %s, %s, %s)",
+                     (case["id"], position, m["sender"], m["text"], m.get("english")))
+
+
+def check_records(conn) -> list[dict]:
+    """How each question has done in finished cases whose memory is switched on. Counts, never predictions."""
+    past = [store.policy_past(conn, p) for p in store.past_cases(conn) if p["enabled"]]
+    retired = store.retired_ids(conn)
+    lessons = [(i, store.lesson(conn, i)["check_question"]) for i in store.lesson_ids(conn)
+               if i not in retired and store.approval(conn, i)]
+    asked = [p.check_question for p in past] + [f.question for p in past for f in p.follow_ups]
+    return [_record(q, past, [i for i, about in lessons if about == q])
+            for q in dict.fromkeys(asked + playbook_questions())]
+
+
+def _record(question: str, past: list, lesson_ids: list[str]) -> dict:
+    was_asked = [p for p in past if question == p.check_question or any(f.question == question for f in p.follow_ups)]
+    answered = [(p, policy.passed(p, question)) for p in was_asked]
+    fooled = [p for p, ok in answered if ok and p.confirmed]
+    situations = {}
+    for p in fooled:
+        order = tuple(e.type for e in sorted(p.events, key=lambda e: e.at) if e.type in KEPT)
+        situations.setdefault(order, []).append(p)
+    grouped = sorted(({"event_order": list(order), "incidents": len({p.incident for p in cases}),
+                       "case_ids": [p.id for p in cases]} for order, cases in situations.items()),
+                     key=lambda s: -s["incidents"])
+    worst = grouped[0]["incidents"] if grouped else 0
+    return {
+        "question": question,
+        "status": ("never asked" if not was_asked else "wearing out" if worst >= policy.MIN_INCIDENTS
+                   else "fooled once" if len({p.incident for p in fooled}) == 1
+                   else "fooled in different situations" if fooled else "no recorded failure"),
+        "asked": len(was_asked),
+        "passed_in_takeovers": len({p.incident for p in fooled}),
+        "stopped_takeovers": len({p.incident for p, ok in answered if ok is False and p.confirmed}),
+        "passed_by_innocent": sum(1 for p, ok in answered if ok and not p.confirmed),
+        "failed_by_innocent": sum(1 for p, ok in answered if ok is False and not p.confirmed),
+        "answer_unknown": sum(1 for _, ok in answered if ok is None),
+        "situations": grouped, "lesson_ids": lesson_ids}
