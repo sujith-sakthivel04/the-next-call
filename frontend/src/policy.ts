@@ -57,3 +57,11 @@ export function recommend(
     lessonState(lesson, past, off, approved) === 'in_use' && open.passedCheck && matches(open, lesson)
   return applies ? 'ask_another_question' : 'monitor'
 }
+
+/** What a case card says when its recommendation has not changed. */
+export function unchangedText(open: OpenCase, lesson: Lesson, state: LessonState) {
+  const { sameReason, sameOrder } = compare(open, lesson)
+  return state === 'in_use' && !sameReason && sameOrder
+    ? 'Same order of events as the scam, but a different reason.'
+    : 'No lesson in use applies to this case.'
+}

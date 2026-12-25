@@ -1,25 +1,20 @@
 // The top of a case: who it is and what the bank should do now.
 import { languageName, lesson, type OpenCase } from './data'
-import { compare } from './policy'
+import { unchangedText, type LessonState } from './policy'
 
 interface Props {
   openCase: OpenCase
   flagged: boolean
   undone: boolean
-  switchedOff: boolean
+  state: LessonState
   onOpenEvidence: () => void
   onPoint?: (pointing: boolean) => void
 }
 
 const approvedDay = lesson.approved.split(',')[0]
 
-export default function CaseSummary({ openCase, flagged, undone, switchedOff, onOpenEvidence, onPoint }: Props) {
+export default function CaseSummary({ openCase, flagged, undone, state, onOpenEvidence, onPoint }: Props) {
   const changed = flagged || undone
-  const { sameReason, sameOrder } = compare(openCase, lesson)
-  const unchangedWhy =
-    !sameReason && sameOrder
-      ? 'Same order of events as the scam, but a different reason.'
-      : 'No lesson in use applies to this case.'
   const box = flagged
     ? 'border-changed bg-changed-soft'
     : undone
@@ -73,7 +68,7 @@ export default function CaseSummary({ openCase, flagged, undone, switchedOff, on
           {undone && (
             <>
               <span className="mt-1 block">
-                {switchedOff
+                {state === 'switched_off'
                   ? 'Changed back: the lesson was switched off.'
                   : 'Changed back: fewer than two supporting cases are switched on.'}
               </span>
@@ -82,7 +77,7 @@ export default function CaseSummary({ openCase, flagged, undone, switchedOff, on
               </span>
             </>
           )}
-          {!changed && <span className="mt-1 block text-stone-600">{unchangedWhy}</span>}
+          {!changed && <span className="mt-1 block text-stone-600">{unchangedText(openCase, lesson, state)}</span>}
         </span>
       </button>
     </section>

@@ -59,7 +59,7 @@ export default function App() {
               openCase={c}
               flagged={flagged(c)}
               undone={undone(c)}
-              switchedOff={state === 'switched_off'}
+              state={state}
               onOpenEvidence={() => setOpenEvidence(c)}
               onPoint={c === elena ? setPointing : undefined}
             />

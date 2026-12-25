@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { daniel, elena, lesson, openCases, pastCases } from './data'
-import { recommend, supportingCases } from './policy'
+import { lessonState, recommend, supportingCases, unchangedText } from './policy'
 
 const none = new Set<string>()
 const without = (...ids: string[]) => new Set(ids)
@@ -73,5 +73,21 @@ describe('sample data', () => {
       const said = c.chat.filter((m) => m.from === 'customer')
       expect(said.some((m) => m.text.includes(c.quote.text)), c.id).toBe(true)
     }
+  })
+})
+
+describe('Daniel’s card', () => {
+  const card = (off = none, approved = true) =>
+    unchangedText(daniel, lesson, lessonState(lesson, pastCases, off, approved))
+
+  it('mentions the shared order of events while the lesson is in use', () => {
+    expect(card()).toBe('Same order of events as the scam, but a different reason.')
+  })
+
+  it('says no lesson applies before approval or when the lesson is not in use', () => {
+    const noLesson = 'No lesson in use applies to this case.'
+    expect(card(none, false)).toBe(noLesson)
+    expect(card(without('LESSON-1'))).toBe(noLesson)
+    expect(card(without('CASE-3105'))).toBe(noLesson)
   })
 })

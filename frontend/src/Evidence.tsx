@@ -69,7 +69,7 @@ export default function Evidence({ openCase, approved, off, onClose }: Props) {
               <tr className="align-bottom">
                 <th scope="col" className="w-28 border-b-2 border-stone-900 p-2 text-sm">Step</th>
                 <th scope="col" className="border-b-2 border-stone-900 bg-stone-100 p-2">
-                  {openCase.name}, today
+                  {openCase.name}, {openCase.lastActivity.split(',')[0]}
                   <span className="block text-sm font-normal text-stone-600">{openCase.id}, open</span>
                 </th>
                 {support.map((c) => (
