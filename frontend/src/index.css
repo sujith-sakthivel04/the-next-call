@@ -1,0 +1,142 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/hanken-grotesk';
+@import '@fontsource/noto-sans-sc/300.css';
+
+@theme {
+  --font-sans: 'Hanken Grotesk Variable', 'Noto Sans SC', sans-serif;
+  --color-paper: #f7f6f2;
+  --color-ink: #161513;
+  --color-muted: #55514b; /* 7:1 on paper */
+  --color-rule: #d9d6ce;
+  /* The one accent. Only for what the bank recognized or changed. */
+  --color-changed: #b4530a;
+  /* The one easing. */
+  --ease-scene: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snap: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Nothing on the page is smaller than 16px. */
+html {
+  font-size: clamp(16px, 0.3vw + 12px, 18px);
+}
+
+body {
+  @apply bg-paper text-ink antialiased;
+}
+
+/* Weight 100 only for the step headlines. */
+.headline {
+  font-weight: 100;
+  font-size: clamp(2.25rem, min(5.2vw, 8.5vh), 6.5rem);
+  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+.large {
+  font-weight: 200;
+  letter-spacing: -0.02em;
+}
+
+.answer {
+  font-size: clamp(2.75rem, min(6vw, 11vh), 7.5rem);
+  line-height: 1.1;
+}
+
+@media (min-width: 64rem) {
+  .answer {
+    white-space: nowrap;
+  }
+}
+
+/* Hairline strokes break up on a small screen. */
+@media (max-width: 40rem) {
+  .headline {
+    font-weight: 200;
+  }
+}
+
+[lang='zh'] {
+  font-weight: 300;
+}
+
+:focus-visible {
+  @apply outline-2 outline-offset-4 outline-ink;
+}
+
+/* Who, what they said, what happened. */
+.case-row {
+  --mark: clamp(1.75rem, 3.6vh, 2.75rem);
+  display: grid;
+  column-gap: 1.5rem;
+  grid-template-areas: 'who' 'words' 'line';
+  /* Room for an event label, which wraps to two lines below 80rem. */
+  --label: 3rem;
+}
+
+@media (min-width: 80rem) {
+  .case-row {
+    --label: 1.75rem;
+  }
+}
+
+/* Narrow screens: the line sits beside the words, so the columns are not broken by text. */
+@media (max-width: 63.99rem) {
+  .case-row:is(.in-columns, .beside) {
+    grid-template-columns: minmax(0, 1fr) 12rem;
+    grid-template-areas:
+      'who line'
+      'words line';
+    grid-template-rows: auto 1fr;
+    column-gap: 0.75rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .case-row {
+    grid-template-columns: clamp(14.5rem, 18vw, 19rem) minmax(0, 1.1fr) minmax(0, 1fr);
+    grid-template-areas: 'who words line';
+    transition-property: grid-template-columns, opacity;
+  }
+
+  /* Once spacing is removed, the events take half the stage. */
+  .case-row.wide {
+    grid-template-columns: clamp(14.5rem, 16vw, 19rem) minmax(0, 1fr) 48%;
+  }
+}
+
+/* Short windows, such as a browser on a 1366x768 laptop: tighten the stage so it still fits. */
+@media (min-width: 80rem) and (max-height: 45rem) {
+  .headline {
+    font-size: 6.8vh;
+  }
+
+  .case-row {
+    --mark: 1.5rem;
+  }
+
+  .case-row > div {
+    padding-block: 0.125rem;
+  }
+
+  [data-scene] .case-row p {
+    line-height: 1.2;
+  }
+
+  [data-scene] .case-row .quote {
+    font-size: 1rem;
+  }
+}
+
+@utility page {
+  width: 100%;
+  max-width: 1840px;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 3.5vw, 4rem);
+}
+
+/* Keeps a focused control from landing under the sticky header. Set on the controls, not as
+   page scroll padding: that would scroll the page whenever the header itself took focus. */
+section[id^='step-'] button,
+#evidence :is(button, summary) {
+  scroll-margin-top: 7rem;
+}
