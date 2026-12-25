@@ -122,7 +122,7 @@ def decide(case: OpenCase, lessons: list[Lesson]) -> Decision:
     evidence = {"event_ids": [e.id for e in case.events], "past_case_ids": [p.id for p in case.retrieved],
                 "comparison_ids": [c.id for c in case.comparisons.values()],
                 "lesson_ids": [l.id for l in live], "approval_ids": [l.approval_id for l in live],
-                "applied_lesson_ids": []}
+                "applied_lesson_ids": [], "matched_case_ids": []}
 
     if case.failure:
         return Decision(REVIEW, f"Failed evidence: {case.failure}", evidence)
@@ -146,14 +146,15 @@ def decide(case: OpenCase, lessons: list[Lesson]) -> Decision:
     matched = [p for p in case.retrieved
                if p.enabled and p.confirmed and case.comparisons[p.id].same_reason
                and same_order(case.events, p.events)]
+    evidence = {**evidence, "matched_case_ids": [p.id for p in matched]}
     for lesson in live:
         behind = {p.id for p in active_supports(lesson)}
         ids = [p.id for p in matched if p.id in behind]
         if ids:
-            return Decision(ASK, f'Passed "{check}", with the same reason and event order as {", ".join(ids)}, '
+            return Decision(ASK, f'Passed "{check}", with the same reason and event order as {", ".join(ids)}: '
                                  f"confirmed as {'a takeover' if len(ids) == 1 else 'takeovers'} and behind "
                                  f"{lesson.id}.",
-                            {**evidence, "applied_lesson_ids": [lesson.id]})
+                            {**evidence, "applied_lesson_ids": [lesson.id], "matched_case_ids": ids})
     if matched:
         return Decision(MONITOR, f"{', '.join(p.id for p in matched)} matches, but is not behind an approved "
                                  "lesson about this check.", evidence)

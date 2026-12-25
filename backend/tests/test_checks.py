@@ -289,6 +289,44 @@ def test_rejecting_a_draft(client, monkeypatch):
     assert not [m for m in fake.in_pack("lessons").values()]
 
 
+# ---- explaining a decision
+
+def test_a_decision_can_be_explained_from_what_was_recorded(client, fake):
+    decision = latest(ELENA)
+    got = client.get(f"/decisions/{decision['id']}").json()
+    assert got["decision"]["evidence"]["matched_case_ids"] == ["CASE-3105", NEW]
+    assert [(c["case_id"], c["outcome"], c["same_reason"], c["order_matches"], c["matched"], c["score"])
+            for c in got["closest"]] == [("CASE-3105", "confirmed", True, True, True, .5),
+                                         (NEW, "confirmed", True, True, True, .5),
+                                         ("CASE-3790", "cleared", True, False, False, .5)]
+    assert all(c["why"] for c in got["closest"])
+    assert got["trace"]["conversation_id"] == decision["conversation_id"] and got["trace"]["steps"]
+    assert {m["meko_id"] for m in got["memories"]} == set(decision["memory_ids"])
+    assert {(m["kind"], m["subject_id"]) for m in got["memories"]} >= {("lesson", "LESSON-1"), ("chat_finding", ELENA)}
+    case = client.get(f"/cases/{ELENA}").json()
+    assert case["reading"]["quote"] == case["chat"][0]["text"] and "screen" in case["reading"]["reason"]
+    assert ORIGINAL_CHECK in client.get("/lessons/LESSON-1").json()["statement"]
+    assert client.get("/decisions/999999").status_code == 404
+
+
+def test_what_was_not_recorded_is_null_not_guessed(client):
+    first = client.get(f"/cases/{ELENA}").json()                          # sample data only: no agent has run
+    assert first["reading"] is None
+    got = client.get(f"/decisions/{first['latest_decision']['id']}").json()
+    assert got["closest"] == [] and got["trace"] is None and got["memories"] == []
+    with db.connect() as conn:                                            # an answer the app rejected
+        conn.execute("INSERT INTO gemini_results (purpose, subject_id, model_requested, reused, text) "
+                     "VALUES ('chat', %s, 'm', false, 'not json')", (ELENA,))
+    assert client.get(f"/cases/{ELENA}").json()["reading"] is None
+
+
+def test_after_a_switch_the_explanation_says_what_no_longer_counts(client, fake):
+    """One case left is not enough for the lesson, so nothing counts as a match any more."""
+    client.put("/memories/CASE-3105", json={"enabled": False})
+    got = client.get(f"/decisions/{latest(ELENA)['id']}").json()
+    assert {c["case_id"]: c["matched"] for c in got["closest"]} == {"CASE-3105": False, NEW: False, "CASE-3790": False}
+
+
 # ---- sign-in
 
 CHANGES = [("post", "/events"), ("post", "/cases"), ("post", f"/cases/{ELENA}/follow-up"),

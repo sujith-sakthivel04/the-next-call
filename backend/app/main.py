@@ -76,14 +76,22 @@ def get_case(case_id: str):
         if row is None or (row["kind"] != "open" and not store.decisions(conn, case_id)):
             raise service.NotFound(f"No case {case_id} with a history here")   # other past cases: /past-cases
         return {**_summary(conn, row), "events": store.events(conn, case_id), "chat": store.chat(conn, case_id),
-                "follow_ups": store.follow_ups(conn, case_id),
+                "follow_ups": store.follow_ups(conn, case_id), "reading": service.reading(conn, case_id),
                 "comparisons": store.comparison_view(conn, case_id), "decisions": store.decisions(conn, case_id)}
+
+
+@app.get("/decisions/{decision_id}", response_model=models.DecisionDetail)
+def get_decision(decision_id: int):
+    """Why this decision was made: the closest cases with scores, the trace steps and the Meko memories."""
+    with db.connect() as conn:
+        return service.explain(conn, decision_id)
 
 
 @app.get("/past-cases", response_model=list[models.PastCase])
 def list_past_cases():
     with db.connect() as conn:
-        return [{**p, "events": store.events(conn, p["id"]), "chat": store.chat(conn, p["id"])}
+        return [{**p, "events": store.events(conn, p["id"]), "chat": store.chat(conn, p["id"]),
+                 "reading": service.reading(conn, p["id"])}
                 for p in store.past_cases(conn)]
 
 

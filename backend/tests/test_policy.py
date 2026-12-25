@@ -31,7 +31,7 @@ def result(open_case, *lessons):
 
 def test_a_matching_case_behind_an_approved_lesson_asks_another_question():
     decision = decide(case([A, C], SAME), [lesson(A, B)])
-    assert decision.result == ASK and "as A, confirmed as a takeover and behind T-LESSON" in decision.reason
+    assert decision.result == ASK and "as A: confirmed as a takeover and behind T-LESSON" in decision.reason
     assert decision.evidence["past_case_ids"] == ["A", "C"]
 
 

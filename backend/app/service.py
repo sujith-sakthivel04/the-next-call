@@ -1,9 +1,11 @@
 """Database actions that need no Meko or model call. Each only records a recommendation."""
+import re
 from datetime import datetime, timedelta, timezone
 
 from nextcall.order import KEPT
 
-from . import db, frozen, policy, store
+from . import db, frozen, llm, policy, store
+from .agents import conversation
 from .agents.playbook import questions as playbook_questions
 
 EVENT_WINDOW = timedelta(hours=48)     # a new case gets the account's events from this long before the contact
@@ -54,6 +56,48 @@ def skippable(conn, row: dict) -> policy.Decision | None:
     return policy.decide(case, lessons)
 
 
+def reading(conn, case_id: str) -> dict | None:
+    """What the conversation agent took from the chat: the reason, and the customer's own message that gives it.
+    None if the chat was not read, or the answer was rejected."""
+    row = conn.execute("SELECT text FROM gemini_results WHERE purpose = 'chat' AND subject_id = %s "
+                       "ORDER BY id DESC LIMIT 1", (case_id,)).fetchone()
+    try:
+        found = row and conversation.checked(row["text"], store.chat(conn, case_id))
+    except llm.GeminiError:
+        return None
+    return found and {"reason": found["reason"], "quote": found["quote"]}
+
+
+def explain(conn, decision_id: int) -> dict:
+    """Everything recorded about one decision. Whatever was not recorded is null; nothing is worked out anew
+    except the event order, which is always checked by code."""
+    row = store.decision(conn, decision_id)
+    if row is None:
+        raise NotFound(f"No decision {decision_id}")
+    run = row["conversation_id"] and conn.execute(
+        "SELECT agent_id, conversation_id, message_id, steps, failure, created_at FROM agent_runs "
+        "WHERE conversation_id = %s ORDER BY id DESC LIMIT 1", (row["conversation_id"],)).fetchone()
+    closest = []
+    if row["inputs"]:
+        case, _ = frozen.load(row["inputs"], set())
+        steps = "\n".join(run["steps"]) if run else ""
+        scores = dict(re.findall(r"^Meko returned (\S+) \(score ([\d.]+),", steps, re.M))
+        for past in case.retrieved:
+            compared = case.comparisons.get(past.id)
+            saved = compared and conn.execute("SELECT why, source FROM comparisons WHERE id = %s",
+                                              (compared.id,)).fetchone()
+            matched = row["evidence"].get("matched_case_ids")
+            closest.append({
+                "case_id": past.id, "outcome": "confirmed" if past.confirmed else "cleared",
+                "score": float(scores[past.id]) if past.id in scores else None,
+                "same_reason": compared and compared.same_reason, "why": saved and saved["why"],
+                "source": saved and saved["source"], "order_matches": policy.same_order(case.events, past.events),
+                "matched": None if matched is None else past.id in matched})
+    memories = conn.execute("SELECT meko_id, role, kind, subject_id FROM meko_memories WHERE meko_id = ANY(%s) "
+                            "ORDER BY run_id, meko_id", (row["memory_ids"] or [],)).fetchall()
+    return {"decision": row, "closest": closest, "trace": run or None, "memories": memories}
+
+
 def lesson_view(conn, lesson_id: str) -> dict:
     row = store.lesson(conn, lesson_id)
     if row is None:
@@ -67,7 +111,9 @@ def lesson_view(conn, lesson_id: str) -> dict:
               else "approved, not published" if not store.memory_of(conn, "lesson", lesson_id)
               else "approved, not enough support" if incidents < policy.MIN_INCIDENTS
               else "approved, needs review" if changed and changed["status"] == "needs_review" else "approved")
-    return {**row, "status": status, "approval": approval, "last_change": changed, "incident_count": incidents,
+    statement = (f'Customers passed "{row["check_question"]}" in earlier cases later confirmed as takeovers, with the '
+                 "same kind of reason and the same order of account events. In such a case, ask another question.")
+    return {**row, "statement": statement, "status": status, "approval": approval, "last_change": changed, "incident_count": incidents,
             "incidents_needed": policy.MIN_INCIDENTS,
             "supporting_cases": [{"case_id": p.id, "incident": p.incident, "enabled": p.enabled}
                                  for p in lesson.supports]}

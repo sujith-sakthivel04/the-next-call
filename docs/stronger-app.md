@@ -27,6 +27,7 @@ version 2, unchanged; moving to version 3 is separate work.
 | Method and path | What it does |
 |---|---|
 | `GET /checks`, `GET /lessons` | Track record of each question; all lessons |
+| `GET /decisions/{id}` | Why: the closest cases with scores and order checks, trace steps, Meko memories |
 | `POST /events` | Add account events (up to 2,000 at once) |
 | `POST /cases` | A support contact becomes a case, with the account's last 48 hours of events |
 | `POST /cases/{id}/follow-up` | `{"question", "passed", "note"}` |

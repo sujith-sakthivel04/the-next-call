@@ -34,6 +34,10 @@ def decisions(conn, case_id: str) -> list[dict]:
     return conn.execute("SELECT * FROM decisions WHERE case_id = %s ORDER BY id", (case_id,)).fetchall()
 
 
+def decision(conn, decision_id: int) -> dict | None:
+    return conn.execute("SELECT * FROM decisions WHERE id = %s", (decision_id,)).fetchone()
+
+
 def past_cases(conn) -> list[dict]:
     return conn.execute(
         "SELECT c.id, c.language, c.check_question, c.passed_check, c.is_sample, c.is_library, o.incident, o.outcome, "

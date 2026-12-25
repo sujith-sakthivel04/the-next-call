@@ -62,7 +62,13 @@ class FollowUp(BaseModel):
     recorded_at: datetime
 
 
+class Reading(BaseModel):
+    reason: str | None
+    quote: str | None                  # the customer's whole message, copied by code
+
+
 class CaseDetail(CaseSummary):
+    reading: Reading | None
     kind: Literal["open", "past"]
     follow_ups: list[FollowUp]
     check_question: str
@@ -74,6 +80,7 @@ class CaseDetail(CaseSummary):
 
 
 class PastCase(BaseModel):
+    reading: Reading | None
     id: str
     language: str
     passed_check: bool | None
@@ -113,6 +120,7 @@ class Lesson(BaseModel):
     id: str
     check_question: str
     next_question: str
+    statement: str
     drafted_at: datetime
     is_sample: bool
     status: str
@@ -135,6 +143,40 @@ class SwitchResult(BaseModel):
     past_case_id: str
     enabled: bool
     decisions: list[Decision]
+
+
+class Closest(BaseModel):
+    case_id: str
+    outcome: Literal["confirmed", "cleared"]
+    score: float | None
+    same_reason: bool | None
+    why: str | None
+    source: str | None
+    order_matches: bool
+    matched: bool | None               # used by this decision; null if saved before this was recorded
+
+
+class Trace(BaseModel):
+    agent_id: str
+    conversation_id: str
+    message_id: str | None
+    steps: list[str]
+    failure: str | None
+    created_at: datetime
+
+
+class Memory(BaseModel):
+    meko_id: str
+    role: str
+    kind: str
+    subject_id: str                    # case id or lesson id
+
+
+class DecisionDetail(BaseModel):
+    decision: Decision
+    closest: list[Closest]
+    trace: Trace | None                # of the review whose evidence was used
+    memories: list[Memory]
 
 
 class LessonResult(BaseModel):
