@@ -36,27 +36,19 @@ def git(*args):
 def judge(version, case, summary, past_ids, past, past_summaries):
     """One open case against its fixed past cases. Returns the record that is saved."""
     if version == 3:
-        open_text = compare.reason_only(summary, case["events"])
-        texts = {p: compare.reason_only(past_summaries[p], past[p]["events"]) for p in past_ids}
-        res = compare.compare_v3(open_text, texts)
+        chosen = {p: {"summary": past_summaries[p], "events": past[p]["events"], "outcome": past[p]["outcome"]}
+                  for p in past_ids}
+        rec = compare.judge_v3(case["events"], summary, chosen)
     else:
-        open_text, texts = summary, {p: past_summaries[p] for p in past_ids}
-        res = compare.compare(2, open_text, texts)
-    items = {}
-    for p in past_ids:
-        got = res["items"].get(p, {})
-        items[p] = {**got, "same_reason": got.get("same_reason"),
-                    "same_event_order": order.order_matches(case["events"], past[p]["events"])}
-    outcomes = {p: past[p]["outcome"] for p in past_ids}
-    if version == 3:
-        result, causes = compare.decide_v3(items, outcomes)
-    else:
-        flag, causes = compare.decide(items, outcomes)
-        result = "ask_another_question" if flag else "monitor"
-    return {"version": version, "provided": past_ids, "open_text": open_text, "past_texts": texts,
-            "items": items, "result": result, "causes": causes, "raw": res["text"],
-            "model_version": res.get("model_version"),
-            "prompt_sha256": hashlib.sha256(compare.SYSTEM[version].encode()).hexdigest()}
+        texts = {p: past_summaries[p] for p in past_ids}
+        res = compare.compare(2, summary, texts)
+        items = {p: {**res["items"].get(p, {}), "same_reason": res["items"].get(p, {}).get("same_reason"),
+                     "same_event_order": order.order_matches(case["events"], past[p]["events"])} for p in past_ids}
+        flag, causes = compare.decide(items, {p: past[p]["outcome"] for p in past_ids})
+        rec = {"version": 2, "provided": past_ids, "open_text": summary, "past_texts": texts, "items": items,
+               "result": "ask_another_question" if flag else "monitor", "causes": causes,
+               "failed": compare.failed(items), "raw": res["text"], "model_version": res.get("model_version")}
+    return {**rec, "prompt_sha256": hashlib.sha256(compare.SYSTEM[version].encode()).hexdigest()}
 
 
 def run_set(name, version, cases, summaries, pairs, past, past_summaries):

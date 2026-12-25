@@ -1,7 +1,7 @@
 """Comparison step. Gemini only says whether an open case matches each past case on reason and on event order.
 It never sees outcomes or resolution notes. Plain Python (decide) makes the recommendation."""
-import json, re
-from . import gemini
+import json, re, unicodedata
+from . import gemini, order
 
 SYSTEM = {
 1: """You compare one open bank support case with earlier cases. Each case is summarized as: the reason the customer gave for having a new phone, and the order of account events.
@@ -79,6 +79,35 @@ def _failed(why: str) -> dict:
     return {"same_reason": None, "failed": why}
 
 
+QUOTES = str.maketrans({"\u2018": "'", "\u2019": "'", "\u201c": '"', "\u201d": '"'})
+
+
+def plain(text: str) -> str:
+    """Capital letters, repeated spaces and curly quotes do not count."""
+    return " ".join(text.translate(QUOTES).casefold().split())
+
+
+def _edge(c: str) -> bool:
+    return c.isspace() or unicodedata.category(c).startswith("P")
+
+
+def copied_from(words: str, text: str) -> bool:
+    """All the copied words are in the text, whole and in the same order. Punctuation at either end is ignored."""
+    w = plain(words)
+    while w and _edge(w[0]):
+        w = w[1:]
+    while w and _edge(w[-1]):
+        w = w[:-1]
+    return bool(w) and re.search(rf"(?<![a-z0-9]){re.escape(w)}(?![a-z0-9])", plain(text)) is not None
+
+
+def _bare(case_id):
+    """"[p08]" means p08."""
+    if isinstance(case_id, str) and case_id.startswith("[") and case_id.endswith("]"):
+        return case_id[1:-1]
+    return case_id
+
+
 def check_v3(answer: str, open_text: str, past: dict[str, str]) -> dict[str, dict]:
     """One entry per past case. same_reason is None (with `failed`) if the answer cannot be trusted."""
     try:
@@ -90,13 +119,13 @@ def check_v3(answer: str, open_text: str, past: dict[str, str]) -> dict[str, dic
         rows = []
     out = {}
     for case_id, past_text in past.items():
-        found = [r for r in rows if isinstance(r, dict) and r.get("case_id") == case_id]
+        found = [r for r in rows if isinstance(r, dict) and _bare(r.get("case_id")) == case_id]
         if len(found) != 1 or any(f not in found[0] for f in FIELDS_V3):
             out[case_id] = _failed("no single complete answer")
             continue
         row = {f: found[0][f] for f in FIELDS_V3[1:]}
         bad = [name for name, text in (("open_reason", open_text), ("past_reason", past_text))
-               if row[name] is not None and not (isinstance(row[name], str) and row[name].strip() and row[name] in text)]
+               if row[name] is not None and not (isinstance(row[name], str) and copied_from(row[name], text))]
         if bad:
             out[case_id] = {**row, **_failed(f"{' and '.join(bad)}: the copied words are not in the text")}
         elif not isinstance(row["same_reason"], bool):
@@ -118,8 +147,32 @@ def compare_v3(open_text: str, past: dict[str, str]) -> dict:
 
 
 def decide_v3(items: dict, outcomes: dict[str, str]) -> tuple[str, list[str]]:
-    """Any failed comparison gives human_review. Otherwise a confirmed case matching reason and order asks."""
-    if not items or any(x["same_reason"] is None for x in items.values()):
+    """A confirmed case matching reason and order asks. Otherwise a failed comparison gives human_review only if
+    it could have changed that: a confirmed past case with a matching event order."""
+    if not items:
         return "human_review", []
-    _, causes = decide(items, outcomes)
-    return ("ask_another_question" if causes else "monitor"), causes
+    flag, causes = decide(items, outcomes)
+    if flag:
+        return "ask_another_question", causes
+    could_change = any(x["same_reason"] is None and x["same_event_order"] and outcomes.get(k) == "confirmed_takeover"
+                       for k, x in items.items())
+    return ("human_review" if could_change else "monitor"), []
+
+
+def failed(items: dict) -> list[str]:
+    """Every failed comparison, whether or not it changed the result."""
+    return [k for k, x in items.items() if x["same_reason"] is None]
+
+
+def judge_v3(events: list[dict], summary: str, past: dict[str, dict]) -> dict:
+    """The whole of version 3 for one open case. The run script and the app both call this.
+    `past` is {case id: {"summary", "events", "outcome"}}."""
+    open_text = reason_only(summary, events)
+    texts = {k: reason_only(p["summary"], p["events"]) for k, p in past.items()}
+    res = compare_v3(open_text, texts)
+    items = {k: {**res["items"][k], "same_event_order": order.order_matches(events, p["events"])}
+             for k, p in past.items()}
+    result, causes = decide_v3(items, {k: p["outcome"] for k, p in past.items()})
+    return {"version": 3, "provided": list(past), "open_text": open_text, "past_texts": texts, "items": items,
+            "result": result, "causes": causes, "failed": failed(items), "raw": res["text"],
+            "model_version": res.get("model_version")}

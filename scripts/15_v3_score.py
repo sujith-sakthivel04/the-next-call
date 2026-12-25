@@ -39,8 +39,13 @@ def score(title, runs, coached, innocent, min_caught, max_flagged):
             "missed": sorted(set(coached) - set(caught)), "wrongly_flagged": flagged, "passed": ok}
 
 
-def failed_count(*sets):
-    return sum(x["same_reason"] is None for runs in sets for r in runs.values() for x in r["items"].values())
+def failed_list(*sets):
+    """Every failed comparison, whether or not it changed a result. Printed in full."""
+    rows = [{"case_id": r["case_id"], "past_case": p, "result": r["result"], "why_failed": x.get("failed")}
+            for runs in sets for r in runs.values() for p, x in r["items"].items() if x["same_reason"] is None]
+    for row in rows:
+        print(f"  failed: {row['case_id']} against {row['past_case']} (case result {row['result']}): {row['why_failed']}")
+    return rows
 
 
 def of(labels, *kinds, key="kind"):
@@ -58,8 +63,9 @@ def gate():
                         of(dev_lab, "innocent", key="label"), 7, 1),
            "dev_v2_comparison_only": score("20 new cases, v2 (not part of the pass rule)", v2,
                                            of(dev_lab, "coached", key="label"), of(dev_lab, "innocent", key="label"), 7, 1),
-           "failed_comparisons": failed_count(p0, dev),
+           "failed_list": failed_list(p0, dev),
            "unseen_reported_only": {k: p0[k]["result"] for k in of(p0_lab, "unseen_coached")}}
+    out["failed_comparisons"] = len(out["failed_list"])
     print(f"\nfailed comparisons: {out['failed_comparisons']} (at most 3); unseen scam: {out['unseen_reported_only']}")
     out["passed"] = out["phase0"]["passed"] and out["dev"]["passed"] and out["failed_comparisons"] <= 3
     return out
@@ -70,7 +76,8 @@ def regression():
     lab = load("eval/global_labels.json")
     print("A regression check after the final test. It is not a new final test.")
     out = score("66 global chats, v3", runs, of(lab, "coached"), of(lab, "ordinary", "lookalike"), 19, 2)
-    out["failed_comparisons"] = failed_count(runs)
+    out["failed_list"] = failed_list(runs)
+    out["failed_comparisons"] = len(out["failed_list"])
     out["reported_only"] = {k: runs[k]["result"] for k in of(lab, "variant_coached", "unseen_coached")}
     print(f"\nfailed comparisons: {out['failed_comparisons']}; reported only: {out['reported_only']}")
     return out

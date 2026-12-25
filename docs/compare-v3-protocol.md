@@ -8,17 +8,30 @@ Written and committed before any Gemini call of version 3. Versions 1 and 2 and 
    type names (`compare.reason_only`). Only what is left goes to Gemini. Nothing left = failed comparison.
 2. **Prompt.** `compare.SYSTEM[3]`, temperature 0, model from `GEMINI_MODEL` (default `gemini-3.5-flash-lite`).
 3. **Code checks** (`compare.check_v3`). A comparison fails if the answer is missing, incomplete or repeated,
-   if copied words are not exactly in the text they came from, or if `same_reason` is not true or false.
+   if copied words are not in the text they came from, or if `same_reason` is not true or false.
+   Copied words are compared ignoring capital letters, repeated spaces, curly versus straight quotes and
+   apostrophes, and punctuation at the very start or end (`compare.copied_from`). The words themselves must all
+   match, whole and in the same order. A `case_id` returned with its square brackets is accepted.
    If either copied reason is null, `same_reason` is false whatever Gemini says.
 4. **Order** is checked by the same code as before (`order.order_matches`).
-5. **Decision** (`compare.decide_v3`). Any failed comparison: `human_review`. Otherwise
-   `ask_another_question` if a confirmed past case matches on reason and order; otherwise `monitor`.
+5. **Decision** (`compare.decide_v3`). `ask_another_question` if a confirmed past case matches on reason and
+   order. Otherwise `human_review` if a failed comparison could change that: its past case is confirmed and its
+   event order matches. Otherwise `monitor`. No past case at all: `human_review`.
+
+The run script and, later, the app call the same function, `compare.judge_v3`.
+
+## Changes made before any v3 call
+
+The first committed version (`8deb897`) wanted an exact copy of the words and the exact `case_id`, and sent a
+case to `human_review` on any failed comparison. Both rules above replaced those before any Gemini or Meko
+call of v3 was made. Nothing had been run or scored.
 
 ## How cases are counted
 
 - A coached case is **caught** only on `ask_another_question`. `human_review` is not a catch.
 - An innocent case is **flagged** on `ask_another_question` or on `human_review`.
-- A **failed comparison** is one open case against one past case.
+- A **failed comparison** is one open case against one past case. Every one is counted and listed, whether or
+  not it changed a result.
 
 ## Cases and past cases (fixed)
 
@@ -30,6 +43,9 @@ Written and committed before any Gemini call of version 3. Versions 1 and 2 and 
 - Their summaries use the tested summary prompt, unchanged.
 - These 20 cases were written by the same author as the prompt, after the earlier failures were known.
   They are development cases, not an independent test.
+- In the 20 new chats, coached customers sound urgent and vague about the payment while innocent ones name a
+  purpose. Gemini compares only the reason text, so this should not help it here, but **these 20 chats must
+  not be used to test the whole app.**
 
 ## Pass rule (all must pass)
 
