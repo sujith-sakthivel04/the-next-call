@@ -1,0 +1,20 @@
+@import 'tailwindcss';
+
+@theme {
+  /* The one accent. Used only for what changed. */
+  --color-changed: #b4530a;
+  --color-changed-soft: #fdf1e3;
+}
+
+html {
+  /* Scales text so one layout reads well on a laptop and in a 1920x1080 video. */
+  font-size: clamp(14px, 0.42vw + 9px, 17px);
+}
+
+body {
+  @apply bg-stone-100 text-stone-900 antialiased;
+}
+
+:focus-visible {
+  @apply outline-2 outline-offset-2 outline-stone-900;
+}
