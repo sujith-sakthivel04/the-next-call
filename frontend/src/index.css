@@ -1,26 +1,60 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/hanken-grotesk';
+@import '@fontsource/noto-sans-sc/300.css';
 
 @theme {
-  /* The one accent. Used only for what changed. */
+  --font-sans: 'Hanken Grotesk Variable', 'Noto Sans SC', sans-serif;
+  --color-paper: #f7f6f2;
+  --color-ink: #161513;
+  --color-muted: #55514b; /* 7:1 on paper */
+  --color-rule: #d9d6ce;
+  /* The one accent. Only for what the bank recognized or changed. */
   --color-changed: #b4530a;
-  --color-changed-soft: #fdf1e3;
 }
 
+/* Nothing on the page is smaller than 16px. */
 html {
-  /* Scales text so one layout reads well on a laptop and in a 1920x1080 video. */
-  font-size: clamp(14px, 0.42vw + 9px, 17px);
+  font-size: clamp(16px, 0.3vw + 12px, 18px);
+  scroll-padding-top: var(--header, 8rem);
 }
 
 body {
-  @apply bg-stone-100 text-stone-900 antialiased;
+  @apply bg-paper text-ink antialiased;
+}
+
+/* Thin only at headline size. Smaller large type is heavier so it stays easy to read. */
+h1,
+h2 {
+  font-weight: 100;
+  letter-spacing: -0.015em;
+}
+
+/* Hairline strokes break up on a small screen. */
+@media (max-width: 40rem) {
+  h1,
+  h2 {
+    font-weight: 200;
+  }
+}
+
+.large {
+  font-weight: 200;
+  letter-spacing: -0.01em;
+}
+
+[lang='zh'] {
+  font-weight: 300;
 }
 
 :focus-visible {
-  @apply outline-2 outline-offset-2 outline-stone-900;
+  @apply outline-2 outline-offset-4 outline-ink;
 }
 
-/* The one transition: a recommendation that has just changed. */
+/* A recommendation that has just changed. */
 @media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
   .just-changed {
     animation: just-changed 400ms ease-out;
   }
@@ -33,9 +67,20 @@ body {
   }
 }
 
-/* Keeps a focused switch from hiding under the pinned recommendations. */
-@media (min-width: 64rem) {
-  html {
-    scroll-padding-top: 16rem;
-  }
+@utility page {
+  width: 100%;
+  max-width: 1760px;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 5rem);
+}
+
+@utility section {
+  min-height: calc(100svh - var(--header, 8rem));
+  padding-block: min(3vh, 2rem);
+  border-bottom: 1px solid var(--color-rule);
+}
+
+@utility title {
+  font-size: clamp(2.75rem, min(5vw, 8vh), 5rem);
+  line-height: 1.05;
 }
