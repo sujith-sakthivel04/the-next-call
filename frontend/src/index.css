@@ -10,36 +10,43 @@
   --color-rule: #d9d6ce;
   /* The one accent. Only for what the bank recognized or changed. */
   --color-changed: #b4530a;
+  /* The one easing. */
+  --ease-scene: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snap: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Nothing on the page is smaller than 16px. */
 html {
   font-size: clamp(16px, 0.3vw + 12px, 18px);
-  scroll-padding-top: var(--header, 8rem);
 }
 
 body {
   @apply bg-paper text-ink antialiased;
 }
 
-/* Thin only at headline size. Smaller large type is heavier so it stays easy to read. */
-h1,
-h2 {
+/* Weight 100 only for the step headlines. */
+.headline {
   font-weight: 100;
-  letter-spacing: -0.015em;
-}
-
-/* Hairline strokes break up on a small screen. */
-@media (max-width: 40rem) {
-  h1,
-  h2 {
-    font-weight: 200;
-  }
+  font-size: clamp(2.25rem, min(5.2vw, 8.5vh), 6.5rem);
+  letter-spacing: -0.04em;
+  line-height: 1.05;
 }
 
 .large {
   font-weight: 200;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
+}
+
+.answer {
+  font-size: clamp(2.75rem, min(6vw, 11vh), 7.5rem);
+  line-height: 1.1;
+}
+
+/* Hairline strokes break up on a small screen. */
+@media (max-width: 40rem) {
+  .headline {
+    font-weight: 200;
+  }
 }
 
 [lang='zh'] {
@@ -50,37 +57,43 @@ h2 {
   @apply outline-2 outline-offset-4 outline-ink;
 }
 
-/* A recommendation that has just changed. */
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
-  .just-changed {
-    animation: just-changed 400ms ease-out;
+/* Who, what they said, what happened. */
+.case-row {
+  --mark: clamp(1.75rem, 3.6vh, 2.75rem);
+  display: grid;
+  column-gap: 1.5rem;
+  grid-template-areas: 'who' 'words' 'line';
+}
+
+/* Narrow screens: the line sits beside the words, so the columns are not broken by text. */
+@media (max-width: 63.99rem) {
+  .case-row.in-columns {
+    grid-template-columns: minmax(0, 1fr) 12rem;
+    grid-template-areas:
+      'who line'
+      'words line';
+    grid-template-rows: auto 1fr;
+    column-gap: 0.75rem;
   }
 }
 
-@keyframes just-changed {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
+@media (min-width: 64rem) {
+  .case-row {
+    grid-template-columns: clamp(13rem, 18vw, 19rem) minmax(0, 1.1fr) minmax(0, 1fr);
+    grid-template-areas: 'who words line';
   }
 }
 
 @utility page {
   width: 100%;
-  max-width: 1760px;
+  max-width: 1840px;
   margin-inline: auto;
-  padding-inline: clamp(1rem, 4vw, 5rem);
+  padding-inline: clamp(1rem, 3.5vw, 4rem);
 }
 
-@utility section {
-  min-height: calc(100svh - var(--header, 8rem));
-  padding-block: min(3vh, 2rem);
-  border-bottom: 1px solid var(--color-rule);
-}
-
-@utility title {
-  font-size: clamp(2.75rem, min(5vw, 8vh), 5rem);
-  line-height: 1.05;
+/* Keeps a focused control from landing under the sticky header. Set on the controls, not as
+   page scroll padding: that would scroll the page whenever the header itself took focus. */
+section[id^='step-'] button,
+#evidence :is(button, summary) {
+  scroll-margin-top: 7rem;
 }
