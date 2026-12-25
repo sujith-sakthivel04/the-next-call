@@ -12,6 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from app import budget, db, llm, seed, service, store, workflow   # noqa: E402
 from app.agents import account, conversation, datapacks, learning, loader, playbook   # noqa: E402
+from app.agents.base import NeedsReading   # noqa: E402
 from app.meko_client import MekoError, open_meko   # noqa: E402
 
 ELENA, DANIEL, FRENCH, UNRELATED = "CASE-4417", "CASE-4423", "CASE-3105", "CASE-2968"
@@ -76,9 +77,18 @@ async def story(open_session, model, approver, post=None, wait: float = 15) -> l
     await workflow.review_open_cases(open_session, model, "nothing new")
     stage("before approval")
 
+    await from_confirmation(open_session, model, approver, packs, stage)
+    return stages
+
+
+async def from_confirmation(open_session, model, approver, packs, stage) -> None:
+    """Everything from the newly confirmed case onwards."""
     title(f"{NEWLY_CONFIRMED} is newly confirmed: the learning agent runs")
     async with open_session() as meko:
-        await account.run(meko, packs, NEWLY_CONFIRMED)
+        with db.connect() as conn:
+            saved = store.memory_of(conn, "account_signals", NEWLY_CONFIRMED)
+        if not saved:
+            await account.run(meko, packs, NEWLY_CONFIRMED)
         finding = await conversation.run(meko, packs, model, NEWLY_CONFIRMED)
         lesson_id = await learning.confirmed(meko, packs, model, NEWLY_CONFIRMED, finding)
     print(f"  draft: {lesson_id or 'none'}")
@@ -100,6 +110,23 @@ async def story(open_session, model, approver, post=None, wait: float = 15) -> l
         with db.connect() as conn:
             service.switch_memory(conn, past_id, enabled)
         stage(label)
+
+
+async def resume(open_session, model, approver) -> list[tuple[str, dict]]:
+    """Carries on from the newly confirmed case with the records and datapacks as they are. Not a clean run."""
+    stages = []
+
+    def stage(name):
+        stages.append((name, show()))
+
+    with db.connect() as conn:
+        db.migrate(conn)
+        packs = store.datapacks(conn)
+        if not packs or store.lesson_ids(conn):
+            raise MekoError("nothing to resume: there are no saved datapacks, or a lesson already exists")
+    title("RESUMED RUN, not a clean run: past and open cases were loaded by an earlier run")
+    stage("as left by the earlier run")
+    await from_confirmation(open_session, model, approver, packs, stage)
     return stages
 
 
@@ -112,20 +139,24 @@ async def main() -> int:
     args = argparse.ArgumentParser(description=__doc__)
     args.add_argument("--approve-as", help="approve without prompting, under this name")
     args.add_argument("--reuse-gemini", action="store_true")
+    args.add_argument("--resume", action="store_true", help="carry on from the newly confirmed case")
     options = args.parse_args()
     sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
     approver = (lambda _: options.approve_as) if options.approve_as else ask_person
     start = budget.used()
     code = 0
     try:
-        await story(open_meko, llm.Gemini(options.reuse_gemini), approver)
+        run = resume if options.resume else story
+        await run(open_meko, llm.Gemini(options.reuse_gemini), approver)
     except (llm.QuotaExhausted, budget.LimitReached) as e:
         print(f"\nSTOPPED: {e}. Nothing after this point ran.")
         code = 2
-    except (MekoError, workflow.PublishFailed) as e:
+    except (MekoError, NeedsReading, workflow.PublishFailed) as e:
         print(f"\nSTOPPED: {e}")
         code = 1
     end = budget.used()
+    if options.resume:
+        print("\nThis was a RESUMED run, not a clean one.")
     title("Calls")
     for key in end:
         print(f"  {key}: {end[key] - start[key]} this run, {end[key]} in total")

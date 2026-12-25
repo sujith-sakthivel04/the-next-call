@@ -10,6 +10,14 @@ FAILURES = (MekoError, llm.GeminiError, llm.QuotaExhausted, budget.LimitReached)
 STOPS = (llm.QuotaExhausted, budget.LimitReached)   # the whole run must stop, not just this case
 
 
+class NeedsReading(Exception):
+    """A finished case whose chat could not be read is never published. The run stops and names it."""
+
+    def __init__(self, case_id: str):
+        super().__init__(f"{case_id} needs its chat read again. It was not published and nothing after it ran.")
+        self.case_id = case_id
+
+
 @dataclass
 class Run:
     agent_id: str

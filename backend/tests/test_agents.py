@@ -6,11 +6,12 @@ import pytest
 
 from app import db, library, llm, service, store   # first: makes nextcall importable
 from app.agents import account, conversation, datapacks, learning, review
+from app.agents.base import NeedsReading
 from app.meko_client import MekoError
 from nextcall import gemini, meko
 from fakes import FakeGemini, FakeMeko
 from flow import DANIEL, ELENA, NEW, fresh_database, latest, results, run, up_to_draft, up_to_published
-from story import story
+from story import resume, story
 
 
 @pytest.fixture(autouse=True)
@@ -36,10 +37,15 @@ def test_the_quote_is_the_numbered_message_copied_exactly():
     assert conversation.checked(answer(reason_message=None), CHAT)["quote"] is None
 
 
-@pytest.mark.parametrize("number", [0, 3, -1, 2, "1", 1.0, True])
+@pytest.mark.parametrize("number", [0, 3, -1, 2, "0", "2", "one", "1.0", "", 1.0, True])
 def test_an_invalid_message_number_is_a_failed_reading(number):
     with pytest.raises(llm.GeminiError, match="invalid message number"):
         conversation.checked(answer(reason_message=number), CHAT)
+
+
+def test_a_message_number_written_as_text_is_accepted():
+    found = conversation.checked(answer(reason_message="1", check_message="2"), CHAT)
+    assert found["quote"] == CHAT[0]["text"] and found["check_asked"] == CHAT[1]["text"]
 
 
 def test_a_failed_reading_gives_human_review(monkeypatch):
@@ -262,3 +268,26 @@ def test_a_run_stops_before_loading_if_a_datapack_is_not_empty():
 
     run(go())
     assert not any(tool in ("memory_add", "knowledgebase_upload_document") for tool, _ in fake.calls)
+
+
+@pytest.mark.parametrize("case_id", ["CASE-3105", NEW])
+def test_a_failed_reading_stops_the_run_and_publishes_nothing_for_that_case(monkeypatch, case_id):
+    monkeypatch.setattr(gemini, "_client", FakeGemini(chat_override={case_id: answer(reason_message=9)}))
+    fake = FakeMeko()
+    with pytest.raises(NeedsReading, match=case_id):
+        run(story(fake.session, llm.Gemini(), lambda _: "test reviewer", wait=0))
+    assert not any(m["metadata"].get("case_id") == case_id for m in fake.in_pack("finished").values())
+
+
+def test_resuming_after_that_stop_keeps_the_earlier_work(monkeypatch):
+    fake = FakeMeko()
+    monkeypatch.setattr(gemini, "_client", FakeGemini(chat_override={NEW: answer(reason_message=9)}))
+    with pytest.raises(NeedsReading):
+        run(story(fake.session, llm.Gemini(), lambda _: "test reviewer", wait=0))
+    loaded = len(fake.memories)
+    monkeypatch.setattr(gemini, "_client", FakeGemini())
+    stages = dict(run(resume(fake.session, llm.Gemini(), lambda _: "test reviewer")))
+    assert stages["after approval"] == {ELENA: "ask_another_question", DANIEL: "monitor"}
+    assert len(fake.memories) == loaded + 3          # chat finding, finished case, lesson: nothing reloaded
+    with db.connect() as conn:
+        assert store.supporting_ids(conn, "LESSON-1") == ["CASE-3105", NEW]

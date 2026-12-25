@@ -1,0 +1,3 @@
+read   : afabb378-9bb7-4501-b84b-c51014db6b67 | CASE-3587 | Past case CASE-3587. Summary: No chat finding. Outcome: confirmed account takeover. Resolution: USD 1,780 left the account. Customer had been sharing their screen with a stranger.
+delete : ok | {'message': 'Memory deleted successfully!'}
+finished: 85 memories before, 84 after; afabb378-9bb7-4501-b84b-c51014db6b67 still listed: False

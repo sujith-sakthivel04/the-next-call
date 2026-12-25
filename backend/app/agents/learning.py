@@ -8,7 +8,7 @@ from .. import db, library, llm, policy, store
 from ..meko_client import MekoError
 from . import conversation, loader
 from .account import signals
-from .base import FAILURES, STOPS, Run
+from .base import FAILURES, STOPS, NeedsReading, Run
 
 AGENT = "nextcall_learning"
 NEXT_QUESTION = "What model is the new phone, and is it with you now?"
@@ -21,9 +21,10 @@ def _past(case_id: str) -> dict:
 
 
 async def publish_past_case(meko, packs, case_id: str, finding: dict | None) -> None:
-    """A finished case goes to the finished datapack. A failed chat reading leaves passed_check unknown."""
+    """A finished case goes to the finished datapack. One whose chat could not be read is not published."""
+    if not finding:
+        raise NeedsReading(case_id)
     agent = Run(AGENT, case_id, meko, packs)
-    finding = finding or {"summary": "No chat finding.", "reason": None, "passed_check": None}
     with db.connect() as conn:
         events = signals(store.events(conn, case_id))
     failure = None
@@ -53,24 +54,27 @@ async def _passed_check(meko, packs, model, case_id: str) -> bool | None:
         return None
     print(f"    {case_id} matches and is a library case: reading its chat first")
     finding = await conversation.run(meko, packs, model, case_id, saved_summary=library.summaries()[case_id])
-    return finding and finding["passed_check"]
+    if not finding:
+        raise NeedsReading(case_id)
+    return finding["passed_check"]
 
 
 async def confirmed(meko, packs, model, case_id: str, finding: dict | None) -> str | None:
     """Called when a case is newly confirmed. Returns a draft lesson's id, or None. The draft stays in Postgres."""
+    if not finding:
+        raise NeedsReading(case_id)
     agent = Run(AGENT, case_id, meko, packs)
     failure = lesson_id = None
     published = False
     try:
         await agent.open()
         new = _past(case_id)
-        if not finding or new["outcome"] != "confirmed" or not finding["passed_check"]:
+        if new["outcome"] != "confirmed" or not finding["passed_check"]:
             agent.step("this case cannot support a lesson: not confirmed, or the check was not passed")
         with db.connect() as conn:
             events = signals(store.events(conn, case_id))
-        hits = []
-        if finding:   # search before publishing, so the case cannot find itself
-            hits = await agent.search("finished", f"Open case. Summary: {finding['summary']}", CLOSEST)
+        # Search before publishing, so the case cannot find itself.
+        hits = await agent.search("finished", f"Open case. Summary: {finding['summary']}", CLOSEST)
         await publish_past_case(meko, packs, case_id, finding)
         published = True
         near = [h["metadata"] for h in hits]

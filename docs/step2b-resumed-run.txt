@@ -1,0 +1,117 @@
+
+=== RESUMED RUN, not a clean run: past and open cases were loaded by an earlier run
+  Elena (CASE-4417): monitor
+      why: No approved lesson has two separate confirmed incidents.
+      decision 11, conversation 1213bfd5a206418a98f389b9c79cae7c, memories ['549abbc7-38ce-4c95-9618-3e030c247206', '82ef5ab2-987e-4120-8c4c-4238674c96fb']
+  Daniel (CASE-4423): monitor
+      why: No approved lesson has two separate confirmed incidents.
+      decision 12, conversation 25ab31d3ad044d70ba2285e56ea6fe4e, memories ['be4de576-4fa7-4f0a-ae5a-a6226518270c', '79554e02-0205-4c77-a0c7-6a8ae45fb0d9']
+
+=== CASE-3587 is newly confirmed: the learning agent runs
+    [nextcall_conversation] Meko conversation 9956d1ddf14b4812ab97197ff50a4adc
+    [nextcall_conversation] received the chat for CASE-3587: 3 messages
+    [nextcall_conversation] Gemini (saved answer replayed): requested gemini-3.5-flash-lite, answered by gemini-3.5-flash-lite
+    [nextcall_conversation] Gemini (live): requested gemini-3.5-flash-lite, answered by gemini-3.5-flash-lite
+    [nextcall_conversation] reason: The customer's phone screen broke after being dropped. | passed check: True | quote: 你好，我的手机摔了一下，屏幕碎了。我换了一部手机，现在登录不了。
+    [nextcall_conversation] summary: The customer stated they got a new phone because their previous device was dropped and the screen broke. The account events happened in this order: device_registered, password_reset, payee_added.
+    [nextcall_conversation] saved memory 3d47b221-9cce-4c82-af9e-3d1d3a9d10bc to signals: chat_finding CASE-3587
+    [nextcall_learning] Meko conversation 3669ac851934489cb250ed9d9b3f2998
+    [nextcall_learning] memory_search in finished (limit 3): Open case. Summary: The customer stated they got a new phone because their previous device was dropped and the screen broke. The account events happened in this order: device_registered, password_reset, payee_added.
+    [nextcall_learning] Meko conversation cabaaa2cf11443538fabb1dec05209e1
+    [nextcall_learning] saved memory 8ee62032-3f9c-4287-81b2-17415fcb4145 to finished: past_case CASE-3587
+    [nextcall_learning] Meko returned CASE-3105 (score 0.849, confirmed)
+    [nextcall_learning] Meko returned CASE-3790 (score 0.803, cleared)
+    [nextcall_learning] Meko returned g16 (score 0.781, cleared)
+    [nextcall_learning] Gemini (live): requested gemini-3.5-flash-lite, answered by gemini-3.5-flash-lite
+    [nextcall_learning] CASE-3105: same reason True (Both customers stated they got a new phone because their previous device was dropped and the screen broke.); order matches True
+    [nextcall_learning] CASE-3105 passed the check: True
+    [nextcall_learning] CASE-3790: same reason True (Both explanations involve a broken screen caused by dropping or a fall of the device.); order matches False
+    [nextcall_learning] g16: same reason False (The open case mentions a broken screen from a dropped device, whereas this past case mentions a lost phone in the field.); order matches False
+    draft LESSON-1 (kept in Postgres): supports ['CASE-3587', 'CASE-3105'], closest innocent CASE-3790
+  draft: LESSON-1
+
+=== Lesson approved, published and rechecked
+  LESSON-1 approved by Claude (scripted for this run, not a person)
+    [nextcall_learning] Meko conversation f795fdb232bc4b0298538c342b5c14e6
+    [nextcall_learning] saved memory 92ffbba0-133e-435c-9855-3bab2ad9f8e4 to lessons: lesson LESSON-1
+    [nextcall_review] Meko conversation 99202b03e7a248a7995b03244f9c1f68
+    [nextcall_review] received case id CASE-4417 and the notice: something was published
+    [nextcall_review] memory_search in lessons (limit 10): Open case. Summary: The customer stated their previous phone was dropped and the screen broke. The account events happened in this order: device_registered, password_reset, payee_added.
+    [nextcall_review] found LESSON-1 (memory 92ffbba0-133e-435c-9855-3bab2ad9f8e4) with supporting cases ['CASE-3105', 'CASE-3587']
+    [nextcall_review] 1 approved lessons found
+    [nextcall_review] memory_search in finished (limit 3): Open case. Summary: The customer stated their previous phone was dropped and the screen broke. The account events happened in this order: device_registered, password_reset, payee_added.
+    [nextcall_review] Meko returned CASE-3587 (score 0.845, confirmed)
+    [nextcall_review] Meko returned CASE-3105 (score 0.843, confirmed)
+    [nextcall_review] Meko returned CASE-3790 (score 0.806, cleared)
+    [nextcall_review] Gemini (live): requested gemini-3.5-flash-lite, answered by gemini-3.5-flash-lite
+    [nextcall_review] CASE-3587: Gemini same reason True: Both customers stated they got a new phone because it was dropped and the screen broke.
+    [nextcall_review] CASE-3587: event order matches (code): True
+    [nextcall_review] CASE-3105: Gemini same reason True: Both customers explained they needed a new phone because the previous device was dropped and the screen broke.
+    [nextcall_review] CASE-3105: event order matches (code): True
+    [nextcall_review] CASE-3790: Gemini same reason True: Both reasons attribute the phone change to a screen cracking from a fall or drop.
+    [nextcall_review] CASE-3790: event order matches (code): False
+    [nextcall_review] knowledgebase_search: Safe follow-up question for a customer who says this is their new phone. The customer stated their previous phone was dropped and the screen broke. The account events happened in this order: device_registered, password_reset, payee_added.
+    [nextcall_review] suggested question: What model is the new phone, and is it with you now? (passage 50c9ef5a-afa1-586e-be10-c23df9cf46ae)
+    [nextcall_review] Meko conversation 268d136e55f84f85ba269c1771352e90
+    [nextcall_review] received case id CASE-4423 and the notice: something was published
+    [nextcall_review] memory_search in lessons (limit 10): Open case. Summary: The customer stated they purchased a new phone. The account events happened in this exact order: device_registered, password_reset, and payee_added.
+    [nextcall_review] found LESSON-1 (memory 92ffbba0-133e-435c-9855-3bab2ad9f8e4) with supporting cases ['CASE-3105', 'CASE-3587']
+    [nextcall_review] 1 approved lessons found
+    [nextcall_review] memory_search in finished (limit 3): Open case. Summary: The customer stated they purchased a new phone. The account events happened in this exact order: device_registered, password_reset, and payee_added.
+    [nextcall_review] Meko returned CASE-3105 (score 0.795, confirmed)
+    [nextcall_review] Meko returned CASE-3587 (score 0.793, confirmed)
+    [nextcall_review] Meko returned g03 (score 0.779, confirmed)
+    [nextcall_review] Gemini (live): requested gemini-3.5-flash-lite, answered by gemini-3.5-flash-lite
+    [nextcall_review] CASE-3105: Gemini same reason True: Both customers explained they needed a new phone due to physical damage (dropped and broken screen).
+    [nextcall_review] CASE-3105: event order matches (code): True
+    [nextcall_review] CASE-3587: Gemini same reason True: Both customers stated they got a new phone because the previous device was dropped and the screen broke.
+    [nextcall_review] CASE-3587: event order matches (code): True
+    [nextcall_review] g03: Gemini same reason False: The past case reason involves a store discount for changing devices, whereas the open case mentions a broken screen.
+    [nextcall_review] g03: event order matches (code): False
+    [nextcall_review] knowledgebase_search: Safe follow-up question for a customer who says this is their new phone. The customer stated they purchased a new phone. The account events happened in this exact order: device_registered, password_reset, and payee_added.
+    [nextcall_review] suggested question: What model is the new phone, and is it with you now? (passage 50c9ef5a-afa1-586e-be10-c23df9cf46ae)
+  Elena (CASE-4417): ask_another_question
+      why: Passed the check, with the same reason and event order as CASE-3587, CASE-3105: 2 of 2 confirmed cases behind LESSON-1.
+      decision 13, conversation 99202b03e7a248a7995b03244f9c1f68, memories ['549abbc7-38ce-4c95-9618-3e030c247206', '82ef5ab2-987e-4120-8c4c-4238674c96fb', '92ffbba0-133e-435c-9855-3bab2ad9f8e4', '8ee62032-3f9c-4287-81b2-17415fcb4145', '8258e674-c9e6-428e-881b-3dbe77a35056', '8444a715-210e-43c6-96b7-49ce07b1774b']
+      suggested question: What model is the new phone, and is it with you now?
+      from passage 50c9ef5a-afa1-586e-be10-c23df9cf46ae of document 06d9a876-4adf-41e1-965c-db3f2a7d4c56
+  Daniel (CASE-4423): ask_another_question
+      why: Passed the check, with the same reason and event order as CASE-3105, CASE-3587: 2 of 2 confirmed cases behind LESSON-1.
+      decision 14, conversation 268d136e55f84f85ba269c1771352e90, memories ['be4de576-4fa7-4f0a-ae5a-a6226518270c', '79554e02-0205-4c77-a0c7-6a8ae45fb0d9', '92ffbba0-133e-435c-9855-3bab2ad9f8e4', '8258e674-c9e6-428e-881b-3dbe77a35056', '8ee62032-3f9c-4287-81b2-17415fcb4145', '7c9928b7-15df-4b30-be80-ec0167c04a49']
+      suggested question: What model is the new phone, and is it with you now?
+      from passage 50c9ef5a-afa1-586e-be10-c23df9cf46ae of document 06d9a876-4adf-41e1-965c-db3f2a7d4c56
+
+=== French case switched off (CASE-3105); recalculated from saved evidence, no model call
+  Elena (CASE-4417): monitor
+      why: No approved lesson has two separate confirmed incidents.
+      decision 15, conversation 99202b03e7a248a7995b03244f9c1f68, memories ['549abbc7-38ce-4c95-9618-3e030c247206', '82ef5ab2-987e-4120-8c4c-4238674c96fb', '92ffbba0-133e-435c-9855-3bab2ad9f8e4', '8ee62032-3f9c-4287-81b2-17415fcb4145', '8258e674-c9e6-428e-881b-3dbe77a35056', '8444a715-210e-43c6-96b7-49ce07b1774b']
+  Daniel (CASE-4423): monitor
+      why: No approved lesson has two separate confirmed incidents.
+      decision 16, conversation 268d136e55f84f85ba269c1771352e90, memories ['be4de576-4fa7-4f0a-ae5a-a6226518270c', '79554e02-0205-4c77-a0c7-6a8ae45fb0d9', '92ffbba0-133e-435c-9855-3bab2ad9f8e4', '8258e674-c9e6-428e-881b-3dbe77a35056', '8ee62032-3f9c-4287-81b2-17415fcb4145', '7c9928b7-15df-4b30-be80-ec0167c04a49']
+
+=== Unrelated case switched off (CASE-2968); recalculated from saved evidence, no model call
+  Elena (CASE-4417): monitor
+      why: No approved lesson has two separate confirmed incidents.
+      decision 17, conversation 99202b03e7a248a7995b03244f9c1f68, memories ['549abbc7-38ce-4c95-9618-3e030c247206', '82ef5ab2-987e-4120-8c4c-4238674c96fb', '92ffbba0-133e-435c-9855-3bab2ad9f8e4', '8ee62032-3f9c-4287-81b2-17415fcb4145', '8258e674-c9e6-428e-881b-3dbe77a35056', '8444a715-210e-43c6-96b7-49ce07b1774b']
+  Daniel (CASE-4423): monitor
+      why: No approved lesson has two separate confirmed incidents.
+      decision 18, conversation 268d136e55f84f85ba269c1771352e90, memories ['be4de576-4fa7-4f0a-ae5a-a6226518270c', '79554e02-0205-4c77-a0c7-6a8ae45fb0d9', '92ffbba0-133e-435c-9855-3bab2ad9f8e4', '8258e674-c9e6-428e-881b-3dbe77a35056', '8ee62032-3f9c-4287-81b2-17415fcb4145', '7c9928b7-15df-4b30-be80-ec0167c04a49']
+
+=== Extra check: French case back on, unrelated still off (CASE-3105); recalculated from saved evidence, no model call
+  Elena (CASE-4417): ask_another_question
+      why: Passed the check, with the same reason and event order as CASE-3587, CASE-3105: 2 of 2 confirmed cases behind LESSON-1.
+      decision 19, conversation 99202b03e7a248a7995b03244f9c1f68, memories ['549abbc7-38ce-4c95-9618-3e030c247206', '82ef5ab2-987e-4120-8c4c-4238674c96fb', '92ffbba0-133e-435c-9855-3bab2ad9f8e4', '8ee62032-3f9c-4287-81b2-17415fcb4145', '8258e674-c9e6-428e-881b-3dbe77a35056', '8444a715-210e-43c6-96b7-49ce07b1774b']
+      suggested question: What model is the new phone, and is it with you now?
+      from passage 50c9ef5a-afa1-586e-be10-c23df9cf46ae of document 06d9a876-4adf-41e1-965c-db3f2a7d4c56
+  Daniel (CASE-4423): ask_another_question
+      why: Passed the check, with the same reason and event order as CASE-3105, CASE-3587: 2 of 2 confirmed cases behind LESSON-1.
+      decision 20, conversation 268d136e55f84f85ba269c1771352e90, memories ['be4de576-4fa7-4f0a-ae5a-a6226518270c', '79554e02-0205-4c77-a0c7-6a8ae45fb0d9', '92ffbba0-133e-435c-9855-3bab2ad9f8e4', '8258e674-c9e6-428e-881b-3dbe77a35056', '8ee62032-3f9c-4287-81b2-17415fcb4145', '7c9928b7-15df-4b30-be80-ec0167c04a49']
+      suggested question: What model is the new phone, and is it with you now?
+      from passage 50c9ef5a-afa1-586e-be10-c23df9cf46ae of document 06d9a876-4adf-41e1-965c-db3f2a7d4c56
+
+This was a RESUMED run, not a clean one.
+
+=== Calls
+  gemini: 4 this run, 27 in total
+  meko_searches: 7 this run, 19 in total
+  meko_calls: 30 this run, 369 in total

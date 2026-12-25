@@ -105,7 +105,7 @@ def datapacks(conn) -> dict[str, str]:
 
 
 def memory_of(conn, kind: str, subject_id: str) -> str | None:
-    row = conn.execute("SELECT meko_id FROM meko_memories WHERE kind = %s AND subject_id = %s",
+    row = conn.execute("SELECT meko_id FROM meko_memories WHERE kind = %s AND subject_id = %s ORDER BY run_id DESC LIMIT 1",
                        (kind, subject_id)).fetchone()
     return row and row["meko_id"]
 

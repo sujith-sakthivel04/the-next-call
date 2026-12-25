@@ -69,3 +69,15 @@ answered `"reason_message": "1"` (the right message, but as text); the code acce
 and treated it as a failed reading. The learning agent then published CASE-3587 to `nextcall-finished`
 with the text "No chat finding.", so that datapack holds 85 memories, one of them a placeholder.
 `signals` and `finished` are no longer empty; `lessons` holds no memory.
+
+## The resumed run (25 Dec 2026), not a clean run
+
+- **Placeholder removed.** `afabb378-9bb7-4501-b84b-c51014db6b67` was read, confirmed as CASE-3587 with
+  "No chat finding.", and deleted with `memory_delete_by_id` (approved for that one memory). `finished` went
+  from 85 to 84 (`docs/step2b-placeholder-removal.txt`). The app database still has its row; the newer
+  CASE-3587 memory (`8ee62032-3f9c-4287-81b2-17415fcb4145`) is the one used.
+- **Result** (`docs/step2b-resumed-run.txt`): LESSON-1 was drafted from CASE-3587 and CASE-3105, approved by
+  the script, published (`92ffbba0-133e-435c-9855-3bab2ad9f8e4`) and found by the review agent. Elena:
+  `ask_another_question`. **Daniel: also `ask_another_question`, which is wrong.** His summary says only that
+  he purchased a new phone; Gemini answered `same_reason: true` against both broken-screen cases.
+- Nothing was deleted other than that one memory.

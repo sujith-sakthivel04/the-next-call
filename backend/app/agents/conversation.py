@@ -25,6 +25,8 @@ def _message(chat: list[dict], number, sender: str) -> str | None:
     """The message with that number, copied exactly. Anything else is a failed reading."""
     if number is None:
         return None
+    if isinstance(number, str) and number.isascii() and number.isdigit():
+        number = int(number)               # Gemini sometimes writes the number as text: "1"
     if type(number) is not int or not 1 <= number <= len(chat) or chat[number - 1]["sender"] != sender:
         raise llm.GeminiError(f"invalid message number: {number!r} is not a {sender} message in this chat")
     return chat[number - 1]["text"]
