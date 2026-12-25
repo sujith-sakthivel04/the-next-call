@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { daniel, elena, lesson, pastCases } from './data'
+import { daniel, elena, lesson, openCases, pastCases } from './data'
 import { recommend, supportingCases } from './policy'
 
 const none = new Set<string>()
@@ -43,5 +43,35 @@ describe('memory removal', () => {
   it('comes back when the memory is switched on again', () => {
     expect(ask(without('CASE-3105'))).toBe('monitor')
     expect(ask()).toBe('ask_another_question')
+  })
+})
+
+// Sample dates are written like "24 Dec, 14:20", all in 2026.
+const at = (text: string) => Date.parse(text.replace(',', '').replace(/^(\d+ \w+)/, '$1 2026'))
+
+describe('sample data', () => {
+  it('drafts, approves and rechecks in order, after everything it is based on', () => {
+    const lastBefore = Math.max(
+      ...openCases.map((c) => at(c.lastActivity)),
+      ...pastCases.map((c) => at(c.date)),
+    )
+    expect(at(lesson.drafted)).toBeGreaterThan(lastBefore)
+    expect(at(lesson.approved)).toBeGreaterThan(at(lesson.drafted))
+    expect(at(lesson.rechecked)).toBeGreaterThan(at(lesson.approved))
+    expect(lesson.approved.startsWith('25 Dec')).toBe(true)
+  })
+
+  it('closes every past case after its last event', () => {
+    for (const c of pastCases) {
+      const lastEvent = Math.max(...c.events.map((e) => at(e.time)))
+      expect(at(`${c.date}, 23:59`), c.id).toBeGreaterThanOrEqual(lastEvent)
+    }
+  })
+
+  it('takes every quote word for word from that customer’s chat', () => {
+    for (const c of [...openCases, ...pastCases]) {
+      const said = c.chat.filter((m) => m.from === 'customer')
+      expect(said.some((m) => m.text.includes(c.quote.text)), c.id).toBe(true)
+    }
   })
 })

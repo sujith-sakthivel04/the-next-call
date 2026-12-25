@@ -7,6 +7,8 @@ export type EventType = 'SIM_CHANGE' | 'NEW_DEVICE' | 'PASSWORD_RESET' | 'NEW_PA
 
 export type Lang = 'en' | 'es' | 'fr' | 'zh'
 
+export const languageName: Record<Lang, string> = { en: 'English', es: 'Spanish', fr: 'French', zh: 'Chinese' }
+
 export const reasonText: Record<Reason, string> = {
   screen_broke: 'Old phone’s screen broke in a fall',
   bought_new: 'Bought a new phone',
@@ -42,6 +44,7 @@ export interface Case {
   events: AccountEvent[]
   chat: Message[]
   passedCheck: boolean // answered "yes" to "Is this your new phone?"
+  quote: { text: string; english?: string } // the customer's own words for the reason, copied from the chat
 }
 
 export interface OpenCase extends Case {
@@ -55,6 +58,7 @@ export interface PastCase extends Case {
   date: string
   title: string
   note: string
+  mekoId?: string // the real record id goes here once Meko is connected
 }
 
 export const elena: OpenCase = {
@@ -63,6 +67,7 @@ export const elena: OpenCase = {
   language: 'es',
   reason: 'screen_broke',
   passedCheck: true,
+  quote: { text: 'se me cayó el teléfono y se rompió la pantalla', english: 'I dropped my phone and the screen broke' },
   lastActivity: '24 Dec, 14:20',
   events: [
     { id: 'E-301', type: 'NEW_DEVICE', time: '24 Dec 13:52', detail: 'First sign-in from this phone' },
@@ -87,6 +92,7 @@ export const daniel: OpenCase = {
   language: 'en',
   reason: 'bought_new',
   passedCheck: true,
+  quote: { text: 'I treated myself to a new phone this week' },
   lastActivity: '24 Dec, 11:48',
   events: [
     { id: 'E-411', type: 'NEW_DEVICE', time: '24 Dec 11:15', detail: 'First sign-in from this phone' },
@@ -108,12 +114,13 @@ export const pastCases: PastCase[] = [
     id: 'CASE-2968',
     incident: 'INC-61',
     outcome: 'cleared',
-    date: '4 Nov',
+    date: '5 Nov',
     title: 'Rent payee, no new phone',
     note: 'Customer confirmed in branch. Payment was rent to a new landlord.',
     language: 'en',
     reason: 'no_new_phone',
     passedCheck: false,
+    quote: { text: 'I moved flats and need to pay my new landlord' },
     events: [{ id: 'E-077', type: 'NEW_PAYEE', time: '4 Nov 09:10', detail: 'Payee: a landlord' }],
     chat: [{ from: 'customer', text: 'I moved flats and need to pay my new landlord.' }],
   },
@@ -127,6 +134,7 @@ export const pastCases: PastCase[] = [
     language: 'fr',
     reason: 'screen_broke',
     passedCheck: true,
+    quote: { text: 'mon portable est tombé et l’écran est fichu', english: 'my mobile fell and the screen is ruined' },
     events: [
       { id: 'E-118', type: 'NEW_DEVICE', time: '17 Nov 18:05', detail: 'First sign-in from this phone' },
       { id: 'E-119', type: 'PASSWORD_RESET', time: '17 Nov 18:19', detail: 'Reset from the new phone' },
@@ -152,6 +160,7 @@ export const pastCases: PastCase[] = [
     language: 'en',
     reason: 'lost_abroad',
     passedCheck: true,
+    quote: { text: 'I lost my phone on a trip' },
     events: [
       { id: 'E-152', type: 'SIM_CHANGE', time: '26 Nov 07:30', detail: 'Number moved' },
       { id: 'E-153', type: 'NEW_DEVICE', time: '26 Nov 07:44', detail: 'First sign-in from this phone' },
@@ -169,6 +178,7 @@ export const pastCases: PastCase[] = [
     language: 'zh',
     reason: 'screen_broke',
     passedCheck: true,
+    quote: { text: '我的手机摔了一下，屏幕碎了', english: 'I dropped my phone and the screen shattered' },
     events: [
       { id: 'E-207', type: 'NEW_DEVICE', time: '5 Dec 20:12', detail: 'First sign-in from this phone' },
       { id: 'E-208', type: 'PASSWORD_RESET', time: '5 Dec 20:25', detail: 'Reset from the new phone' },
@@ -188,12 +198,13 @@ export const pastCases: PastCase[] = [
     id: 'CASE-3790',
     incident: 'INC-90',
     outcome: 'cleared',
-    date: '12 Dec',
+    date: '13 Dec',
     title: 'Broken screen, no password reset',
     note: 'Customer showed the damaged phone at a branch. Payee was a repair shop.',
     language: 'en',
     reason: 'screen_broke',
     passedCheck: true,
+    quote: { text: 'My screen cracked after a fall' },
     events: [
       { id: 'E-244', type: 'NEW_DEVICE', time: '12 Dec 10:02', detail: 'First sign-in from this phone' },
       { id: 'E-245', type: 'NEW_PAYEE', time: '12 Dec 10:30', detail: 'Payee: a repair shop' },
@@ -206,7 +217,10 @@ export const pastCases: PastCase[] = [
 // from whichever memories are switched on.
 export const lesson = {
   id: 'LESSON-1',
-  date: '20 Dec',
+  drafted: '25 Dec, 09:10',
+  approved: '25 Dec, 09:30',
+  rechecked: '25 Dec, 09:31',
+  mekoId: undefined as string | undefined,
   reason: 'screen_broke' as Reason,
   order: ['NEW_DEVICE', 'PASSWORD_RESET', 'NEW_PAYEE'] as EventType[],
   check: 'Is this your new phone?',

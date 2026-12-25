@@ -1,7 +1,7 @@
 // Why a case got its recommendation: the open case and past cases, lined up event by event.
 import { useEffect, useRef } from 'react'
 import Chat from './Chat'
-import { eventText, lesson, pastCases, reasonText, type Case, type OpenCase, type PastCase } from './data'
+import { eventText, languageName, lesson, pastCases, type Case, type OpenCase, type PastCase } from './data'
 import { compare, lessonState, recommend, supportingCases } from './policy'
 
 interface Props {
@@ -10,8 +10,6 @@ interface Props {
   off: ReadonlySet<string>
   onClose: () => void
 }
-
-const languageName = { en: 'English', es: 'Spanish', fr: 'French', zh: 'Chinese' }
 
 const whyNot = {
   in_use: '',
@@ -84,7 +82,12 @@ export default function Evidence({ openCase, approved, off, onClose }: Props) {
               </tr>
             </thead>
             <tbody>
-              <Row label="Reason" same={own.sameReason} open={reasonText[openCase.reason]} past={support.map((c) => reasonText[c.reason])} />
+              <Row
+                label="Reason, in their words"
+                same={own.sameReason}
+                open={<Words item={openCase} />}
+                past={support.map((c) => <Words key={c.id} item={c} />)}
+              />
               {steps.map((_, i) => (
                 <Row
                   key={i}
@@ -100,20 +103,40 @@ export default function Evidence({ openCase, approved, off, onClose }: Props) {
         )}
 
         {support.length > 0 && (
-          <div className="mt-5 grid gap-4 md:grid-cols-2">
-            {support.map((c) => (
-              <section key={c.id}>
-                <h3 className="text-sm font-semibold text-stone-600">{languageName[c.language]} case chat</h3>
-                <div className="mt-1"><Chat messages={c.chat} language={c.language} /></div>
-                <p className="mt-2 text-sm"><strong>What happened:</strong> {c.note}</p>
-              </section>
-            ))}
-          </div>
+          <details className="mt-4">
+            <summary className="w-fit cursor-pointer rounded text-sm font-semibold underline">Show full chats</summary>
+            <div className="mt-2 grid gap-4 md:grid-cols-2">
+              {support.map((c) => (
+                <section key={c.id}>
+                  <h3 className="text-sm font-semibold text-stone-600">{languageName[c.language]} case chat</h3>
+                  <div className="mt-1"><Chat messages={c.chat} language={c.language} /></div>
+                </section>
+              ))}
+            </div>
+          </details>
         )}
 
+        {support.map((c) => (
+          <p key={c.id} className="mt-2 text-sm">
+            <strong>{languageName[c.language]} case, what happened:</strong> {c.note}
+          </p>
+        ))}
+
         {cleared && <Cleared item={cleared} />}
+        <p className="mt-3 text-sm text-stone-600">Meko trace: none, this is sample data. The real trace will appear here.</p>
       </div>
     </dialog>
+  )
+}
+
+function Words({ item }: { item: Case }) {
+  return (
+    <>
+      <span lang={item.language} className="block font-medium">“{item.quote.text}”</span>
+      <span className="block text-sm text-stone-600">
+        {item.quote.english ? `“${item.quote.english}”` : 'Original is in English'}
+      </span>
+    </>
   )
 }
 

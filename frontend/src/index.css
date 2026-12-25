@@ -18,3 +18,24 @@ body {
 :focus-visible {
   @apply outline-2 outline-offset-2 outline-stone-900;
 }
+
+/* The one transition: a recommendation that has just changed. */
+@media (prefers-reduced-motion: no-preference) {
+  .just-changed {
+    animation: just-changed 400ms ease-out;
+  }
+}
+
+@keyframes just-changed {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+/* Keeps a focused switch from hiding under the pinned recommendations. */
+@media (min-width: 64rem) {
+  html {
+    scroll-padding-top: 16rem;
+  }
+}

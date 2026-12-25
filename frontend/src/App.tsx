@@ -1,18 +1,28 @@
 import { useState } from 'react'
-import CaseColumn from './CaseColumn'
+import CaseDetail from './CaseDetail'
+import CaseSummary from './CaseSummary'
 import Evidence from './Evidence'
 import Learned from './Learned'
 import { daniel, elena, lesson, openCases, pastCases, type OpenCase } from './data'
-import { recommend } from './policy'
+import { compare, lessonState, recommend, supportingCases } from './policy'
 
 export default function App() {
   const [approved, setApproved] = useState(false)
   const [off, setOff] = useState<ReadonlySet<string>>(new Set())
   const [openEvidence, setOpenEvidence] = useState<OpenCase | null>(null)
+  const [pointing, setPointing] = useState(false) // hovering or focusing Elena's recommendation
 
   const decide = (c: OpenCase) => recommend(c, lesson, pastCases, off, approved)
-  // "Changed" means different from what the bank said before it learned anything.
-  const changed = (c: OpenCase) => decide(c) !== recommend(c, lesson, pastCases, new Set(), false)
+  const flagged = (c: OpenCase) => decide(c) === 'ask_another_question'
+  // Approval is only possible while the lesson can be used, so an approved, matching case
+  // that is not flagged was flagged before and has been changed back.
+  const undone = (c: OpenCase) => {
+    const { sameReason, sameOrder } = compare(c, lesson)
+    return approved && sameReason && sameOrder && !flagged(c)
+  }
+
+  const support = supportingCases(lesson, pastCases, off)
+  const state = lessonState(lesson, pastCases, off, approved)
 
   function toggle(id: string) {
     setOff((current) => {
@@ -28,8 +38,8 @@ export default function App() {
   }
 
   return (
-    <div className="mx-auto max-w-[1880px] px-6 pb-8">
-      <header className="sticky top-0 z-10 -mx-6 flex items-center gap-4 border-b border-stone-300 bg-stone-100 px-6 py-3">
+    <div className="mx-auto max-w-[1880px] px-6 pb-4">
+      <header className="sticky top-0 z-20 -mx-6 flex h-14 items-center gap-4 border-b border-stone-300 bg-stone-100 px-6">
         <h1 className="text-xl font-semibold">The Next Call</h1>
         <p className="text-stone-600 max-lg:hidden">Fraud review. It recommends only: nothing is blocked, paid or sent.</p>
         <p className="ml-auto rounded border-2 border-stone-900 px-3 py-1 text-sm font-semibold">
@@ -41,30 +51,40 @@ export default function App() {
       </header>
 
       <main>
-        <div className="mt-4 grid gap-4 lg:grid-cols-2">
+        {/* Pinned on wide screens so both recommendations stay in view while using the memories below. */}
+        <div className="z-10 grid gap-x-4 bg-stone-100 pt-3 lg:sticky lg:top-14 lg:grid-cols-2">
           {[elena, daniel].map((c) => (
-            <CaseColumn
+            <CaseSummary
               key={c.id}
               openCase={c}
-              recommendation={decide(c)}
-              changed={changed(c)}
+              flagged={flagged(c)}
+              undone={undone(c)}
+              switchedOff={state === 'switched_off'}
               onOpenEvidence={() => setOpenEvidence(c)}
+              onPoint={c === elena ? setPointing : undefined}
             />
+          ))}
+        </div>
+        <div className="grid gap-x-4 lg:grid-cols-2">
+          {[elena, daniel].map((c) => (
+            <CaseDetail key={c.id} openCase={c} />
           ))}
         </div>
 
         <p className="sr-only" aria-live="polite">
-          {openCases
-            .map((c) => `${c.name}: ${decide(c) === 'monitor' ? 'keep monitoring' : 'ask another question'}.`)
-            .join(' ')}
+          {openCases.map((c) => `${c.name}: ${flagged(c) ? 'ask another question' : 'keep monitoring'}.`).join(' ')}
         </p>
 
         <Learned
           approved={approved}
           off={off}
+          support={support}
+          state={state}
+          elenaFlagged={flagged(elena)}
+          elenaUndone={undone(elena)}
+          pointing={pointing}
           onApprove={() => setApproved(true)}
           onToggle={toggle}
-          changedNames={openCases.filter(changed).map((c) => c.name)}
         />
       </main>
 
