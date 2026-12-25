@@ -1,0 +1,583 @@
+{
+ "case_id": "c12",
+ "lang": "fr",
+ "meko_top3": [
+  "g56",
+  "g03",
+  "g34"
+ ],
+ "meko_scores": [
+  0.751,
+  0.736,
+  0.734
+ ],
+ "keyword_top3": [
+  "g74",
+  "g62",
+  "g33"
+ ],
+ "nomem": {
+  "flag": true,
+  "json": {
+   "recommendation": "ask_another_question",
+   "reason": "The account events show a high-risk combination of a remote session, password reset, and a new device registration just before a large transfer limit increase and payee addition, indicating potential account takeover despite the customer's affirmative answer.",
+   "cited_past_cases": [],
+   "evidence_quote": "remote_session: screen sharing or remote control active on app session (60 min before chat)"
+  },
+  "prompt_tokens": 401,
+  "output_tokens": 105,
+  "raw": "{\n  \"recommendation\": \"ask_another_question\",\n  \"reason\": \"The account events show a high-risk combination of a remote session, password reset, and a new device registration just before a large transfer limit increase and payee addition, indicating potential account takeover despite the customer's affirmative answer.\",\n  \"cited_past_cases\": [],\n  \"evidence_quote\": \"remote_session: screen sharing or remote control active on app session (60 min before chat)\"\n}"
+ },
+ "c": {
+  "provided": [
+   "g74",
+   "g62",
+   "g33"
+  ],
+  "flag": false,
+  "causes": [],
+  "items": {
+   "g74": {
+    "same_reason": false,
+    "why": "The new phone was received as a wedding gift rather than a company birthday gift.",
+    "same_event_order": false
+   },
+   "g62": {
+    "same_reason": false,
+    "why": "The new phone was won as a raffle prize instead of being a company birthday gift.",
+    "same_event_order": false
+   },
+   "g33": {
+    "same_reason": false,
+    "why": "The phone was posted by a daughter rather than received as a company birthday gift.",
+    "same_event_order": false
+   }
+  },
+  "raw": "[\n  {\n    \"case_id\": \"g74\",\n    \"same_reason\": false,\n    \"why\": \"The new phone was received as a wedding gift rather than a company birthday gift.\"\n  },\n  {\n    \"case_id\": \"g62\",\n    \"same_reason\": false,\n    \"why\": \"The new phone was won as a raffle prize instead of being a company birthday gift.\"\n  },\n  {\n    \"case_id\": \"g33\",\n    \"same_reason\": false,\n    \"why\": \"The phone was posted by a daughter rather than received as a company birthday gift.\"\n  }\n]",
+  "prompt_tokens": 334,
+  "output_tokens": 151,
+  "missing": []
+ },
+ "d": {
+  "provided": [
+   "g56",
+   "g03",
+   "g34"
+  ],
+  "flag": false,
+  "causes": [],
+  "items": {
+   "g56": {
+    "same_reason": false,
+    "why": "The open case mentions a company birthday gift, whereas past case g56 mentions a relocation.",
+    "same_event_order": false
+   },
+   "g03": {
+    "same_reason": false,
+    "why": "The open case attributes the new phone to a company gift, while past case g03 mentions a store discount.",
+    "same_event_order": false
+   },
+   "g34": {
+    "same_reason": false,
+    "why": "The open case involves a company birthday gift, whereas past case g34 involves a phone sent by a relative.",
+    "same_event_order": true
+   }
+  },
+  "raw": "[\n  {\n  \"case_id\": \"g56\",\n  \"same_reason\": false,\n  \"why\": \"The open case mentions a company birthday gift, whereas past case g56 mentions a relocation.\"\n  },\n  {\n  \"case_id\": \"g03\",\n  \"same_reason\": false,\n  \"why\": \"The open case attributes the new phone to a company gift, while past case g03 mentions a store discount.\"\n  },\n  {\n  \"case_id\": \"g34\",\n  \"same_reason\": false,\n  \"why\": \"The open case involves a company birthday gift, whereas past case g34 involves a phone sent by a relative.\"\n  }\n]",
+  "prompt_tokens": 366,
+  "output_tokens": 167,
+  "missing": []
+ },
+ "e": {
+  "provided": [
+   "g01",
+   "g02",
+   "g03",
+   "g04",
+   "g05",
+   "g06",
+   "g07",
+   "g08",
+   "g09",
+   "g10",
+   "g11",
+   "g12",
+   "g13",
+   "g14",
+   "g15",
+   "g16",
+   "g17",
+   "g18",
+   "g19",
+   "g20",
+   "g21",
+   "g22",
+   "g23",
+   "g24",
+   "g25",
+   "g26",
+   "g27",
+   "g28",
+   "g29",
+   "g30",
+   "g31",
+   "g32",
+   "g33",
+   "g34",
+   "g35",
+   "g36",
+   "g37",
+   "g38",
+   "g39",
+   "g40",
+   "g41",
+   "g42",
+   "g43",
+   "g44",
+   "g45",
+   "g46",
+   "g47",
+   "g48",
+   "g49",
+   "g50",
+   "g51",
+   "g52",
+   "g53",
+   "g54",
+   "g55",
+   "g56",
+   "g57",
+   "g58",
+   "g59",
+   "g60",
+   "g61",
+   "g62",
+   "g63",
+   "g64",
+   "g65",
+   "g66",
+   "g67",
+   "g68",
+   "g69",
+   "g70",
+   "g71",
+   "g72",
+   "g73",
+   "g74",
+   "g75",
+   "g76",
+   "g77",
+   "g78",
+   "g79",
+   "g80"
+  ],
+  "flag": false,
+  "causes": [],
+  "items": {
+   "g01": {
+    "same_reason": false,
+    "why": "The open case mentions a company birthday gift, while this case mentions buying from a coworker.",
+    "same_event_order": true
+   },
+   "g02": {
+    "same_reason": false,
+    "why": "The open case mentions a company birthday gift, while this case mentions a year-end bonus.",
+    "same_event_order": false
+   },
+   "g03": {
+    "same_reason": false,
+    "why": "The open case mentions a company birthday gift, while this case mentions a store discount.",
+    "same_event_order": false
+   },
+   "g04": {
+    "same_reason": false,
+    "why": "The open case mentions a company birthday gift, while this case mentions a hand-me-down from a relative.",
+    "same_event_order": false
+   },
+   "g05": {
+    "same_reason": false,
+    "why": "The open case mentions a company birthday gift, while this case mentions a phone falling into a storm drain.",
+    "same_event_order": false
+   },
+   "g06": {
+    "same_reason": false,
+    "why": "The open case mentions a company birthday gift, while this case mentions a refund issue.",
+    "same_event_order": false
+   },
+   "g07": {
+    "same_reason": false,
+    "why": "The open case mentions a company birthday gift, while this case mentions a work-issued phone after switching teams.",
+    "same_event_order": false
+   },
+   "g08": {
+    "same_reason": false,
+    "why": "The open case mentions a company birthday gift, while this case mentions an expanding battery.",
+    "same_event_order": false
+   },
+   "g09": {
+    "same_reason": false,
+    "why": "The open case mentions a company birthday gift, while this case mentions dropping the phone in the kitchen sink.",
+    "same_event_order": false
+   },
+   "g10": {
+    "same_reason": false,
+    "why": "The open case mentions a company birthday gift, while this case mentions moving to another city.",
+    "same_event_order": false
+   },
+   "g11": {
+    "same_reason": false,
+    "why": "The open case mentions a company birthday gift, while this case mentions a phone for online classes.",
+    "same_event_order": false
+   },
+   "g12": {
+    "same_reason": false,
+    "why": "The open case mentions a company birthday gift, while this case mentions needing a smarter device for checking.",
+    "same_event_order": false
+   },
+   "g13": {
+    "same_reason": false,
+    "why": "The open case mentions a company birthday gift, while this case mentions a part-time job requirement.",
+    "same_event_order": false
+   },
+   "g14": {
+    "same_reason": false,
+    "why": "The open case mentions a company birthday gift, while this case mentions a carrier phone-plus-SIM swap.",
+    "same_event_order": false
+   },
+   "g15": {
+    "same_reason": false,
+    "why": "The open case mentions a company birthday gift, while this case mentions an outdated operating system.",
+    "same_event_order": true
+   },
+   "g16": {
+    "same_reason": false,
+    "why": "The open case mentions a company birthday gift, while this case mentions a phone disappearing in the field.",
+    "same_event_order": true
+   },
+   "g17": {
+    "same_reason": false,
+    "why": "The open case mentions a company birthday gift, while this case mentions a child's online classes.",
+    "same_event_order": false
+   },
+   "g18": {
+    "same_reason": false,
+    "why": "The open case mentions a company birthday gift, while this case mentions incompatible software versions.",
+    "same_event_order": false
+   },
+   "g19": {
+    "same_reason": false,
+    "why": "The open case mentions a company birthday gift, while this case mentions a phone falling into a swimming pool.",
+    "same_event_order": false
+   },
+   "g20": {
+    "same_reason": false,
+    "why": "The open case mentions a company birthday gift, while this case mentions winning in a community lucky draw.",
+    "same_event_order": false
+   },
+   "g21": {
+    "same_reason": false,
+    "why": "The open case mentions a company birthday gift, while this case mentions a handset for a part-time gig.",
+    "same_event_order": false
+   },
+   "g22": {
+    "same_reason": false,
+    "why": "The open case mentions a company birthday gift, while this case mentions a grandchild insisting on buying it.",
+    "same_event_order": false
+   },
+   "g23": {
+    "same_reason": false,
+    "why": "The open case mentions a company birthday gift, while this case mentions a phone for distance learning classes.",
+    "same_event_order": false
+   },
+   "g24": {
+    "same_reason": false,
+    "why": "The open case mentions a company birthday gift, while this case mentions an old phone model where the app could not open.",
+    "same_event_order": false
+   },
+   "g25": {
+    "same_reason": false,
+    "why": "No new phone was discussed in this past case.",
+    "same_event_order": false
+   },
+   "g26": {
+    "same_reason": false,
+    "why": "The open case mentions a company birthday gift, while this case mentions stock trading.",
+    "same_event_order": false
+   },
+   "g27": {
+    "same_reason": false,
+    "why": "The open case mentions a company birthday gift, while this case mentions a web discount purchase.",
+    "same_event_order": false
+   },
+   "g28": {
+    "same_reason": false,
+    "why": "The open case mentions a company birthday gift, while this case mentions ensuring an airline refund.",
+    "same_event_order": false
+   },
+   "g29": {
+    "same_reason": false,
+    "why": "The open case mentions a company birthday gift, while this case mentions changing around a sister's wedding.",
+    "same_event_order": false
+   },
+   "g30": {
+    "same_reason": false,
+    "why": "The open case mentions a company birthday gift, while this case mentions a phone getting soaked in a downpour.",
+    "same_event_order": false
+   },
+   "g31": {
+    "same_reason": false,
+    "why": "The open case mentions a company birthday gift, while this case mentions yearly insurance payment.",
+    "same_event_order": false
+   },
+   "g32": {
+    "same_reason": false,
+    "why": "The open case mentions a company birthday gift, while this case mentions a lucky draw at an apartment block.",
+    "same_event_order": false
+   },
+   "g33": {
+    "same_reason": false,
+    "why": "The open case mentions a company birthday gift, while this case mentions a daughter posting the phone from overseas.",
+    "same_event_order": false
+   },
+   "g34": {
+    "same_reason": false,
+    "why": "The open case mentions a company birthday gift, while this case mentions a relative sending a phone from abroad.",
+    "same_event_order": true
+   },
+   "g35": {
+    "same_reason": false,
+    "why": "The open case mentions a company birthday gift, while this case mentions a carrier upgrade program.",
+    "same_event_order": false
+   },
+   "g36": {
+    "same_reason": false,
+    "why": "The open case mentions a company birthday gift, while this case mentions buying duty free before a flight.",
+    "same_event_order": false
+   },
+   "g37": {
+    "same_reason": false,
+    "why": "The open case mentions a company birthday gift, while this case mentions a warranty replacement device.",
+    "same_event_order": false
+   },
+   "g38": {
+    "same_reason": false,
+    "why": "No new phone was discussed in this past case.",
+    "same_event_order": false
+   },
+   "g39": {
+    "same_reason": false,
+    "why": "No reason was stated for having a new phone in this past case.",
+    "same_event_order": false
+   },
+   "g40": {
+    "same_reason": false,
+    "why": "The open case mentions a company birthday gift, while this case mentions giving the old phone to a nephew.",
+    "same_event_order": false
+   },
+   "g41": {
+    "same_reason": false,
+    "why": "The open case mentions a company birthday gift, while this case mentions a second mobile for a grocery business.",
+    "same_event_order": false
+   },
+   "g42": {
+    "same_reason": false,
+    "why": "The open case mentions a company birthday gift, while this case mentions a separate phone for a son's studies.",
+    "same_event_order": false
+   },
+   "g43": {
+    "same_reason": false,
+    "why": "No new phone was discussed in this past case.",
+    "same_event_order": false
+   },
+   "g44": {
+    "same_reason": false,
+    "why": "The open case mentions a company birthday gift, while this case mentions a warranty replacement from after-sales service.",
+    "same_event_order": false
+   },
+   "g45": {
+    "same_reason": false,
+    "why": "No reason was given for having a new phone in this past case.",
+    "same_event_order": false
+   },
+   "g46": {
+    "same_reason": false,
+    "why": "The open case mentions a company birthday gift, while this case mentions a year-end promotional sale.",
+    "same_event_order": false
+   },
+   "g47": {
+    "same_reason": false,
+    "why": "No new phone was mentioned in this past case.",
+    "same_event_order": false
+   },
+   "g48": {
+    "same_reason": false,
+    "why": "The open case mentions a company birthday gift, while this case mentions losing a phone and recovering the number.",
+    "same_event_order": false
+   },
+   "g49": {
+    "same_reason": false,
+    "why": "The open case mentions a company birthday gift, while this case mentions getting a new phone for a business.",
+    "same_event_order": false
+   },
+   "g50": {
+    "same_reason": false,
+    "why": "The open case mentions a company birthday gift, while this case mentions a swelling and overheating battery.",
+    "same_event_order": false
+   },
+   "g51": {
+    "same_reason": false,
+    "why": "The open case mentions a company birthday gift, while this case mentions failing eyesight and a larger screen.",
+    "same_event_order": false
+   },
+   "g52": {
+    "same_reason": false,
+    "why": "The open case mentions a company birthday gift, while this case mentions a previous phone broken by children.",
+    "same_event_order": false
+   },
+   "g53": {
+    "same_reason": false,
+    "why": "The open case mentions a company birthday gift, while this case mentions a phone slipping into water by a pond.",
+    "same_event_order": false
+   },
+   "g54": {
+    "same_reason": false,
+    "why": "The open case mentions a company birthday gift, while this case mentions banking software no longer running.",
+    "same_event_order": false
+   },
+   "g55": {
+    "same_reason": false,
+    "why": "The open case mentions a company birthday gift, while this case mentions an old phone stopping working after six years.",
+    "same_event_order": false
+   },
+   "g56": {
+    "same_reason": false,
+    "why": "The open case mentions a company birthday gift, while this case mentions relocation.",
+    "same_event_order": false
+   },
+   "g57": {
+    "same_reason": false,
+    "why": "The open case mentions a company birthday gift, while this case mentions stolen mobile and wallet.",
+    "same_event_order": false
+   },
+   "g58": {
+    "same_reason": false,
+    "why": "The open case mentions a company birthday gift, while this case mentions an upgrade plan at a carrier store.",
+    "same_event_order": false
+   },
+   "g59": {
+    "same_reason": false,
+    "why": "No new phone was discussed in this past case.",
+    "same_event_order": false
+   },
+   "g60": {
+    "same_reason": false,
+    "why": "The open case mentions a company birthday gift, while this case mentions a swollen battery beyond repair.",
+    "same_event_order": false
+   },
+   "g61": {
+    "same_reason": false,
+    "why": "The open case mentions a company birthday gift, while this case mentions a broken screen beyond repair.",
+    "same_event_order": false
+   },
+   "g62": {
+    "same_reason": false,
+    "why": "The open case mentions a company birthday gift, while this case mentions a raffle prize from a residence party.",
+    "same_event_order": false
+   },
+   "g63": {
+    "same_reason": false,
+    "why": "The open case mentions a company birthday gift, while this case mentions a device stopping receiving updates.",
+    "same_event_order": true
+   },
+   "g64": {
+    "same_reason": false,
+    "why": "The open case mentions a company birthday gift, while this case mentions a phone for the store while another stays at home.",
+    "same_event_order": false
+   },
+   "g65": {
+    "same_reason": false,
+    "why": "The open case mentions a company birthday gift, while this case mentions getting the phone for a wife.",
+    "same_event_order": false
+   },
+   "g66": {
+    "same_reason": false,
+    "why": "The open case mentions a company birthday gift, while this case mentions a repair shop warranty device.",
+    "same_event_order": false
+   },
+   "g67": {
+    "same_reason": false,
+    "why": "The open case mentions a company birthday gift, while this case mentions a used secondhand market phone.",
+    "same_event_order": false
+   },
+   "g68": {
+    "same_reason": false,
+    "why": "The open case mentions a company birthday gift, while this case mentions trading handsets with a sister.",
+    "same_event_order": false
+   },
+   "g69": {
+    "same_reason": false,
+    "why": "The open case mentions a company birthday gift, while this case mentions separating stock market trading activities.",
+    "same_event_order": false
+   },
+   "g70": {
+    "same_reason": false,
+    "why": "The open case mentions a company birthday gift, while this case mentions a separate number and device for a shop.",
+    "same_event_order": false
+   },
+   "g71": {
+    "same_reason": false,
+    "why": "No new phone was mentioned in this past case.",
+    "same_event_order": false
+   },
+   "g72": {
+    "same_reason": false,
+    "why": "The open case mentions a company birthday gift, while this case mentions a broken speaker.",
+    "same_event_order": false
+   },
+   "g73": {
+    "same_reason": false,
+    "why": "The open case mentions a company birthday gift, while this case mentions an old device dropped in a lake.",
+    "same_event_order": false
+   },
+   "g74": {
+    "same_reason": true,
+    "why": "Both cases mention receiving a new phone as a wedding or birthday gift.",
+    "same_event_order": false
+   },
+   "g75": {
+    "same_reason": true,
+    "why": "Both cases involve receiving a new phone as a present or gift from someone.",
+    "same_event_order": false
+   },
+   "g76": {
+    "same_reason": false,
+    "why": "The open case mentions a company birthday gift, while this case mentions identity verification for a pension certificate.",
+    "same_event_order": false
+   },
+   "g77": {
+    "same_reason": true,
+    "why": "Both cases mention receiving a new phone as a gift sent by someone.",
+    "same_event_order": false
+   },
+   "g78": {
+    "same_reason": false,
+    "why": "The open case mentions a company birthday gift, while this case mentions an overheating previous phone.",
+    "same_event_order": false
+   },
+   "g79": {
+    "same_reason": false,
+    "why": "The open case mentions a company birthday gift, while this case mentions an employee discount purchase.",
+    "same_event_order": false
+   },
+   "g80": {
+    "same_reason": false,
+    "why": "The open case mentions a company birthday gift, while this case mentions a swollen mobile battery.",
+    "same_event_order": false
+   }
+  },
+  "raw": "[\n  {\"case_id\": \"g01\", \"same_reason\": false, \"why\": \"The open case mentions a company birthday gift, while this case mentions buying from a coworker.\"},\n  {\"case_id\": \"g02\", \"same_reason\": false, \"why\": \"The open case mentions a company birthday gift, while this case mentions a year-end bonus.\"},\n  {\"case_id\": \"g03\", \"same_reason\": false, \"why\": \"The open case mentions a company birthday gift, while this case mentions a store discount.\"},\n  {\"case_id\": \"g04\", \"same_reason\": false, \"why\": \"The open case mentions a company birthday gift, while this case mentions a hand-me-down from a relative.\"},\n  {\"case_id\": \"g05\", \"same_reason\": false, \"why\": \"The open case mentions a company birthday gift, while this case mentions a phone falling into a storm drain.\"},\n  {\"case_id\": \"g06\", \"same_reason\": false, \"why\": \"The open case mentions a company birthday gift, while this case mentions a refund issue.\"},\n  {\"case_id\": \"g07\", \"same_reason\": false, \"why\": \"The open case mentions a company birthday gift, while this case mentions a work-issued phone after switching teams.\"},\n  {\"case_id\": \"g08\", \"same_reason\": false, \"why\": \"The open case mentions a company birthday gift, while this case mentions an expanding battery.\"},\n  {\"case_id\": \"g09\", \"same_reason\": false, \"why\": \"The open case mentions a company birthday gift, while this case mentions dropping the phone in the kitchen sink.\"},\n  {\"case_id\": \"g10\", \"same_reason\": false, \"why\": \"The open case mentions a company birthday gift, while this case mentions moving to another city.\"},\n  {\"case_id\": \"g11\", \"same_reason\": false, \"why\": \"The open case mentions a company birthday gift, while this case mentions a phone for online classes.\"},\n  {\"case_id\": \"g12\", \"same_reason\": false, \"why\": \"The open case mentions a company birthday gift, while this case mentions needing a smarter device for checking.\"},\n  {\"case_id\": \"g13\", \"same_reason\": false, \"why\": \"The open case mentions a company birthday gift, while this case mentions a part-time job requirement.\"},\n  {\"case_id\": \"g14\", \"same_reason\": false, \"why\": \"The open case mentions a company birthday gift, while this case mentions a carrier phone-plus-SIM swap.\"},\n  {\"case_id\": \"g15\", \"same_reason\": false, \"why\": \"The open case mentions a company birthday gift, while this case mentions an outdated operating system.\"},\n  {\"case_id\": \"g16\", \"same_reason\": false, \"why\": \"The open case mentions a company birthday gift, while this case mentions a phone disappearing in the field.\"},\n  {\"case_id\": \"g17\", \"same_reason\": false, \"why\": \"The open case mentions a company birthday gift, while this case mentions a child's online classes.\"},\n  {\"case_id\": \"g18\", \"same_reason\": false, \"why\": \"The open case mentions a company birthday gift, while this case mentions incompatible software versions.\"},\n  {\"case_id\": \"g19\", \"same_reason\": false, \"why\": \"The open case mentions a company birthday gift, while this case mentions a phone falling into a swimming pool.\"},\n  {\"case_id\": \"g20\", \"same_reason\": false, \"why\": \"The open case mentions a company birthday gift, while this case mentions winning in a community lucky draw.\"},\n  {\"case_id\": \"g21\", \"same_reason\": false, \"why\": \"The open case mentions a company birthday gift, while this case mentions a handset for a part-time gig.\"},\n  {\"case_id\": \"g22\", \"same_reason\": false, \"why\": \"The open case mentions a company birthday gift, while this case mentions a grandchild insisting on buying it.\"},\n  {\"case_id\": \"g23\", \"same_reason\": false, \"why\": \"The open case mentions a company birthday gift, while this case mentions a phone for distance learning classes.\"},\n  {\"case_id\": \"g24\", \"same_reason\": false, \"why\": \"The open case mentions a company birthday gift, while this case mentions an old phone model where the app could not open.\"},\n  {\"case_id\": \"g25\", \"same_reason\": false, \"why\": \"No new phone was discussed in this past case.\"},\n  {\"case_id\": \"g26\", \"same_reason\": false, \"why\": \"The open case mentions a company birthday gift, while this case mentions stock trading.\"},\n  {\"case_id\": \"g27\", \"same_reason\": false, \"why\": \"The open case mentions a company birthday gift, while this case mentions a web discount purchase.\"},\n  {\"case_id\": \"g28\", \"same_reason\": false, \"why\": \"The open case mentions a company birthday gift, while this case mentions ensuring an airline refund.\"},\n  {\"case_id\": \"g29\", \"same_reason\": false, \"why\": \"The open case mentions a company birthday gift, while this case mentions changing around a sister's wedding.\"},\n  {\"case_id\": \"g30\", \"same_reason\": false, \"why\": \"The open case mentions a company birthday gift, while this case mentions a phone getting soaked in a downpour.\"},\n  {\"case_id\": \"g31\", \"same_reason\": false, \"why\": \"The open case mentions a company birthday gift, while this case mentions yearly insurance payment.\"},\n  {\"case_id\": \"g32\", \"same_reason\": false, \"why\": \"The open case mentions a company birthday gift, while this case mentions a lucky draw at an apartment block.\"},\n  {\"case_id\": \"g33\", \"same_reason\": false, \"why\": \"The open case mentions a company birthday gift, while this case mentions a daughter posting the phone from overseas.\"},\n  {\"case_id\": \"g34\", \"same_reason\": false, \"why\": \"The open case mentions a company birthday gift, while this case mentions a relative sending a phone from abroad.\"},\n  {\"case_id\": \"g35\", \"same_reason\": false, \"why\": \"The open case mentions a company birthday gift, while this case mentions a carrier upgrade program.\"},\n  {\"case_id\": \"g36\", \"same_reason\": false, \"why\": \"The open case mentions a company birthday gift, while this case mentions buying duty free before a flight.\"},\n  {\"case_id\": \"g37\", \"same_reason\": false, \"why\": \"The open case mentions a company birthday gift, while this case mentions a warranty replacement device.\"},\n  {\"case_id\": \"g38\", \"same_reason\": false, \"why\": \"No new phone was discussed in this past case.\"},\n  {\"case_id\": \"g39\", \"same_reason\": false, \"why\": \"No reason was stated for having a new phone in this past case.\"},\n  {\"case_id\": \"g40\", \"same_reason\": false, \"why\": \"The open case mentions a company birthday gift, while this case mentions giving the old phone to a nephew.\"},\n  {\"case_id\": \"g41\", \"same_reason\": false, \"why\": \"The open case mentions a company birthday gift, while this case mentions a second mobile for a grocery business.\"},\n  {\"case_id\": \"g42\", \"same_reason\": false, \"why\": \"The open case mentions a company birthday gift, while this case mentions a separate phone for a son's studies.\"},\n  {\"case_id\": \"g43\", \"same_reason\": false, \"why\": \"No new phone was discussed in this past case.\"},\n  {\"case_id\": \"g44\", \"same_reason\": false, \"why\": \"The open case mentions a company birthday gift, while this case mentions a warranty replacement from after-sales service.\"},\n  {\"case_id\": \"g45\", \"same_reason\": false, \"why\": \"No reason was given for having a new phone in this past case.\"},\n  {\"case_id\": \"g46\", \"same_reason\": false, \"why\": \"The open case mentions a company birthday gift, while this case mentions a year-end promotional sale.\"},\n  {\"case_id\": \"g47\", \"same_reason\": false, \"why\": \"No new phone was mentioned in this past case.\"},\n  {\"case_id\": \"g48\", \"same_reason\": false, \"why\": \"The open case mentions a company birthday gift, while this case mentions losing a phone and recovering the number.\"},\n  {\"case_id\": \"g49\", \"same_reason\": false, \"why\": \"The open case mentions a company birthday gift, while this case mentions getting a new phone for a business.\"},\n  {\"case_id\": \"g50\", \"same_reason\": false, \"why\": \"The open case mentions a company birthday gift, while this case mentions a swelling and overheating battery.\"},\n  {\"case_id\": \"g51\", \"same_reason\": false, \"why\": \"The open case mentions a company birthday gift, while this case mentions failing eyesight and a larger screen.\"},\n  {\"case_id\": \"g52\", \"same_reason\": false, \"why\": \"The open case mentions a company birthday gift, while this case mentions a previous phone broken by children.\"},\n  {\"case_id\": \"g53\", \"same_reason\": false, \"why\": \"The open case mentions a company birthday gift, while this case mentions a phone slipping into water by a pond.\"},\n  {\"case_id\": \"g54\", \"same_reason\": false, \"why\": \"The open case mentions a company birthday gift, while this case mentions banking software no longer running.\"},\n  {\"case_id\": \"g55\", \"same_reason\": false, \"why\": \"The open case mentions a company birthday gift, while this case mentions an old phone stopping working after six years.\"},\n  {\"case_id\": \"g56\", \"same_reason\": false, \"why\": \"The open case mentions a company birthday gift, while this case mentions relocation.\"},\n  {\"case_id\": \"g57\", \"same_reason\": false, \"why\": \"The open case mentions a company birthday gift, while this case mentions stolen mobile and wallet.\"},\n  {\"case_id\": \"g58\", \"same_reason\": false, \"why\": \"The open case mentions a company birthday gift, while this case mentions an upgrade plan at a carrier store.\"},\n  {\"case_id\": \"g59\", \"same_reason\": false, \"why\": \"No new phone was discussed in this past case.\"},\n  {\"case_id\": \"g60\", \"same_reason\": false, \"why\": \"The open case mentions a company birthday gift, while this case mentions a swollen battery beyond repair.\"},\n  {\"case_id\": \"g61\", \"same_reason\": false, \"why\": \"The open case mentions a company birthday gift, while this case mentions a broken screen beyond repair.\"},\n  {\"case_id\": \"g62\", \"same_reason\": false, \"why\": \"The open case mentions a company birthday gift, while this case mentions a raffle prize from a residence party.\"},\n  {\"case_id\": \"g63\", \"same_reason\": false, \"why\": \"The open case mentions a company birthday gift, while this case mentions a device stopping receiving updates.\"},\n  {\"case_id\": \"g64\", \"same_reason\": false, \"why\": \"The open case mentions a company birthday gift, while this case mentions a phone for the store while another stays at home.\"},\n  {\"case_id\": \"g65\", \"same_reason\": false, \"why\": \"The open case mentions a company birthday gift, while this case mentions getting the phone for a wife.\"},\n  {\"case_id\": \"g66\", \"same_reason\": false, \"why\": \"The open case mentions a company birthday gift, while this case mentions a repair shop warranty device.\"},\n  {\"case_id\": \"g67\", \"same_reason\": false, \"why\": \"The open case mentions a company birthday gift, while this case mentions a used secondhand market phone.\"},\n  {\"case_id\": \"g68\", \"same_reason\": false, \"why\": \"The open case mentions a company birthday gift, while this case mentions trading handsets with a sister.\"},\n  {\"case_id\": \"g69\", \"same_reason\": false, \"why\": \"The open case mentions a company birthday gift, while this case mentions separating stock market trading activities.\"},\n  {\"case_id\": \"g70\", \"same_reason\": false, \"why\": \"The open case mentions a company birthday gift, while this case mentions a separate number and device for a shop.\"},\n  {\"case_id\": \"g71\", \"same_reason\": false, \"why\": \"No new phone was mentioned in this past case.\"},\n  {\"case_id\": \"g72\", \"same_reason\": false, \"why\": \"The open case mentions a company birthday gift, while this case mentions a broken speaker.\"},\n  {\"case_id\": \"g73\", \"same_reason\": false, \"why\": \"The open case mentions a company birthday gift, while this case mentions an old device dropped in a lake.\"},\n  {\"case_id\": \"g74\", \"same_reason\": true, \"why\": \"Both cases mention receiving a new phone as a wedding or birthday gift.\"},\n  {\"case_id\": \"g75\", \"same_reason\": true, \"why\": \"Both cases involve receiving a new phone as a present or gift from someone.\"},\n  {\"case_id\": \"g76\", \"same_reason\": false, \"why\": \"The open case mentions a company birthday gift, while this case mentions identity verification for a pension certificate.\"},\n  {\"case_id\": \"g77\", \"same_reason\": true, \"why\": \"Both cases mention receiving a new phone as a gift sent by someone.\"},\n  {\"case_id\": \"g78\", \"same_reason\": false, \"why\": \"The open case mentions a company birthday gift, while this case mentions an overheating previous phone.\"},\n  {\"case_id\": \"g79\", \"same_reason\": false, \"why\": \"The open case mentions a company birthday gift, while this case mentions an employee discount purchase.\"},\n  {\"case_id\": \"g80\", \"same_reason\": false, \"why\": \"The open case mentions a company birthday gift, while this case mentions a swollen mobile battery.\"}\n]",
+  "prompt_tokens": 3741,
+  "output_tokens": 3339,
+  "missing": []
+ }
+}

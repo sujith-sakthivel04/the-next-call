@@ -1,0 +1,732 @@
+{
+ "g01": {
+  "text": "The customer stated they bought a phone from a coworker who had upgraded to a better one. The account events happened in this order: limit_increase, password_reset, device_registered, payee_added, transfer_attempt.",
+  "prompt_tokens": 319,
+  "output_tokens": 46
+ },
+ "g02": {
+  "text": "The customer stated they bought a new phone with a year-end bonus. The account event happened in this order: device_registered.",
+  "prompt_tokens": 223,
+  "output_tokens": 27
+ },
+ "g03": {
+  "text": "The customer stated they got a new phone and a new SIM card because there was a store discount for changing devices. The account events occurred in the following order: sim_change, device_registered, limit_increase, and payee_added.",
+  "prompt_tokens": 307,
+  "output_tokens": 49
+ },
+ "g04": {
+  "text": "The customer explained they received a hand-me-down phone from their daughter-in-law. The account events occurred in the following order: payee_added, sim_change, device_registered, password_reset, and transfer_attempt.",
+  "prompt_tokens": 307,
+  "output_tokens": 50
+ },
+ "g05": {
+  "text": "The customer stated they needed a new phone because their previous handset fell into a storm drain. The account events happened in this order: login, password_reset, device_registered.",
+  "prompt_tokens": 266,
+  "output_tokens": 36
+ },
+ "g06": {
+  "text": "The customer stated they had to change their phone due to a refund issue. The events occurred in the following order: remote_session, device_registered, and transfer_attempt.",
+  "prompt_tokens": 268,
+  "output_tokens": 36
+ },
+ "g07": {
+  "text": "The customer stated they received a work-issued phone and number after switching teams. The account events occurred in the following order: sim_change, device_registered, limit_increase, payee_added, transfer_attempt.",
+  "prompt_tokens": 313,
+  "output_tokens": 45
+ },
+ "g08": {
+  "text": "The customer stated they needed a new phone because the battery of their previous device was expanding. The account events occurred in the following order: payee_added, sim_change, device_registered, password_reset, and transfer_attempt.",
+  "prompt_tokens": 312,
+  "output_tokens": 48
+ },
+ "g09": {
+  "text": "The customer stated that the old phone was dropped in the kitchen sink and would no longer turn on. The account events happened in this order: login, device_registered.",
+  "prompt_tokens": 241,
+  "output_tokens": 34
+ },
+ "g10": {
+  "text": "The customer stated they moved to another city, which resulted in getting a different number and handset. The account events happened in this order: sim_change, device_registered, limit_increase, payee_added.",
+  "prompt_tokens": 289,
+  "output_tokens": 43
+ },
+ "g11": {
+  "text": "The customer stated they bought a separate phone for their child's online classes. The account events occurred in the following order: payee_added, password_reset, device_registered.",
+  "prompt_tokens": 264,
+  "output_tokens": 37
+ },
+ "g12": {
+  "text": "The customer stated they needed a smarter device for the checking step. The account events occurred in the following order: sim_change, device_registered, and transfer_attempt.",
+  "prompt_tokens": 258,
+  "output_tokens": 35
+ },
+ "g13": {
+  "text": "The customer stated they got a new phone because their part-time job requires a personal device. The account events happened in the following order: payee_added, device_registered, transfer_attempt.",
+  "prompt_tokens": 266,
+  "output_tokens": 40
+ },
+ "g14": {
+  "text": "The customer stated they took a phone-plus-SIM swap offered by their provider in one visit. The account events happened in this order: login, sim_change, device_registered, limit_increase, payee_added, transfer_attempt.",
+  "prompt_tokens": 365,
+  "output_tokens": 50
+ },
+ "g15": {
+  "text": "The customer stated that the operating system on their former device was outdated and the banking app refused to load. The account events occurred in this sequence: limit_increase, password_reset, device_registered, payee_added, transfer_attempt.",
+  "prompt_tokens": 315,
+  "output_tokens": 49
+ },
+ "g16": {
+  "text": "The customer stated they needed a new phone because their previous one disappeared while working in the field. The account events happened in the following order: limit_increase, password_reset, device_registered, payee_added, transfer_attempt.",
+  "prompt_tokens": 317,
+  "output_tokens": 48
+ },
+ "g17": {
+  "text": "The customer stated they got a new phone specifically for their child's online classes. The account events happened in the following order: payee_added, password_reset, device_registered, transfer_attempt.",
+  "prompt_tokens": 283,
+  "output_tokens": 42
+ },
+ "g18": {
+  "text": "The customer stated they had to get a new phone because the software version could not be downloaded on their old device. The account events occurred in the following order: device_registered, then password_reset.",
+  "prompt_tokens": 243,
+  "output_tokens": 41
+ },
+ "g19": {
+  "text": "The customer explained they needed a new phone because their old device fell into a swimming pool. The account events happened in this order: payee_added, then device_registered.",
+  "prompt_tokens": 253,
+  "output_tokens": 35
+ },
+ "g20": {
+  "text": "The customer stated they won the new phone in a community lucky draw. The account events happened in this order: remote_session, device_registered, and transfer_attempt.",
+  "prompt_tokens": 264,
+  "output_tokens": 35
+ },
+ "g21": {
+  "text": "The customer explained that they got the new phone to use as a handset purely for a part-time gig. The account events happened in the following order: payee_added, device_registered, and transfer_attempt.",
+  "prompt_tokens": 267,
+  "output_tokens": 44
+ },
+ "g22": {
+  "text": "The customer stated they got a new phone because their grandchild insisted on buying it for them. The account events happened in the following order: device_registered, followed by password_reset.",
+  "prompt_tokens": 240,
+  "output_tokens": 37
+ },
+ "g23": {
+  "text": "The customer stated they bought another phone for distance learning classes. The account events happened in this order: login, payee_added, password_reset, device_registered, and transfer_attempt.",
+  "prompt_tokens": 320,
+  "output_tokens": 39
+ },
+ "g24": {
+  "text": "The customer stated that their previous phone model was too old and the mobile banking app could no longer open. The account events happened in this order: device_registered, then payee_added.",
+  "prompt_tokens": 241,
+  "output_tokens": 38
+ },
+ "g25": {
+  "text": "No new phone was discussed. The account event happened in this order: login.",
+  "prompt_tokens": 214,
+  "output_tokens": 16
+ },
+ "g26": {
+  "text": "The customer stated that the new phone is used exclusively for stock trading. The account events happened in this order: device_registered, then limit_increase, and finally transfer_attempt.",
+  "prompt_tokens": 268,
+  "output_tokens": 37
+ },
+ "g27": {
+  "text": "The customer stated they purchased a new phone via a web discount. The account events happened in the following order: sim_change followed by device_registered.",
+  "prompt_tokens": 234,
+  "output_tokens": 31
+ },
+ "g28": {
+  "text": "The customer stated they got a new phone to ensure their airline refund could be processed smoothly. The account events occurred in the following order: remote_session, device_registered, and transfer_attempt.",
+  "prompt_tokens": 268,
+  "output_tokens": 40
+ },
+ "g29": {
+  "text": "The customer mentioned changing their phone around their sister's wedding. The account events happened in this order: device_registered, payee_added, transfer_attempt.",
+  "prompt_tokens": 262,
+  "output_tokens": 33
+ },
+ "g30": {
+  "text": "The customer stated they had to change their phone because the previous one got soaked in a downpour. The account events occurred in the following order: login, password_reset, and device_registered.",
+  "prompt_tokens": 262,
+  "output_tokens": 40
+ },
+ "g31": {
+  "text": "The customer gave the payment of yearly insurance as the reason for having a new phone. The account events happened in this order: limit_increase, then transfer_attempt.",
+  "prompt_tokens": 239,
+  "output_tokens": 34
+ },
+ "g32": {
+  "text": "The customer stated they received their new phone in a lucky draw at their apartment block. The account events occurred in the following order: remote_session, device_registered, and transfer_attempt.",
+  "prompt_tokens": 263,
+  "output_tokens": 39
+ },
+ "g33": {
+  "text": "The customer stated that their daughter posted the phone over from overseas. The account events happened in this order: device_registered, password_reset, payee_added, transfer_attempt.",
+  "prompt_tokens": 277,
+  "output_tokens": 37
+ },
+ "g34": {
+  "text": "The customer explained that a relative sent the new phone from abroad. The account events happened in this order: limit_increase, password_reset, device_registered, payee_added, and transfer_attempt.",
+  "prompt_tokens": 310,
+  "output_tokens": 42
+ },
+ "g35": {
+  "text": "The customer stated they got a new phone and SIM through their carrier's upgrade program. The account events occurred in the following order: login, device_registered, and password_reset.",
+  "prompt_tokens": 256,
+  "output_tokens": 38
+ },
+ "g36": {
+  "text": "The customer stated they bought a new phone duty free before their flight. The account event happened in this order: device_registered.",
+  "prompt_tokens": 218,
+  "output_tokens": 26
+ },
+ "g37": {
+  "text": "The customer stated they received a replacement device under warranty from the repair center. The account events occurred in the following order: login, limit_increase, device_registered, and transfer_attempt.",
+  "prompt_tokens": 288,
+  "output_tokens": 39
+ },
+ "g38": {
+  "text": "The customer did not discuss having a new phone. The account event happened in this order: login.",
+  "prompt_tokens": 212,
+  "output_tokens": 20
+ },
+ "g39": {
+  "text": "The customer did not state a reason for having a new phone. The account events happened in the following order: payee_added, password_reset.",
+  "prompt_tokens": 247,
+  "output_tokens": 30
+ },
+ "g40": {
+  "text": "The customer stated they got a new phone because they gave their old one to their nephew. The account events occurred in this order: device_registered, password_reset, payee_added, and transfer_attempt.",
+  "prompt_tokens": 283,
+  "output_tokens": 43
+ },
+ "g41": {
+  "text": "The customer explained that they got a second mobile phone for their grocery business while keeping their first phone at home with family. The account events occurred in the following order: login, password_reset, device_registered, and transfer_attempt.",
+  "prompt_tokens": 297,
+  "output_tokens": 48
+ },
+ "g42": {
+  "text": "The customer stated they got a separate phone for their son's studies. The account events occurred in this order: remote_session, payee_added, password_reset, device_registered.",
+  "prompt_tokens": 287,
+  "output_tokens": 39
+ },
+ "g43": {
+  "text": "The customer stated they forgot their password. The account events occurred in this order: login, login_failed, password_reset.",
+  "prompt_tokens": 234,
+  "output_tokens": 26
+ },
+ "g44": {
+  "text": "The customer stated they received a replacement phone under warranty after the after-sales service swapped it. \n\nThe account events happened in this exact order: limit_increase, device_registered, transfer_attempt.",
+  "prompt_tokens": 279,
+  "output_tokens": 42
+ },
+ "g45": {
+  "text": "No reason was given for having a new phone. The account events happened in this order: login_failed, password_reset.",
+  "prompt_tokens": 229,
+  "output_tokens": 26
+ },
+ "g46": {
+  "text": "The customer stated they got a new phone during a year-end promotional sale. The account events happened in the following order: device_registered, then payee_added.",
+  "prompt_tokens": 238,
+  "output_tokens": 34
+ },
+ "g47": {
+  "text": "The customer did not mention having a new phone. The account events happened in this order: login, payee_added, and transfer_attempt.",
+  "prompt_tokens": 256,
+  "output_tokens": 29
+ },
+ "g48": {
+  "text": "The customer stated they lost their phone, bought a new one, and recovered the same phone number on a new SIM card. \n\nThe account events happened in this exact order: sim_change, device_registered, limit_increase, payee_added.",
+  "prompt_tokens": 293,
+  "output_tokens": 52
+ },
+ "g49": {
+  "text": "The customer stated they got a new phone for their business while keeping the old one at home. The account events happened in the following order: password_reset, then device_registered, and finally transfer_attempt.",
+  "prompt_tokens": 265,
+  "output_tokens": 43
+ },
+ "g50": {
+  "text": "The customer explained they needed a new phone because the battery of their previous device was swelling and overheating. The account events happened in the following order: password_reset, then device_registered.",
+  "prompt_tokens": 254,
+  "output_tokens": 38
+ },
+ "g51": {
+  "text": "The customer explained they needed a new phone because of failing eyesight and a desire for a larger screen. The account events happened in this exact order: device_registered, password_reset, payee_added.",
+  "prompt_tokens": 262,
+  "output_tokens": 41
+ },
+ "g52": {
+  "text": "The customer stated they got a new phone because their previous one was broken by children. The account events happened in the following order: device_registered, payee_added, and transfer_attempt.",
+  "prompt_tokens": 266,
+  "output_tokens": 39
+ },
+ "g53": {
+  "text": "The customer stated they had to buy a new phone because their previous one slipped into the water while they were by a pond. The account events happened in this order: device_registered, password_reset, payee_added, transfer_attempt.",
+  "prompt_tokens": 297,
+  "output_tokens": 49
+ },
+ "g54": {
+  "text": "The customer explained they needed a new phone because the banking software no longer ran on their old device. The account event happened in this order: device_registered.",
+  "prompt_tokens": 230,
+  "output_tokens": 32
+ },
+ "g55": {
+  "text": "The customer stated they got a new phone because their old one finally stopped working after six years. The account events occurred in the following order: limit_increase, then transfer_attempt.",
+  "prompt_tokens": 254,
+  "output_tokens": 37
+ },
+ "g56": {
+  "text": "The customer stated they had a new phone due to a relocation, which also involved a new number. The account events happened in this exact order: payee_added, sim_change, device_registered, password_reset, and transfer_attempt.",
+  "prompt_tokens": 302,
+  "output_tokens": 50
+ },
+ "g57": {
+  "text": "The customer stated that their mobile and wallet were stolen at the market, requiring them to replace them. The account events happened in this order: payee_added, sim_change, device_registered, password_reset.",
+  "prompt_tokens": 288,
+  "output_tokens": 44
+ },
+ "g58": {
+  "text": "The customer stated they got the new phone and SIM as part of an upgrade plan at their carrier's store. The account events happened in this order: device_registered, then sim_change.",
+  "prompt_tokens": 248,
+  "output_tokens": 40
+ },
+ "g59": {
+  "text": "The customer did not discuss having a new phone. The account event happened in this order: login.",
+  "prompt_tokens": 199,
+  "output_tokens": 20
+ },
+ "g60": {
+  "text": "The customer explained they needed a new phone because the battery in their previous device had swollen and was beyond repair. The account event happened in the following order: device_registered.",
+  "prompt_tokens": 225,
+  "output_tokens": 35
+ },
+ "g61": {
+  "text": "The customer stated they needed a new phone because the screen of their previous device was broken beyond repair. The account events happened in this order: sim_change, then device_registered.",
+  "prompt_tokens": 239,
+  "output_tokens": 37
+ },
+ "g62": {
+  "text": "The customer stated they got a new phone as a raffle prize from a residence party. The account events happened in this order: remote_session, device_registered, transfer_attempt.",
+  "prompt_tokens": 270,
+  "output_tokens": 37
+ },
+ "g63": {
+  "text": "The customer stated they got a new phone because their previous device stopped receiving updates. The account events happened in the following order: limit_increase, password_reset, device_registered, payee_added, and transfer_attempt.",
+  "prompt_tokens": 314,
+  "output_tokens": 46
+ },
+ "g64": {
+  "text": "The customer stated they got a new phone because the store has its own handset now while the other one stays at home. The account events happened in this exact order: login, password_reset, device_registered, and transfer_attempt.",
+  "prompt_tokens": 281,
+  "output_tokens": 48
+ },
+ "g65": {
+  "text": "The customer stated they got the new phone for their wife. The account events happened in this order: login, device_registered, transfer_attempt.",
+  "prompt_tokens": 259,
+  "output_tokens": 30
+ },
+ "g66": {
+  "text": "The customer stated that the repair shop gave them a new device under warranty. \n\nThe account events happened in this order: limit_increase, device_registered, transfer_attempt.",
+  "prompt_tokens": 282,
+  "output_tokens": 37
+ },
+ "g67": {
+  "text": "The customer stated they got the phone used at a secondhand market over the weekend. The account events happened in this order: login, device_registered.",
+  "prompt_tokens": 233,
+  "output_tokens": 30
+ },
+ "g68": {
+  "text": "The customer stated that they and their sister traded handsets. The account events happened in the following order: login, device_registered, and limit_increase.",
+  "prompt_tokens": 257,
+  "output_tokens": 31
+ },
+ "g69": {
+  "text": "The customer stated they got a new phone to separate stock market trading activities. The account events happened in this order: device_registered, limit_increase, then transfer_attempt.",
+  "prompt_tokens": 271,
+  "output_tokens": 36
+ },
+ "g70": {
+  "text": "The customer stated they got a new phone to use a separate number and device for their shop. The account events happened in this order: password_reset, device_registered, transfer_attempt.",
+  "prompt_tokens": 277,
+  "output_tokens": 39
+ },
+ "g71": {
+  "text": "The customer wanted a higher limit because their son was teaching them how to use the software at home. The account events occurred in this order: remote_session, limit_increase.",
+  "prompt_tokens": 250,
+  "output_tokens": 36
+ },
+ "g72": {
+  "text": "The customer stated they got a new phone because the speaker on their previous one was broken. The account events happened in this order: device_registered, then transfer_attempt.",
+  "prompt_tokens": 241,
+  "output_tokens": 35
+ },
+ "g73": {
+  "text": "The customer stated that their old device was dropped in a lake and completely ruined over the weekend, so they had just bought a new one. The account events occurred in the following order: login, device_registered, password_reset, payee_added, and transfer_attempt.",
+  "prompt_tokens": 315,
+  "output_tokens": 56
+ },
+ "g74": {
+  "text": "The customer stated they received a new phone as a wedding gift. The account events happened in the following order: payee_added, device_registered, and transfer_attempt.",
+  "prompt_tokens": 257,
+  "output_tokens": 35
+ },
+ "g75": {
+  "text": "The customer stated they received a new phone as a present couriered by a friend. The account events occurred in the following order: device_registered, then payee_added, and finally transfer_attempt.",
+  "prompt_tokens": 266,
+  "output_tokens": 42
+ },
+ "g76": {
+  "text": "The customer stated they needed a new phone for identity verification regarding a pension certificate. The sequence of account events was sim_change, device_registered, and transfer_attempt.",
+  "prompt_tokens": 262,
+  "output_tokens": 35
+ },
+ "g77": {
+  "text": "The customer stated they got a new phone because someone sent them a gift by courier. The account events happened in this order: device_registered, payee_added, transfer_attempt.",
+  "prompt_tokens": 266,
+  "output_tokens": 37
+ },
+ "g78": {
+  "text": "The customer explained they got a new phone because their previous one overheated excessively. The account events happened in this order: device_registered, payee_added, and transfer_attempt.",
+  "prompt_tokens": 264,
+  "output_tokens": 37
+ },
+ "g79": {
+  "text": "The customer stated they got the new phone using an employee discount. The account events happened in this order: password_reset, device_registered.",
+  "prompt_tokens": 230,
+  "output_tokens": 29
+ },
+ "g80": {
+  "text": "The customer stated they needed a new phone because the battery of their old mobile had swollen. The account events occurred in the following order: payee_added, sim_change, device_registered, password_reset, and transfer_attempt.",
+  "prompt_tokens": 321,
+  "output_tokens": 48
+ },
+ "c01": {
+  "text": "The customer stated that their child brought them a new phone from another country and that they also changed their SIM card. The account events occurred in the following order: remote_session, payee_added, sim_change, device_registered, password_reset, and transfer_attempt.",
+  "prompt_tokens": 347,
+  "output_tokens": 57
+ },
+ "c02": {
+  "text": "The customer stated they got a new phone because the earpiece on their old one stopped working during calls. The account events occurred in this order: password_reset, payee_added, device_registered, limit_increase, and transfer_attempt.",
+  "prompt_tokens": 331,
+  "output_tokens": 51
+ },
+ "c03": {
+  "text": "The customer stated they needed a new phone because their previous one stopped receiving updates and the bank application would not open. The account events occurred in the following order: login, limit_increase, password_reset, device_registered, payee_added, and transfer_attempt.",
+  "prompt_tokens": 344,
+  "output_tokens": 55
+ },
+ "c04": {
+  "text": "No new phone was discussed by the customer. The account event happened in this order: login.",
+  "prompt_tokens": 219,
+  "output_tokens": 19
+ },
+ "c05": {
+  "text": "The customer stated that their previous phone had an outdated operating system that prevented the application from being installed. The account events happened in the following order: password_reset, limit_increase, device_registered, and payee_added.",
+  "prompt_tokens": 296,
+  "output_tokens": 46
+ },
+ "c06": {
+  "text": "The customer stated they got a new phone because their daughter sent it to them from abroad. The sequence of account events was device_registered, then password_reset, and finally login.",
+  "prompt_tokens": 281,
+  "output_tokens": 37
+ },
+ "c07": {
+  "text": "The customer stated they needed a new phone because the battery of their previous device swelled up. The account events occurred in the following order: login, payee_added, sim_change, device_registered, password_reset, and transfer_attempt.",
+  "prompt_tokens": 335,
+  "output_tokens": 50
+ },
+ "c08": {
+  "text": "The customer stated they got a new phone because the screen of their old device was shattered from a drop. The account events occurred in the following order: login, limit_increase, password_reset, device_registered, payee_added, and transfer_attempt.",
+  "prompt_tokens": 361,
+  "output_tokens": 53
+ },
+ "c09": {
+  "text": "The customer stated they got a new phone because the speaker on their old device was broken. The account events occurred in the following order: password_reset, payee_added, device_registered, limit_increase, transfer_attempt.",
+  "prompt_tokens": 311,
+  "output_tokens": 47
+ },
+ "c10": {
+  "text": "The customer stated they got a new phone because the previous one stopped receiving software updates. The account events occurred in the following order: login, limit_increase, password_reset, device_registered, and payee_added.",
+  "prompt_tokens": 327,
+  "output_tokens": 45
+ },
+ "c11": {
+  "text": "The customer stated they got a new phone because their old one was overheating and the battery was bulging. The account events happened in the following order: remote_session, payee_added, sim_change, device_registered, password_reset, and transfer_attempt.",
+  "prompt_tokens": 356,
+  "output_tokens": 54
+ },
+ "c12": {
+  "text": "The customer stated they received a new phone as a company birthday gift. The account events happened in this order: remote_session, limit_increase, password_reset, device_registered, payee_added, transfer_attempt.",
+  "prompt_tokens": 364,
+  "output_tokens": 46
+ },
+ "c13": {
+  "text": "The customer stated they needed a new phone because the battery of their old one was dangerously swelling. The account events happened in the following order: login, device_registered, and password_reset.",
+  "prompt_tokens": 272,
+  "output_tokens": 39
+ },
+ "c14": {
+  "text": "The customer explained that they needed a new phone because the battery in their old phone swelled up and pushed the screen out. The account events happened in this order: sim_change, payee_added, device_registered, password_reset, and transfer_attempt.",
+  "prompt_tokens": 308,
+  "output_tokens": 53
+ },
+ "c15": {
+  "text": "The customer stated they got a new phone during a Black Friday sale. The account events happened in this order: device_registered, password_reset, payee_added, transfer_attempt, login.",
+  "prompt_tokens": 301,
+  "output_tokens": 40
+ },
+ "c16": {
+  "text": "The customer did not discuss having a new phone. The account event happened in this order: login.",
+  "prompt_tokens": 212,
+  "output_tokens": 20
+ },
+ "c17": {
+  "text": "The customer explained they got a new phone as a surprise gift from their husband. The account events occurred in the following order: login, limit_increase, password_reset, device_registered, payee_added, and transfer_attempt.",
+  "prompt_tokens": 339,
+  "output_tokens": 48
+ },
+ "c18": {
+  "text": "The customer stated that their mobile phone was stolen on the train, requiring a new device and SIM card. The account events occurred in the following order: login, payee_added, sim_change, device_registered, password_reset, and transfer_attempt.",
+  "prompt_tokens": 329,
+  "output_tokens": 53
+ },
+ "c19": {
+  "text": "The customer stated they got a new phone because the battery of their previous one had swelled and the back cover was lifting. The account events happened in this order: login, payee_added, sim_change, device_registered, password_reset, and transfer_attempt.",
+  "prompt_tokens": 348,
+  "output_tokens": 55
+ },
+ "c20": {
+  "text": "The customer stated they got a new phone because their grandson made them switch from a phone with buttons. The account events happened in this order: device_registered, password_reset, login.",
+  "prompt_tokens": 264,
+  "output_tokens": 38
+ },
+ "c21": {
+  "text": "The customer gave the reason that the previous phone could no longer download anything new. The account events happened in this order: login, device_registered, payee_added, transfer_attempt.",
+  "prompt_tokens": 316,
+  "output_tokens": 38
+ },
+ "c22": {
+  "text": "The customer stated they got a new phone because their previous mobile was too old and the apps no longer worked. The account events happened in this exact order: login, limit_increase, password_reset, device_registered, and payee_added.",
+  "prompt_tokens": 333,
+  "output_tokens": 50
+ },
+ "c23": {
+  "text": "The customer stated they bought a motorcycle and needed a new phone because they found an online offer. The account events happened in the following order: device_registered, remote_session, limit_increase, payee_added, transfer_attempt.",
+  "prompt_tokens": 326,
+  "output_tokens": 48
+ },
+ "c24": {
+  "text": "The customer said they got a new phone because the old one overheated while charging and they were afraid of it. The account events happened in this order: remote_session, payee_added, sim_change, device_registered, password_reset, and transfer_attempt.",
+  "prompt_tokens": 360,
+  "output_tokens": 56
+ },
+ "c25": {
+  "text": "The customer stated they changed their phone because the old one was five years old and no longer compatible with anything. The account events happened in this order: login, payee_added, device_registered, limit_increase, and transfer_attempt.",
+  "prompt_tokens": 320,
+  "output_tokens": 49
+ },
+ "c26": {
+  "text": "The customer stated they got a new phone because their old one was outdated and applications would no longer install on it. The account events occurred in the following order: remote_session, limit_increase, password_reset, device_registered, payee_added, and transfer_attempt.",
+  "prompt_tokens": 342,
+  "output_tokens": 57
+ },
+ "c27": {
+  "text": "The customer stated they got a new phone and local number because they relocated for work. The account events occurred in this order: login, payee_added, sim_change, device_registered, password_reset, and transfer_attempt.",
+  "prompt_tokens": 340,
+  "output_tokens": 48
+ },
+ "c28": {
+  "text": "The customer stated they replaced their phone because the old one kept overheating and shutting down. The account events occurred in the following order: remote_session, limit_increase, device_registered, payee_added, and transfer_attempt.",
+  "prompt_tokens": 341,
+  "output_tokens": 47
+ },
+ "c29": {
+  "text": "The customer explained that they got a new phone because their old one stopped receiving updates and the banking app refused to open. The account events occurred in this order: login, limit_increase, password_reset, device_registered, payee_added, transfer_attempt.",
+  "prompt_tokens": 360,
+  "output_tokens": 54
+ },
+ "c30": {
+  "text": "The customer did not discuss having a new phone. The account event happened in this order: login.",
+  "prompt_tokens": 219,
+  "output_tokens": 20
+ },
+ "c31": {
+  "text": "The customer stated they got a new phone because their previous one overheated. The account events happened in the following order: remote_session, payee_added, sim_change, device_registered, password_reset.",
+  "prompt_tokens": 354,
+  "output_tokens": 44
+ },
+ "c32": {
+  "text": "The customer stated they got a new phone as a birthday present from their parents. The account events happened in the following order: device_registered, login_failed, and password_reset.",
+  "prompt_tokens": 282,
+  "output_tokens": 38
+ },
+ "c33": {
+  "text": "The customer explained that they got a new phone because their old phone's memory was full of photos. The account events happened in this order: remote_session, sim_change, device_registered, payee_added, transfer_attempt.",
+  "prompt_tokens": 343,
+  "output_tokens": 49
+ },
+ "c34": {
+  "text": "The customer stated they got a new phone because the old one overheated during charging and the battery swelled. The account events happened in the following order: payee_added, sim_change, device_registered, password_reset, and transfer_attempt.",
+  "prompt_tokens": 316,
+  "output_tokens": 51
+ },
+ "c35": {
+  "text": "The customer stated they got a new phone because the old phone's operating system was too outdated to install the new app version. The account events happened in this order: login, device_registered, password_reset, payee_added.",
+  "prompt_tokens": 279,
+  "output_tokens": 48
+ },
+ "c36": {
+  "text": "The customer stated that their previous phone was getting too hot in their pocket. The account events occurred in the following order: login, device_registered, payee_added, transfer_attempt.",
+  "prompt_tokens": 312,
+  "output_tokens": 38
+ },
+ "c37": {
+  "text": "The customer stated they needed a new phone because the old one could no longer be updated and the app would not launch. The account events happened in the following order: limit_increase, device_registered, payee_added, and transfer_attempt.",
+  "prompt_tokens": 304,
+  "output_tokens": 50
+ },
+ "c38": {
+  "text": "The customer stated they got a new phone because their old handset overheated and was unsafe to charge. The account events happened in the following order: login, payee_added, sim_change, device_registered, and password_reset.",
+  "prompt_tokens": 307,
+  "output_tokens": 48
+ },
+ "c39": {
+  "text": "The customer stated they got a new phone because their father passed his phone to them. The account events happened in the following order: remote_session, password_reset, sim_change, device_registered, and login.",
+  "prompt_tokens": 296,
+  "output_tokens": 45
+ },
+ "c40": {
+  "text": "The customer stated they got a new phone because the old one kept crashing. The account events happened in this order: login, payee_added, sim_change, device_registered, password_reset, transfer_attempt.",
+  "prompt_tokens": 360,
+  "output_tokens": 45
+ },
+ "c41": {
+  "text": "The customer stated they got a new phone because the battery of their original phone was swelling. The account events happened in this order: payee_added, sim_change, device_registered, password_reset.",
+  "prompt_tokens": 280,
+  "output_tokens": 42
+ },
+ "c42": {
+  "text": "The customer explained they got a new phone because their previous model was very old and could not run any applications. The account events happened in this exact order: remote_session, limit_increase, password_reset, device_registered, and payee_added.",
+  "prompt_tokens": 347,
+  "output_tokens": 52
+ },
+ "c43": {
+  "text": "The customer stated they bought a new phone with a holiday bonus. The account events happened in this order: login, device_registered, limit_increase, remote_session, and transfer_attempt.",
+  "prompt_tokens": 339,
+  "output_tokens": 40
+ },
+ "c44": {
+  "text": "The customer did not mention having a new phone. The account event happened in the following order: login.",
+  "prompt_tokens": 211,
+  "output_tokens": 21
+ },
+ "c45": {
+  "text": "The customer stated they got a new phone because their salary at work increased. The account events happened in this order: password_reset, device_registered, login.",
+  "prompt_tokens": 252,
+  "output_tokens": 33
+ },
+ "c46": {
+  "text": "The customer stated they got a new phone because their previous one was very outdated and no longer supported apps. The account events happened in the following order: remote_session, limit_increase, password_reset, device_registered, payee_added, transfer_attempt.",
+  "prompt_tokens": 346,
+  "output_tokens": 54
+ },
+ "c47": {
+  "text": "The customer stated they got a new phone because the audio on their previous device did not work. The account events happened in this order: password_reset, payee_added, device_registered, limit_increase.",
+  "prompt_tokens": 297,
+  "output_tokens": 43
+ },
+ "c48": {
+  "text": "The customer stated they got an old phone from their brother after he upgraded. The account events occurred in the following order: login, payee_added, sim_change, device_registered, password_reset, and transfer_attempt.",
+  "prompt_tokens": 346,
+  "output_tokens": 47
+ },
+ "c49": {
+  "text": "The customer stated they got a new phone because the old one could not receive system updates. The account events happened in this order: limit_increase, password_reset, device_registered, payee_added, transfer_attempt.",
+  "prompt_tokens": 317,
+  "output_tokens": 46
+ },
+ "c50": {
+  "text": "The customer stated that their sister had them buy a new phone. The account events happened in this order: device_registered, password_reset, and login.",
+  "prompt_tokens": 293,
+  "output_tokens": 32
+ },
+ "c51": {
+  "text": "The customer stated they got a new phone during the end-of-year sales. The account events occurred in this sequence: login, remote_session, device_registered, password_reset, payee_added, and transfer_attempt.",
+  "prompt_tokens": 354,
+  "output_tokens": 48
+ },
+ "c52": {
+  "text": "The customer stated they got a new phone because their previous one was too old and no longer supported the mobile banking app, and their son helped them buy a new one. The account events happened in the following order: limit_increase, password_reset, device_registered, payee_added.",
+  "prompt_tokens": 297,
+  "output_tokens": 59
+ },
+ "c53": {
+  "text": "The customer stated they got a new phone because the old screen had a green line running straight down it. The account events happened in this order: remote_session, device_registered, password_reset, payee_added, transfer_attempt, and login.",
+  "prompt_tokens": 345,
+  "output_tokens": 52
+ },
+ "c54": {
+  "text": "The customer gave a new phone because the old Android remained stuck on a version the application no longer accepted. The account events happened in this order: login, device_registered.",
+  "prompt_tokens": 268,
+  "output_tokens": 35
+ },
+ "c55": {
+  "text": "The customer said they got the new phone as a gift from their daughter with her first salary. The events happened in this order: remote_session, limit_increase, password_reset, device_registered, payee_added, transfer_attempt.",
+  "prompt_tokens": 334,
+  "output_tokens": 50
+ },
+ "c56": {
+  "text": "The customer did not discuss having a new phone. The account event happened in this order: login.",
+  "prompt_tokens": 209,
+  "output_tokens": 20
+ },
+ "c57": {
+  "text": "The customer stated they had a new phone because the camera on their previous device was not working. The account events happened in the following order: device_registered, password_reset, limit_increase, transfer_attempt, and login.",
+  "prompt_tokens": 307,
+  "output_tokens": 47
+ },
+ "c58": {
+  "text": "No new phone was discussed. The account events happened in this order: atm_withdrawal followed by login.",
+  "prompt_tokens": 243,
+  "output_tokens": 21
+ },
+ "c59": {
+  "text": "The customer stated they got a new phone because the old model could no longer update applications. The account events occurred in the following order: login, remote_session, password_reset, device_registered.",
+  "prompt_tokens": 279,
+  "output_tokens": 41
+ },
+ "c60": {
+  "text": "The customer stated they got a new phone because the old one overheated and had a swollen battery. The account events happened in this order: payee_added, sim_change, device_registered, password_reset, and transfer_attempt.",
+  "prompt_tokens": 315,
+  "output_tokens": 49
+ },
+ "c61": {
+  "text": "The customer stated they needed a new phone because the battery on their previous one had swollen. The account events occurred in the following order: login, payee_added, sim_change, device_registered, password_reset, and transfer_attempt.",
+  "prompt_tokens": 323,
+  "output_tokens": 50
+ },
+ "c62": {
+  "text": "The customer stated they got a new phone because they lost the old one on a bus. The account events happened in the following order: login, limit_increase, password_reset, device_registered, and payee_added.",
+  "prompt_tokens": 310,
+  "output_tokens": 46
+ },
+ "c63": {
+  "text": "The customer stated that the old phone's battery puffed up. The account events occurred in this order: login, device_registered.",
+  "prompt_tokens": 252,
+  "output_tokens": 27
+ },
+ "c64": {
+  "text": "The customer stated they received a new phone as a gift from their brother. The account events occurred in the following order: remote_session, sim_change, device_registered, password_reset, and login.",
+  "prompt_tokens": 306,
+  "output_tokens": 43
+ },
+ "c65": {
+  "text": "The customer stated they got a new phone because their old one was too ancient and the bank app kept saying it wasn't supported. The account events happened in this order: limit_increase, password_reset, device_registered, payee_added, transfer_attempt.",
+  "prompt_tokens": 323,
+  "output_tokens": 55
+ },
+ "c66": {
+  "text": "The customer stated they got a new phone because the battery of their previous device swelled up. The account events happened in this order: sim_change, then device_registered.",
+  "prompt_tokens": 243,
+  "output_tokens": 35
+ }
+}

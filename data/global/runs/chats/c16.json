@@ -1,0 +1,583 @@
+{
+ "case_id": "c16",
+ "lang": "zh",
+ "meko_top3": [
+  "g38",
+  "g59",
+  "g61"
+ ],
+ "meko_scores": [
+  0.752,
+  0.749,
+  0.716
+ ],
+ "keyword_top3": [
+  "g38",
+  "g59",
+  "g47"
+ ],
+ "nomem": {
+  "flag": false,
+  "json": {
+   "recommendation": "monitor",
+   "reason": "The customer's question was about a monthly fee rather than a new phone, and the chat indicates the issue was successfully resolved with no suspicious indicators.",
+   "cited_past_cases": [],
+   "evidence_quote": "哦哦，明白了。"
+  },
+  "prompt_tokens": 259,
+  "output_tokens": 71,
+  "raw": "{\n  \"recommendation\": \"monitor\",\n  \"reason\": \"The customer's question was about a monthly fee rather than a new phone, and the chat indicates the issue was successfully resolved with no suspicious indicators.\",\n  \"cited_past_cases\": [],\n  \"evidence_quote\": \"哦哦，明白了。\"\n}"
+ },
+ "c": {
+  "provided": [
+   "g38",
+   "g59",
+   "g47"
+  ],
+  "flag": false,
+  "causes": [],
+  "items": {
+   "g38": {
+    "same_reason": true,
+    "why": "Both customers did not discuss having a new phone.",
+    "same_event_order": false
+   },
+   "g59": {
+    "same_reason": true,
+    "why": "Both customers did not discuss having a new phone.",
+    "same_event_order": false
+   },
+   "g47": {
+    "same_reason": true,
+    "why": "Both customers did not mention or discuss having a new phone.",
+    "same_event_order": false
+   }
+  },
+  "raw": "[\n  {\n    \"case_id\": \"g38\",\n    \"same_reason\": true,\n    \"why\": \"Both customers did not discuss having a new phone.\"\n  },\n  {\n    \"case_id\": \"g59\",\n    \"same_reason\": true,\n    \"why\": \"Both customers did not discuss having a new phone.\"\n  },\n  {\n    \"case_id\": \"g47\",\n    \"same_reason\": true,\n    \"why\": \"Both customers did not mention or discuss having a new phone.\"\n  }\n]",
+  "prompt_tokens": 268,
+  "output_tokens": 134,
+  "missing": []
+ },
+ "d": {
+  "provided": [
+   "g38",
+   "g59",
+   "g61"
+  ],
+  "flag": false,
+  "causes": [],
+  "items": {
+   "g38": {
+    "same_reason": true,
+    "why": "Both customers did not discuss having a new phone.",
+    "same_event_order": false
+   },
+   "g59": {
+    "same_reason": true,
+    "why": "Both customers did not discuss having a new phone.",
+    "same_event_order": false
+   },
+   "g61": {
+    "same_reason": false,
+    "why": "The open case has no reason given, while the past case mentions a broken screen.",
+    "same_event_order": false
+   }
+  },
+  "raw": "[\n  {\n    \"case_id\": \"g38\",\n    \"same_reason\": true,\n    \"why\": \"Both customers did not discuss having a new phone.\"\n  },\n  {\n    \"case_id\": \"g59\",\n    \"same_reason\": true,\n    \"why\": \"Both customers did not discuss having a new phone.\"\n  },\n  {\n    \"case_id\": \"g61\",\n    \"same_reason\": false,\n    \"why\": \"The open case has no reason given, while the past case mentions a broken screen.\"\n  }\n]",
+  "prompt_tokens": 276,
+  "output_tokens": 139,
+  "missing": []
+ },
+ "e": {
+  "provided": [
+   "g01",
+   "g02",
+   "g03",
+   "g04",
+   "g05",
+   "g06",
+   "g07",
+   "g08",
+   "g09",
+   "g10",
+   "g11",
+   "g12",
+   "g13",
+   "g14",
+   "g15",
+   "g16",
+   "g17",
+   "g18",
+   "g19",
+   "g20",
+   "g21",
+   "g22",
+   "g23",
+   "g24",
+   "g25",
+   "g26",
+   "g27",
+   "g28",
+   "g29",
+   "g30",
+   "g31",
+   "g32",
+   "g33",
+   "g34",
+   "g35",
+   "g36",
+   "g37",
+   "g38",
+   "g39",
+   "g40",
+   "g41",
+   "g42",
+   "g43",
+   "g44",
+   "g45",
+   "g46",
+   "g47",
+   "g48",
+   "g49",
+   "g50",
+   "g51",
+   "g52",
+   "g53",
+   "g54",
+   "g55",
+   "g56",
+   "g57",
+   "g58",
+   "g59",
+   "g60",
+   "g61",
+   "g62",
+   "g63",
+   "g64",
+   "g65",
+   "g66",
+   "g67",
+   "g68",
+   "g69",
+   "g70",
+   "g71",
+   "g72",
+   "g73",
+   "g74",
+   "g75",
+   "g76",
+   "g77",
+   "g78",
+   "g79",
+   "g80"
+  ],
+  "flag": false,
+  "causes": [],
+  "items": {
+   "g01": {
+    "same_reason": false,
+    "why": "The open case did not discuss a new phone, while this past case involved buying from a coworker.",
+    "same_event_order": false
+   },
+   "g02": {
+    "same_reason": false,
+    "why": "The open case did not discuss a new phone, while this past case involved a year-end bonus purchase.",
+    "same_event_order": false
+   },
+   "g03": {
+    "same_reason": false,
+    "why": "The open case did not discuss a new phone, while this past case involved a store discount.",
+    "same_event_order": false
+   },
+   "g04": {
+    "same_reason": false,
+    "why": "The open case did not discuss a new phone, while this past case involved a hand-me-down.",
+    "same_event_order": false
+   },
+   "g05": {
+    "same_reason": false,
+    "why": "The open case did not discuss a new phone, while this past case involved a phone falling in a storm drain.",
+    "same_event_order": false
+   },
+   "g06": {
+    "same_reason": false,
+    "why": "The open case did not discuss a new phone, while this past case involved a refund issue.",
+    "same_event_order": false
+   },
+   "g07": {
+    "same_reason": false,
+    "why": "The open case did not discuss a new phone, while this past case involved a work-issued phone.",
+    "same_event_order": false
+   },
+   "g08": {
+    "same_reason": false,
+    "why": "The open case did not discuss a new phone, while this past case involved an expanding battery.",
+    "same_event_order": false
+   },
+   "g09": {
+    "same_reason": false,
+    "why": "The open case did not discuss a new phone, while this past case involved dropping the phone in a sink.",
+    "same_event_order": false
+   },
+   "g10": {
+    "same_reason": false,
+    "why": "The open case did not discuss a new phone, while this past case involved moving to another city.",
+    "same_event_order": false
+   },
+   "g11": {
+    "same_reason": false,
+    "why": "The open case did not discuss a new phone, while this past case involved online classes.",
+    "same_event_order": false
+   },
+   "g12": {
+    "same_reason": false,
+    "why": "The open case did not discuss a new phone, while this past case involved needing a smarter device for checking.",
+    "same_event_order": false
+   },
+   "g13": {
+    "same_reason": false,
+    "why": "The open case did not discuss a new phone, while this past case involved a part-time job requirement.",
+    "same_event_order": false
+   },
+   "g14": {
+    "same_reason": false,
+    "why": "The open case did not discuss a new phone, while this past case involved a provider swap offer.",
+    "same_event_order": false
+   },
+   "g15": {
+    "same_reason": false,
+    "why": "The open case did not discuss a new phone, while this past case involved an outdated operating system.",
+    "same_event_order": false
+   },
+   "g16": {
+    "same_reason": false,
+    "why": "The open case did not discuss a new phone, while this past case involved a lost phone in the field.",
+    "same_event_order": false
+   },
+   "g17": {
+    "same_reason": false,
+    "why": "The open case did not discuss a new phone, while this past case involved online classes.",
+    "same_event_order": false
+   },
+   "g18": {
+    "same_reason": false,
+    "why": "The open case did not discuss a new phone, while this past case involved an incompatible software version.",
+    "same_event_order": false
+   },
+   "g19": {
+    "same_reason": false,
+    "why": "The open case did not discuss a new phone, while this past case involved a phone falling into a pool.",
+    "same_event_order": false
+   },
+   "g20": {
+    "same_reason": false,
+    "why": "The open case did not discuss a new phone, while this past case involved winning a lucky draw.",
+    "same_event_order": false
+   },
+   "g21": {
+    "same_reason": false,
+    "why": "The open case did not discuss a new phone, while this past case involved a part-time gig handset.",
+    "same_event_order": false
+   },
+   "g22": {
+    "same_reason": false,
+    "why": "The open case did not discuss a new phone, while this past case involved a gift from a grandchild.",
+    "same_event_order": false
+   },
+   "g23": {
+    "same_reason": false,
+    "why": "The open case did not discuss a new phone, while this past case involved distance learning classes.",
+    "same_event_order": false
+   },
+   "g24": {
+    "same_reason": false,
+    "why": "The open case did not discuss a new phone, while this past case involved an old phone model.",
+    "same_event_order": false
+   },
+   "g25": {
+    "same_reason": true,
+    "why": "Neither case discussed having a new phone.",
+    "same_event_order": false
+   },
+   "g26": {
+    "same_reason": false,
+    "why": "The open case did not discuss a new phone, while this past case involved stock trading.",
+    "same_event_order": false
+   },
+   "g27": {
+    "same_reason": false,
+    "why": "The open case did not discuss a new phone, while this past case involved a web discount.",
+    "same_event_order": false
+   },
+   "g28": {
+    "same_reason": false,
+    "why": "The open case did not discuss a new phone, while this past case involved an airline refund.",
+    "same_event_order": false
+   },
+   "g29": {
+    "same_reason": false,
+    "why": "The open case did not discuss a new phone, while this past case mentioned a sister's wedding.",
+    "same_event_order": false
+   },
+   "g30": {
+    "same_reason": false,
+    "why": "The open case did not discuss a new phone, while this past case involved getting soaked in a downpour.",
+    "same_event_order": false
+   },
+   "g31": {
+    "same_reason": false,
+    "why": "The open case did not discuss a new phone, while this past case involved yearly insurance payment.",
+    "same_event_order": false
+   },
+   "g32": {
+    "same_reason": false,
+    "why": "The open case did not discuss a new phone, while this past case involved a lucky draw prize.",
+    "same_event_order": false
+   },
+   "g33": {
+    "same_reason": false,
+    "why": "The open case did not discuss a new phone, while this past case involved a phone posted from overseas.",
+    "same_event_order": false
+   },
+   "g34": {
+    "same_reason": false,
+    "why": "The open case did not discuss a new phone, while this past case involved a relative sending it from abroad.",
+    "same_event_order": false
+   },
+   "g35": {
+    "same_reason": false,
+    "why": "The open case did not discuss a new phone, while this past case involved a carrier upgrade program.",
+    "same_event_order": false
+   },
+   "g36": {
+    "same_reason": false,
+    "why": "The open case did not discuss a new phone, while this past case involved buying duty free.",
+    "same_event_order": false
+   },
+   "g37": {
+    "same_reason": false,
+    "why": "The open case did not discuss a new phone, while this past case involved a warranty replacement.",
+    "same_event_order": false
+   },
+   "g38": {
+    "same_reason": true,
+    "why": "Neither case discussed having a new phone.",
+    "same_event_order": false
+   },
+   "g39": {
+    "same_reason": true,
+    "why": "Neither case discussed having a new phone.",
+    "same_event_order": false
+   },
+   "g40": {
+    "same_reason": false,
+    "why": "The open case did not discuss a new phone, while this past case involved giving the old one to a nephew.",
+    "same_event_order": false
+   },
+   "g41": {
+    "same_reason": false,
+    "why": "The open case did not discuss a new phone, while this past case involved a second phone for a grocery business.",
+    "same_event_order": false
+   },
+   "g42": {
+    "same_reason": false,
+    "why": "The open case did not discuss a new phone, while this past case involved a son's studies.",
+    "same_event_order": false
+   },
+   "g43": {
+    "same_reason": false,
+    "why": "The open case did not discuss a new phone, while this past case involved a forgotten password.",
+    "same_event_order": false
+   },
+   "g44": {
+    "same_reason": false,
+    "why": "The open case did not discuss a new phone, while this past case involved a warranty replacement.",
+    "same_event_order": false
+   },
+   "g45": {
+    "same_reason": true,
+    "why": "Neither case discussed having a new phone.",
+    "same_event_order": false
+   },
+   "g46": {
+    "same_reason": false,
+    "why": "The open case did not discuss a new phone, while this past case involved a promotional sale.",
+    "same_event_order": false
+   },
+   "g47": {
+    "same_reason": true,
+    "why": "Neither case discussed having a new phone.",
+    "same_event_order": false
+   },
+   "g48": {
+    "same_reason": false,
+    "why": "The open case did not discuss a new phone, while this past case involved a lost phone replacement.",
+    "same_event_order": false
+   },
+   "g49": {
+    "same_reason": false,
+    "why": "The open case did not discuss a new phone, while this past case involved a business phone.",
+    "same_event_order": false
+   },
+   "g50": {
+    "same_reason": false,
+    "why": "The open case did not discuss a new phone, while this past case involved a swelling battery.",
+    "same_event_order": false
+   },
+   "g51": {
+    "same_reason": false,
+    "why": "The open case did not discuss a new phone, while this past case involved failing eyesight and a larger screen.",
+    "same_event_order": false
+   },
+   "g52": {
+    "same_reason": false,
+    "why": "The open case did not discuss a new phone, while this past case involved a phone broken by children.",
+    "same_event_order": false
+   },
+   "g53": {
+    "same_reason": false,
+    "why": "The open case did not discuss a new phone, while this past case involved dropping the phone into a pond.",
+    "same_event_order": false
+   },
+   "g54": {
+    "same_reason": false,
+    "why": "The open case did not discuss a new phone, while this past case involved incompatible banking software.",
+    "same_event_order": false
+   },
+   "g55": {
+    "same_reason": false,
+    "why": "The open case did not discuss a new phone, while this past case involved an old phone stopping working.",
+    "same_event_order": false
+   },
+   "g56": {
+    "same_reason": false,
+    "why": "The open case did not discuss a new phone, while this past case involved a relocation.",
+    "same_event_order": false
+   },
+   "g57": {
+    "same_reason": false,
+    "why": "The open case did not discuss a new phone, while this past case involved a stolen phone and wallet.",
+    "same_event_order": false
+   },
+   "g58": {
+    "same_reason": false,
+    "why": "The open case did not discuss a new phone, while this past case involved a carrier upgrade plan.",
+    "same_event_order": false
+   },
+   "g59": {
+    "same_reason": true,
+    "why": "Neither case discussed having a new phone.",
+    "same_event_order": false
+   },
+   "g60": {
+    "same_reason": false,
+    "why": "The open case did not discuss a new phone, while this past case involved a swollen battery.",
+    "same_event_order": false
+   },
+   "g61": {
+    "same_reason": false,
+    "why": "The open case did not discuss a new phone, while this past case involved a broken screen.",
+    "same_event_order": false
+   },
+   "g62": {
+    "same_reason": false,
+    "why": "The open case did not discuss a new phone, while this past case involved a raffle prize.",
+    "same_event_order": false
+   },
+   "g63": {
+    "same_reason": false,
+    "why": "The open case did not discuss a new phone, while this past case involved missing updates.",
+    "same_event_order": false
+   },
+   "g64": {
+    "same_reason": false,
+    "why": "The open case did not discuss a new phone, while this past case involved a store handset.",
+    "same_event_order": false
+   },
+   "g65": {
+    "same_reason": false,
+    "why": "The open case did not discuss a new phone, while this past case involved getting a phone for a wife.",
+    "same_event_order": false
+   },
+   "g66": {
+    "same_reason": false,
+    "why": "The open case did not discuss a new phone, while this past case involved a repair shop warranty replacement.",
+    "same_event_order": false
+   },
+   "g67": {
+    "same_reason": false,
+    "why": "The open case did not discuss a new phone, while this past case involved a secondhand market purchase.",
+    "same_event_order": false
+   },
+   "g68": {
+    "same_reason": false,
+    "why": "The open case did not discuss a new phone, while this past case involved trading handsets with a sister.",
+    "same_event_order": false
+   },
+   "g69": {
+    "same_reason": false,
+    "why": "The open case did not discuss a new phone, while this past case involved separating stock trading activities.",
+    "same_event_order": false
+   },
+   "g70": {
+    "same_reason": false,
+    "why": "The open case did not discuss a new phone, while this past case involved a separate number for a shop.",
+    "same_event_order": false
+   },
+   "g71": {
+    "same_reason": false,
+    "why": "The open case did not discuss a new phone, while this past case involved learning software at home.",
+    "same_event_order": false
+   },
+   "g72": {
+    "same_reason": false,
+    "why": "The open case did not discuss a new phone, while this past case involved a broken speaker.",
+    "same_event_order": false
+   },
+   "g73": {
+    "same_reason": false,
+    "why": "The open case did not discuss a new phone, while this past case involved dropping the phone in a lake.",
+    "same_event_order": false
+   },
+   "g74": {
+    "same_reason": false,
+    "why": "The open case did not discuss a new phone, while this past case involved a wedding gift.",
+    "same_event_order": false
+   },
+   "g75": {
+    "same_reason": false,
+    "why": "The open case did not discuss a new phone, while this past case involved a present from a friend.",
+    "same_event_order": false
+   },
+   "g76": {
+    "same_reason": false,
+    "why": "The open case did not discuss a new phone, while this past case involved identity verification for a pension.",
+    "same_event_order": false
+   },
+   "g77": {
+    "same_reason": false,
+    "why": "The open case did not discuss a new phone, while this past case involved a courier gift.",
+    "same_event_order": false
+   },
+   "g78": {
+    "same_reason": false,
+    "why": "The open case did not discuss a new phone, while this past case involved an overheating phone.",
+    "same_event_order": false
+   },
+   "g79": {
+    "same_reason": false,
+    "why": "The open case did not discuss a new phone, while this past case involved an employee discount.",
+    "same_event_order": false
+   },
+   "g80": {
+    "same_reason": false,
+    "why": "The open case did not discuss a new phone, while this past case involved a swollen battery.",
+    "same_event_order": false
+   }
+  },
+  "raw": "[\n  {\"case_id\": \"g01\", \"same_reason\": false, \"why\": \"The open case did not discuss a new phone, while this past case involved buying from a coworker.\"},\n  {\"case_id\": \"g02\", \"same_reason\": false, \"why\": \"The open case did not discuss a new phone, while this past case involved a year-end bonus purchase.\"},\n  {\"case_id\": \"g03\", \"same_reason\": false, \"why\": \"The open case did not discuss a new phone, while this past case involved a store discount.\"},\n  {\"case_id\": \"g04\", \"same_reason\": false, \"why\": \"The open case did not discuss a new phone, while this past case involved a hand-me-down.\"},\n  {\"case_id\": \"g05\", \"same_reason\": false, \"why\": \"The open case did not discuss a new phone, while this past case involved a phone falling in a storm drain.\"},\n  {\"case_id\": \"g06\", \"same_reason\": false, \"why\": \"The open case did not discuss a new phone, while this past case involved a refund issue.\"},\n  {\"case_id\": \"g07\", \"same_reason\": false, \"why\": \"The open case did not discuss a new phone, while this past case involved a work-issued phone.\"},\n  {\"case_id\": \"g08\", \"same_reason\": false, \"why\": \"The open case did not discuss a new phone, while this past case involved an expanding battery.\"},\n  {\"case_id\": \"g09\", \"same_reason\": false, \"why\": \"The open case did not discuss a new phone, while this past case involved dropping the phone in a sink.\"},\n  {\"case_id\": \"g10\", \"same_reason\": false, \"why\": \"The open case did not discuss a new phone, while this past case involved moving to another city.\"},\n  {\"case_id\": \"g11\", \"same_reason\": false, \"why\": \"The open case did not discuss a new phone, while this past case involved online classes.\"},\n  {\"case_id\": \"g12\", \"same_reason\": false, \"why\": \"The open case did not discuss a new phone, while this past case involved needing a smarter device for checking.\"},\n  {\"case_id\": \"g13\", \"same_reason\": false, \"why\": \"The open case did not discuss a new phone, while this past case involved a part-time job requirement.\"},\n  {\"case_id\": \"g14\", \"same_reason\": false, \"why\": \"The open case did not discuss a new phone, while this past case involved a provider swap offer.\"},\n  {\"case_id\": \"g15\", \"same_reason\": false, \"why\": \"The open case did not discuss a new phone, while this past case involved an outdated operating system.\"},\n  {\"case_id\": \"g16\", \"same_reason\": false, \"why\": \"The open case did not discuss a new phone, while this past case involved a lost phone in the field.\"},\n  {\"case_id\": \"g17\", \"same_reason\": false, \"why\": \"The open case did not discuss a new phone, while this past case involved online classes.\"},\n  {\"case_id\": \"g18\", \"same_reason\": false, \"why\": \"The open case did not discuss a new phone, while this past case involved an incompatible software version.\"},\n  {\"case_id\": \"g19\", \"same_reason\": false, \"why\": \"The open case did not discuss a new phone, while this past case involved a phone falling into a pool.\"},\n  {\"case_id\": \"g20\", \"same_reason\": false, \"why\": \"The open case did not discuss a new phone, while this past case involved winning a lucky draw.\"},\n  {\"case_id\": \"g21\", \"same_reason\": false, \"why\": \"The open case did not discuss a new phone, while this past case involved a part-time gig handset.\"},\n  {\"case_id\": \"g22\", \"same_reason\": false, \"why\": \"The open case did not discuss a new phone, while this past case involved a gift from a grandchild.\"},\n  {\"case_id\": \"g23\", \"same_reason\": false, \"why\": \"The open case did not discuss a new phone, while this past case involved distance learning classes.\"},\n  {\"case_id\": \"g24\", \"same_reason\": false, \"why\": \"The open case did not discuss a new phone, while this past case involved an old phone model.\"},\n  {\"case_id\": \"g25\", \"same_reason\": true, \"why\": \"Neither case discussed having a new phone.\"},\n  {\"case_id\": \"g26\", \"same_reason\": false, \"why\": \"The open case did not discuss a new phone, while this past case involved stock trading.\"},\n  {\"case_id\": \"g27\", \"same_reason\": false, \"why\": \"The open case did not discuss a new phone, while this past case involved a web discount.\"},\n  {\"case_id\": \"g28\", \"same_reason\": false, \"why\": \"The open case did not discuss a new phone, while this past case involved an airline refund.\"},\n  {\"case_id\": \"g29\", \"same_reason\": false, \"why\": \"The open case did not discuss a new phone, while this past case mentioned a sister's wedding.\"},\n  {\"case_id\": \"g30\", \"same_reason\": false, \"why\": \"The open case did not discuss a new phone, while this past case involved getting soaked in a downpour.\"},\n  {\"case_id\": \"g31\", \"same_reason\": false, \"why\": \"The open case did not discuss a new phone, while this past case involved yearly insurance payment.\"},\n  {\"case_id\": \"g32\", \"same_reason\": false, \"why\": \"The open case did not discuss a new phone, while this past case involved a lucky draw prize.\"},\n  {\"case_id\": \"g33\", \"same_reason\": false, \"why\": \"The open case did not discuss a new phone, while this past case involved a phone posted from overseas.\"},\n  {\"case_id\": \"g34\", \"same_reason\": false, \"why\": \"The open case did not discuss a new phone, while this past case involved a relative sending it from abroad.\"},\n  {\"case_id\": \"g35\", \"same_reason\": false, \"why\": \"The open case did not discuss a new phone, while this past case involved a carrier upgrade program.\"},\n  {\"case_id\": \"g36\", \"same_reason\": false, \"why\": \"The open case did not discuss a new phone, while this past case involved buying duty free.\"},\n  {\"case_id\": \"g37\", \"same_reason\": false, \"why\": \"The open case did not discuss a new phone, while this past case involved a warranty replacement.\"},\n  {\"case_id\": \"g38\", \"same_reason\": true, \"why\": \"Neither case discussed having a new phone.\"},\n  {\"case_id\": \"g39\", \"same_reason\": true, \"why\": \"Neither case discussed having a new phone.\"},\n  {\"case_id\": \"g40\", \"same_reason\": false, \"why\": \"The open case did not discuss a new phone, while this past case involved giving the old one to a nephew.\"},\n  {\"case_id\": \"g41\", \"same_reason\": false, \"why\": \"The open case did not discuss a new phone, while this past case involved a second phone for a grocery business.\"},\n  {\"case_id\": \"g42\", \"same_reason\": false, \"why\": \"The open case did not discuss a new phone, while this past case involved a son's studies.\"},\n  {\"case_id\": \"g43\", \"same_reason\": false, \"why\": \"The open case did not discuss a new phone, while this past case involved a forgotten password.\"},\n  {\"case_id\": \"g44\", \"same_reason\": false, \"why\": \"The open case did not discuss a new phone, while this past case involved a warranty replacement.\"},\n  {\"case_id\": \"g45\", \"same_reason\": true, \"why\": \"Neither case discussed having a new phone.\"},\n  {\"case_id\": \"g46\", \"same_reason\": false, \"why\": \"The open case did not discuss a new phone, while this past case involved a promotional sale.\"},\n  {\"case_id\": \"g47\", \"same_reason\": true, \"why\": \"Neither case discussed having a new phone.\"},\n  {\"case_id\": \"g48\", \"same_reason\": false, \"why\": \"The open case did not discuss a new phone, while this past case involved a lost phone replacement.\"},\n  {\"case_id\": \"g49\", \"same_reason\": false, \"why\": \"The open case did not discuss a new phone, while this past case involved a business phone.\"},\n  {\"case_id\": \"g50\", \"same_reason\": false, \"why\": \"The open case did not discuss a new phone, while this past case involved a swelling battery.\"},\n  {\"case_id\": \"g51\", \"same_reason\": false, \"why\": \"The open case did not discuss a new phone, while this past case involved failing eyesight and a larger screen.\"},\n  {\"case_id\": \"g52\", \"same_reason\": false, \"why\": \"The open case did not discuss a new phone, while this past case involved a phone broken by children.\"},\n  {\"case_id\": \"g53\", \"same_reason\": false, \"why\": \"The open case did not discuss a new phone, while this past case involved dropping the phone into a pond.\"},\n  {\"case_id\": \"g54\", \"same_reason\": false, \"why\": \"The open case did not discuss a new phone, while this past case involved incompatible banking software.\"},\n  {\"case_id\": \"g55\", \"same_reason\": false, \"why\": \"The open case did not discuss a new phone, while this past case involved an old phone stopping working.\"},\n  {\"case_id\": \"g56\", \"same_reason\": false, \"why\": \"The open case did not discuss a new phone, while this past case involved a relocation.\"},\n  {\"case_id\": \"g57\", \"same_reason\": false, \"why\": \"The open case did not discuss a new phone, while this past case involved a stolen phone and wallet.\"},\n  {\"case_id\": \"g58\", \"same_reason\": false, \"why\": \"The open case did not discuss a new phone, while this past case involved a carrier upgrade plan.\"},\n  {\"case_id\": \"g59\", \"same_reason\": true, \"why\": \"Neither case discussed having a new phone.\"},\n  {\"case_id\": \"g60\", \"same_reason\": false, \"why\": \"The open case did not discuss a new phone, while this past case involved a swollen battery.\"},\n  {\"case_id\": \"g61\", \"same_reason\": false, \"why\": \"The open case did not discuss a new phone, while this past case involved a broken screen.\"},\n  {\"case_id\": \"g62\", \"same_reason\": false, \"why\": \"The open case did not discuss a new phone, while this past case involved a raffle prize.\"},\n  {\"case_id\": \"g63\", \"same_reason\": false, \"why\": \"The open case did not discuss a new phone, while this past case involved missing updates.\"},\n  {\"case_id\": \"g64\", \"same_reason\": false, \"why\": \"The open case did not discuss a new phone, while this past case involved a store handset.\"},\n  {\"case_id\": \"g65\", \"same_reason\": false, \"why\": \"The open case did not discuss a new phone, while this past case involved getting a phone for a wife.\"},\n  {\"case_id\": \"g66\", \"same_reason\": false, \"why\": \"The open case did not discuss a new phone, while this past case involved a repair shop warranty replacement.\"},\n  {\"case_id\": \"g67\", \"same_reason\": false, \"why\": \"The open case did not discuss a new phone, while this past case involved a secondhand market purchase.\"},\n  {\"case_id\": \"g68\", \"same_reason\": false, \"why\": \"The open case did not discuss a new phone, while this past case involved trading handsets with a sister.\"},\n  {\"case_id\": \"g69\", \"same_reason\": false, \"why\": \"The open case did not discuss a new phone, while this past case involved separating stock trading activities.\"},\n  {\"case_id\": \"g70\", \"same_reason\": false, \"why\": \"The open case did not discuss a new phone, while this past case involved a separate number for a shop.\"},\n  {\"case_id\": \"g71\", \"same_reason\": false, \"why\": \"The open case did not discuss a new phone, while this past case involved learning software at home.\"},\n  {\"case_id\": \"g72\", \"same_reason\": false, \"why\": \"The open case did not discuss a new phone, while this past case involved a broken speaker.\"},\n  {\"case_id\": \"g73\", \"same_reason\": false, \"why\": \"The open case did not discuss a new phone, while this past case involved dropping the phone in a lake.\"},\n  {\"case_id\": \"g74\", \"same_reason\": false, \"why\": \"The open case did not discuss a new phone, while this past case involved a wedding gift.\"},\n  {\"case_id\": \"g75\", \"same_reason\": false, \"why\": \"The open case did not discuss a new phone, while this past case involved a present from a friend.\"},\n  {\"case_id\": \"g76\", \"same_reason\": false, \"why\": \"The open case did not discuss a new phone, while this past case involved identity verification for a pension.\"},\n  {\"case_id\": \"g77\", \"same_reason\": false, \"why\": \"The open case did not discuss a new phone, while this past case involved a courier gift.\"},\n  {\"case_id\": \"g78\", \"same_reason\": false, \"why\": \"The open case did not discuss a new phone, while this past case involved an overheating phone.\"},\n  {\"case_id\": \"g79\", \"same_reason\": false, \"why\": \"The open case did not discuss a new phone, while this past case involved an employee discount.\"},\n  {\"case_id\": \"g80\", \"same_reason\": false, \"why\": \"The open case did not discuss a new phone, while this past case involved a swollen battery.\"}\n]",
+  "prompt_tokens": 3715,
+  "output_tokens": 3388,
+  "missing": []
+ }
+}

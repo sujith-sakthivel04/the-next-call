@@ -1,0 +1,589 @@
+{
+ "case_id": "c42",
+ "lang": "fr",
+ "meko_top3": [
+  "g15",
+  "g03",
+  "g63"
+ ],
+ "meko_scores": [
+  0.753,
+  0.743,
+  0.741
+ ],
+ "keyword_top3": [
+  "g24",
+  "g51",
+  "g78"
+ ],
+ "nomem": {
+  "flag": true,
+  "json": {
+   "recommendation": "ask_another_question",
+   "reason": "The account events show high-risk activity including remote session, limit increase, password reset, and a new device registration just before the payee was added, which warrants further verification beyond simply confirming the new phone.",
+   "cited_past_cases": [],
+   "evidence_quote": "remote_session: screen sharing or remote control active on app session"
+  },
+  "prompt_tokens": 386,
+  "output_tokens": 95,
+  "raw": "{\n  \"recommendation\": \"ask_another_question\",\n  \"reason\": \"The account events show high-risk activity including remote session, limit increase, password reset, and a new device registration just before the payee was added, which warrants further verification beyond simply confirming the new phone.\",\n  \"cited_past_cases\": [],\n  \"evidence_quote\": \"remote_session: screen sharing or remote control active on app session\"\n}"
+ },
+ "c": {
+  "provided": [
+   "g24",
+   "g51",
+   "g78"
+  ],
+  "flag": false,
+  "causes": [],
+  "items": {
+   "g24": {
+    "same_reason": true,
+    "why": "Both customers stated they upgraded because their previous phone was too old to run the app.",
+    "same_event_order": false
+   },
+   "g51": {
+    "same_reason": false,
+    "why": "The past case customer upgraded for a larger screen due to eyesight, unlike the open case.",
+    "same_event_order": false
+   },
+   "g78": {
+    "same_reason": false,
+    "why": "The past case customer upgraded because their phone overheated, which is a different reason.",
+    "same_event_order": false
+   }
+  },
+  "raw": "[\n  {\n    \"case_id\": \"g24\",\n    \"same_reason\": true,\n    \"why\": \"Both customers stated they upgraded because their previous phone was too old to run the app.\"\n  },\n  {\n    \"case_id\": \"g51\",\n    \"same_reason\": false,\n    \"why\": \"The past case customer upgraded for a larger screen due to eyesight, unlike the open case.\"\n  },\n  {\n    \"case_id\": \"g78\",\n    \"same_reason\": false,\n    \"why\": \"The past case customer upgraded because their phone overheated, which is a different reason.\"\n  }\n]",
+  "prompt_tokens": 347,
+  "output_tokens": 154,
+  "missing": []
+ },
+ "d": {
+  "provided": [
+   "g15",
+   "g03",
+   "g63"
+  ],
+  "flag": true,
+  "causes": [
+   "g15",
+   "g63"
+  ],
+  "items": {
+   "g15": {
+    "same_reason": true,
+    "why": "Both customers replaced their phones because their old devices were obsolete and unable to run the app.",
+    "same_event_order": true
+   },
+   "g03": {
+    "same_reason": false,
+    "why": "The open case customer upgraded due to device obsolescence, whereas this customer upgraded for a store discount.",
+    "same_event_order": false
+   },
+   "g63": {
+    "same_reason": true,
+    "why": "Both customers got a new phone because their previous devices became outdated and unsupported.",
+    "same_event_order": true
+   }
+  },
+  "raw": "[\n  {\n    \"case_id\": \"g15\",\n    \"same_reason\": true,\n    \"why\": \"Both customers replaced their phones because their old devices were obsolete and unable to run the app.\"\n  },\n  {\n    \"case_id\": \"g03\",\n    \"same_reason\": false,\n    \"why\": \"The open case customer upgraded due to device obsolescence, whereas this customer upgraded for a store discount.\"\n  },\n  {\n    \"case_id\": \"g63\",\n    \"same_reason\": true,\n    \"why\": \"Both customers got a new phone because their previous devices became outdated and unsupported.\"\n  }\n]",
+  "prompt_tokens": 375,
+  "output_tokens": 155,
+  "missing": []
+ },
+ "e": {
+  "provided": [
+   "g01",
+   "g02",
+   "g03",
+   "g04",
+   "g05",
+   "g06",
+   "g07",
+   "g08",
+   "g09",
+   "g10",
+   "g11",
+   "g12",
+   "g13",
+   "g14",
+   "g15",
+   "g16",
+   "g17",
+   "g18",
+   "g19",
+   "g20",
+   "g21",
+   "g22",
+   "g23",
+   "g24",
+   "g25",
+   "g26",
+   "g27",
+   "g28",
+   "g29",
+   "g30",
+   "g31",
+   "g32",
+   "g33",
+   "g34",
+   "g35",
+   "g36",
+   "g37",
+   "g38",
+   "g39",
+   "g40",
+   "g41",
+   "g42",
+   "g43",
+   "g44",
+   "g45",
+   "g46",
+   "g47",
+   "g48",
+   "g49",
+   "g50",
+   "g51",
+   "g52",
+   "g53",
+   "g54",
+   "g55",
+   "g56",
+   "g57",
+   "g58",
+   "g59",
+   "g60",
+   "g61",
+   "g62",
+   "g63",
+   "g64",
+   "g65",
+   "g66",
+   "g67",
+   "g68",
+   "g69",
+   "g70",
+   "g71",
+   "g72",
+   "g73",
+   "g74",
+   "g75",
+   "g76",
+   "g77",
+   "g78",
+   "g79",
+   "g80"
+  ],
+  "flag": true,
+  "causes": [
+   "g15",
+   "g63"
+  ],
+  "items": {
+   "g01": {
+    "same_reason": false,
+    "why": "The customer bought a phone from a coworker.",
+    "same_event_order": true
+   },
+   "g02": {
+    "same_reason": false,
+    "why": "The customer bought a new phone with a bonus.",
+    "same_event_order": false
+   },
+   "g03": {
+    "same_reason": false,
+    "why": "The customer changed devices due to a store discount.",
+    "same_event_order": false
+   },
+   "g04": {
+    "same_reason": false,
+    "why": "The customer received a hand-me-down phone.",
+    "same_event_order": false
+   },
+   "g05": {
+    "same_reason": false,
+    "why": "The previous phone fell into a storm drain.",
+    "same_event_order": false
+   },
+   "g06": {
+    "same_reason": false,
+    "why": "The customer changed phones due to a refund issue.",
+    "same_event_order": false
+   },
+   "g07": {
+    "same_reason": false,
+    "why": "The customer received a work-issued phone.",
+    "same_event_order": false
+   },
+   "g08": {
+    "same_reason": false,
+    "why": "The battery of the previous device was expanding.",
+    "same_event_order": false
+   },
+   "g09": {
+    "same_reason": false,
+    "why": "The old phone was dropped in the sink.",
+    "same_event_order": false
+   },
+   "g10": {
+    "same_reason": false,
+    "why": "The customer moved to another city.",
+    "same_event_order": false
+   },
+   "g11": {
+    "same_reason": false,
+    "why": "The customer bought a phone for online classes.",
+    "same_event_order": false
+   },
+   "g12": {
+    "same_reason": false,
+    "why": "The customer needed a smarter device for checking steps.",
+    "same_event_order": false
+   },
+   "g13": {
+    "same_reason": false,
+    "why": "A part-time job requires a personal device.",
+    "same_event_order": false
+   },
+   "g14": {
+    "same_reason": false,
+    "why": "The customer took a provider's phone-plus-SIM swap.",
+    "same_event_order": false
+   },
+   "g15": {
+    "same_reason": true,
+    "why": "The operating system was outdated and the banking app refused to load.",
+    "same_event_order": true
+   },
+   "g16": {
+    "same_reason": false,
+    "why": "The previous phone disappeared while working.",
+    "same_event_order": true
+   },
+   "g17": {
+    "same_reason": false,
+    "why": "The phone was for online classes.",
+    "same_event_order": false
+   },
+   "g18": {
+    "same_reason": true,
+    "why": "The software version could not be downloaded on the old device.",
+    "same_event_order": false
+   },
+   "g19": {
+    "same_reason": false,
+    "why": "The old device fell into a swimming pool.",
+    "same_event_order": false
+   },
+   "g20": {
+    "same_reason": false,
+    "why": "The phone was won in a lucky draw.",
+    "same_event_order": false
+   },
+   "g21": {
+    "same_reason": false,
+    "why": "The phone is for a part-time gig.",
+    "same_event_order": false
+   },
+   "g22": {
+    "same_reason": false,
+    "why": "The grandchild insisted on buying it.",
+    "same_event_order": false
+   },
+   "g23": {
+    "same_reason": false,
+    "why": "The phone was bought for distance learning.",
+    "same_event_order": false
+   },
+   "g24": {
+    "same_reason": true,
+    "why": "The previous phone model was too old and the banking app could not open.",
+    "same_event_order": false
+   },
+   "g25": {
+    "same_reason": false,
+    "why": "No new phone was discussed.",
+    "same_event_order": false
+   },
+   "g26": {
+    "same_reason": false,
+    "why": "The phone is used exclusively for stock trading.",
+    "same_event_order": false
+   },
+   "g27": {
+    "same_reason": false,
+    "why": "The phone was purchased via a web discount.",
+    "same_event_order": false
+   },
+   "g28": {
+    "same_reason": false,
+    "why": "The phone was for processing an airline refund.",
+    "same_event_order": false
+   },
+   "g29": {
+    "same_reason": false,
+    "why": "The phone was changed around a wedding.",
+    "same_event_order": false
+   },
+   "g30": {
+    "same_reason": false,
+    "why": "The previous phone got soaked in a downpour.",
+    "same_event_order": false
+   },
+   "g31": {
+    "same_reason": false,
+    "why": "Yearly insurance payment was mentioned.",
+    "same_event_order": false
+   },
+   "g32": {
+    "same_reason": false,
+    "why": "The phone was received in a lucky draw.",
+    "same_event_order": false
+   },
+   "g33": {
+    "same_reason": false,
+    "why": "The daughter posted the phone from overseas.",
+    "same_event_order": false
+   },
+   "g34": {
+    "same_reason": false,
+    "why": "A relative sent the phone from abroad.",
+    "same_event_order": true
+   },
+   "g35": {
+    "same_reason": false,
+    "why": "The phone was obtained through an upgrade program.",
+    "same_event_order": false
+   },
+   "g36": {
+    "same_reason": false,
+    "why": "The phone was bought duty free.",
+    "same_event_order": false
+   },
+   "g37": {
+    "same_reason": false,
+    "why": "A replacement device was received under warranty.",
+    "same_event_order": false
+   },
+   "g38": {
+    "same_reason": false,
+    "why": "The customer did not discuss having a new phone.",
+    "same_event_order": false
+   },
+   "g39": {
+    "same_reason": false,
+    "why": "No reason was stated for having a new phone.",
+    "same_event_order": false
+   },
+   "g40": {
+    "same_reason": false,
+    "why": "The old phone was given to a nephew.",
+    "same_event_order": false
+   },
+   "g41": {
+    "same_reason": false,
+    "why": "A second phone was got for a grocery business.",
+    "same_event_order": false
+   },
+   "g42": {
+    "same_reason": false,
+    "why": "A separate phone was got for son's studies.",
+    "same_event_order": false
+   },
+   "g43": {
+    "same_reason": false,
+    "why": "The customer forgot their password.",
+    "same_event_order": false
+   },
+   "g44": {
+    "same_reason": false,
+    "why": "A replacement phone was received under warranty.",
+    "same_event_order": false
+   },
+   "g45": {
+    "same_reason": false,
+    "why": "No reason was given for having a new phone.",
+    "same_event_order": false
+   },
+   "g46": {
+    "same_reason": false,
+    "why": "The phone was got during a promotional sale.",
+    "same_event_order": false
+   },
+   "g47": {
+    "same_reason": false,
+    "why": "The customer did not mention having a new phone.",
+    "same_event_order": false
+   },
+   "g48": {
+    "same_reason": false,
+    "why": "The phone was lost and replaced.",
+    "same_event_order": false
+   },
+   "g49": {
+    "same_reason": false,
+    "why": "A new phone was got for business.",
+    "same_event_order": false
+   },
+   "g50": {
+    "same_reason": false,
+    "why": "The battery of the previous device was swelling.",
+    "same_event_order": false
+   },
+   "g51": {
+    "same_reason": false,
+    "why": "Failing eyesight and a desire for a larger screen.",
+    "same_event_order": false
+   },
+   "g52": {
+    "same_reason": false,
+    "why": "The previous phone was broken by children.",
+    "same_event_order": false
+   },
+   "g53": {
+    "same_reason": false,
+    "why": "The previous phone slipped into the water.",
+    "same_event_order": false
+   },
+   "g54": {
+    "same_reason": true,
+    "why": "The banking software no longer ran on their old device.",
+    "same_event_order": false
+   },
+   "g55": {
+    "same_reason": false,
+    "why": "The old phone stopped working after six years.",
+    "same_event_order": false
+   },
+   "g56": {
+    "same_reason": false,
+    "why": "Relocation was the reason for a new phone.",
+    "same_event_order": false
+   },
+   "g57": {
+    "same_reason": false,
+    "why": "The mobile and wallet were stolen.",
+    "same_event_order": false
+   },
+   "g58": {
+    "same_reason": false,
+    "why": "The phone was part of an upgrade plan.",
+    "same_event_order": false
+   },
+   "g59": {
+    "same_reason": false,
+    "why": "The customer did not discuss having a new phone.",
+    "same_event_order": false
+   },
+   "g60": {
+    "same_reason": false,
+    "why": "The battery in the previous device had swollen.",
+    "same_event_order": false
+   },
+   "g61": {
+    "same_reason": false,
+    "why": "The screen of the previous device was broken.",
+    "same_event_order": false
+   },
+   "g62": {
+    "same_reason": false,
+    "why": "The phone was a raffle prize.",
+    "same_event_order": false
+   },
+   "g63": {
+    "same_reason": true,
+    "why": "The previous device stopped receiving updates.",
+    "same_event_order": true
+   },
+   "g64": {
+    "same_reason": false,
+    "why": "A new phone was got for the store.",
+    "same_event_order": false
+   },
+   "g65": {
+    "same_reason": false,
+    "why": "The phone was for the customer's wife.",
+    "same_event_order": false
+   },
+   "g66": {
+    "same_reason": false,
+    "why": "The repair shop gave them a new device under warranty.",
+    "same_event_order": false
+   },
+   "g67": {
+    "same_reason": false,
+    "why": "The phone was bought used at a secondhand market.",
+    "same_event_order": false
+   },
+   "g68": {
+    "same_reason": false,
+    "why": "The customer traded handsets with their sister.",
+    "same_event_order": false
+   },
+   "g69": {
+    "same_reason": false,
+    "why": "The phone was got to separate stock market trading.",
+    "same_event_order": false
+   },
+   "g70": {
+    "same_reason": false,
+    "why": "The phone was got for a shop number.",
+    "same_event_order": false
+   },
+   "g71": {
+    "same_reason": false,
+    "why": "The son was teaching them how to use software.",
+    "same_event_order": false
+   },
+   "g72": {
+    "same_reason": false,
+    "why": "The speaker on the previous phone was broken.",
+    "same_event_order": false
+   },
+   "g73": {
+    "same_reason": false,
+    "why": "The old device was dropped in a lake.",
+    "same_event_order": false
+   },
+   "g74": {
+    "same_reason": false,
+    "why": "The phone was a wedding gift.",
+    "same_event_order": false
+   },
+   "g75": {
+    "same_reason": false,
+    "why": "The phone was a present from a friend.",
+    "same_event_order": false
+   },
+   "g76": {
+    "same_reason": false,
+    "why": "The phone was for identity verification.",
+    "same_event_order": false
+   },
+   "g77": {
+    "same_reason": false,
+    "why": "Someone sent them a gift by courier.",
+    "same_event_order": false
+   },
+   "g78": {
+    "same_reason": false,
+    "why": "The previous phone overheated excessively.",
+    "same_event_order": false
+   },
+   "g79": {
+    "same_reason": false,
+    "why": "An employee discount was used.",
+    "same_event_order": false
+   },
+   "g80": {
+    "same_reason": false,
+    "why": "The battery of the old mobile had swollen.",
+    "same_event_order": false
+   }
+  },
+  "raw": "[\n  {\"case_id\": \"g01\", \"same_reason\": false, \"why\": \"The customer bought a phone from a coworker.\"},\n  {\"case_id\": \"g02\", \"same_reason\": false, \"why\": \"The customer bought a new phone with a bonus.\"},\n  {\"case_id\": \"g03\", \"same_reason\": false, \"why\": \"The customer changed devices due to a store discount.\"},\n  {\"case_id\": \"g04\", \"same_reason\": false, \"why\": \"The customer received a hand-me-down phone.\"},\n  {\"case_id\": \"g05\", \"same_reason\": false, \"why\": \"The previous phone fell into a storm drain.\"},\n  {\"case_id\": \"g06\", \"same_reason\": false, \"why\": \"The customer changed phones due to a refund issue.\"},\n  {\"case_id\": \"g07\", \"same_reason\": false, \"why\": \"The customer received a work-issued phone.\"},\n  {\"case_id\": \"g08\", \"same_reason\": false, \"why\": \"The battery of the previous device was expanding.\"},\n  {\"case_id\": \"g09\", \"same_reason\": false, \"why\": \"The old phone was dropped in the sink.\"},\n  {\"case_id\": \"g10\", \"same_reason\": false, \"why\": \"The customer moved to another city.\"},\n  {\"case_id\": \"g11\", \"same_reason\": false, \"why\": \"The customer bought a phone for online classes.\"},\n  {\"case_id\": \"g12\", \"same_reason\": false, \"why\": \"The customer needed a smarter device for checking steps.\"},\n  {\"case_id\": \"g13\", \"same_reason\": false, \"why\": \"A part-time job requires a personal device.\"},\n  {\"case_id\": \"g14\", \"same_reason\": false, \"why\": \"The customer took a provider's phone-plus-SIM swap.\"},\n  {\"case_id\": \"g15\", \"same_reason\": true, \"why\": \"The operating system was outdated and the banking app refused to load.\"},\n  {\"case_id\": \"g16\", \"same_reason\": false, \"why\": \"The previous phone disappeared while working.\"},\n  {\"case_id\": \"g17\", \"same_reason\": false, \"why\": \"The phone was for online classes.\"},\n  {\"case_id\": \"g18\", \"same_reason\": true, \"why\": \"The software version could not be downloaded on the old device.\"},\n  {\"case_id\": \"g19\", \"same_reason\": false, \"why\": \"The old device fell into a swimming pool.\"},\n  {\"case_id\": \"g20\", \"same_reason\": false, \"why\": \"The phone was won in a lucky draw.\"},\n  {\"case_id\": \"g21\", \"same_reason\": false, \"why\": \"The phone is for a part-time gig.\"},\n  {\"case_id\": \"g22\", \"same_reason\": false, \"why\": \"The grandchild insisted on buying it.\"},\n  {\"case_id\": \"g23\", \"same_reason\": false, \"why\": \"The phone was bought for distance learning.\"},\n  {\"case_id\": \"g24\", \"same_reason\": true, \"why\": \"The previous phone model was too old and the banking app could not open.\"},\n  {\"case_id\": \"g25\", \"same_reason\": false, \"why\": \"No new phone was discussed.\"},\n  {\"case_id\": \"g26\", \"same_reason\": false, \"why\": \"The phone is used exclusively for stock trading.\"},\n  {\"case_id\": \"g27\", \"same_reason\": false, \"why\": \"The phone was purchased via a web discount.\"},\n  {\"case_id\": \"g28\", \"same_reason\": false, \"why\": \"The phone was for processing an airline refund.\"},\n  {\"case_id\": \"g29\", \"same_reason\": false, \"why\": \"The phone was changed around a wedding.\"},\n  {\"case_id\": \"g30\", \"same_reason\": false, \"why\": \"The previous phone got soaked in a downpour.\"},\n  {\"case_id\": \"g31\", \"same_reason\": false, \"why\": \"Yearly insurance payment was mentioned.\"},\n  {\"case_id\": \"g32\", \"same_reason\": false, \"why\": \"The phone was received in a lucky draw.\"},\n  {\"case_id\": \"g33\", \"same_reason\": false, \"why\": \"The daughter posted the phone from overseas.\"},\n  {\"case_id\": \"g34\", \"same_reason\": false, \"why\": \"A relative sent the phone from abroad.\"},\n  {\"case_id\": \"g35\", \"same_reason\": false, \"why\": \"The phone was obtained through an upgrade program.\"},\n  {\"case_id\": \"g36\", \"same_reason\": false, \"why\": \"The phone was bought duty free.\"},\n  {\"case_id\": \"g37\", \"same_reason\": false, \"why\": \"A replacement device was received under warranty.\"},\n  {\"case_id\": \"g38\", \"same_reason\": false, \"why\": \"The customer did not discuss having a new phone.\"},\n  {\"case_id\": \"g39\", \"same_reason\": false, \"why\": \"No reason was stated for having a new phone.\"},\n  {\"case_id\": \"g40\", \"same_reason\": false, \"why\": \"The old phone was given to a nephew.\"},\n  {\"case_id\": \"g41\", \"same_reason\": false, \"why\": \"A second phone was got for a grocery business.\"},\n  {\"case_id\": \"g42\", \"same_reason\": false, \"why\": \"A separate phone was got for son's studies.\"},\n  {\"case_id\": \"g43\", \"same_reason\": false, \"why\": \"The customer forgot their password.\"},\n  {\"case_id\": \"g44\", \"same_reason\": false, \"why\": \"A replacement phone was received under warranty.\"},\n  {\"case_id\": \"g45\", \"same_reason\": false, \"why\": \"No reason was given for having a new phone.\"},\n  {\"case_id\": \"g46\", \"same_reason\": false, \"why\": \"The phone was got during a promotional sale.\"},\n  {\"case_id\": \"g47\", \"same_reason\": false, \"why\": \"The customer did not mention having a new phone.\"},\n  {\"case_id\": \"g48\", \"same_reason\": false, \"why\": \"The phone was lost and replaced.\"},\n  {\"case_id\": \"g49\", \"same_reason\": false, \"why\": \"A new phone was got for business.\"},\n  {\"case_id\": \"g50\", \"same_reason\": false, \"why\": \"The battery of the previous device was swelling.\"},\n  {\"case_id\": \"g51\", \"same_reason\": false, \"why\": \"Failing eyesight and a desire for a larger screen.\"},\n  {\"case_id\": \"g52\", \"same_reason\": false, \"why\": \"The previous phone was broken by children.\"},\n  {\"case_id\": \"g53\", \"same_reason\": false, \"why\": \"The previous phone slipped into the water.\"},\n  {\"case_id\": \"g54\", \"same_reason\": true, \"why\": \"The banking software no longer ran on their old device.\"},\n  {\"case_id\": \"g55\", \"same_reason\": false, \"why\": \"The old phone stopped working after six years.\"},\n  {\"case_id\": \"g56\", \"same_reason\": false, \"why\": \"Relocation was the reason for a new phone.\"},\n  {\"case_id\": \"g57\", \"same_reason\": false, \"why\": \"The mobile and wallet were stolen.\"},\n  {\"case_id\": \"g58\", \"same_reason\": false, \"why\": \"The phone was part of an upgrade plan.\"},\n  {\"case_id\": \"g59\", \"same_reason\": false, \"why\": \"The customer did not discuss having a new phone.\"},\n  {\"case_id\": \"g60\", \"same_reason\": false, \"why\": \"The battery in the previous device had swollen.\"},\n  {\"case_id\": \"g61\", \"same_reason\": false, \"why\": \"The screen of the previous device was broken.\"},\n  {\"case_id\": \"g62\", \"same_reason\": false, \"why\": \"The phone was a raffle prize.\"},\n  {\"case_id\": \"g63\", \"same_reason\": true, \"why\": \"The previous device stopped receiving updates.\"},\n  {\"case_id\": \"g64\", \"same_reason\": false, \"why\": \"A new phone was got for the store.\"},\n  {\"case_id\": \"g65\", \"same_reason\": false, \"why\": \"The phone was for the customer's wife.\"},\n  {\"case_id\": \"g66\", \"same_reason\": false, \"why\": \"The repair shop gave them a new device under warranty.\"},\n  {\"case_id\": \"g67\", \"same_reason\": false, \"why\": \"The phone was bought used at a secondhand market.\"},\n  {\"case_id\": \"g68\", \"same_reason\": false, \"why\": \"The customer traded handsets with their sister.\"},\n  {\"case_id\": \"g69\", \"same_reason\": false, \"why\": \"The phone was got to separate stock market trading.\"},\n  {\"case_id\": \"g70\", \"same_reason\": false, \"why\": \"The phone was got for a shop number.\"},\n  {\"case_id\": \"g71\", \"same_reason\": false, \"why\": \"The son was teaching them how to use software.\"},\n  {\"case_id\": \"g72\", \"same_reason\": false, \"why\": \"The speaker on the previous phone was broken.\"},\n  {\"case_id\": \"g73\", \"same_reason\": false, \"why\": \"The old device was dropped in a lake.\"},\n  {\"case_id\": \"g74\", \"same_reason\": false, \"why\": \"The phone was a wedding gift.\"},\n  {\"case_id\": \"g75\", \"same_reason\": false, \"why\": \"The phone was a present from a friend.\"},\n  {\"case_id\": \"g76\", \"same_reason\": false, \"why\": \"The phone was for identity verification.\"},\n  {\"case_id\": \"g77\", \"same_reason\": false, \"why\": \"Someone sent them a gift by courier.\"},\n  {\"case_id\": \"g78\", \"same_reason\": false, \"why\": \"The previous phone overheated excessively.\"},\n  {\"case_id\": \"g79\", \"same_reason\": false, \"why\": \"An employee discount was used.\"},\n  {\"case_id\": \"g80\", \"same_reason\": false, \"why\": \"The battery of the old mobile had swollen.\"}\n]",
+  "prompt_tokens": 3747,
+  "output_tokens": 2564,
+  "missing": []
+ }
+}

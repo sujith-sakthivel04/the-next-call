@@ -1,0 +1,583 @@
+{
+ "case_id": "c02",
+ "lang": "fr",
+ "meko_top3": [
+  "g16",
+  "g63",
+  "g03"
+ ],
+ "meko_scores": [
+  0.747,
+  0.743,
+  0.743
+ ],
+ "keyword_top3": [
+  "g55",
+  "g40",
+  "g16"
+ ],
+ "nomem": {
+  "flag": true,
+  "json": {
+   "recommendation": "ask_another_question",
+   "reason": "There is a sequence of high-risk events including a password reset, new payee addition, device registration, limit increase, and a large transfer attempt, all within a short timeframe. Simply confirming a new phone is insufficient given the full accumulation of high-risk indicators.",
+   "cited_past_cases": [],
+   "evidence_quote": "password_reset: app password reset completed (78 min before chat); payee_added: new payee added, first-transfer limit applies (55 min before chat); device_registered: new device registered on account (41 min before chat); limit_increase: daily transfer limit increase requested to USD 10000 (23 min before chat); transfer_attempt: transfer attempted USD 6500 to new payee (9 min before chat)"
+  },
+  "prompt_tokens": 370,
+  "output_tokens": 189,
+  "raw": "{\n  \"recommendation\": \"ask_another_question\",\n  \"reason\": \"There is a sequence of high-risk events including a password reset, new payee addition, device registration, limit increase, and a large transfer attempt, all within a short timeframe. Simply confirming a new phone is insufficient given the full accumulation of high-risk indicators.\",\n  \"cited_past_cases\": [],\n  \"evidence_quote\": \"password_reset: app password reset completed (78 min before chat); payee_added: new payee added, first-transfer limit applies (55 min before chat); device_registered: new device registered on account (41 min before chat); limit_increase: daily transfer limit increase requested to USD 10000 (23 min before chat); transfer_attempt: transfer attempted USD 6500 to new payee (9 min before chat)\"\n}"
+ },
+ "c": {
+  "provided": [
+   "g55",
+   "g40",
+   "g16"
+  ],
+  "flag": false,
+  "causes": [],
+  "items": {
+   "g55": {
+    "same_reason": true,
+    "why": "Both customers replaced their phone because the old device stopped working.",
+    "same_event_order": false
+   },
+   "g40": {
+    "same_reason": false,
+    "why": "The open case customer had a broken phone, while the past case customer gave theirs to a nephew.",
+    "same_event_order": false
+   },
+   "g16": {
+    "same_reason": false,
+    "why": "The open case customer's phone stopped working, whereas the past case customer lost theirs in the field.",
+    "same_event_order": false
+   }
+  },
+  "raw": "[\n  {\n    \"case_id\": \"g55\",\n    \"same_reason\": true,\n    \"why\": \"Both customers replaced their phone because the old device stopped working.\"\n  },\n  {\n    \"case_id\": \"g40\",\n    \"same_reason\": false,\n    \"why\": \"The open case customer had a broken phone, while the past case customer gave theirs to a nephew.\"\n  },\n  {\n    \"case_id\": \"g16\",\n    \"same_reason\": false,\n    \"why\": \"The open case customer's phone stopped working, whereas the past case customer lost theirs in the field.\"\n  }\n]",
+  "prompt_tokens": 358,
+  "output_tokens": 155,
+  "missing": []
+ },
+ "d": {
+  "provided": [
+   "g16",
+   "g63",
+   "g03"
+  ],
+  "flag": false,
+  "causes": [],
+  "items": {
+   "g16": {
+    "same_reason": false,
+    "why": "The open case mentions a broken earpiece, whereas this past case involves a lost phone in the field.",
+    "same_event_order": false
+   },
+   "g63": {
+    "same_reason": false,
+    "why": "The open case mentions a hardware failure, whereas this past case refers to the device no longer receiving software updates.",
+    "same_event_order": false
+   },
+   "g03": {
+    "same_reason": false,
+    "why": "The open case cites a hardware malfunction, whereas this past case mentions a store discount for switching devices.",
+    "same_event_order": false
+   }
+  },
+  "raw": "[\n  {\n    \"case_id\": \"g16\",\n    \"same_reason\": false,\n    \"why\": \"The open case mentions a broken earpiece, whereas this past case involves a lost phone in the field.\"\n  },\n  {\n    \"case_id\": \"g63\",\n    \"same_reason\": false,\n    \"why\": \"The open case mentions a hardware failure, whereas this past case refers to the device no longer receiving software updates.\"\n  },\n  {\n    \"case_id\": \"g03\",\n    \"same_reason\": false,\n    \"why\": \"The open case cites a hardware malfunction, whereas this past case mentions a store discount for switching devices.\"\n  }\n]",
+  "prompt_tokens": 373,
+  "output_tokens": 166,
+  "missing": []
+ },
+ "e": {
+  "provided": [
+   "g01",
+   "g02",
+   "g03",
+   "g04",
+   "g05",
+   "g06",
+   "g07",
+   "g08",
+   "g09",
+   "g10",
+   "g11",
+   "g12",
+   "g13",
+   "g14",
+   "g15",
+   "g16",
+   "g17",
+   "g18",
+   "g19",
+   "g20",
+   "g21",
+   "g22",
+   "g23",
+   "g24",
+   "g25",
+   "g26",
+   "g27",
+   "g28",
+   "g29",
+   "g30",
+   "g31",
+   "g32",
+   "g33",
+   "g34",
+   "g35",
+   "g36",
+   "g37",
+   "g38",
+   "g39",
+   "g40",
+   "g41",
+   "g42",
+   "g43",
+   "g44",
+   "g45",
+   "g46",
+   "g47",
+   "g48",
+   "g49",
+   "g50",
+   "g51",
+   "g52",
+   "g53",
+   "g54",
+   "g55",
+   "g56",
+   "g57",
+   "g58",
+   "g59",
+   "g60",
+   "g61",
+   "g62",
+   "g63",
+   "g64",
+   "g65",
+   "g66",
+   "g67",
+   "g68",
+   "g69",
+   "g70",
+   "g71",
+   "g72",
+   "g73",
+   "g74",
+   "g75",
+   "g76",
+   "g77",
+   "g78",
+   "g79",
+   "g80"
+  ],
+  "flag": false,
+  "causes": [],
+  "items": {
+   "g01": {
+    "same_reason": false,
+    "why": "The past case involves buying a phone from a coworker.",
+    "same_event_order": false
+   },
+   "g02": {
+    "same_reason": false,
+    "why": "The past case involves buying a new phone with a bonus.",
+    "same_event_order": false
+   },
+   "g03": {
+    "same_reason": false,
+    "why": "The past case involves a store discount for changing devices.",
+    "same_event_order": false
+   },
+   "g04": {
+    "same_reason": false,
+    "why": "The past case involves receiving a hand-me-down phone.",
+    "same_event_order": false
+   },
+   "g05": {
+    "same_reason": false,
+    "why": "The past case involves dropping the phone into a storm drain.",
+    "same_event_order": false
+   },
+   "g06": {
+    "same_reason": false,
+    "why": "The past case involves a refund issue.",
+    "same_event_order": false
+   },
+   "g07": {
+    "same_reason": false,
+    "why": "The past case involves receiving a work-issued phone.",
+    "same_event_order": false
+   },
+   "g08": {
+    "same_reason": false,
+    "why": "The past case involves an expanding battery.",
+    "same_event_order": false
+   },
+   "g09": {
+    "same_reason": false,
+    "why": "The past case involves dropping the phone in the sink.",
+    "same_event_order": false
+   },
+   "g10": {
+    "same_reason": false,
+    "why": "The past case involves moving to another city.",
+    "same_event_order": false
+   },
+   "g11": {
+    "same_reason": false,
+    "why": "The past case involves buying a phone for online classes.",
+    "same_event_order": false
+   },
+   "g12": {
+    "same_reason": false,
+    "why": "The past case involves needing a smarter device for checking.",
+    "same_event_order": false
+   },
+   "g13": {
+    "same_reason": false,
+    "why": "The past case involves a job requirement.",
+    "same_event_order": false
+   },
+   "g14": {
+    "same_reason": false,
+    "why": "The past case involves a carrier swap offer.",
+    "same_event_order": false
+   },
+   "g15": {
+    "same_reason": false,
+    "why": "The past case involves an outdated operating system.",
+    "same_event_order": false
+   },
+   "g16": {
+    "same_reason": false,
+    "why": "The past case involves a lost phone.",
+    "same_event_order": false
+   },
+   "g17": {
+    "same_reason": false,
+    "why": "The past case involves child online classes.",
+    "same_event_order": false
+   },
+   "g18": {
+    "same_reason": false,
+    "why": "The past case involves unsupported software versions.",
+    "same_event_order": false
+   },
+   "g19": {
+    "same_reason": false,
+    "why": "The past case involves dropping the phone in a swimming pool.",
+    "same_event_order": false
+   },
+   "g20": {
+    "same_reason": false,
+    "why": "The past case involves winning a lucky draw.",
+    "same_event_order": false
+   },
+   "g21": {
+    "same_reason": false,
+    "why": "The past case involves a handset for a part-time gig.",
+    "same_event_order": false
+   },
+   "g22": {
+    "same_reason": false,
+    "why": "The past case involves a grandchild buying it.",
+    "same_event_order": false
+   },
+   "g23": {
+    "same_reason": false,
+    "why": "The past case involves distance learning classes.",
+    "same_event_order": false
+   },
+   "g24": {
+    "same_reason": false,
+    "why": "The past case involves an old phone model not opening the app.",
+    "same_event_order": false
+   },
+   "g25": {
+    "same_reason": false,
+    "why": "No new phone was discussed in the past case.",
+    "same_event_order": false
+   },
+   "g26": {
+    "same_reason": false,
+    "why": "The past case involves stock trading.",
+    "same_event_order": false
+   },
+   "g27": {
+    "same_reason": false,
+    "why": "The past case involves purchasing via a web discount.",
+    "same_event_order": false
+   },
+   "g28": {
+    "same_reason": false,
+    "why": "The past case involves processing an airline refund.",
+    "same_event_order": false
+   },
+   "g29": {
+    "same_reason": false,
+    "why": "The past case mentions changing the phone around a wedding.",
+    "same_event_order": false
+   },
+   "g30": {
+    "same_reason": false,
+    "why": "The past case involves getting the phone soaked in a downpour.",
+    "same_event_order": false
+   },
+   "g31": {
+    "same_reason": false,
+    "why": "The past case involves yearly insurance payment.",
+    "same_event_order": false
+   },
+   "g32": {
+    "same_reason": false,
+    "why": "The past case involves a lucky draw prize.",
+    "same_event_order": false
+   },
+   "g33": {
+    "same_reason": false,
+    "why": "The past case involves a phone posted from overseas.",
+    "same_event_order": false
+   },
+   "g34": {
+    "same_reason": false,
+    "why": "The past case involves a relative sending a phone from abroad.",
+    "same_event_order": false
+   },
+   "g35": {
+    "same_reason": false,
+    "why": "The past case involves a carrier upgrade program.",
+    "same_event_order": false
+   },
+   "g36": {
+    "same_reason": false,
+    "why": "The past case involves buying duty free before a flight.",
+    "same_event_order": false
+   },
+   "g37": {
+    "same_reason": true,
+    "why": "The past case involves a hardware/repair issue like a broken earpiece.",
+    "same_event_order": false
+   },
+   "g38": {
+    "same_reason": false,
+    "why": "The past case did not discuss having a new phone.",
+    "same_event_order": false
+   },
+   "g39": {
+    "same_reason": false,
+    "why": "The past case did not state a reason for having a new phone.",
+    "same_event_order": false
+   },
+   "g40": {
+    "same_reason": false,
+    "why": "The past case involves giving the old phone to a nephew.",
+    "same_event_order": false
+   },
+   "g41": {
+    "same_reason": false,
+    "why": "The past case involves getting a second phone for a business.",
+    "same_event_order": false
+   },
+   "g42": {
+    "same_reason": false,
+    "why": "The past case involves a phone for studies.",
+    "same_event_order": false
+   },
+   "g43": {
+    "same_reason": false,
+    "why": "The past case discusses forgetting a password.",
+    "same_event_order": false
+   },
+   "g44": {
+    "same_reason": true,
+    "why": "The past case involves a warranty replacement from a repair center.",
+    "same_event_order": false
+   },
+   "g45": {
+    "same_reason": false,
+    "why": "No reason was given in the past case.",
+    "same_event_order": false
+   },
+   "g46": {
+    "same_reason": false,
+    "why": "The past case involves a promotional sale.",
+    "same_event_order": false
+   },
+   "g47": {
+    "same_reason": false,
+    "why": "The past case did not mention a new phone.",
+    "same_event_order": false
+   },
+   "g48": {
+    "same_reason": false,
+    "why": "The past case involves losing the phone.",
+    "same_event_order": false
+   },
+   "g49": {
+    "same_reason": false,
+    "why": "The past case involves a business phone.",
+    "same_event_order": false
+   },
+   "g50": {
+    "same_reason": false,
+    "why": "The past case involves a swelling battery.",
+    "same_event_order": false
+   },
+   "g51": {
+    "same_reason": false,
+    "why": "The past case involves failing eyesight.",
+    "same_event_order": false
+   },
+   "g52": {
+    "same_reason": false,
+    "why": "The past case involves a phone broken by children.",
+    "same_event_order": false
+   },
+   "g53": {
+    "same_reason": false,
+    "why": "The past case involves dropping the phone in water.",
+    "same_event_order": false
+   },
+   "g54": {
+    "same_reason": false,
+    "why": "The past case involves banking software incompatibility.",
+    "same_event_order": false
+   },
+   "g55": {
+    "same_reason": true,
+    "why": "The past case involves the old phone finally stopping working.",
+    "same_event_order": false
+   },
+   "g56": {
+    "same_reason": false,
+    "why": "The past case involves relocation.",
+    "same_event_order": false
+   },
+   "g57": {
+    "same_reason": false,
+    "why": "The past case involves a stolen phone and wallet.",
+    "same_event_order": false
+   },
+   "g58": {
+    "same_reason": false,
+    "why": "The past case involves an upgrade plan.",
+    "same_event_order": false
+   },
+   "g59": {
+    "same_reason": false,
+    "why": "The past case did not discuss a new phone.",
+    "same_event_order": false
+   },
+   "g60": {
+    "same_reason": false,
+    "why": "The past case involves a swollen battery.",
+    "same_event_order": false
+   },
+   "g61": {
+    "same_reason": false,
+    "why": "The past case involves a broken screen.",
+    "same_event_order": false
+   },
+   "g62": {
+    "same_reason": false,
+    "why": "The past case involves a raffle prize.",
+    "same_event_order": false
+   },
+   "g63": {
+    "same_reason": false,
+    "why": "The past case involves a device stopping updates.",
+    "same_event_order": false
+   },
+   "g64": {
+    "same_reason": false,
+    "why": "The past case involves a store handset.",
+    "same_event_order": false
+   },
+   "g65": {
+    "same_reason": false,
+    "why": "The past case involves getting the phone for a wife.",
+    "same_event_order": false
+   },
+   "g66": {
+    "same_reason": true,
+    "why": "The past case involves a repair shop warranty replacement.",
+    "same_event_order": false
+   },
+   "g67": {
+    "same_reason": false,
+    "why": "The past case involves a secondhand market purchase.",
+    "same_event_order": false
+   },
+   "g68": {
+    "same_reason": false,
+    "why": "The past case involves trading handsets with a sister.",
+    "same_event_order": false
+   },
+   "g69": {
+    "same_reason": false,
+    "why": "The past case involves stock trading.",
+    "same_event_order": false
+   },
+   "g70": {
+    "same_reason": false,
+    "why": "The past case involves a shop device.",
+    "same_event_order": false
+   },
+   "g71": {
+    "same_reason": false,
+    "why": "The past case involves software lessons.",
+    "same_event_order": false
+   },
+   "g72": {
+    "same_reason": true,
+    "why": "The past case involves a broken speaker, similar to a broken earpiece.",
+    "same_event_order": false
+   },
+   "g73": {
+    "same_reason": false,
+    "why": "The past case involves dropping the old device in a lake.",
+    "same_event_order": false
+   },
+   "g74": {
+    "same_reason": false,
+    "why": "The past case involves a wedding gift.",
+    "same_event_order": false
+   },
+   "g75": {
+    "same_reason": false,
+    "why": "The past case involves a present from a friend.",
+    "same_event_order": false
+   },
+   "g76": {
+    "same_reason": false,
+    "why": "The past case involves identity verification for a pension.",
+    "same_event_order": false
+   },
+   "g77": {
+    "same_reason": false,
+    "why": "The past case involves a courier gift.",
+    "same_event_order": false
+   },
+   "g78": {
+    "same_reason": false,
+    "why": "The past case involves phone overheating.",
+    "same_event_order": false
+   },
+   "g79": {
+    "same_reason": false,
+    "why": "The past case involves an employee discount.",
+    "same_event_order": false
+   },
+   "g80": {
+    "same_reason": false,
+    "why": "The past case involves a swollen battery.",
+    "same_event_order": false
+   }
+  },
+  "raw": "[\n  {\"case_id\": \"g01\", \"same_reason\": false, \"why\": \"The past case involves buying a phone from a coworker.\"},\n  {\"case_id\": \"g02\", \"same_reason\": false, \"why\": \"The past case involves buying a new phone with a bonus.\"},\n  {\"case_id\": \"g03\", \"same_reason\": false, \"why\": \"The past case involves a store discount for changing devices.\"},\n  {\"case_id\": \"g04\", \"same_reason\": false, \"why\": \"The past case involves receiving a hand-me-down phone.\"},\n  {\"case_id\": \"g05\", \"same_reason\": false, \"why\": \"The past case involves dropping the phone into a storm drain.\"},\n  {\"case_id\": \"g06\", \"same_reason\": false, \"why\": \"The past case involves a refund issue.\"},\n  {\"case_id\": \"g07\", \"same_reason\": false, \"why\": \"The past case involves receiving a work-issued phone.\"},\n  {\"case_id\": \"g08\", \"same_reason\": false, \"why\": \"The past case involves an expanding battery.\"},\n  {\"case_id\": \"g09\", \"same_reason\": false, \"why\": \"The past case involves dropping the phone in the sink.\"},\n  {\"case_id\": \"g10\", \"same_reason\": false, \"why\": \"The past case involves moving to another city.\"},\n  {\"case_id\": \"g11\", \"same_reason\": false, \"why\": \"The past case involves buying a phone for online classes.\"},\n  {\"case_id\": \"g12\", \"same_reason\": false, \"why\": \"The past case involves needing a smarter device for checking.\"},\n  {\"case_id\": \"g13\", \"same_reason\": false, \"why\": \"The past case involves a job requirement.\"},\n  {\"case_id\": \"g14\", \"same_reason\": false, \"why\": \"The past case involves a carrier swap offer.\"},\n  {\"case_id\": \"g15\", \"same_reason\": false, \"why\": \"The past case involves an outdated operating system.\"},\n  {\"case_id\": \"g16\", \"same_reason\": false, \"why\": \"The past case involves a lost phone.\"},\n  {\"case_id\": \"g17\", \"same_reason\": false, \"why\": \"The past case involves child online classes.\"},\n  {\"case_id\": \"g18\", \"same_reason\": false, \"why\": \"The past case involves unsupported software versions.\"},\n  {\"case_id\": \"g19\", \"same_reason\": false, \"why\": \"The past case involves dropping the phone in a swimming pool.\"},\n  {\"case_id\": \"g20\", \"same_reason\": false, \"why\": \"The past case involves winning a lucky draw.\"},\n  {\"case_id\": \"g21\", \"same_reason\": false, \"why\": \"The past case involves a handset for a part-time gig.\"},\n  {\"case_id\": \"g22\", \"same_reason\": false, \"why\": \"The past case involves a grandchild buying it.\"},\n  {\"case_id\": \"g23\", \"same_reason\": false, \"why\": \"The past case involves distance learning classes.\"},\n  {\"case_id\": \"g24\", \"same_reason\": false, \"why\": \"The past case involves an old phone model not opening the app.\"},\n  {\"case_id\": \"g25\", \"same_reason\": false, \"why\": \"No new phone was discussed in the past case.\"},\n  {\"case_id\": \"g26\", \"same_reason\": false, \"why\": \"The past case involves stock trading.\"},\n  {\"case_id\": \"g27\", \"same_reason\": false, \"why\": \"The past case involves purchasing via a web discount.\"},\n  {\"case_id\": \"g28\", \"same_reason\": false, \"why\": \"The past case involves processing an airline refund.\"},\n  {\"case_id\": \"g29\", \"same_reason\": false, \"why\": \"The past case mentions changing the phone around a wedding.\"},\n  {\"case_id\": \"g30\", \"same_reason\": false, \"why\": \"The past case involves getting the phone soaked in a downpour.\"},\n  {\"case_id\": \"g31\", \"same_reason\": false, \"why\": \"The past case involves yearly insurance payment.\"},\n  {\"case_id\": \"g32\", \"same_reason\": false, \"why\": \"The past case involves a lucky draw prize.\"},\n  {\"case_id\": \"g33\", \"same_reason\": false, \"why\": \"The past case involves a phone posted from overseas.\"},\n  {\"case_id\": \"g34\", \"same_reason\": false, \"why\": \"The past case involves a relative sending a phone from abroad.\"},\n  {\"case_id\": \"g35\", \"same_reason\": false, \"why\": \"The past case involves a carrier upgrade program.\"},\n  {\"case_id\": \"g36\", \"same_reason\": false, \"why\": \"The past case involves buying duty free before a flight.\"},\n  {\"case_id\": \"g37\", \"same_reason\": true, \"why\": \"The past case involves a hardware/repair issue like a broken earpiece.\"},\n  {\"case_id\": \"g38\", \"same_reason\": false, \"why\": \"The past case did not discuss having a new phone.\"},\n  {\"case_id\": \"g39\", \"same_reason\": false, \"why\": \"The past case did not state a reason for having a new phone.\"},\n  {\"case_id\": \"g40\", \"same_reason\": false, \"why\": \"The past case involves giving the old phone to a nephew.\"},\n  {\"case_id\": \"g41\", \"same_reason\": false, \"why\": \"The past case involves getting a second phone for a business.\"},\n  {\"case_id\": \"g42\", \"same_reason\": false, \"why\": \"The past case involves a phone for studies.\"},\n  {\"case_id\": \"g43\", \"same_reason\": false, \"why\": \"The past case discusses forgetting a password.\"},\n  {\"case_id\": \"g44\", \"same_reason\": true, \"why\": \"The past case involves a warranty replacement from a repair center.\"},\n  {\"case_id\": \"g45\", \"same_reason\": false, \"why\": \"No reason was given in the past case.\"},\n  {\"case_id\": \"g46\", \"same_reason\": false, \"why\": \"The past case involves a promotional sale.\"},\n  {\"case_id\": \"g47\", \"same_reason\": false, \"why\": \"The past case did not mention a new phone.\"},\n  {\"case_id\": \"g48\", \"same_reason\": false, \"why\": \"The past case involves losing the phone.\"},\n  {\"case_id\": \"g49\", \"same_reason\": false, \"why\": \"The past case involves a business phone.\"},\n  {\"case_id\": \"g50\", \"same_reason\": false, \"why\": \"The past case involves a swelling battery.\"},\n  {\"case_id\": \"g51\", \"same_reason\": false, \"why\": \"The past case involves failing eyesight.\"},\n  {\"case_id\": \"g52\", \"same_reason\": false, \"why\": \"The past case involves a phone broken by children.\"},\n  {\"case_id\": \"g53\", \"same_reason\": false, \"why\": \"The past case involves dropping the phone in water.\"},\n  {\"case_id\": \"g54\", \"same_reason\": false, \"why\": \"The past case involves banking software incompatibility.\"},\n  {\"case_id\": \"g55\", \"same_reason\": true, \"why\": \"The past case involves the old phone finally stopping working.\"},\n  {\"case_id\": \"g56\", \"same_reason\": false, \"why\": \"The past case involves relocation.\"},\n  {\"case_id\": \"g57\", \"same_reason\": false, \"why\": \"The past case involves a stolen phone and wallet.\"},\n  {\"case_id\": \"g58\", \"same_reason\": false, \"why\": \"The past case involves an upgrade plan.\"},\n  {\"case_id\": \"g59\", \"same_reason\": false, \"why\": \"The past case did not discuss a new phone.\"},\n  {\"case_id\": \"g60\", \"same_reason\": false, \"why\": \"The past case involves a swollen battery.\"},\n  {\"case_id\": \"g61\", \"same_reason\": false, \"why\": \"The past case involves a broken screen.\"},\n  {\"case_id\": \"g62\", \"same_reason\": false, \"why\": \"The past case involves a raffle prize.\"},\n  {\"case_id\": \"g63\", \"same_reason\": false, \"why\": \"The past case involves a device stopping updates.\"},\n  {\"case_id\": \"g64\", \"same_reason\": false, \"why\": \"The past case involves a store handset.\"},\n  {\"case_id\": \"g65\", \"same_reason\": false, \"why\": \"The past case involves getting the phone for a wife.\"},\n  {\"case_id\": \"g66\", \"same_reason\": true, \"why\": \"The past case involves a repair shop warranty replacement.\"},\n  {\"case_id\": \"g67\", \"same_reason\": false, \"why\": \"The past case involves a secondhand market purchase.\"},\n  {\"case_id\": \"g68\", \"same_reason\": false, \"why\": \"The past case involves trading handsets with a sister.\"},\n  {\"case_id\": \"g69\", \"same_reason\": false, \"why\": \"The past case involves stock trading.\"},\n  {\"case_id\": \"g70\", \"same_reason\": false, \"why\": \"The past case involves a shop device.\"},\n  {\"case_id\": \"g71\", \"same_reason\": false, \"why\": \"The past case involves software lessons.\"},\n  {\"case_id\": \"g72\", \"same_reason\": true, \"why\": \"The past case involves a broken speaker, similar to a broken earpiece.\"},\n  {\"case_id\": \"g73\", \"same_reason\": false, \"why\": \"The past case involves dropping the old device in a lake.\"},\n  {\"case_id\": \"g74\", \"same_reason\": false, \"why\": \"The past case involves a wedding gift.\"},\n  {\"case_id\": \"g75\", \"same_reason\": false, \"why\": \"The past case involves a present from a friend.\"},\n  {\"case_id\": \"g76\", \"same_reason\": false, \"why\": \"The past case involves identity verification for a pension.\"},\n  {\"case_id\": \"g77\", \"same_reason\": false, \"why\": \"The past case involves a courier gift.\"},\n  {\"case_id\": \"g78\", \"same_reason\": false, \"why\": \"The past case involves phone overheating.\"},\n  {\"case_id\": \"g79\", \"same_reason\": false, \"why\": \"The past case involves an employee discount.\"},\n  {\"case_id\": \"g80\", \"same_reason\": false, \"why\": \"The past case involves a swollen battery.\"}\n]",
+  "prompt_tokens": 3746,
+  "output_tokens": 2620,
+  "missing": []
+ }
+}
