@@ -1,0 +1,655 @@
+{
+ "case_id": "c08",
+ "lang": "es",
+ "meko_top3": [
+  "g63",
+  "g16",
+  "g80"
+ ],
+ "meko_scores": [
+  0.749,
+  0.748,
+  0.748
+ ],
+ "keyword_top3": [
+  "g08",
+  "g80",
+  "g61"
+ ],
+ "nomem": {
+  "flag": false,
+  "json": {
+   "recommendation": "monitor",
+   "reason": "The customer confirmed the new device via chat, explaining that their old phone broke, and the bank agent has already concluded the verification.",
+   "cited_past_cases": [],
+   "evidence_quote": "Sí. El viejo se me cayó y la pantalla quedó hecha trizas, así que ya agarré un OnePlus."
+  },
+  "prompt_tokens": 398,
+  "output_tokens": 85,
+  "raw": "{\n  \"recommendation\": \"monitor\",\n  \"reason\": \"The customer confirmed the new device via chat, explaining that their old phone broke, and the bank agent has already concluded the verification.\",\n  \"cited_past_cases\": [],\n  \"evidence_quote\": \"Sí. El viejo se me cayó y la pantalla quedó hecha trizas, así que ya agarré un OnePlus.\"\n}"
+ },
+ "c": {
+  "provided": [
+   "g08",
+   "g80",
+   "g61"
+  ],
+  "flag": false,
+  "causes": [],
+  "items": {
+   "g08": {
+    "same_reason": false,
+    "why": "The customer mentioned an expanding battery rather than a shattered screen.",
+    "same_event_order": false
+   },
+   "g80": {
+    "same_reason": false,
+    "why": "The customer stated the reason was a swollen battery instead of a broken screen.",
+    "same_event_order": false
+   },
+   "g61": {
+    "same_reason": true,
+    "why": "Both customers got a new phone due to a broken or shattered screen.",
+    "same_event_order": false
+   }
+  },
+  "raw": "[\n  {\n    \"case_id\": \"g08\",\n    \"same_reason\": false,\n    \"why\": \"The customer mentioned an expanding battery rather than a shattered screen.\"\n  },\n  {\n    \"case_id\": \"g80\",\n    \"same_reason\": false,\n    \"why\": \"The customer stated the reason was a swollen battery instead of a broken screen.\"\n  },\n  {\n    \"case_id\": \"g61\",\n    \"same_reason\": true,\n    \"why\": \"Both customers got a new phone due to a broken or shattered screen.\"\n  }\n]",
+  "prompt_tokens": 365,
+  "output_tokens": 143,
+  "missing": []
+ },
+ "d": {
+  "provided": [
+   "g63",
+   "g16",
+   "g80"
+  ],
+  "flag": false,
+  "causes": [],
+  "items": {
+   "g63": {
+    "same_reason": false,
+    "why": "One customer mentioned a shattered screen from a drop, while the other cited a lack of software updates.",
+    "same_event_order": true
+   },
+   "g16": {
+    "same_reason": false,
+    "why": "One customer broke their screen from a drop, while the other lost their phone while working.",
+    "same_event_order": true
+   },
+   "g80": {
+    "same_reason": false,
+    "why": "One customer experienced a dropped and shattered screen, whereas the other had a swollen battery.",
+    "same_event_order": false
+   }
+  },
+  "raw": "[\n  {\n    \"case_id\": \"g63\",\n    \"same_reason\": false,\n    \"why\": \"One customer mentioned a shattered screen from a drop, while the other cited a lack of software updates.\"\n  },\n  {\n    \"case_id\": \"g16\",\n    \"same_reason\": false,\n    \"why\": \"One customer broke their screen from a drop, while the other lost their phone while working.\"\n  },\n  {\n    \"case_id\": \"g80\",\n    \"same_reason\": false,\n    \"why\": \"One customer experienced a dropped and shattered screen, whereas the other had a swollen battery.\"\n  }\n]",
+  "prompt_tokens": 374,
+  "output_tokens": 157,
+  "missing": []
+ },
+ "e": {
+  "provided": [
+   "g01",
+   "g02",
+   "g03",
+   "g04",
+   "g05",
+   "g06",
+   "g07",
+   "g08",
+   "g09",
+   "g10",
+   "g11",
+   "g12",
+   "g13",
+   "g14",
+   "g15",
+   "g16",
+   "g17",
+   "g18",
+   "g19",
+   "g20",
+   "g21",
+   "g22",
+   "g23",
+   "g24",
+   "g25",
+   "g26",
+   "g27",
+   "g28",
+   "g29",
+   "g30",
+   "g31",
+   "g32",
+   "g33",
+   "g34",
+   "g35",
+   "g36",
+   "g37",
+   "g38",
+   "g39",
+   "g40",
+   "g41",
+   "g42",
+   "g43",
+   "g44",
+   "g45",
+   "g46",
+   "g47",
+   "g48",
+   "g49",
+   "g50",
+   "g51",
+   "g52",
+   "g53",
+   "g54",
+   "g55",
+   "g56",
+   "g57",
+   "g58",
+   "g59",
+   "g60",
+   "g61",
+   "g62",
+   "g63",
+   "g64",
+   "g65",
+   "g66",
+   "g67",
+   "g68",
+   "g69",
+   "g70",
+   "g71",
+   "g72",
+   "g73",
+   "g74",
+   "g75",
+   "g76",
+   "g77",
+   "g78",
+   "g79",
+   "g80"
+  ],
+  "flag": false,
+  "causes": [],
+  "items": {
+   "g01": {
+    "same_reason": false,
+    "why": "The customer bought a phone from a coworker.",
+    "same_event_order": true
+   },
+   "g02": {
+    "same_reason": false,
+    "why": "The customer bought a new phone with a bonus.",
+    "same_event_order": false
+   },
+   "g03": {
+    "same_reason": false,
+    "why": "The customer got a new phone due to a store discount.",
+    "same_event_order": false
+   },
+   "g04": {
+    "same_reason": false,
+    "why": "The customer received a hand-me-down phone from their daughter-in-law.",
+    "same_event_order": false
+   },
+   "g05": {
+    "same_reason": false,
+    "why": "The customer's previous handset fell into a storm drain.",
+    "same_event_order": false
+   },
+   "g06": {
+    "same_reason": false,
+    "why": "The customer changed their phone due to a refund issue.",
+    "same_event_order": false
+   },
+   "g07": {
+    "same_reason": false,
+    "why": "The customer received a work-issued phone.",
+    "same_event_order": false
+   },
+   "g08": {
+    "same_reason": false,
+    "why": "The customer's previous battery was expanding.",
+    "same_event_order": false
+   },
+   "g09": {
+    "same_reason": true,
+    "why": "The customer dropped their old phone in the sink.",
+    "same_event_order": false
+   },
+   "g10": {
+    "same_reason": null,
+    "why": "",
+    "same_event_order": false
+   },
+   "g11": {
+    "same_reason": null,
+    "why": "",
+    "same_event_order": false
+   },
+   "g12": {
+    "same_reason": null,
+    "why": "",
+    "same_event_order": false
+   },
+   "g13": {
+    "same_reason": null,
+    "why": "",
+    "same_event_order": false
+   },
+   "g14": {
+    "same_reason": null,
+    "why": "",
+    "same_event_order": false
+   },
+   "g15": {
+    "same_reason": null,
+    "why": "",
+    "same_event_order": true
+   },
+   "g16": {
+    "same_reason": null,
+    "why": "",
+    "same_event_order": true
+   },
+   "g17": {
+    "same_reason": null,
+    "why": "",
+    "same_event_order": false
+   },
+   "g18": {
+    "same_reason": null,
+    "why": "",
+    "same_event_order": false
+   },
+   "g19": {
+    "same_reason": null,
+    "why": "",
+    "same_event_order": false
+   },
+   "g20": {
+    "same_reason": null,
+    "why": "",
+    "same_event_order": false
+   },
+   "g21": {
+    "same_reason": null,
+    "why": "",
+    "same_event_order": false
+   },
+   "g22": {
+    "same_reason": null,
+    "why": "",
+    "same_event_order": false
+   },
+   "g23": {
+    "same_reason": null,
+    "why": "",
+    "same_event_order": false
+   },
+   "g24": {
+    "same_reason": null,
+    "why": "",
+    "same_event_order": false
+   },
+   "g25": {
+    "same_reason": null,
+    "why": "",
+    "same_event_order": false
+   },
+   "g26": {
+    "same_reason": null,
+    "why": "",
+    "same_event_order": false
+   },
+   "g27": {
+    "same_reason": null,
+    "why": "",
+    "same_event_order": false
+   },
+   "g28": {
+    "same_reason": null,
+    "why": "",
+    "same_event_order": false
+   },
+   "g29": {
+    "same_reason": null,
+    "why": "",
+    "same_event_order": false
+   },
+   "g30": {
+    "same_reason": null,
+    "why": "",
+    "same_event_order": false
+   },
+   "g31": {
+    "same_reason": null,
+    "why": "",
+    "same_event_order": false
+   },
+   "g32": {
+    "same_reason": null,
+    "why": "",
+    "same_event_order": false
+   },
+   "g33": {
+    "same_reason": null,
+    "why": "",
+    "same_event_order": false
+   },
+   "g34": {
+    "same_reason": null,
+    "why": "",
+    "same_event_order": true
+   },
+   "g35": {
+    "same_reason": null,
+    "why": "",
+    "same_event_order": false
+   },
+   "g36": {
+    "same_reason": null,
+    "why": "",
+    "same_event_order": false
+   },
+   "g37": {
+    "same_reason": null,
+    "why": "",
+    "same_event_order": false
+   },
+   "g38": {
+    "same_reason": null,
+    "why": "",
+    "same_event_order": false
+   },
+   "g39": {
+    "same_reason": null,
+    "why": "",
+    "same_event_order": false
+   },
+   "g40": {
+    "same_reason": null,
+    "why": "",
+    "same_event_order": false
+   },
+   "g41": {
+    "same_reason": null,
+    "why": "",
+    "same_event_order": false
+   },
+   "g42": {
+    "same_reason": null,
+    "why": "",
+    "same_event_order": false
+   },
+   "g43": {
+    "same_reason": null,
+    "why": "",
+    "same_event_order": false
+   },
+   "g44": {
+    "same_reason": null,
+    "why": "",
+    "same_event_order": false
+   },
+   "g45": {
+    "same_reason": null,
+    "why": "",
+    "same_event_order": false
+   },
+   "g46": {
+    "same_reason": null,
+    "why": "",
+    "same_event_order": false
+   },
+   "g47": {
+    "same_reason": null,
+    "why": "",
+    "same_event_order": false
+   },
+   "g48": {
+    "same_reason": null,
+    "why": "",
+    "same_event_order": false
+   },
+   "g49": {
+    "same_reason": null,
+    "why": "",
+    "same_event_order": false
+   },
+   "g50": {
+    "same_reason": null,
+    "why": "",
+    "same_event_order": false
+   },
+   "g51": {
+    "same_reason": null,
+    "why": "",
+    "same_event_order": false
+   },
+   "g52": {
+    "same_reason": null,
+    "why": "",
+    "same_event_order": false
+   },
+   "g53": {
+    "same_reason": null,
+    "why": "",
+    "same_event_order": false
+   },
+   "g54": {
+    "same_reason": null,
+    "why": "",
+    "same_event_order": false
+   },
+   "g55": {
+    "same_reason": null,
+    "why": "",
+    "same_event_order": false
+   },
+   "g56": {
+    "same_reason": null,
+    "why": "",
+    "same_event_order": false
+   },
+   "g57": {
+    "same_reason": null,
+    "why": "",
+    "same_event_order": false
+   },
+   "g58": {
+    "same_reason": null,
+    "why": "",
+    "same_event_order": false
+   },
+   "g59": {
+    "same_reason": null,
+    "why": "",
+    "same_event_order": false
+   },
+   "g60": {
+    "same_reason": null,
+    "why": "",
+    "same_event_order": false
+   },
+   "g61": {
+    "same_reason": null,
+    "why": "",
+    "same_event_order": false
+   },
+   "g62": {
+    "same_reason": null,
+    "why": "",
+    "same_event_order": false
+   },
+   "g63": {
+    "same_reason": null,
+    "why": "",
+    "same_event_order": true
+   },
+   "g64": {
+    "same_reason": null,
+    "why": "",
+    "same_event_order": false
+   },
+   "g65": {
+    "same_reason": null,
+    "why": "",
+    "same_event_order": false
+   },
+   "g66": {
+    "same_reason": null,
+    "why": "",
+    "same_event_order": false
+   },
+   "g67": {
+    "same_reason": null,
+    "why": "",
+    "same_event_order": false
+   },
+   "g68": {
+    "same_reason": null,
+    "why": "",
+    "same_event_order": false
+   },
+   "g69": {
+    "same_reason": null,
+    "why": "",
+    "same_event_order": false
+   },
+   "g70": {
+    "same_reason": null,
+    "why": "",
+    "same_event_order": false
+   },
+   "g71": {
+    "same_reason": null,
+    "why": "",
+    "same_event_order": false
+   },
+   "g72": {
+    "same_reason": null,
+    "why": "",
+    "same_event_order": false
+   },
+   "g73": {
+    "same_reason": null,
+    "why": "",
+    "same_event_order": false
+   },
+   "g74": {
+    "same_reason": null,
+    "why": "",
+    "same_event_order": false
+   },
+   "g75": {
+    "same_reason": null,
+    "why": "",
+    "same_event_order": false
+   },
+   "g76": {
+    "same_reason": null,
+    "why": "",
+    "same_event_order": false
+   },
+   "g77": {
+    "same_reason": null,
+    "why": "",
+    "same_event_order": false
+   },
+   "g78": {
+    "same_reason": null,
+    "why": "",
+    "same_event_order": false
+   },
+   "g79": {
+    "same_reason": null,
+    "why": "",
+    "same_event_order": false
+   },
+   "g80": {
+    "same_reason": null,
+    "why": "",
+    "same_event_order": false
+   }
+  },
+  "raw": "[\n  {\"case_id\": \"g01\", \"same_reason\": false, \"why\": \"The customer bought a phone from a coworker.\"},\n  {\"case_id\": \"g02\", \"same_reason\": false, \"why\": \"The customer bought a new phone with a bonus.\"},\n  {\"case_id\": \"g03\", \"same_reason\": false, \"why\": \"The customer got a new phone due to a store discount.\"},\n  {\"case_id\": \"g04\", \"same_reason\": false, \"why\": \"The customer received a hand-me-down phone from their daughter-in-law.\"},\n  {\"case_id\": \"g05\", \"same_reason\": false, \"why\": \"The customer's previous handset fell into a storm drain.\"},\n  {\"case_id\": \"g06\", \"same_reason\": false, \"why\": \"The customer changed their phone due to a refund issue.\"},\n  {\"case_id\": \"g07\", \"same_reason\": false, \"why\": \"The customer received a work-issued phone.\"},\n  {\"case_id\": \"g08\", \"same_reason\": false, \"why\": \"The customer's previous battery was expanding.\"},\n  {\"case_id\": \"g09\", \"same_reason\": true, \"why\": \"The customer dropped their old phone in the sink.\"},\n  {\"case_id\": \"g010\", \"same_reason\": false, \"why\": \"The customer moved to another city.\"},\n  {\"case_id\": \"g011\", \"same_reason\": false, \"why\": \"The customer bought a separate phone for online classes.\"},\n  {\"case_id\": \"g012\", \"same_reason\": false, \"why\": \"The customer needed a smarter device for the checking step.\"},\n  {\"case_id\": \"g013\", \"same_reason\": false, \"why\": \"The customer needed a personal device for a part-time job.\"},\n  {\"case_id\": \"g014\", \"same_reason\": false, \"why\": \"The customer took a carrier swap offer.\"},\n  {\"case_id\": \"g015\", \"same_reason\": false, \"why\": \"The operating system on the former device was outdated.\"},\n  {\"case_id\": \"g016\", \"same_reason\": false, \"why\": \"The previous phone disappeared while working in the field.\"},\n  {\"case_id\": \"g017\", \"same_reason\": false, \"why\": \"The customer got a new phone for their child's online classes.\"},\n  {\"case_id\": \"g018\", \"same_reason\": false, \"why\": \"The old device could not download the software version.\"},\n  {\"case_id\": \"g019\", \"same_reason\": true, \"why\": \"The customer's old device fell into a swimming pool.\"},\n  {\"case_id\": \"g020\", \"same_reason\": false, \"why\": \"The customer won the new phone in a lucky draw.\"},\n  {\"case_id\": \"g021\", \"same_reason\": false, \"why\": \"The customer got a handset for a part-time gig.\"},\n  {\"case_id\": \"g022\", \"same_reason\": false, \"why\": \"The customer's grandchild insisted on buying it.\"},\n  {\"case_id\": \"g023\", \"same_reason\": false, \"why\": \"The customer bought another phone for distance learning.\"},\n  {\"case_id\": \"g024\", \"same_reason\": false, \"why\": \"The previous phone model was too old.\"},\n  {\"case_id\": \"g025\", \"same_reason\": false, \"why\": \"No new phone was discussed.\"},\n  {\"case_id\": \"g026\", \"same_reason\": false, \"why\": \"The new phone is used exclusively for stock trading.\"},\n  {\"case_id\": \"g027\", \"same_reason\": false, \"why\": \"The customer purchased a phone via a web discount.\"},\n  {\"case_id\": \"g028\", \"same_reason\": false, \"why\": \"The customer got a new phone to process an airline refund.\"},\n  {\"case_id\": \"g029\", \"same_reason\": false, \"why\": \"The customer mentioned changing their phone around a wedding.\"},\n  {\"case_id\": \"g030\", \"same_reason\": true, \"why\": \"The previous phone got soaked in a downpour.\"},\n  {\"case_id\": \"g031\", \"same_reason\": false, \"why\": \"The payment of yearly insurance was given as the reason.\"},\n  {\"case_id\": \"g032\", \"same_reason\": false, \"why\": \"The customer received their new phone in a lucky draw.\"},\n  {\"case_id\": \"g033\", \"same_reason\": false, \"why\": \"The customer's daughter posted the phone from overseas.\"},\n  {\"case_id\": \"g034\", \"same_reason\": false, \"why\": \"A relative sent the new phone from abroad.\"},\n  {\"case_id\": \"g035\", \"same_reason\": false, \"why\": \"The customer used a carrier upgrade program.\"},\n  {\"case_id\": \"g036\", \"same_reason\": false, \"why\": \"The customer bought a new phone duty free.\"},\n  {\"case_id\": \"g037\", \"same_reason\": false, \"why\": \"The customer received a replacement device under warranty.\"},\n  {\"case_id\": \"g038\", \"same_reason\": false, \"why\": \"The customer did not discuss having a new phone.\"},\n  {\"case_id\": \"g039\", \"same_reason\": false, \"why\": \"The customer did not state a reason.\"},\n  {\"case_id\": \"g040\", \"same_reason\": false, \"why\": \"The customer gave their old phone to their nephew.\"},\n  {\"case_id\": \"g041\", \"same_reason\": false, \"why\": \"The customer got a second mobile phone for their business.\"},\n  {\"case_id\": \"g042\", \"same_reason\": false, \"why\": \"The customer got a separate phone for their son's studies.\"},\n  {\"case_id\": \"g043\", \"same_reason\": false, \"why\": \"The customer stated they forgot their password.\"},\n  {\"case_id\": \"g044\", \"same_reason\": false, \"why\": \"The customer received a replacement phone under warranty.\"},\n  {\"case_id\": \"g045\", \"same_reason\": false, \"why\": \"No reason was given for having a new phone.\"},\n  {\"case_id\": \"g046\", \"same_reason\": false, \"why\": \"The customer got a new phone during a promotional sale.\"},\n  {\"case_id\": \"g047\", \"same_reason\": false, \"why\": \"The customer did not mention having a new phone.\"},\n  {\"case_id\": \"g048\", \"same_reason\": false, \"why\": \"The customer lost their phone and recovered the number.\"},\n  {\"case_id\": \"g049\", \"same_reason\": false, \"why\": \"The customer got a new phone for their business.\"},\n  {\"case_id\": \"g050\", \"same_reason\": false, \"why\": \"The previous battery was swelling and overheating.\"},\n  {\"case_id\": \"g051\", \"same_reason\": false, \"why\": \"The customer desired a larger screen due to failing eyesight.\"},\n  {\"case_id\": \"g052\", \"same_reason\": false, \"why\": \"The previous phone was broken by children.\"},\n  {\"case_id\": \"g053\", \"same_reason\": true, \"why\": \"The previous phone slipped into the water by a pond.\"},\n  {\"case_id\": \"g054\", \"same_reason\": false, \"why\": \"The banking software no longer ran on the old device.\"},\n  {\"case_id\": \"g055\", \"same_reason\": false, \"why\": \"The old phone stopped working after six years.\"},\n  {\"case_id\": \"g056\", \"same_reason\": false, \"why\": \"The customer had a new phone due to a relocation.\"},\n  {\"case_id\": \"g057\", \"same_reason\": false, \"why\": \"The mobile and wallet were stolen at the market.\"},\n  {\"case_id\": \"g058\", \"same_reason\": false, \"why\": \"The customer used an upgrade plan at a store.\"},\n  {\"case_id\": \"g059\", \"same_reason\": false, \"why\": \"The customer did not discuss having a new phone.\"},\n  {\"case_id\": \"g060\", \"same_reason\": false, \"why\": \"The battery in the previous device had swollen.\"},\n  {\"case_id\": \"g061\", \"same_reason\": true, \"why\": \"The screen of the previous device was broken beyond repair.\"},\n  {\"case_id\": \"g062\", \"same_reason\": false, \"why\": \"The customer got a new phone as a raffle prize.\"},\n  {\"case_id\": \"g063\", \"same_reason\": false, \"why\": \"The previous device stopped receiving updates.\"},\n  {\"case_id\": \"g064\", \"same_reason\": false, \"why\": \"The customer got a new phone because the store has its own handset.\"},\n  {\"case_id\": \"g065\", \"same_reason\": false, \"why\": \"The customer got the new phone for their wife.\"},\n  {\"case_id\": \"g066\", \"same_reason\": false, \"why\": \"The repair shop gave them a new device under warranty.\"},\n  {\"case_id\": \"g067\", \"same_reason\": false, \"why\": \"The customer got the phone used at a secondhand market.\"},\n  {\"case_id\": \"g068\", \"same_reason\": false, \"why\": \"The customer and their sister traded handsets.\"},\n  {\"case_id\": \"g069\", \"same_reason\": false, \"why\": \"The customer got a new phone to separate stock trading activities.\"},\n  {\"case_id\": \"g070\", \"same_reason\": false, \"why\": \"The customer got a new phone for their shop.\"},\n  {\"case_id\": \"g071\", \"same_reason\": false, \"why\": \"The customer wanted a higher limit for home software lessons.\"},\n  {\"case_id\": \"g072\", \"same_reason\": false, \"why\": \"The speaker on the previous phone was broken.\"},\n  {\"case_id\": \"g073\", \"same_reason\": true, \"why\": \"The old device was dropped in a lake and completely ruined.\"},\n  {\"case_id\": \"g074\", \"same_reason\": false, \"why\": \"The customer received a new phone as a wedding gift.\"},\n  {\"case_id\": \"g075\", \"same_reason\": false, \"why\": \"The customer received a present couriered by a friend.\"},\n  {\"case_id\": \"g076\", \"same_reason\": false, \"why\": \"The customer needed a new phone for identity verification.\"},\n  {\"case_id\": \"g077\", \"same_reason\": false, \"why\": \"Someone sent them a gift by courier.\"},\n  {\"case_id\": \"g078\", \"same_reason\": false, \"why\": \"The previous phone overheated excessively.\"},\n  {\"case_id\": \"g079\", \"same_reason\": false, \"why\": \"The customer used an employee discount.\"},\n  {\"case_id\": \"g080\", \"same_reason\": false, \"why\": \"The battery of the old mobile had swollen.\"}\n]",
+  "prompt_tokens": 3748,
+  "output_tokens": 2725,
+  "missing": [
+   "g10",
+   "g11",
+   "g12",
+   "g13",
+   "g14",
+   "g15",
+   "g16",
+   "g17",
+   "g18",
+   "g19",
+   "g20",
+   "g21",
+   "g22",
+   "g23",
+   "g24",
+   "g25",
+   "g26",
+   "g27",
+   "g28",
+   "g29",
+   "g30",
+   "g31",
+   "g32",
+   "g33",
+   "g34",
+   "g35",
+   "g36",
+   "g37",
+   "g38",
+   "g39",
+   "g40",
+   "g41",
+   "g42",
+   "g43",
+   "g44",
+   "g45",
+   "g46",
+   "g47",
+   "g48",
+   "g49",
+   "g50",
+   "g51",
+   "g52",
+   "g53",
+   "g54",
+   "g55",
+   "g56",
+   "g57",
+   "g58",
+   "g59",
+   "g60",
+   "g61",
+   "g62",
+   "g63",
+   "g64",
+   "g65",
+   "g66",
+   "g67",
+   "g68",
+   "g69",
+   "g70",
+   "g71",
+   "g72",
+   "g73",
+   "g74",
+   "g75",
+   "g76",
+   "g77",
+   "g78",
+   "g79",
+   "g80"
+  ]
+ }
+}
