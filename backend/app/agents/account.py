@@ -1,0 +1,42 @@
+"""Account agent: plain code. Turns account events into signals with event ids."""
+import json
+
+from nextcall.order import KEPT
+
+from .. import db, store
+from .base import FAILURES, STOPS, Run
+
+AGENT = "nextcall_account"
+
+
+def signals(events: list[dict]) -> list[dict]:
+    """Oldest first. Times are minutes before the case's latest event (no chat time is stored)."""
+    last = max((e["occurred_at"] for e in events), default=None)
+    return [{"id": e["id"], "type": e["type"], "minutes_before_chat": int((last - e["occurred_at"]).total_seconds() // 60)}
+            for e in events]
+
+
+async def run(meko, packs, case_id: str) -> list[dict]:
+    agent = Run(AGENT, case_id, meko, packs)
+    with db.connect() as conn:
+        found = signals(store.events(conn, case_id))
+    failure = None
+    try:
+        await agent.open()
+        agent.step(f"received {len(found)} account events for {case_id}")
+        listed = ", ".join(f"{s['type']} ({s['id']})" for s in found)
+        await agent.add_memory("signals", "account_signals", case_id,
+                               f"Account signals for {case_id}: {listed}, oldest first.",
+                               json.dumps({"kind": "account_signals", "case_id": case_id, "events": found}))
+        others = [s["id"] for s in found if s["type"] not in KEPT]
+        await agent.save_trace(f"{len(found)} signals saved", f"Copied from the account events; {len(others)} "
+                               "are outside the types used for event order.")
+    except FAILURES as e:
+        failure = str(e)
+        agent.step(f"FAILED: {failure}")
+        if isinstance(e, STOPS):
+            raise
+    finally:
+        with db.connect() as conn:
+            agent.record(conn, failure)
+    return found

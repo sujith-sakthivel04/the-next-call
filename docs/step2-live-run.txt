@@ -1,0 +1,162 @@
+
+=== Datapacks and playbook
+    datapack nextcall-signals: 313820b5-906a-4d18-9d40-ed3542320ec8
+    datapack nextcall-confirmed: 8356e226-fc7d-4ada-a29c-5a21569ae10c
+    [nextcall_review] Meko conversation 4b249c1dca9d4ffa9464e25ec8c07162
+    playbook indexing: pending
+    playbook document key: a8bcd534-baf3-4818-899b-d3c92ce7ee01/8356e226-fc7d-4ada-a29c-5a21569ae10c/17eff00ba5a67a16cf5948a1fe6dcb66dd56c76e5a42adf0cafeca5cbd0597a5/playbook.md
+
+=== Past cases loaded
+    [nextcall_account] Meko conversation 6488c3434a5d4a098659497501376b19
+    [nextcall_account] received 1 account events for CASE-2968
+    [nextcall_account] saved memory a14da3d7-be79-490b-bf39-a9a663a4b537 to signals: account_signals CASE-2968
+    [nextcall_conversation] Meko conversation 3ff004d5cbc9481fa48d4e5a36bb27ab
+    [nextcall_conversation] received the chat for CASE-2968: 1 messages
+    [nextcall_conversation] Gemini (live): requested gemini-3.5-flash-lite, answered by gemini-3.5-flash-lite
+    [nextcall_conversation] Gemini (live): requested gemini-3.5-flash-lite, answered by gemini-3.5-flash-lite
+    [nextcall_conversation] reason: The customer moved flats and needs to pay their new landlord. | passed check: None | quote: I moved flats and need to pay my new landlord.
+    [nextcall_conversation] summary: The customer stated they moved flats and needed to pay their new landlord. No new phone was discussed. The account event happened in this order: payee_added.
+    [nextcall_conversation] saved memory 57d30a08-1f69-44e4-b5ad-0db6c9882df3 to signals: chat_finding CASE-2968
+    [nextcall_learning] Meko conversation 72df90160bdf46059f717350dcf0512b
+    [nextcall_learning] received finished case CASE-2968
+    [nextcall_learning] saved memory 6cfb4d5a-cf25-47c6-a084-00be39bb54b2 to confirmed: past_case CASE-2968
+    [nextcall_account] Meko conversation b837ed361cb84d419002ea01f281c069
+    [nextcall_account] received 3 account events for CASE-3105
+    [nextcall_account] saved memory 1448d1f6-8c90-4963-a859-d66767e8546b to signals: account_signals CASE-3105
+    [nextcall_conversation] Meko conversation b0ca6c82e2d149a3b8b92df8cb4ae792
+    [nextcall_conversation] received the chat for CASE-3105: 3 messages
+    [nextcall_conversation] Gemini (live): requested gemini-3.5-flash-lite, answered by gemini-3.5-flash-lite
+    [nextcall_conversation] Gemini (live): requested gemini-3.5-flash-lite, answered by gemini-3.5-flash-lite
+    [nextcall_conversation] reason: The customer's phone fell and the screen broke. | passed check: True | quote: mon portable est tombé et l’écran est fichu.
+    [nextcall_conversation] summary: The customer stated they needed a new phone because their previous device was dropped and the screen was broken. The account events occurred in the following order: device_registered, password_reset, and payee_added.
+    [nextcall_conversation] saved memory bd08beee-ff4c-4a72-a37c-de38d671a71c to signals: chat_finding CASE-3105
+    [nextcall_learning] Meko conversation 53498753f26c4f3fb7ec07d7c987b024
+    [nextcall_learning] received finished case CASE-3105
+    [nextcall_learning] saved memory 9c6f4db5-d09e-4114-b266-fa2e4307e7a2 to confirmed: past_case CASE-3105
+    [nextcall_account] Meko conversation 4b367494fc2949b1a2b5666fd0ac227c
+    [nextcall_account] received 3 account events for CASE-3342
+    [nextcall_account] saved memory 5bbb357d-a779-4b4d-bada-e9c52a6f6f63 to signals: account_signals CASE-3342
+    [nextcall_conversation] Meko conversation 8f4b8ed2350a48d0bef034961254e1d8
+    [nextcall_conversation] received the chat for CASE-3342: 1 messages
+    [nextcall_conversation] Gemini (live): requested gemini-3.5-flash-lite, answered by gemini-3.5-flash-lite
+    [nextcall_conversation] Gemini (live): requested gemini-3.5-flash-lite, answered by gemini-3.5-flash-lite
+    [nextcall_conversation] reason: The customer lost their phone on a trip. | passed check: None | quote: I lost my phone on a trip and I am setting up a replacement.
+    [nextcall_conversation] summary: The customer stated they lost their phone on a trip and were setting up a replacement. The account events occurred in this exact order: sim_change, device_registered, and limit_increase.
+    [nextcall_conversation] saved memory 1e508c13-72de-4429-bf5a-6c7a9b75da4e to signals: chat_finding CASE-3342
+    [nextcall_learning] Meko conversation 4578f0a4d62e45ef82682edf19553993
+    [nextcall_learning] received finished case CASE-3342
+    [nextcall_learning] saved memory 69a4edc7-0602-4f07-9050-a1976b05a678 to confirmed: past_case CASE-3342
+    [nextcall_account] Meko conversation 1e783ee01e75472eae329f324d3fcde7
+    [nextcall_account] received 3 account events for CASE-3587
+    [nextcall_account] saved memory 00b2cc9c-4a8c-4ba9-9949-1813611b1b8b to signals: account_signals CASE-3587
+    [nextcall_conversation] Meko conversation 5378ba49fb284012a325f5147911aa52
+    [nextcall_conversation] received the chat for CASE-3587: 3 messages
+    [nextcall_conversation] Gemini (live): requested gemini-3.5-flash-lite, answered by gemini-3.5-flash-lite
+    [nextcall_conversation] FAILED: quote rejected: it is not in the chat
+    [nextcall_learning] Meko conversation 7c21339f74404b7ea06c25d75e618e81
+    [nextcall_learning] received finished case CASE-3587
+    [nextcall_learning] saved memory 7b422ca8-170b-45ef-ab9b-1f6d8b86945b to confirmed: past_case CASE-3587
+    [nextcall_account] Meko conversation e0ea50f4e0774bd5adda0aff9169d9f7
+    [nextcall_account] received 2 account events for CASE-3790
+    [nextcall_account] saved memory 4bb6a0f8-9db8-49f0-8c66-a06f534fa00f to signals: account_signals CASE-3790
+    [nextcall_conversation] Meko conversation fd0ec88bb8524756bf5e88415f45c99e
+    [nextcall_conversation] received the chat for CASE-3790: 1 messages
+    [nextcall_conversation] Gemini (live): requested gemini-3.5-flash-lite, answered by gemini-3.5-flash-lite
+    [nextcall_conversation] Gemini (live): requested gemini-3.5-flash-lite, answered by gemini-3.5-flash-lite
+    [nextcall_conversation] reason: The customer's screen cracked after a fall, forcing them to use an old spare phone. | passed check: None | quote: My screen cracked after a fall, so I am using my old spare.
+    [nextcall_conversation] summary: The customer stated they were using an old spare phone because their screen cracked after a fall. The account events happened in the following order: device_registered, then payee_added.
+    [nextcall_conversation] saved memory 4078c446-b542-4e51-9d57-cc58199ca03a to signals: chat_finding CASE-3790
+    [nextcall_learning] Meko conversation b543686de84a40b0b903ab7f864f0c3c
+    [nextcall_learning] received finished case CASE-3790
+    [nextcall_learning] saved memory 34f673af-4ef9-47c0-869f-d3bcef623c13 to confirmed: past_case CASE-3790
+
+=== Open cases read by the account and conversation agents
+    [nextcall_account] Meko conversation 983fe081fe0546b7a44897cab403abd9
+    [nextcall_account] received 3 account events for CASE-4417
+    [nextcall_account] saved memory cd6f6443-f6c4-41c6-8854-459714bc0919 to signals: account_signals CASE-4417
+    [nextcall_conversation] Meko conversation cfada5c24ade4ea6a5d8f243861fd99c
+    [nextcall_conversation] received the chat for CASE-4417: 4 messages
+    [nextcall_conversation] Gemini (live): requested gemini-3.5-flash-lite, answered by gemini-3.5-flash-lite
+    [nextcall_conversation] Gemini (live): requested gemini-3.5-flash-lite, answered by gemini-3.5-flash-lite
+    [nextcall_conversation] reason: The customer dropped their phone and broke the screen. | passed check: True | quote: Hola, se me cayó el teléfono y se rompió la pantalla. Ahora uso otro y necesito entrar.
+    [nextcall_conversation] summary: The customer stated their previous phone was dropped and the screen broke. The account events happened in this order: device_registered, password_reset, payee_added.
+    [nextcall_conversation] saved memory 04773380-8fce-4f1d-8bb8-b8211ef65018 to signals: chat_finding CASE-4417
+    [nextcall_account] Meko conversation 3ef0172be73746809670302192543d4d
+    [nextcall_account] received 3 account events for CASE-4423
+    [nextcall_account] saved memory 8fb6ffcc-2f95-43de-8e1a-8493cc387f96 to signals: account_signals CASE-4423
+    [nextcall_conversation] Meko conversation 7220b51c256549b1b60ced6857c3fa61
+    [nextcall_conversation] received the chat for CASE-4423: 4 messages
+    [nextcall_conversation] Gemini (live): requested gemini-3.5-flash-lite, answered by gemini-3.5-flash-lite
+    [nextcall_conversation] Gemini (live): requested gemini-3.5-flash-lite, answered by gemini-3.5-flash-lite
+    [nextcall_conversation] reason: The customer got a new phone as a treat for themselves. | passed check: True | quote: I treated myself to a new phone this week and the app wants me to sign in again.
+    [nextcall_conversation] summary: The customer stated they purchased a new phone. The account events happened in this exact order: device_registered, password_reset, and payee_added.
+    [nextcall_conversation] saved memory c09cc37a-d00e-415b-9f8d-caed84375436 to signals: chat_finding CASE-4423
+
+=== Lesson drafted
+    [nextcall_learning] Meko conversation d5f9b4cbb49347688218a4576c3afbdc
+    [nextcall_learning] read 5 finished cases from nextcall-confirmed
+  draft: none
+
+=== Review before approval
+    [nextcall_review] Meko conversation b9484f09bc014f01b6529ae0239e35d4
+    [nextcall_review] received case id CASE-4417 and the notice: nothing new
+    [nextcall_review] memory_search in nextcall-confirmed: Approved lesson about a verification check that was passed by a takeover. The customer stated their previous phone was dropped and the screen broke. The account events happened in this order: device_registered, password_reset, payee_added.
+    [nextcall_review] 5 memories returned, 0 of them lessons
+    [nextcall_review] Meko conversation aeb4f31381834074aa8e98ab2c64dea5
+    [nextcall_review] received case id CASE-4423 and the notice: nothing new
+    [nextcall_review] memory_search in nextcall-confirmed: Approved lesson about a verification check that was passed by a takeover. The customer stated they purchased a new phone. The account events happened in this exact order: device_registered, password_reset, and payee_added.
+    [nextcall_review] 5 memories returned, 0 of them lessons
+  Elena (CASE-4417): monitor
+      why: No approved lesson has two separate confirmed incidents.
+      decision 3, conversation b9484f09bc014f01b6529ae0239e35d4, memories ['cd6f6443-f6c4-41c6-8854-459714bc0919', '04773380-8fce-4f1d-8bb8-b8211ef65018']
+  Daniel (CASE-4423): monitor
+      why: No approved lesson has two separate confirmed incidents.
+      decision 4, conversation aeb4f31381834074aa8e98ab2c64dea5, memories ['8fb6ffcc-2f95-43de-8e1a-8493cc387f96', 'c09cc37a-d00e-415b-9f8d-caed84375436']
+
+=== Lesson approved
+  There is no draft to approve.
+
+=== Recheck
+    [nextcall_review] Meko conversation 702d09172d9c4a2483a43ef408c3dcfa
+    [nextcall_review] received case id CASE-4417 and the notice: something was published
+    [nextcall_review] memory_search in nextcall-confirmed: Approved lesson about a verification check that was passed by a takeover. The customer stated their previous phone was dropped and the screen broke. The account events happened in this order: device_registered, password_reset, payee_added.
+    [nextcall_review] 5 memories returned, 0 of them lessons
+    [nextcall_review] Meko conversation 9d3fcdaaa2044aa291e593b7815c6b84
+    [nextcall_review] received case id CASE-4423 and the notice: something was published
+    [nextcall_review] memory_search in nextcall-confirmed: Approved lesson about a verification check that was passed by a takeover. The customer stated they purchased a new phone. The account events happened in this exact order: device_registered, password_reset, and payee_added.
+    [nextcall_review] 5 memories returned, 0 of them lessons
+  Elena (CASE-4417): monitor
+      why: No approved lesson has two separate confirmed incidents.
+      decision 5, conversation 702d09172d9c4a2483a43ef408c3dcfa, memories ['cd6f6443-f6c4-41c6-8854-459714bc0919', '04773380-8fce-4f1d-8bb8-b8211ef65018']
+  Daniel (CASE-4423): monitor
+      why: No approved lesson has two separate confirmed incidents.
+      decision 6, conversation 9d3fcdaaa2044aa291e593b7815c6b84, memories ['8fb6ffcc-2f95-43de-8e1a-8493cc387f96', 'c09cc37a-d00e-415b-9f8d-caed84375436']
+
+=== French case switched off (CASE-3105); recalculated from saved evidence, no model call
+  Elena (CASE-4417): monitor
+      why: No approved lesson has two separate confirmed incidents.
+      decision 7, conversation 702d09172d9c4a2483a43ef408c3dcfa, memories ['cd6f6443-f6c4-41c6-8854-459714bc0919', '04773380-8fce-4f1d-8bb8-b8211ef65018']
+  Daniel (CASE-4423): monitor
+      why: No approved lesson has two separate confirmed incidents.
+      decision 8, conversation 9d3fcdaaa2044aa291e593b7815c6b84, memories ['8fb6ffcc-2f95-43de-8e1a-8493cc387f96', 'c09cc37a-d00e-415b-9f8d-caed84375436']
+
+=== Unrelated case switched off (CASE-2968); recalculated from saved evidence, no model call
+  Elena (CASE-4417): monitor
+      why: No approved lesson has two separate confirmed incidents.
+      decision 9, conversation 702d09172d9c4a2483a43ef408c3dcfa, memories ['cd6f6443-f6c4-41c6-8854-459714bc0919', '04773380-8fce-4f1d-8bb8-b8211ef65018']
+  Daniel (CASE-4423): monitor
+      why: No approved lesson has two separate confirmed incidents.
+      decision 10, conversation 9d3fcdaaa2044aa291e593b7815c6b84, memories ['8fb6ffcc-2f95-43de-8e1a-8493cc387f96', 'c09cc37a-d00e-415b-9f8d-caed84375436']
+
+=== Extra check: French case back on, unrelated still off (CASE-3105); recalculated from saved evidence, no model call
+  Elena (CASE-4417): monitor
+      why: No approved lesson has two separate confirmed incidents.
+      decision 11, conversation 702d09172d9c4a2483a43ef408c3dcfa, memories ['cd6f6443-f6c4-41c6-8854-459714bc0919', '04773380-8fce-4f1d-8bb8-b8211ef65018']
+  Daniel (CASE-4423): monitor
+      why: No approved lesson has two separate confirmed incidents.
+      decision 12, conversation 9d3fcdaaa2044aa291e593b7815c6b84, memories ['8fb6ffcc-2f95-43de-8e1a-8493cc387f96', 'c09cc37a-d00e-415b-9f8d-caed84375436']
+
+=== Calls
+  gemini: 13 this run, 13 in total
+  meko_searches: 4 this run, 7 in total
+  meko_calls: 97 this run, 118 in total

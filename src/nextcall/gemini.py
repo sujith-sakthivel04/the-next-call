@@ -6,7 +6,7 @@ from google.genai import types
 from .meko import ROOT, LEDGER
 
 load_dotenv(ROOT / ".env")
-MODEL = "gemini-2.5-flash"
+MODEL = os.getenv("GEMINI_MODEL") or "gemini-3.5-flash-lite"
 TEMPERATURE = 0.0
 
 SYSTEM = """You are a fraud-review assistant at a bank. When a bank agent asks a customer "Is this your new phone?" and the customer says yes, the bank normally accepts that answer.
@@ -40,9 +40,10 @@ def ask(user_text: str) -> dict:
             time.sleep(min(60, 4 * 2 ** attempt))
     u = r.usage_metadata
     out = {"text": r.text or "", "prompt_tokens": u.prompt_token_count, "output_tokens": u.candidates_token_count,
-           "thinking_tokens": getattr(u, "thoughts_token_count", None), "seconds": round(time.time() - t0, 2)}
+           "thinking_tokens": getattr(u, "thoughts_token_count", None), "seconds": round(time.time() - t0, 2),
+           "model_requested": MODEL, "model_version": r.model_version}
     with LEDGER.open("a", encoding="utf-8") as f:
-        f.write(json.dumps({"t": time.time(), "tool": "gemini_generate", "ok": bool(r.text), "note": MODEL}) + "\n")
+        f.write(json.dumps({"t": time.time(), "tool": "gemini_generate", "ok": bool(r.text), "note": MODEL, "model_version": r.model_version}) + "\n")
     return out
 
 
@@ -66,5 +67,6 @@ def generate(system: str, user_text: str, json_mode: bool = False) -> dict:
             time.sleep(min(60, 4 * 2 ** attempt))
     u = r.usage_metadata
     with LEDGER.open("a", encoding="utf-8") as f:
-        f.write(json.dumps({"t": time.time(), "tool": "gemini_summarize", "ok": bool(r.text), "note": MODEL}) + "\n")
-    return {"text": (r.text or "").strip(), "prompt_tokens": u.prompt_token_count, "output_tokens": u.candidates_token_count}
+        f.write(json.dumps({"t": time.time(), "tool": "gemini_summarize", "ok": bool(r.text), "note": MODEL, "model_version": r.model_version}) + "\n")
+    return {"text": (r.text or "").strip(), "prompt_tokens": u.prompt_token_count, "output_tokens": u.candidates_token_count,
+            "model_requested": MODEL, "model_version": r.model_version}

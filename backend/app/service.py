@@ -1,5 +1,5 @@
 """The actions: recheck, approve, switch a memory. Each only records a recommendation."""
-from . import db, policy, store
+from . import db, frozen, policy, store
 
 
 class NotFound(Exception):
@@ -10,11 +10,24 @@ class Refused(Exception):
     pass
 
 
-def recheck(conn, trigger: str) -> list[dict]:
+def recheck(conn, trigger: str, use_frozen: bool = False) -> list[dict]:
+    """use_frozen: recompute from the evidence saved with the last decision. No Meko or model call."""
     db.lock(conn)
     lessons = store.policy_lessons(conn)
-    return [store.add_decision(conn, row["id"], policy.decide(store.policy_case(conn, row), lessons), trigger)
-            for row in store.cases(conn, "open")]
+    made = []
+    for row in store.cases(conn, "open"):
+        history = store.decisions(conn, row["id"])
+        last = history[-1] if history else None
+        if use_frozen and last and last["inputs"]:
+            decision = policy.decide(*frozen.load(last["inputs"], store.disabled_ids(conn)))
+            made.append(store.add_decision(
+                conn, row["id"], decision, trigger, inputs=last["inputs"], memory_ids=last["memory_ids"],
+                conversation_id=last["conversation_id"],
+                playbook=last["inputs"].get("playbook") if decision.result == policy.ASK else None))
+        else:
+            decision = policy.decide(store.policy_case(conn, row), lessons)
+            made.append(store.add_decision(conn, row["id"], decision, trigger))
+    return made
 
 
 def lesson_view(conn, lesson_id: str) -> dict:
@@ -32,14 +45,19 @@ def lesson_view(conn, lesson_id: str) -> dict:
                                  for p in lesson.supports]}
 
 
-def approve(conn, lesson_id: str, approved_by: str) -> dict:
+def record_approval(conn, lesson_id: str, approved_by: str) -> dict:
     db.lock(conn)
     view = lesson_view(conn, lesson_id)
     if view["approval"]:
         raise Refused("This lesson is already approved.")
     if view["incident_count"] < policy.MIN_INCIDENTS:
         raise Refused("A lesson needs two confirmed cases from separate incidents.")
-    conn.execute("INSERT INTO approvals (lesson_id, approved_by) VALUES (%s, %s)", (lesson_id, approved_by))
+    return conn.execute("INSERT INTO approvals (lesson_id, approved_by) VALUES (%s, %s) RETURNING *",
+                        (lesson_id, approved_by)).fetchone()
+
+
+def approve(conn, lesson_id: str, approved_by: str) -> dict:
+    record_approval(conn, lesson_id, approved_by)
     decisions = recheck(conn, f"approved {lesson_id}")
     return {"lesson": lesson_view(conn, lesson_id), "decisions": decisions}
 
@@ -54,4 +72,4 @@ def switch_memory(conn, past_case_id: str, enabled: bool) -> dict:
         "ON CONFLICT (past_case_id) DO UPDATE SET enabled = excluded.enabled, changed_at = clock_timestamp()",
         (past_case_id, enabled))
     trigger = f"memory {past_case_id} switched {'on' if enabled else 'off'}"
-    return {"past_case_id": past_case_id, "enabled": enabled, "decisions": recheck(conn, trigger)}
+    return {"past_case_id": past_case_id, "enabled": enabled, "decisions": recheck(conn, trigger, use_frozen=True)}

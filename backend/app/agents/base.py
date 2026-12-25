@@ -1,0 +1,82 @@
+"""What every agent run shares: its own Meko conversation, a trace of its steps, and saved ids."""
+from dataclasses import dataclass, field
+
+from psycopg.types.json import Jsonb
+
+from .. import budget, llm
+from ..meko_client import MekoError
+
+FAILURES = (MekoError, llm.GeminiError, llm.QuotaExhausted, budget.LimitReached)
+STOPS = (llm.QuotaExhausted, budget.LimitReached)   # the whole run must stop, not just this case
+
+
+@dataclass
+class Run:
+    agent_id: str
+    case_id: str | None
+    meko: object
+    packs: dict                        # {"signals": datapack id, "confirmed": datapack id}
+    conversation_id: str | None = None
+    message_id: str | None = None
+    steps: list[str] = field(default_factory=list)
+    memories: list[tuple] = field(default_factory=list)
+    run_row: int | None = None
+
+    def step(self, text: str) -> None:
+        self.steps.append(text)
+        print(f"    [{self.agent_id}] {text}")
+
+    async def open(self) -> None:
+        made = await self.meko.call("conversation_create", {
+            "agent_id": self.agent_id, "datapack_id": self.packs["signals"],
+            "title": f"{self.agent_id} {self.case_id or ''}".strip()})
+        self.conversation_id = made["id"]
+        self.step(f"Meko conversation {self.conversation_id}")
+
+    async def add_memory(self, role: str, kind: str, subject_id: str, text: str, metadata: str) -> str:
+        made = await self.meko.call("memory_add", {
+            "text": text, "metadata": metadata, "conversation_id": self.conversation_id,
+            "agent_id": self.agent_id, "datapack_id": self.packs[role]})
+        added = [r for r in made.get("results", []) if r.get("event") == "ADD" and r.get("id")]
+        if len(added) != 1:
+            raise MekoError(f"memory_add did not return one new id for {subject_id}")
+        if added[0].get("memory") != text:
+            self.step("WARNING: Meko stored different text from what was sent")
+        self.memories.append((added[0]["id"], role, kind, subject_id))
+        self.step(f"saved memory {added[0]['id']} to {role}: {kind} {subject_id}")
+        return added[0]["id"]
+
+    async def read_memory(self, role: str, memory_id: str) -> dict:
+        return await self.meko.call("memory_get_by_id", {
+            "memory_id": memory_id, "conversation_id": self.conversation_id,
+            "datapack_id": self.packs[role], "agent_id": self.agent_id})
+
+    async def list_memories(self, role: str) -> list[dict]:
+        """Every page: Meko adds notes of its own from saved traces, so there can be many."""
+        rows, page = [], 1
+        while True:
+            got = (await self.meko.call("memory_get_all", {
+                "conversation_id": self.conversation_id, "datapack_id": self.packs[role],
+                "agent_id": self.agent_id, "page": page, "page_size": 100})).get("memories", [])
+            rows += got
+            if len(got) < 100:
+                return rows
+            page += 1
+
+    async def save_trace(self, decided: str, why: str) -> None:
+        """The user turn holds only the agent and case id: no labels, drafts or chats."""
+        made = await self.meko.call("conversation_add_message", {
+            "conversation_id": self.conversation_id, "agent_id": self.agent_id, "datapack_id": self.packs["signals"],
+            "input": f"Run {self.agent_id} for {self.case_id or 'the finished cases'}.",
+            "output": "\n".join([*self.steps, f"Decided: {decided}"]), "reasoning": why})
+        self.message_id = made.get("message_id")
+
+    def record(self, conn, failure: str | None = None) -> None:
+        self.run_row = conn.execute(
+            "INSERT INTO agent_runs (agent_id, case_id, conversation_id, message_id, steps, failure) "
+            "VALUES (%s, %s, %s, %s, %s, %s) RETURNING id",
+            (self.agent_id, self.case_id, self.conversation_id, self.message_id, Jsonb(self.steps),
+             failure)).fetchone()["id"]
+        for meko_id, role, kind, subject_id in self.memories:
+            conn.execute("INSERT INTO meko_memories (meko_id, role, kind, subject_id, run_id) "
+                         "VALUES (%s, %s, %s, %s, %s)", (meko_id, role, kind, subject_id, self.run_row))

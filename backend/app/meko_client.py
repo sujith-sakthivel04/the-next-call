@@ -1,0 +1,47 @@
+"""Live Meko, through the existing client. Returns parsed JSON and raises MekoError on any failure."""
+import json
+from contextlib import asynccontextmanager
+
+from nextcall import meko
+
+from . import budget
+
+FORBIDDEN = ("memory_promote", "_delete", "_share", "_unshare")
+
+
+class MekoError(Exception):
+    pass
+
+
+def parse(result):
+    text = "".join(c.text for c in result.content if getattr(c, "text", None))
+    try:
+        return json.loads(text)
+    except ValueError:
+        return text
+
+
+class Meko:
+    def __init__(self, session):
+        self.session = session
+
+    async def call(self, tool: str, args: dict):
+        if any(word in tool for word in FORBIDDEN):
+            raise MekoError(f"{tool} is not allowed")
+        budget.check_search(tool)
+        try:
+            result = await meko.call(self.session, tool, args)
+        except Exception as e:
+            raise MekoError(f"{tool} failed: {type(e).__name__}") from e
+        body = parse(result)
+        if result.is_error or (isinstance(body, dict) and body.get("error")):
+            raise MekoError(f"{tool} failed: {str(body)[:300]}")
+        return body
+
+
+@asynccontextmanager
+async def open_meko():
+    if not meko.KEY:
+        raise MekoError("MEKO_API_KEY is not set")
+    async with meko.session({"Authorization": f"Bearer {meko.KEY}"}) as session:
+        yield Meko(session)

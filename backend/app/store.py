@@ -104,7 +104,15 @@ def policy_case(conn, row: dict) -> OpenCase:
     return OpenCase(row["id"], row["passed_check"], _events(conn, row["id"]), comparisons)
 
 
-def add_decision(conn, case_id, decision, trigger) -> dict:
+def add_decision(conn, case_id, decision, trigger, **extra) -> dict:
+    """extra: inputs, conversation_id, memory_ids, playbook (set when the review agent's evidence was used)."""
+    values = [Jsonb(extra[k]) if extra.get(k) is not None else None for k in ("inputs", "memory_ids", "playbook")]
     return conn.execute(
-        "INSERT INTO decisions (case_id, result, reason, evidence, trigger) VALUES (%s, %s, %s, %s, %s) "
-        "RETURNING *", (case_id, decision.result, decision.reason, Jsonb(decision.evidence), trigger)).fetchone()
+        "INSERT INTO decisions (case_id, result, reason, evidence, trigger, conversation_id, inputs, memory_ids, "
+        "playbook) VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s) RETURNING *",
+        (case_id, decision.result, decision.reason, Jsonb(decision.evidence), trigger,
+         extra.get("conversation_id"), *values)).fetchone()
+
+
+def disabled_ids(conn) -> set[str]:
+    return {r["past_case_id"] for r in conn.execute("SELECT past_case_id FROM memory_switches WHERE NOT enabled")}

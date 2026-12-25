@@ -46,6 +46,7 @@ class OpenCase:
     passed_check: bool | None
     events: tuple[Event, ...]
     comparisons: dict[str, Comparison] = field(default_factory=dict)   # by past case id
+    failure: str | None = None     # Meko or Gemini failed while gathering evidence
 
 
 @dataclass(frozen=True)
@@ -73,6 +74,8 @@ def decide(case: OpenCase, lessons: list[Lesson]) -> Decision:
     evidence = {"event_ids": [e.id for e in case.events], "lesson_ids": [], "approval_ids": [],
                 "past_case_ids": [], "comparison_ids": []}
 
+    if case.failure:
+        return Decision(REVIEW, f"Failed evidence: {case.failure}", evidence)
     if case.passed_check is None:
         return Decision(REVIEW, "Missing evidence: it is not known whether the check was passed.", evidence)
     if not case.events:

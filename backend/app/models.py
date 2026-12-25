@@ -15,6 +15,9 @@ class Decision(BaseModel):
     evidence: dict[str, list[str | int]]
     trigger: str
     created_at: datetime
+    conversation_id: str | None = None
+    memory_ids: list[str] | None = None
+    playbook: dict[str, str] | None = None
 
 
 class CaseSummary(BaseModel):

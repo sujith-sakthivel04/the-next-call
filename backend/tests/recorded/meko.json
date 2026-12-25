@@ -1,0 +1,154 @@
+{
+  "_note": "RECORDED from live Meko on 2026-12-25 with throwaway data. User fields removed, lists cut to 2.",
+  "conversation_create": {
+    "id": "a17c6951a1524d17a82771bf820f0088",
+    "agent_id": "nextcall_check",
+    "app_id": null,
+    "run_id": null,
+    "title": "check setup",
+    "metadata": {},
+    "created_at": "2026-12-25T08:45:29.965043+00:00",
+    "updated_at": "2026-12-25T08:45:29.965043+00:00"
+  },
+  "datapack_create": {
+    "datapack_id": "f3e7df5f-3e7b-46dd-951c-097c07a9e30b",
+    "agent_id": "meko_agent",
+    "name": "nextcall-check-327e31-a"
+  },
+  "memory_add": {
+    "results": [
+      {
+        "id": "de40186a-c4f8-427f-bd24-26f282cafa3f",
+        "memory": "Past case CHECK-1. Outcome: confirmed. Customer said the old phone screen broke. Events: device_registered, password_reset, payee_added.",
+        "event": "ADD",
+        "actor_id": null,
+        "role": "user"
+      }
+    ]
+  },
+  "memory_get_all": {
+    "criteria": {
+      "datapack_id": "f3e7df5f-3e7b-46dd-951c-097c07a9e30b",
+      "page": 1,
+      "page_size": 20
+    },
+    "memories": [
+      {
+        "id": "605efe06-6071-4bf4-912e-f2be3a3c62e9",
+        "data": "Past case CHECK-2. Outcome: confirmed. Customer said the old phone screen broke. Events: device_registered, password_reset, payee_added.",
+        "agent_id": "nextcall_check",
+        "conversation_id": "60eaf641-f6d5-4127-b245-96ecbb380f53",
+        "created_at": "2026-12-25T08:45:49.099413Z",
+        "is_mine": true
+      },
+      {
+        "id": "de40186a-c4f8-427f-bd24-26f282cafa3f",
+        "data": "Past case CHECK-1. Outcome: confirmed. Customer said the old phone screen broke. Events: device_registered, password_reset, payee_added.",
+        "agent_id": "nextcall_check",
+        "conversation_id": "60eaf641-f6d5-4127-b245-96ecbb380f53",
+        "created_at": "2026-12-25T08:45:47.753669Z",
+        "is_mine": true
+      }
+    ],
+    "top_k": 0,
+    "total": 2,
+    "page": 1,
+    "page_size": 20,
+    "total_pages": 1,
+    "langfuse_project_id": "cmy2qwlw40lidiz07sq94jjvt"
+  },
+  "memory_get_by_id": {
+    "id": "de40186a-c4f8-427f-bd24-26f282cafa3f",
+    "memory": "Past case CHECK-1. Outcome: confirmed. Customer said the old phone screen broke. Events: device_registered, password_reset, payee_added.",
+    "hash": "fd86dd3239aa66c4df748fe9266c36cf",
+    "metadata": {
+      "kind": "check",
+      "events": [
+        "device_registered",
+        "password_reset"
+      ],
+      "passed": true,
+      "case_id": "CHECK-1",
+      "meko_datapack_id": "f3e7df5f-3e7b-46dd-951c-097c07a9e30b"
+    },
+    "score": null,
+    "created_at": "2026-12-25T08:45:47.740148+00:00",
+    "updated_at": "2026-12-25T08:45:47.740148+00:00",
+    "agent_id": "nextcall_check",
+    "run_id": "60eaf641f6d54127b24596ecbb380f53",
+    "role": "user"
+  },
+  "memory_search": {
+    "results": [
+      {
+        "id": "de40186a-c4f8-427f-bd24-26f282cafa3f",
+        "memory": "Past case CHECK-1. Outcome: confirmed. Customer said the old phone screen broke. Events: device_registered, password_reset, payee_added.",
+        "hash": "fd86dd3239aa66c4df748fe9266c36cf",
+        "metadata": {
+          "kind": "check",
+          "events": [
+            "device_registered",
+            "password_reset"
+          ],
+          "passed": true,
+          "case_id": "CHECK-1",
+          "meko_datapack_id": "f3e7df5f-3e7b-46dd-951c-097c07a9e30b"
+        },
+        "score": 0.4104570206762519,
+        "created_at": "2026-12-25T08:45:47.740148+00:00",
+        "updated_at": "2026-12-25T08:45:47.740148+00:00",
+        "raw_similarity_score": 0.4104570206762519,
+        "agent_id": "nextcall_check",
+        "run_id": "60eaf641f6d54127b24596ecbb380f53",
+        "role": "user"
+      },
+      {
+        "id": "605efe06-6071-4bf4-912e-f2be3a3c62e9",
+        "memory": "Past case CHECK-2. Outcome: confirmed. Customer said the old phone screen broke. Events: device_registered, password_reset, payee_added.",
+        "hash": "cd87a1c791a5bae7e25ccecb00e73c6a",
+        "metadata": {
+          "kind": "check",
+          "events": [
+            "device_registered",
+            "password_reset"
+          ],
+          "passed": true,
+          "case_id": "CHECK-2",
+          "meko_datapack_id": "f3e7df5f-3e7b-46dd-951c-097c07a9e30b"
+        },
+        "score": 0.40642762854448256,
+        "created_at": "2026-12-25T08:45:49.085587+00:00",
+        "updated_at": "2026-12-25T08:45:49.085587+00:00",
+        "raw_similarity_score": 0.40642762854448256,
+        "agent_id": "nextcall_check",
+        "run_id": "60eaf641f6d54127b24596ecbb380f53",
+        "role": "user"
+      }
+    ]
+  },
+  "knowledgebase_search": {
+    "results": [
+      {
+        "id": "bf5c3a63-ef5e-5a1a-86fe-9afaf954ee83",
+        "chunk_text": "Section: Throwaway note > Delivery questions\n\nFor a new bicycle delivery, ask which colour the bicycle is.",
+        "document_id": "55cd96c8-aeff-4ea6-8fb1-d89318739fae",
+        "metadata_filters": {},
+        "distance": 0.2262108017113057,
+        "match_type": "hybrid",
+        "rank": 0.070924826,
+        "rerank_score": 0.9967009364032353
+      }
+    ],
+    "count": 1
+  },
+  "knowledgebase_document_status": {
+    "state": "completed",
+    "message": "The file is indexed and searchable.",
+    "chunks_processed": 1
+  },
+  "conversation_add_message": {
+    "status": "accepted",
+    "message_id": "8cb059e5eb9cebc330b6dec57117f40e",
+    "conversation_id": "dc312010d39b4d7aa413acb16e7258b3"
+  }
+}
