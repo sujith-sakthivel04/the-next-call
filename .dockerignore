@@ -1,0 +1,18 @@
+# Only what the public demo needs. Everything else, .env included, never reaches the image.
+*
+!backend/requirements.txt
+!backend/app
+!backend/migrations
+!backend/playbook.md
+!backend/demo_server.py
+!src
+!data/demo/run.json
+!frontend/index.html
+!frontend/package.json
+!frontend/package-lock.json
+!frontend/tsconfig.json
+!frontend/vite.config.ts
+!frontend/src
+**/__pycache__
+**/*.pyc
+**/.env*

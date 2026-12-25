@@ -22,6 +22,18 @@ version 2, unchanged; moving to version 3 is separate work.
 - **Event stream.** `scripts/16_make_stream.py` writes 2,000 events, 48 support contacts and 16 planted takeovers.
   `backend/stream.py` plays them in time order and scores the result.
 
+- **Tricks in the chat.** Code looks for text that tries to steer the system ("ignore your rules", fake extra
+  messages, hidden characters) before any model reads the chat. Such a chat goes to a person, no model sees it, and
+  it is never added to the shared memory of finished cases. The patterns cover direct attempts in four languages,
+  not every wording: `python scripts/17_tricks.py --run` (25 Gemini calls) measures what Gemini does without them.
+  **Not run yet.**
+- **Case reports.** Publishing a lesson also saves a one-page report to Meko as an artifact, written by code, and
+  reads it back to check it. If that fails, the approval still stands. The shape of Meko's answer is assumed from the
+  tool's description: run `python backend/checks/meko_check.py artifact` once before relying on it.
+- **Public demo.** `backend/demo_server.py` serves one recorded run. The first change a visitor makes gives them a
+  separate copy (a Postgres schema). It allows reading, the memory switches, and taking away or giving the approval,
+  and refuses everything else. It will not start if a Meko or Gemini key is set.
+
 ## API
 
 | Method and path | What it does |
@@ -33,6 +45,7 @@ version 2, unchanged; moving to version 3 is separate work.
 | `POST /cases/{id}/follow-up` | `{"question", "passed", "note"}` |
 | `POST /cases/{id}/outcome` | `{"outcome": "confirmed" or "cleared", "incident", "note"}` |
 | `POST /lessons/{id}/approve` | No body any more: the name comes from the token |
+| `GET /lessons/{id}/report` | The case report, as saved in Meko. `POST` saves it again |
 | `POST /lessons/{id}/reject`, `/retire`, `/keep` | `{"reason"}` |
 
 Changes need the header `Authorization: Bearer <token>`.
@@ -40,7 +53,7 @@ Changes need the header `Authorization: Bearer <token>`.
 ## The screen
 
 The recorded live run shows Meko's scores, the saved reasons, the event-order checks, the review agent's
-steps and what each Meko memory holds. The Questions page draws `GET /checks`: which questions takeovers
+steps and what each Meko memory holds. The Decisions page explains one decision step by step. The Questions page draws `GET /checks`: which questions takeovers
 got past, and with which events. To run it, see `frontend/live/README.md`.
 
 ## The stream, live

@@ -173,7 +173,12 @@ if __name__ == "__main__":
     import uvicorn
 
     main.services.open_meko, main.services.model = off, None
-    app = build(Path(os.environ.get("DEMO_RUN") or ROOT / "data" / "demo" / "run.json"), ROOT / "frontend" / "dist")
+    recorded, screen = Path(os.environ.get("DEMO_RUN") or ROOT / "data" / "demo" / "run.json"), ROOT / "frontend" / "dist"
+    if not recorded.exists():
+        sys.exit(f"There is no recorded run at {recorded}. Make one with backend/demo_run.py.")
+    if not screen.exists():
+        sys.exit("The screen is not built. Run: npm ci and npm run build, in frontend.")
+    app = build(recorded, screen)
     print("Public demo: a recorded run. Meko key: none. Gemini key: none.")
     uvicorn.run(app, host=os.environ.get("HOST", "127.0.0.1"), port=int(os.environ.get("PORT", "8080")),
                 proxy_headers=False, server_header=False)
