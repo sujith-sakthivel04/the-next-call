@@ -15,6 +15,7 @@ def fresh_database():
     with db.connect() as conn:
         db.migrate(conn)
         seed.reset(conn)
+        conn.execute("DELETE FROM meko_datapacks")
 
 
 def latest(case_id):

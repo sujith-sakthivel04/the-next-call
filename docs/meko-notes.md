@@ -44,3 +44,28 @@ held 7 before the step 2b live run; the run created 3 and was refused the 4th. N
 | `nextcall-signals-1798195196`, `nextcall-finished`, `nextcall-lessons` (step 2b, empty) | 0 |
 
 So `story.py` cannot make four fresh datapacks for every run on this plan.
+
+## The four datapacks every run uses
+
+The free plan's limit (10, `FREE_TIER_DATAPACK_LIMIT`) is reached, so `nextcall-check-327e31-b`, a
+throwaway from the Part A checks, is reused for traces. All four held 0 memories on 25 Dec 2026 before
+anything was loaded (`docs/step2b-datapack-check.txt`).
+
+| Job | Datapack | Id |
+|---|---|---|
+| Raw signals | `nextcall-signals-1798195196` | `d1115c5a-0072-42fd-84c8-cd67ff378ece` |
+| Finished past cases | `nextcall-finished` | `f02701a0-b14d-4189-a69d-3663f42a0ce4` |
+| Approved lessons and the playbook | `nextcall-lessons` | `f306022f-2dd6-4d94-ad90-4e03426f17ff` |
+| Traces | `nextcall-check-327e31-b` (also holds one old knowledge base note) | `53a51dc1-b890-4d36-b6dc-5b1c29603276` |
+
+The ids are saved in the app database (`meko_datapacks`), and `/reset` keeps them. If that database is
+removed, save them again with `backend/use_datapacks.py`. Nothing is deleted in Meko, so after one story
+run these datapacks are no longer empty and `story.py` will refuse to load into them again.
+
+## The step 2b live run (25 Dec 2026)
+
+The library loaded (80 cases, plus 4 sample cases) and no lesson was drafted. For CASE-3587 Gemini
+answered `"reason_message": "1"` (the right message, but as text); the code accepted only a whole number
+and treated it as a failed reading. The learning agent then published CASE-3587 to `nextcall-finished`
+with the text "No chat finding.", so that datapack holds 85 memories, one of them a placeholder.
+`signals` and `finished` are no longer empty; `lessons` holds no memory.

@@ -104,7 +104,7 @@ def switch_memory(past_case_id: str, body: models.SwitchRequest):
 @app.post("/recheck", response_model=list[models.Decision])
 async def recheck():
     with db.connect() as conn:
-        if not store.datapacks(conn):
+        if not conn.execute("SELECT 1 FROM meko_memories WHERE role = 'signals'").fetchone():
             return service.decide_saved(conn, "manual recheck")
     return await workflow.review_open_cases(services.open_meko, services.model, "manual recheck")
 

@@ -43,13 +43,19 @@ async def story(open_session, model, approver, post=None, wait: float = 15) -> l
 
     with db.connect() as conn:
         db.migrate(conn)
+
+    title("Datapacks: each must be empty before anything is loaded")
+    async with open_session() as meko:
+        packs = await datapacks.ensure(meko)
+        await datapacks.check_empty(meko, packs)
+
+    with db.connect() as conn:
         seed.reset(conn)
         sample_past = [p["id"] for p in store.past_cases(conn) if not p["is_library"]]
         open_ids = [c["id"] for c in store.cases(conn, "open")]
 
     async with open_session() as meko:
-        title("Datapacks and playbook")
-        packs = await datapacks.create(meko)
+        title("Playbook")
         print(f"    playbook document key: {await playbook.upload(meko, packs, post)}")
 
         title("Past cases loaded: sample cases, then 80 synthetic library cases")

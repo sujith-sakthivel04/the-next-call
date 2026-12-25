@@ -1,4 +1,5 @@
-"""Loads the sample data (sample_data.json). Reset wipes every table first, history included."""
+"""Loads the sample data (sample_data.json). Reset wipes every table first, history included,
+but keeps the saved datapack ids."""
 import json
 from pathlib import Path
 
@@ -6,7 +7,7 @@ from . import db, library, service
 
 SAMPLE = Path(__file__).with_name("sample_data.json")
 TABLES = ("decisions, approvals, comparisons, memory_switches, lesson_supporting_cases, lessons, "
-          "past_case_outcomes, chat_messages, account_events, cases, meko_datapacks, meko_memories, agent_runs, "
+          "past_case_outcomes, chat_messages, account_events, cases, meko_memories, agent_runs, "
           "gemini_results")
 
 

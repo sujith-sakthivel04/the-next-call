@@ -61,7 +61,7 @@ class FakeMeko:
         if tool == "memory_get_all":
             rows = [{"id": i, "data": m["text"]} for i, m in self.memories.items() if m["pack"] == args["datapack_id"]]
             start = (args.get("page", 1) - 1) * args["page_size"]
-            return {"memories": rows[start:start + args["page_size"]]}
+            return {"memories": rows[start:start + args["page_size"]], "total": len(rows)}
         if tool == "memory_get_by_id":
             m = self.memories[args["memory_id"]]
             return self._reply(tool, id=args["memory_id"], memory=m["text"], metadata=m["metadata"])

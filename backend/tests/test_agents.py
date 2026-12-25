@@ -6,6 +6,7 @@ import pytest
 
 from app import db, library, llm, service, store   # first: makes nextcall importable
 from app.agents import account, conversation, datapacks, learning, review
+from app.meko_client import MekoError
 from nextcall import gemini, meko
 from fakes import FakeGemini, FakeMeko
 from flow import DANIEL, ELENA, NEW, fresh_database, latest, results, run, up_to_draft, up_to_published
@@ -234,3 +235,30 @@ def test_errors_inside_a_live_session_are_not_hidden_in_a_group(monkeypatch):
 
     with pytest.raises(meko_client.MekoError, match="memory_add failed"):
         run(go())
+
+
+def test_saved_datapacks_survive_a_reset_and_are_reused():
+    fake = FakeMeko()
+
+    async def go():
+        first = await datapacks.ensure(fake)
+        with db.connect() as conn:
+            from app import seed
+            seed.reset(conn)
+        assert await datapacks.ensure(fake) == first
+
+    run(go())
+    assert sum(tool == "datapack_create" for tool, _ in fake.calls) == 4
+
+
+def test_a_run_stops_before_loading_if_a_datapack_is_not_empty():
+    fake = FakeMeko()
+
+    async def go():
+        packs = await datapacks.ensure(fake)
+        fake.memories["old"] = {"pack": packs["lessons"], "text": "old lesson", "metadata": {}}
+        with pytest.raises(MekoError, match="not empty: lessons"):
+            await story(fake.session, llm.Gemini(), lambda _: "test reviewer", wait=0)
+
+    run(go())
+    assert not any(tool in ("memory_add", "knowledgebase_upload_document") for tool, _ in fake.calls)

@@ -45,6 +45,8 @@ def client(database):
 
     with TestClient(app) as client:
         assert client.post("/reset").status_code == 200
+        with psycopg.connect(database) as conn:
+            conn.execute("DELETE FROM meko_datapacks")
         yield client
 
 

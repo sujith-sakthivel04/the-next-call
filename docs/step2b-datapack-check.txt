@@ -1,0 +1,8 @@
+    signals  d1115c5a-0072-42fd-84c8-cd67ff378ece: 0 memories
+    finished f02701a0-b14d-4189-a69d-3663f42a0ce4: 0 memories
+    lessons  f306022f-2dd6-4d94-ad90-4e03426f17ff: 0 memories
+    traces   53a51dc1-b890-4d36-b6dc-5b1c29603276: 0 memories
+    saved signals: nextcall-signals-1798195196 (d1115c5a-0072-42fd-84c8-cd67ff378ece)
+    saved finished: nextcall-finished (f02701a0-b14d-4189-a69d-3663f42a0ce4)
+    saved lessons: nextcall-lessons (f306022f-2dd6-4d94-ad90-4e03426f17ff)
+    saved traces: nextcall-check-327e31-b (53a51dc1-b890-4d36-b6dc-5b1c29603276)
