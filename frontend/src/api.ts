@@ -205,6 +205,18 @@ const demoState = (f: Fetch) =>
     throw e
   })
 
+/**
+ * What the app opens on. The public demo opens on the recorded live run, so nobody misses it. If a published copy
+ * gets an answer that is neither yes nor no, it opens there too and shows the failure, never sample data instead.
+ */
+export async function firstSource(f: Fetch, published: boolean): Promise<Source> {
+  try {
+    return (await demoState(f)) ? 'live' : 'sample'
+  } catch {
+    return published ? 'live' : 'sample'
+  }
+}
+
 export async function loadLive(f: Fetch): Promise<Live> {
   const open = list<ApiCase>(await call(f, '/cases'), '/cases')
   if (!open.length) throw new ApiError('The API has no open cases.')

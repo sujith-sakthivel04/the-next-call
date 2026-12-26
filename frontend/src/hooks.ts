@@ -1,5 +1,5 @@
 import { useEffect, useState, useSyncExternalStore } from 'react'
-import { changeDemo, loadDecision, openSource, switchMemory, type ApiExplained, type DemoAction, type Live, type Source } from './api'
+import { changeDemo, firstSource, loadDecision, openSource, switchMemory, type ApiExplained, type DemoAction, type Live, type Source } from './api'
 import { LAST_PHASE, PHASE_MS, type Phase } from './stage'
 
 const idle = { live: null, error: null, busy: false }
@@ -103,3 +103,5 @@ export function useDecision(id: number | undefined) {
   }, [id])
   return state.id === id ? state : {}
 }
+
+export const openingSource = () => firstSource(fetch, import.meta.env.PROD)

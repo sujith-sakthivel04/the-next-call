@@ -16,12 +16,12 @@ import TopBar, { type Page } from './TopBar'
 // Pinning needs room, and is motion in itself. Smaller windows stack the steps.
 const PINNED = '(min-width: 80rem) and (min-height: 40rem) and (prefers-reduced-motion: no-preference)'
 
-export default function App() {
+export default function App({ start = 'sample' }: { start?: Source }) {
   const [state, dispatch] = useReducer(reducer, initial)
   const [pick, setPick] = useState<string | null>(null)
   const [step, setStep] = useState(1)
   const [replay, setReplay] = useState(0)
-  const [source, setSource] = useState<Source>('sample')
+  const [source, setSource] = useState<Source>(start)
   const [chosen, setChosen] = useState<string | null>(null)
   const [page, setPage] = useState<Page>('steps')
   const after = useRef<number | null>(null) // the step asked for while another page was open

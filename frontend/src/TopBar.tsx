@@ -29,7 +29,9 @@ export default function TopBar({ step: current, onStep, onReset, source, onSourc
   return (
     <header className="sticky top-0 z-10 border-b border-rule bg-paper">
       <div className="page flex min-h-14 flex-wrap items-center gap-x-5 gap-y-1 min-[1400px]:gap-x-8 py-2">
-        <h1 className="text-xl font-semibold">The Next Call</h1>
+        <h1 className="text-xl font-semibold">
+          <a href="/">The Next Call</a>
+        </h1>
         <nav aria-label="Steps and pages" className="flex gap-x-1 max-md:order-last max-md:w-full max-md:justify-between">
           {steps.map((s, i) => (
             <button

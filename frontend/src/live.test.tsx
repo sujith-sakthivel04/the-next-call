@@ -1,6 +1,6 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { changeDemo, decisionChoices, liveStory, loadDecision, loadLive, mainLesson, matchedIds, openSource, questionsHeadline, switchMemory, walkthrough, type Live, type Source } from './api'
+import { changeDemo, decisionChoices, firstSource, liveStory, loadDecision, loadLive, mainLesson, matchedIds, openSource, questionsHeadline, switchMemory, walkthrough, type Live, type Source } from './api'
 import { decision, fakeApi } from './live.fixtures'
 import LiveEvidence from './LiveEvidence'
 import LiveStatus from './LiveStatus'
@@ -42,6 +42,20 @@ describe('the API is down', () => {
     expect(html).toContain('The recorded run is not available.')
     expect(html).toContain('The API did not answer.')
     for (const text of ['Elena', 'Daniel', ...sampleOnly]) expect(html).not.toContain(text)
+  })
+})
+
+describe('what the app opens on', () => {
+  const answers = (status: number) => (async () => new Response('{"changed":false}', { status })) as typeof fetch
+
+  it('is the recorded live run in the public demo, and the sample data without it', async () => {
+    expect(await firstSource(answers(200), true)).toBe('live')
+    expect(await firstSource(answers(404), true)).toBe('sample')
+  })
+
+  it('is never sample data in place of a published demo that fails', async () => {
+    expect(await firstSource(answers(500), true)).toBe('live')
+    expect(await firstSource(answers(500), false)).toBe('sample') // on a developer's own screen
   })
 })
 

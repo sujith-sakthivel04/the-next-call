@@ -15,9 +15,10 @@ You need Docker. This starts the screen, its API and a database, and needs no ke
 
     docker compose -f docker-compose.demo.yml up --build
 
-Open http://localhost:8080 and choose **Recorded live run**. It shows one saved run with live Meko and Gemini.
-You can switch memories off, take the approval away and give it yourself. Your changes stay in your own copy. The
-answers are worked out again from the saved evidence each time.
+Open http://localhost:8080 for the landing page, then **Open the app**. It opens on
+**Recorded live run**: one saved run with live Meko and Gemini. You can switch memories off, take the approval away
+and give it yourself. Your changes stay in your own copy. The answers are worked out again from the saved evidence
+each time.
 
 ## How it works
 
@@ -93,6 +94,7 @@ A live run costs quota and cannot be repeated exactly, so save the database befo
 ## Where things are
 
 - `backend/app`: the agents, the rules, the API. `backend/demo_server.py`: the public demo.
-- `frontend`: the screen. `src/nextcall`: the tested method.
+- `frontend`: the landing page at `/` (`src/landing`, plain JavaScript; its numbers come from
+  `scripts/19_landing_data.py`) and the app at `/app/` (React). `src/nextcall`: the tested method.
 - `data`: synthetic chats, cases and events. `eval`: the labels, which agent code never reads.
 - `docs/stronger-app.md`: what the app does in detail, its API and its limits.

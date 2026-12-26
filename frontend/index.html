@@ -2,12 +2,325 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="54 customers all say yes. 20 are being robbed. A bank whose agents remember which checks were fooled."
+    />
+    <meta name="theme-color" content="#02302f" />
     <link rel="icon" href="data:," />
     <title>The Next Call</title>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <canvas id="bg" aria-hidden="true"></canvas>
+    <div id="ring" aria-hidden="true"></div>
+    <header id="hd">
+      <canvas id="wire" aria-hidden="true"></canvas
+      ><a id="brand" class="w" style="padding-right: 0" href="#top"
+        ><svg class="hand" viewBox="0 0 26 26" width="26" height="26" aria-hidden="true">
+          <path
+            d="M7 5C1 11 1 15 7 21"
+            transform="rotate(-38 13 13) translate(5 0)"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="5"
+            stroke-linecap="round"
+          />
+          <g transform="rotate(-38 13 13) translate(5 0)" fill="currentColor">
+            <circle cx="8.600" cy="5" r="4" />
+            <circle cx="8.600" cy="21" r="4" />
+          </g></svg
+        >The Next Call</a
+      >
+      <nav aria-label="Sections">
+        <a href="#guess" data-for="guess cmp">Try it</a><a href="#how" data-for="how clues">How it works</a
+        ><a href="#city" data-for="city">Tutorial</a><a href="#limits" data-for="limits">Limits</a>
+      </nav>
+      <span id="time"><span></span><span>Ringing</span></span
+      ><button id="snd" aria-pressed="false" aria-label="Sound">
+        <i aria-hidden="true"><s></s><s></s><s></s><s></s></i><span>Sound off</span></button
+      ><button class="btn play" id="take">Take a call</button
+      ><a class="btn" id="open" href="/app/">Open the app</a
+      ><button id="menu" aria-expanded="false">Menu</button>
+    </header>
+    <div id="sheet">
+      <a href="#top">Start</a><a href="#guess">Try it</a><a href="#how">How it works</a
+      ><a href="#clues">Two clues</a><a href="#city">Tutorial</a><a href="#limits">Limits</a
+      ><a href="/app/">Open the app</a>
+    </div>
+    <canvas id="cord" aria-hidden="true"></canvas><button id="tug" aria-label="Go to the next part"></button>
+    <div id="top">
+      <canvas
+        id="lines"
+        tabindex="0"
+        role="application"
+        aria-label="54 phone lines. Press the up and down arrow keys to hear each customer."
+      ></canvas>
+      <div style="height: 70px; flex: none"></div>
+      <div class="w">
+        <h1 aria-label="“Is this your new phone?”"></h1>
+        <p id="ask">
+          54 customers are on the line, and all of them say yes. 20 are being robbed. Move across the lines to
+          listen. Pull one to hear it out loud.
+        </p>
+      </div>
+      <div id="field"></div>
+      <div id="voice">
+        <p class="o"></p>
+        <p class="e"></p>
+        <p class="s"></p>
+      </div>
+      <button class="knot"><span></span></button><button class="knot"><span></span></button>
+      <div id="pick">
+        <h2>A customer is calling.</h2>
+        <div>
+          <button class="btn go" id="up">Pick up</button
+          ><button class="btn" id="hush">Pick up without sound</button>
+        </div>
+      </div>
+      <div id="bar" class="w">
+        <div id="modes" role="group" aria-label="Show the lines as seen by"><span id="pill"></span></div>
+        <div id="right">
+          <button id="hold" class="btn idle"><span>Hold to let the bank remember</span></button>
+          <div id="score" hidden aria-live="polite">
+            <div class="c">
+              <b>0</b><span>robbed,<br />caught</span>
+            </div>
+            <div>
+              <b>0</b><span>robbed,<br />missed</span>
+            </div>
+            <div class="f">
+              <b>0</b><span>innocent,<br />questioned</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <a class="more" href="#guess"><i></i>Scroll down. Five callers are waiting for you</a>
+    </div>
+
+    <section id="guess" class="stage">
+      <canvas aria-hidden="true"></canvas>
+      <div class="w">
+        <h2 class="rise">Could you tell?</h2>
+        <p class="lead">
+          Five callers from the test. Pull the line up to let them through, or down to ask another question.
+        </p>
+      </div>
+      <div id="talk" class="w" aria-live="polite">
+        <p class="o"></p>
+        <p class="e"></p>
+      </div>
+      <div id="under" class="w">
+        <p id="truth" aria-live="polite"></p>
+        <div id="picks">
+          <button class="btn" id="let">Let them through</button
+          ><button class="btn" id="askit">Ask another question</button>
+        </div>
+        <button class="btn go" id="nextone" hidden>Next caller</button>
+      </div>
+      <div id="tally" class="w" hidden></div>
+      <p id="marks"></p>
+      <a class="more" href="#cmp"><i></i>Next: drag memory across</a>
+    </section>
+
+    <section id="cmp" class="stage">
+      <canvas aria-hidden="true"></canvas>
+      <div class="w">
+        <h2 class="rise">Drag memory across.</h2>
+        <p class="lead">
+          The same 54 callers on both sides. Yellow lines are innocent customers who get questioned.
+        </p>
+      </div>
+      <input
+        type="range"
+        min="0"
+        max="1000"
+        value="820"
+        aria-label="How much of the picture shows shared memory"
+      /><span id="grip" aria-hidden="true"
+        ><svg
+          width="34"
+          height="20"
+          viewBox="0 0 34 20"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <path d="M9 3 2 10l7 7M25 3l7 7-7 7" /></svg
+      ></span>
+      <div id="sides" class="w">
+        <div>
+          <h3>AI without memory</h3>
+          <b class="f">18</b>
+          <p>innocent customers questioned.<br />18 of 20 robbed ones caught.</p>
+        </div>
+        <div>
+          <h3>Shared memory</h3>
+          <b class="f">1</b>
+          <p>innocent customer questioned.<br />20 of 20 robbed ones caught.</p>
+        </div>
+      </div>
+      <a class="more" href="#how"><i></i>Next: how three calls become one</a>
+    </section>
+
+    <section id="how">
+      <div id="pin">
+        <canvas aria-hidden="true"></canvas>
+        <h2 class="w">One yes is just a yes.</h2>
+        <h2 class="w">Two could be chance.</h2>
+        <h2 class="w">Three are a pattern.</h2>
+        <h2 class="w">So ask something better.</h2>
+        <div class="row w">
+          <p>18 November, a takeover</p>
+          <strong lang="fr">“Oui, c’est le mien.”</strong>
+          <p><small style="font-size: inherit">My mobile fell and the screen is ruined.</small></p>
+        </div>
+        <div class="row w">
+          <p>6 December, a takeover</p>
+          <strong lang="zh">“是的，是我的。”</strong>
+          <p><small style="font-size: inherit">I dropped my phone and the screen shattered.</small></p>
+        </div>
+        <div class="row w">
+          <p>Elena, on the line now</p>
+          <strong lang="es">“Sí, es el mío.”</strong>
+          <p><small style="font-size: inherit">I dropped my phone and the screen broke.</small></p>
+        </div>
+        <div id="so" class="w">
+          <q>What model is the new phone, and is it with you now?</q>
+          <p>
+            The bank’s agents share one memory, and a person approved this lesson. The system only recommends.
+            It never blocks anyone.
+          </p>
+        </div>
+        <button id="dial">
+          <span></span
+          ><svg viewBox="-56 -56 112 112" aria-hidden="true">
+            <circle r="54" fill="#04110f" stroke="#fff4dc" stroke-width="2.5" />
+            <g class="holes"></g>
+            <path d="M44 40l10 9" stroke="#ffd447" stroke-width="5" stroke-linecap="round" />
+            <path
+              class="ar"
+              d="M0-11V10M-8 3l8 8 8-8"
+              fill="none"
+              stroke="#fff4dc"
+              stroke-width="3.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <section id="clues" class="stage">
+      <canvas aria-hidden="true"></canvas>
+      <div class="w">
+        <h2 class="rise">Two clues, never one.</h2>
+        <div class="sw">
+          <button role="switch" aria-checked="true"><i></i>The order things happened in</button
+          ><button role="switch" aria-checked="false"><i></i>The reason they gave</button>
+        </div>
+      </div>
+      <div id="feet" class="w">
+        <div><b class="c">20</b><br />of 20 robbed customers caught</div>
+        <div><b class="f">14</b><br />of 40 innocent customers questioned</div>
+        <small>Worked out afterwards, from the saved answers of the same test.</small>
+      </div>
+      <a class="more" href="#city"><i></i>Next: take a call yourself</a>
+    </section>
+
+    <section id="city" class="play0">
+      <canvas aria-hidden="true"></canvas
+      ><img
+        src="/src/landing/city.jpg"
+        alt="An illustrated city at dusk, with callers on the phone in lit windows and two red windows beside them"
+      />
+      <div class="w">
+        <h2>Take Elena’s call yourself.</h2>
+        <button class="btn play">Play the one-minute story</button>
+      </div>
+    </section>
+
+    <section id="limits" class="w">
+      <canvas aria-hidden="true"></canvas>
+      <h2 class="rise">What it still gets wrong.</h2>
+      <ul>
+        <li>
+          It missed all six calls where the scam was new or had changed its steps. The AI without memory
+          questioned five of those six.
+        </li>
+        <li>This is one small test, with two scams we invented ourselves.</li>
+        <li>In the recorded run of the app, it wrongly questioned Daniel, an innocent customer.</li>
+        <li>Every customer, call and bank here is made up.</li>
+      </ul>
+    </section>
+    <section id="end" class="w">
+      <s></s><s></s><s></s>
+      <h2>It’s ringing.</h2>
+      <div class="acts">
+        <button class="btn go play">Answer the next call</button><a class="btn" href="/app/">Open the app</a>
+      </div>
+    </section>
+    <footer id="ft" class="w">
+      <canvas aria-hidden="true"></canvas>
+      <div id="cols">
+        <div>
+          <h3>The Next Call</h3>
+          <p>A bank that remembers who was told to say yes. It recommends, and a person decides.</p>
+          <button class="btn go" id="hang">
+            <svg class="hand" viewBox="0 0 26 26" width="26" height="26" aria-hidden="true">
+              <path
+                d="M7 5C1 11 1 15 7 21"
+                transform="rotate(-38 13 13) translate(5 0)"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="5"
+                stroke-linecap="round"
+              />
+              <g transform="rotate(-38 13 13) translate(5 0)" fill="currentColor">
+                <circle cx="8.600" cy="5" r="4" />
+                <circle cx="8.600" cy="21" r="4" />
+              </g></svg
+            >Hang up
+          </button>
+        </div>
+        <div>
+          <h3>Go back to</h3>
+          <a href="#top">The 54 lines</a><a href="#guess">Could you tell?</a
+          ><a href="#cmp">Drag memory across</a><a href="#how">Three calls become one</a
+          ><a href="#clues">Two clues</a><a href="#limits">What it gets wrong</a>
+        </div>
+        <div>
+          <h3>About the test</h3>
+          <p>
+            The lines carry 54 replies from one test of 60 calls, run once with the method fixed beforehand.
+            The other 6 callers were never asked the question, and no method flagged them.
+          </p>
+        </div>
+        <div>
+          <h3>About this project</h3>
+          <p>
+            Built for the ContextCon hackathon. The bank’s agents share their memory through Meko. Every
+            person and call is made up.
+          </p>
+          <a href="/app/">Open the app</a>
+        </div>
+      </div>
+      <p id="word" aria-hidden="true"></p>
+    </footer>
+    <span id="tip" aria-hidden="true"></span>
+    <div id="ten" class="w" role="dialog" aria-modal="true" aria-label="The calls in this group">
+      <h2></h2>
+      <p class="lead"></p>
+      <ol></ol>
+      <button class="btn">Close</button>
+    </div>
+    <div id="play" role="dialog" aria-modal="true" aria-label="The one-minute story">
+      <div id="story"></div>
+      <button class="btn" id="shut">Close</button>
+    </div>
+    <script type="module" src="/src/landing/main.js"></script>
   </body>
 </html>
