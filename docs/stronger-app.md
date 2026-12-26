@@ -39,6 +39,12 @@ version 2, unchanged; moving to version 3 is separate work.
   flag or clear anyone. A case saved twice takes one of the 3 places, not two. Two people approving or closing at the
   same moment do it once. An answer in an unexpected form goes to a person. A customer who does *not* pass the
   check also goes to a person; before, the app said "keep monitoring". A reset, or a new run, refuses to erase a saved run.
+- **Faults on purpose** (`backend/tests/test_edge_cases.py`). An odd, missing or late answer from Meko (60 seconds) or
+  Gemini gives `human_review`, never a guess, and so does a published lesson that could apply but that Meko did not
+  return. A slow model does not stop the API. Odd input gets 422 and a missing database 503. A step that was cut short
+  can be sent again.
+- **Call limits.** The API stops after 100 Gemini calls and 100 Meko searches since its start (`GEMINI_CALL_LIMIT`,
+  `MEKO_SEARCH_LIMIT`). `story.py` stops after 200 and 100 (`--gemini-limit`, `--search-limit`).
 
 ## Known limits
 

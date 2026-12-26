@@ -26,8 +26,8 @@ export default function Answer({ story, calls, pick, onPick, onTour, touring }: 
       <div className="w">
         <h1>{story.headlines[0]}</h1>
         <p className="lead">
-          {calls.length === 2 ? 'Two customers are' : `${calls.length} customers are`} on the line. The bank asked each of
-          them: “{story.question}” Pick up and listen.
+          {calls.length === 1 ? 'One customer is' : calls.length === 2 ? 'Two customers are' : `${calls.length} customers are`} on
+          the line. The bank asked {calls.length === 1 ? 'them' : 'each of them'}: “{story.question}” Pick up and listen.
         </p>
       </div>
       <div className="lines">

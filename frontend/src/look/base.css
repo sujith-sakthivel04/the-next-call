@@ -21,6 +21,7 @@ body {
     'Noto Sans SC',
     sans-serif;
   overflow-x: clip;
+  overflow-wrap: break-word; /* a long word breaks instead of leaving the screen */
 }
 #bg {
   will-change: transform;

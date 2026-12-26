@@ -8,6 +8,7 @@ export const sound = () => {
   const on = toggleSound()
   $('snd').setAttribute('aria-pressed', on)
   $('snd').lastChild.textContent = on ? 'Sound on' : 'Sound off'
+  $('snd').setAttribute('aria-label', $('snd').lastChild.textContent)
 }
 $('snd').onclick = sound
 

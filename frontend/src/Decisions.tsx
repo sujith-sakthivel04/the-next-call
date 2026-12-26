@@ -70,7 +70,7 @@ function Tape({ w }: { w: Walkthrough }) {
         <div className="reel">
           <Reel at={at} count={parts.length} playing={playing} />
           {parts.map(([title], i) => (
-            <button key={title} type="button" style={{ left: `${(i / (parts.length - 1)) * 100}%` }} aria-current={i === at ? 'step' : undefined} onClick={() => go(i)}>
+            <button key={title} type="button" aria-label={title} style={{ left: `${(i / (parts.length - 1)) * 100}%` }} aria-current={i === at ? 'step' : undefined} onClick={() => go(i)}>
               <span>{title}</span>
             </button>
           ))}

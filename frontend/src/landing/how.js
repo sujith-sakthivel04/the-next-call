@@ -55,6 +55,7 @@ function turn(p) {
     if (i > 0) note(4 + i * 2, 0.05, 0.8)
   }
 }
+turn(0)
 dial.onclick = () => {
   const e = $('how'),
     s = STEP.find((v) => scrollY < e.offsetTop + (v - 0.02) * (e.offsetHeight - innerHeight) - 4)

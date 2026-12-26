@@ -362,3 +362,19 @@ describe('sample data', () => {
     expect(sources['./hooks.ts']).toContain('openSource(source, fetch)')
   })
 })
+
+describe('odd records on screen', () => {
+  it('one open case is called one customer', async () => {
+    const live = await loadLive(fakeApi().fetch)
+    const html = screen(liveStory(live, null), 1, { open: liveCalls(live).open.slice(0, 1), past: [] })
+    expect(html).toContain('One customer is on the line')
+  })
+
+  it('a case with no recorded outcome is not coloured as genuine', async () => {
+    const live = await loadLive(fakeApi().fetch)
+    const unknown = { ...live, past: live.past.map((p) => ({ ...p, outcome: null })) }
+    const html = renderToStaticMarkup(<Remember story={liveStory(unknown, null)} past={liveCalls(unknown).past} live found onSearch={nothing} onChoose={nothing} onOpen={nothing} />)
+    expect(html).toContain('Outcome not recorded')
+    expect(html).not.toContain('class="jade"')
+  })
+})

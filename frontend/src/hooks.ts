@@ -18,10 +18,11 @@ export function usePlayback(chat: Said[]) {
     )
     return () => clearTimeout(timer)
   }, [playing, at, chat])
+  useEffect(() => hush, []) // a closed call does not go on talking
   return {
     at,
     playing,
-    ended: at === chat.length - 1 && !playing,
+    ended: chat.length > 0 && at === chat.length - 1 && !playing,
     play() {
       setAt(0)
       setPlaying(true)
@@ -60,9 +61,11 @@ export function useSeen(ref: RefObject<HTMLElement | null>, back: () => void) {
 export function useLive(source: Source) {
   const [state, setState] = useState<{ live: Live | null; error: string | null; busy: boolean }>(idle)
   const [attempt, setAttempt] = useState(0)
+  const visit = useRef(0) // goes up whenever the source is read afresh, so an answer from before is dropped
 
   useEffect(() => {
     let current = true
+    visit.current++
     setState(idle)
     openSource(source, fetch).then(
       (live) => current && setState({ ...idle, live }),
@@ -76,12 +79,14 @@ export function useLive(source: Source) {
   async function change(work: (before: Live) => Promise<Live>) {
     const before = state.live
     if (!before || state.busy) return
+    const mine = visit.current
+    const show = (next: typeof state) => mine === visit.current && setState(next)
     setState({ live: before, error: null, busy: true })
     try {
-      setState({ ...idle, live: await work(before) })
+      show({ ...idle, live: await work(before) })
     } catch (error) {
       // The change may or may not have been saved, so say so and keep what was last received.
-      setState({ live: before, error: (error as Error).message, busy: false })
+      show({ live: before, error: (error as Error).message, busy: false })
     }
   }
 

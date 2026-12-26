@@ -73,7 +73,7 @@ export default function Remember({ story, past, live, found, onSearch, onChoose,
       l.a += ((hit ? 1 : found || !fits ? 0.1 : c.item.off ? 0.12 : i === heard && e.open > 0.5 ? 1 : 0.5) - l.a) * ease(6)
       l.bump += ((hit ? Math.min(54, (H / results.length) * 0.42) : n > 20 ? 9 : 30) - l.bump) * ease(5)
       l.pluck *= Math.exp(-dt * 3)
-      const colour = c.outcome === 'takeover' ? HOT : hit ? JADE : CREAM,
+      const colour = c.outcome === 'takeover' ? HOT : hit && c.outcome === 'genuine' ? JADE : CREAM,
         from = hit && W > 760 ? W * 0.4 : 0,
         xs = l.at.map((v) => from + 20 + v * (W - from - 40)),
         side = l.y < e.y ? -1 : 1,
@@ -161,7 +161,7 @@ export default function Remember({ story, past, live, found, onSearch, onChoose,
                 onClick={(e) => call && onOpen(call, e)}
               >
                 <strong>{r.heading}</strong>
-                <span className={r.verdict === 'Takeover' ? 'hot' : 'jade'}>{r.verdict}</span>
+                <span className={r.verdict === 'Takeover' ? 'hot' : r.verdict === 'Genuine' ? 'jade' : ''}>{r.verdict}</span>
                 {r.detail && <span>{r.detail}</span>}
               </button>
             )

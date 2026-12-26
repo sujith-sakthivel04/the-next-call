@@ -267,6 +267,17 @@ h3 {
     color 0.35s,
     scale 0.35s var(--snap);
 }
+.line .btn,
+.guess .btn,
+.choice button,
+.tapes button,
+.card,
+.board .small,
+.fresh .verdict {
+  overflow-wrap: anywhere;
+  min-width: 0;
+  max-width: 100%;
+}
 .line .said {
   padding-bottom: 34px;
   min-height: 140px;
@@ -1358,7 +1369,8 @@ summary {
   }
   .line .top {
     display: grid;
-    grid-template-columns: 1fr auto;
+    grid-template-columns: minmax(0, 1fr) fit-content(56%);
+    column-gap: 14px;
     align-items: center;
     padding-right: max(3.4vw, 18px);
     padding-bottom: 8px;

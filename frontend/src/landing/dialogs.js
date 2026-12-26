@@ -5,6 +5,9 @@ import { ac, note, rainOff, rainOn, speak } from './sound.js'
 import { mountStory } from './story.js'
 import { $, all } from './util.js'
 
+/* while one is open, the keyboard and screen readers stay in it */
+const only = (d) => all('body > *').forEach((e) => (e.inert = !!d && e !== d))
+
 /* a knot opens into the calls it holds */
 let back = null
 const spot = (d, b) => {
@@ -44,6 +47,7 @@ all('.knot').forEach(
       )
       d.scrollTop = 0
       d.classList.add('on')
+      only(d)
       document.documentElement.style.overflow = 'hidden'
       d.querySelector('.btn').focus({ preventScroll: true })
       ;[0, 2, 4].forEach((n, j) => setTimeout(() => note(n, 0.1, 2), j * 70))
@@ -53,6 +57,7 @@ export const shutTen = () => {
   const d = $('ten')
   if (!d.classList.contains('on')) return
   d.classList.remove('on')
+  only(null)
   document.documentElement.style.overflow = ''
   window.speechSynthesis?.cancel()
   back?.focus({ preventScroll: true })
@@ -74,6 +79,7 @@ all('.play').forEach(
       unmount?.()
       unmount = mountStory($('story'))
       d.classList.add('on')
+      only(d)
       pickup()
       rainOn()
       document.documentElement.style.overflow = 'hidden'
@@ -84,7 +90,9 @@ export const shutStory = () => {
   const d = $('play')
   if (!d.classList.contains('on')) return
   rainOff()
+  window.speechSynthesis?.cancel()
   d.classList.remove('on')
+  only(null)
   document.documentElement.style.overflow = ''
   closing = setTimeout(unmount, 800) // once the circle has closed over it
   from?.focus({ preventScroll: true })
