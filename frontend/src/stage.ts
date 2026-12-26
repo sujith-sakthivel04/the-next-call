@@ -16,7 +16,6 @@ export const steps = [
  * 3 matching lines move up, 4 spacing removed.
  */
 export type Phase = 0 | 1 | 2 | 3 | 4
-export const LAST_PHASE: Phase = 4
 
 export type Fate = 'compared' | 'different_reason' | 'different_order'
 
@@ -60,10 +59,6 @@ export const shortName: Record<EventType, string> = {
   NEW_PAYEE: 'New payee',
   LIMIT_RAISED: 'Limit raised',
 }
-
-/** When each pass of step 3 starts, in milliseconds. The last snap takes SNAP_MS more. */
-export const PHASE_MS = [1200, 2500, 3800, 5000]
-export const SNAP_MS = 800
 
 const numbers = ['Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten']
 

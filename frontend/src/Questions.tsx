@@ -1,8 +1,11 @@
-// How each question the bank asks has done so far. A question that two separate takeovers got past, with the
-// same account events, is wearing out. The API counts and decides that; this page only shows it.
-import { useState } from 'react'
-import { NOT_RECORDED, questionRecords, questionsHeadline, type Live, type QuestionRecord, type Situation } from './api'
-import Line from './Line'
+// How each question the bank asks has done so far, as a rope: one strand for every finished call it was asked in.
+// A strand is snapped where a takeover got past. The API counts and decides what is wearing out; this only shows it.
+import { useMemo, useRef } from 'react'
+import { NOT_RECORDED, questionRecords, questionsHeadline, type ApiCheck, type Live, type QuestionRecord } from './api'
+import { Floor, useCanvas, Wave } from './canvas'
+import { note } from './look/sound'
+import { CREAM, HOT, JADE, rgba, still, t } from './look/util'
+import { Source } from './parts'
 import { equalPositions } from './stage'
 
 export default function Questions({ live }: { live: Live }) {
@@ -10,105 +13,164 @@ export default function Questions({ live }: { live: Live }) {
   const asked = records.filter((r) => r.asked > 0)
   const waiting = records.filter((r) => r.asked === 0)
   return (
-    <section aria-labelledby="questions-title" className="page pt-[min(3vh,2rem)] pb-16">
-      <h2 id="questions-title" className="headline">{questionsHeadline(live)}</h2>
-      <p className="mt-3 max-w-5xl text-xl">
-        A question wears out when separate takeovers get past it with the same account events in the same order.
-      </p>
+    <section id="questions" className="part page">
+      <Floor top colour="#1c070a" lamp={['#8a2f22', '#4d1615']} />
+      <div className="w">
+        <h1>{questionsHeadline(live)}</h1>
+        <p className="lead">
+          Each rope is one question. It has a strand for every finished call the question was asked in, and a strand snaps
+          when a takeover gets past it.
+        </p>
+      </div>
       {asked.map((r) => (
-        <Asked key={r.question} record={r} />
+        <Asked key={r.question} record={r} check={live.checks.find((c) => c.question === r.question)!} />
       ))}
       {waiting.length > 0 && (
-        <div className="mt-14 border-t border-ink pt-3">
-          <h3 className="font-semibold">Not asked in any finished case</h3>
+        <div className="w fresh">
+          <h2>Not asked in any finished case</h2>
           <ul>
             {waiting.map((r) => (
-              <li key={r.question} className="mt-3 grid gap-x-10 border-t border-rule pt-3 first:border-t-0 lg:grid-cols-[1fr_20rem]">
-                <p className="large text-[length:clamp(1.375rem,min(2vw,3.4vh),2rem)] leading-snug">{r.question}</p>
-                {r.suggestedFor && <p className="lg:text-right">Suggested now for {r.suggestedFor}</p>}
+              <li key={r.question}>
+                <p>“{r.question}”</p>
+                {r.suggestedFor && <span className="verdict">Suggested now for {r.suggestedFor}</span>}
               </li>
             ))}
           </ul>
         </div>
       )}
-      <p className="mt-10 max-w-4xl text-muted">
-        Counts come from finished cases whose memory is switched on, and takeovers are counted once per incident. All
-        of it is synthetic data. These are counts, not predictions.
-      </p>
+      <Source>
+        Counts come from finished cases whose memory is switched on, and takeovers are counted once per incident. All of it
+        is synthetic data. These are counts, not predictions.
+      </Source>
     </section>
   )
 }
 
-function Asked({ record: r }: { record: QuestionRecord }) {
-  const worn = r.situations.some((s) => s.wearingOut)
+function Asked({ record: r, check }: { record: QuestionRecord; check: ApiCheck }) {
   return (
-    <article className="mt-[min(5vh,3rem)] border-t border-ink pt-3">
-      <div className="flex flex-wrap items-baseline justify-between gap-x-10 gap-y-1">
-        <h3 className="large text-[length:clamp(1.75rem,min(3vw,5vh),3rem)] leading-tight">“{r.question}”</h3>
-        <p className={`text-xl ${worn ? 'font-semibold text-changed' : ''}`}>{r.status}</p>
+    <article className="asked">
+      <div className="w">
+        <h2>“{r.question}”</h2>
       </div>
-      <p className="mt-2 flex flex-wrap gap-x-6">
-        {r.counts.map((c) => (
-          <span key={c.text} className={c.strong ? 'font-semibold' : 'text-muted'}>{c.text}</span>
+      <Strands check={check} />
+      <div className="w">
+        <p className={`status ${r.situations.some((s) => s.wearingOut) ? 'hot' : ''}`}>{r.status}</p>
+        <p className="counts">
+          {r.counts.map((c) => (
+            <span key={c.text} className={c.strong ? 'strong' : ''}>
+              {c.text}
+            </span>
+          ))}
+        </p>
+        {r.lessons && <p className="small">{r.lessons}</p>}
+        {r.suggestedFor && <p className="small">Suggested now for {r.suggestedFor}</p>}
+        {r.situations.map((s) => (
+          <div key={s.events} className="situation">
+            <h3 className={s.wearingOut ? 'hot' : ''}>
+              {s.incidents} {s.incidents === 1 ? 'takeover' : 'separate takeovers'} with {s.events}
+            </h3>
+            {s.rows.map(({ item, answer }) => (
+              <div key={item.id} className="row">
+                <div className="who">
+                  <strong>
+                    {item.heading} {item.off && '(switched off)'}
+                  </strong>
+                  {answer ? (
+                    <div className="quote">
+                      <p lang={item.lang}>“{answer.text}”</p>
+                      {answer.english && <p className="english">{answer.english}</p>}
+                    </div>
+                  ) : (
+                    <p>Passed. Exact words {NOT_RECORDED}.</p>
+                  )}
+                </div>
+                <Wave name={item.heading} marks={item.marks} at={equalPositions(item.marks.length)} tone={s.wearingOut ? 'hot' : 'cream'} />
+              </div>
+            ))}
+            {s.more.length > 0 && (
+              <p className="small">
+                And {s.more.length} more: {s.more.join(', ')}
+              </p>
+            )}
+          </div>
         ))}
-      </p>
-      {r.lessons && <p className="mt-1">{r.lessons}</p>}
-      {r.suggestedFor && <p className="mt-1">Suggested now for {r.suggestedFor}</p>}
-      {r.situations.map((s) => (
-        <Fooled key={s.events} situation={s} />
-      ))}
+      </div>
     </article>
   )
 }
 
-/** The takeovers that got past the question with one order of events, under each other so the events line up. */
-function Fooled({ situation: s }: { situation: Situation }) {
-  const [hot, setHot] = useState<string | null>(null)
-  const orders = s.rows[0]?.item.marks ?? []
+type Strand = 'fooled' | 'held' | 'innocent' | 'unknown'
+
+/** The rope. Strands spread apart under the mouse; the snapped ones hang loose in the middle. */
+function Strands({ check }: { check: ApiCheck }) {
+  const strands = useMemo(() => {
+    const of = (n: number, kind: Strand) => Array.from({ length: n }, () => kind)
+    const known = [
+      ...of(check.passed_in_takeovers, 'fooled'),
+      ...of(check.stopped_takeovers, 'held'),
+      ...of(check.passed_by_innocent + check.failed_by_innocent, 'innocent'),
+    ]
+    const all: Strand[] = of(check.answer_unknown, 'unknown')
+    // the known ones are spread through the rope
+    known.forEach((k, i) => all.splice(Math.round(((i + 0.5) / known.length) * all.length), 0, k))
+    return all
+  }, [check])
+  const last = useRef(-1)
+  const open = useRef(0)
+  const ref = useCanvas(({ g, W, H, mx, my, ease }) => {
+    const n = strands.length,
+      over = my > -1e3
+    open.current += ((over ? 1 : 0) - open.current) * ease(4)
+    const at = over ? Math.floor(mx / 40) : -1
+    if (over && at !== last.current) note(4 + (Math.abs(at) % 12), 0.03, 0.5)
+    last.current = at
+    const drawn = [...strands.keys()].sort((a, b) => +(strands[a] !== 'unknown') - +(strands[b] !== 'unknown'))
+    for (const i of drawn) {
+      const kind = strands[i],
+        k = n < 2 ? 0 : i / (n - 1) - 0.5,
+        twist = i * 2.399, // spreads the strands around the rope
+        thick = Math.min(26, 6 + n * 0.3),
+        y = (q: number) => {
+          const u = q / W,
+            near = Math.exp(-(((q - mx) / 230) ** 2)) * open.current,
+            rope = Math.sin(u * 16 + twist + (still ? 0 : t * 0.35)) * thick * (0.55 + 0.45 * Math.sin(twist * 3))
+          return H / 2 + rope * (1 - near) + k * H * 0.82 * near + Math.sin(Math.PI * u) * 8
+        }
+      g.strokeStyle = kind === 'fooled' ? rgba(HOT, 1) : kind === 'held' ? rgba(JADE, 1) : kind === 'innocent' ? rgba(CREAM, 0.95) : rgba(CREAM, 0.2)
+      g.lineWidth = kind === 'fooled' ? 3.4 : kind === 'unknown' ? 1.1 : 2.4
+      if (kind !== 'fooled') {
+        g.beginPath()
+        for (let q = 0; q <= W + 9; q += 9) g.lineTo(q, y(q))
+        g.stroke()
+        continue
+      }
+      // snapped: two loose ends that hang and sway
+      const cut = W * (0.5 + k * 0.62)
+      for (const side of [-1, 1]) {
+        const end = cut + side * 34,
+          ey = y(end),
+          sway = still ? 0 : Math.sin(t * 1.7 + i + side) * 9
+        g.beginPath()
+        for (let q = side < 0 ? 0 : W; side < 0 ? q < end : q > end; q -= side * 9) g.lineTo(q, y(q))
+        g.lineTo(end, ey)
+        g.quadraticCurveTo(end - side * 26, ey + 16, end - side * 20 + sway, ey + Math.min(74, H * 0.3))
+        g.stroke()
+        g.beginPath()
+        g.arc(end - side * 20 + sway, ey + Math.min(74, H * 0.3), 4, 0, 7)
+        g.fillStyle = rgba(HOT, 1)
+        g.fill()
+      }
+    }
+  })
   return (
-    <div className="mt-6">
-      <p>
-        <span className={s.wearingOut ? 'font-semibold text-changed' : 'font-semibold'}>
-          {s.incidents} {s.incidents === 1 ? 'takeover' : 'separate takeovers'}
-        </span>{' '}
-        with {s.events}
+    <div className="strands">
+      <canvas ref={ref} aria-hidden />
+      <p className="w key">
+        <span className="hot">Snapped: a takeover got past</span>
+        {check.stopped_takeovers > 0 && <span className="jade">Green: it stopped a takeover</span>}
+        <span>Bright: a genuine customer</span>
+        {check.answer_unknown > 0 && <span className="dim">Faint: the answer was not recorded</span>}
       </p>
-      <div className="mt-1">
-        {s.rows.map(({ item, answer }, i) => (
-          <div key={item.id} className="case-row wide in-columns">
-            <div className="border-t border-rule py-1.5 leading-tight [grid-area:who]">
-              <p>{item.heading}</p>
-              <p className="text-muted">{item.id}</p>
-              {item.off && <p className="text-muted">Switched off</p>}
-            </div>
-            <div className="border-t border-rule py-1.5 leading-tight [grid-area:words]">
-              {answer ? (
-                <>
-                  <p lang={item.lang} className="line-clamp-2 text-xl">“{answer.text}”</p>
-                  {answer.english && <p className="line-clamp-2 text-muted">{answer.english}</p>}
-                </>
-              ) : (
-                <p className="text-muted">Passed. Exact words {NOT_RECORDED}.</p>
-              )}
-            </div>
-            <div className="[grid-area:line]">
-              <Line
-                item={item}
-                span={0}
-                even={equalPositions(item.marks.length)}
-                column={i === 0 ? 'head' : 'body'}
-                orange={s.wearingOut}
-                dropped={false}
-                hot={hot}
-                onHot={setHot}
-                focusable={(type, id) => i === 0 && orders.some((m) => m.type === type && m.id === id)}
-                stagger
-              />
-            </div>
-          </div>
-        ))}
-      </div>
-      {s.more.length > 0 && <p className="mt-2 text-muted">And {s.more.length} more: {s.more.join(', ')}</p>}
     </div>
   )
 }

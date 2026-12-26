@@ -95,6 +95,7 @@ A live run costs quota and cannot be repeated exactly, so save the database befo
 
 - `backend/app`: the agents, the rules, the API. `backend/demo_server.py`: the public demo.
 - `frontend`: the landing page at `/` (`src/landing`, plain JavaScript; its numbers come from
-  `scripts/19_landing_data.py`) and the app at `/app/` (React). `src/nextcall`: the tested method.
+  `scripts/19_landing_data.py`) and the app at `/app/` (React). Both share
+  one look: colours, moving silk, sound and buttons are in `src/look`. `src/nextcall`: the tested method.
 - `data`: synthetic chats, cases and events. `eval`: the labels, which agent code never reads.
 - `docs/stronger-app.md`: what the app does in detail, its API and its limits.

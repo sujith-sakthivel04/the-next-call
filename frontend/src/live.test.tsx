@@ -1,26 +1,41 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { changeDemo, decisionChoices, firstSource, liveStory, loadDecision, loadLive, mainLesson, matchedIds, openSource, questionsHeadline, switchMemory, walkthrough, type Live, type Source } from './api'
+import Answer from './Answer'
+import { changeDemo, decisionChoices, firstSource, liveCalls, liveStory, loadDecision, loadLive, mainLesson, matchedIds, openSource, questionsHeadline, switchMemory, walkthrough, type Live } from './api'
+import Compare from './Compare'
+import Decide from './Decide'
+import Decisions from './Decisions'
+import Drawer from './Drawer'
 import { decision, fakeApi } from './live.fixtures'
-import LiveEvidence from './LiveEvidence'
 import LiveStatus from './LiveStatus'
+import Memory from './Memory'
 import Questions from './Questions'
-import Scene from './Scene'
+import Remember from './Remember'
 import { initial } from './state'
-import { sampleStory, type Story } from './story'
+import { sampleCalls, sampleStory, type Call, type Story } from './story'
+import { tourStops } from './tour'
 
 const nothing = () => {}
 
-function screen(story: Story, step: number, source: Source = 'live') {
-  const html = renderToStaticMarkup(
-    <Scene step={step} story={story} source={source} onApprove={nothing} onWithdraw={nothing} onToggle={nothing} busy={false}
-      pick={null} onPick={nothing} onChoose={nothing} onStep={nothing} animate={false} replay={0} />,
+const words = (html: string) => html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')
+
+/** One part of the calls page as text: 1 the calls, 2 the memory, 3 the comparison, 4 the switchboard. */
+function screen(story: Story, part: number, calls: { open: Call[]; past: Call[] } = { open: [], past: [] }) {
+  return words(
+    renderToStaticMarkup(
+      [
+        <Answer story={story} calls={calls.open} pick={null} onPick={nothing} onTour={nothing} touring={false} />,
+        <Remember story={story} past={calls.past} live found onSearch={nothing} onChoose={nothing} onOpen={nothing} />,
+        <Compare story={story} onChoose={nothing} onOpen={nothing} play={false} />,
+        <Decide story={story} busy={false} changes={[]} onApprove={nothing} onWithdraw={nothing} onToggle={nothing} />,
+      ][part - 1],
+    ),
   )
-  return html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')
 }
-const every = (story: Story) => [1, 2, 3, 4, 5].map((n) => screen(story, n)).join(' ')
-const questions = (live: Live) => renderToStaticMarkup(<Questions live={live} />).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')
-const evidence = (live: Live) => renderToStaticMarkup(<LiveEvidence live={live} busy={false} onToggle={nothing} />)
+const every = (story: Story, calls?: { open: Call[]; past: Call[] }) => [1, 2, 3, 4].map((n) => screen(story, n, calls)).join(' ')
+const questions = (live: Live) => words(renderToStaticMarkup(<Questions live={live} />))
+const memory = (live: Live) => words(renderToStaticMarkup(<Memory story={liveStory(live, null)} past={liveCalls(live).past} live={live} onOpen={nothing} />))
+const drawer = (call: Call) => words(renderToStaticMarkup(<Drawer opened={{ call, x: 0, y: 0 }} busy={false} onClose={nothing} onToggle={nothing} />))
 
 /** Words that exist only in the sample data or were written for it. */
 const sampleOnly = ['She was told to', 'broken screen', 'se me cayó', 'furniture', 'One of them is being robbed']
@@ -70,7 +85,7 @@ describe('missing data', () => {
 
   it('shows "not recorded" and fills nothing in', () => {
     const story = liveStory(bare, null)
-    const text = every(story) + evidence(bare) + questions(bare)
+    const text = every(story, liveCalls(bare)) + memory(bare) + questions(bare)
     for (const part of ['Name not recorded', 'Decision not recorded', 'not recorded', 'Lesson: not recorded']) {
       expect(text).toContain(part)
     }
@@ -116,7 +131,7 @@ describe('Daniel flagged, as in the saved run', () => {
     expect(story.open.map((c) => [c.name, c.flagged, c.joins])).toEqual([['Elena', true, true], ['Daniel', true, true]])
     const step4 = screen(story, 4)
     expect(step4).toContain('Both said yes.')
-    expect(step4).toContain('Ask Elena and Daniel: “Fake follow-up question?”')
+    expect(step4).toContain('Ask Elena and Daniel: Fake follow-up question?')
     expect(step4).not.toContain('Keep monitoring')
     expect(step4).not.toContain('She was told to')
     expect(step4).toContain('LESSON-9, approved by A fake approver, 25 Dec 11:32 UTC.')
@@ -126,7 +141,7 @@ describe('Daniel flagged, as in the saved run', () => {
   it('shows the cases returned for whichever customer is chosen', async () => {
     const story = liveStory(await loadLive(fakeApi().fetch), 'C-2')
     expect(story.chosen).toBe('C-2')
-    expect(screen(story, 3)).toContain('Spacing removed. Only the order is compared.')
+    expect(screen(story, 3)).toContain('Daniel, on the line now')
     expect(story.notes[2]).toContain('returned these for Daniel')
   })
 })
@@ -139,10 +154,24 @@ describe('why a decision was made', () => {
     expect(matchedIds({ ...old!, evidence: { ...old!.evidence, matched_case_ids: [] } })).toEqual([])
   })
 
-  it('shows the agent’s steps, the reading, the lesson and what each memory holds', async () => {
-    const html = evidence(await loadLive(fakeApi().fetch))
-    for (const text of ['in 2 steps', 'fake second step', 'Elena fake reading.', 'Fake lesson statement.', 'Chat reading of C-1', 'score 0.845'])
-      expect(html).toContain(text)
+  it('shows how each call was read, how it ended and its whole chat', async () => {
+    const { open, past } = liveCalls(await loadLive(fakeApi().fetch))
+    for (const text of ['Elena fake reading.', 'Elena fake yes.', 'memory-C-1']) expect(drawer(open[0])).toContain(text)
+    for (const text of ['P-1 fake note', 'P-1 fake reading.', 'P-1 fake yes.', 'New phone signed in']) expect(drawer(past[0])).toContain(text)
+  })
+
+  it('keeps every finished call, and lets only the ones the run used be switched off', async () => {
+    const live = await loadLive(fakeApi().fetch)
+    live.past.push({ id: 'lib-8', is_library: true })
+    const { past } = liveCalls(live)
+    expect(past.map((c) => [c.item.id, c.item.switchable])).toEqual([['P-1', true], ['P-2', true], ['lib-7', true], ['lib-8', false]])
+    expect(memory(live)).toContain('4 calls')
+    expect(memory(live)).toContain('Fake lesson statement.')
+  })
+
+  it('has a page for the decisions', async () => {
+    const live = await loadLive(fakeApi().fetch)
+    expect(words(renderToStaticMarkup(<Decisions live={live} />))).toContain('Elena Ask another question')
   })
 
   it('sets a case aside for its order, by what the API says', async () => {
@@ -270,7 +299,7 @@ describe('Daniel not flagged', () => {
     expect(story.landed).toEqual(['Elena said yes.', 'Ask another question.'])
     expect(story.open[1]).toMatchObject({ name: 'Daniel', flagged: false, joins: false, result: 'Keep monitoring' })
     const step4 = screen(story, 4)
-    expect(step4).toContain('Ask Elena: “Fake follow-up question?”')
+    expect(step4).toContain('Ask Elena: Fake follow-up question?')
     expect(step4).toContain('Daniel Keep monitoring')
   })
 })
@@ -286,7 +315,7 @@ describe('a memory switched off and on', () => {
     expect(story.open.map((c) => c.result)).toEqual(['Keep monitoring', 'Keep monitoring'])
     expect(story.landed).toBeUndefined()
     expect(story.lesson.support).toBe('Only 1 of 2 confirmed cases switched on.')
-    expect(screen(story, 5)).toContain('Elena Keep monitoring')
+    expect(screen(story, 4)).toContain('Elena Keep monitoring')
     expect(story.core.find((c) => c.id === 'P-1')).toMatchObject({ off: true, switchable: true })
 
     const on = liveStory(await switchMemory(api.fetch, off, 'P-1', true), null)
@@ -301,13 +330,26 @@ describe('a memory switched off and on', () => {
   })
 })
 
+describe('the guided story', () => {
+  it('says only what the loaded run shows', async () => {
+    const api = fakeApi({ demo: true })
+    const live = await loadLive(api.fetch)
+    const said = (l: Live) => tourStops(liveStory(l, null), l.past.length).map((s) => s.say).join(' ')
+    expect(said(live)).toContain('3 finished calls are on record')
+    expect(said(live)).toContain('2 of them match')
+    expect(said(live)).toContain('one better question: Fake follow-up question?')
+    expect(said(await changeDemo(api.fetch, live, 'withdraw'))).toContain('Now it is your turn')
+    for (const text of sampleOnly) expect(said(live)).not.toContain(text)
+  })
+})
+
 describe('sample data', () => {
   it('makes no network call', async () => {
     const fetch = vi.fn()
     vi.stubGlobal('fetch', fetch)
     await expect(openSource('sample', fetch)).resolves.toBeNull()
     const story = sampleStory({ ...initial, approved: true })
-    for (const step of [1, 2, 3, 4, 5]) screen(story, step, 'sample')
+    every(story, sampleCalls(initial))
     expect(fetch).not.toHaveBeenCalled()
   })
 

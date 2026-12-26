@@ -1,56 +1,15 @@
-// All sound is made in the browser. There is none until the visitor asks for it.
+// The landing page's sound button, and the rain behind its story.
+import { ac, toggleSound } from '../look/sound'
 import { $ } from './util.js'
 
-export let ac = null
+export { ac, note, speak } from '../look/sound'
+
 export const sound = () => {
-  if (ac) {
-    ac.close()
-    ac = null
-    window.speechSynthesis?.cancel()
-  } else ac = new (window.AudioContext || window.webkitAudioContext)()
-  $('snd').setAttribute('aria-pressed', !!ac)
-  $('snd').lastChild.textContent = ac ? 'Sound on' : 'Sound off'
-  if (ac) note(12)
+  const on = toggleSound()
+  $('snd').setAttribute('aria-pressed', on)
+  $('snd').lastChild.textContent = on ? 'Sound on' : 'Sound off'
 }
 $('snd').onclick = sound
-/* the reply out loud, by whatever voice this computer has for that language */
-export function speak(l) {
-  const S = window.speechSynthesis
-  if (!ac || !S) return
-  S.cancel()
-  const v = S.getVoices(),
-    f = v.find((k) => k.lang.toLowerCase().startsWith(l.lang)),
-    u = new SpeechSynthesisUtterance(f ? l.text : l.en)
-  if (f) {
-    u.voice = f
-    u.lang = f.lang
-  } else u.lang = 'en-US'
-  u.rate = 0.98
-  S.speak(u)
-}
-window.speechSynthesis?.getVoices()
-export function note(k, v = 0.1, len = 1.2) {
-  if (!ac) return
-  const o = ac.createOscillator(),
-    o2 = ac.createOscillator(),
-    g = ac.createGain(),
-    n = ac.currentTime,
-    f = 110 * 2 ** ((Math.floor(k / 5) * 12 + [0, 3, 5, 7, 10][((k % 5) + 5) % 5]) / 12)
-  o.type = 'triangle'
-  o2.type = 'sine'
-  o.frequency.value = f
-  o2.frequency.value = f * 2.003
-  g.gain.setValueAtTime(0.0001, n)
-  g.gain.exponentialRampToValueAtTime(v, n + 0.008)
-  g.gain.exponentialRampToValueAtTime(0.0001, n + len)
-  o.connect(g)
-  o2.connect(g)
-  g.connect(ac.destination)
-  o.start(n)
-  o2.start(n)
-  o.stop(n + len)
-  o2.stop(n + len)
-}
 
 /* rain behind the one-minute story */
 let wet = null

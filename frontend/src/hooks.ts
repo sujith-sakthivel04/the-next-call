@@ -1,56 +1,59 @@
-import { useEffect, useState, useSyncExternalStore } from 'react'
+import { useEffect, useRef, useState, type RefObject } from 'react'
 import { changeDemo, firstSource, loadDecision, openSource, switchMemory, type ApiExplained, type DemoAction, type Live, type Source } from './api'
-import { LAST_PHASE, PHASE_MS, type Phase } from './stage'
+import { hush, speak } from './look/sound'
+import type { Said } from './story'
 
 const idle = { live: null, error: null, busy: false }
 
-export function useMedia(query: string) {
-  return useSyncExternalStore(
-    (change) => {
-      const media = matchMedia(query)
-      media.addEventListener('change', change)
-      return () => media.removeEventListener('change', change)
-    },
-    () => matchMedia(query).matches,
-    () => false, // no window, as in the tests
-  )
-}
-
-/** Becomes true a moment after `value` does, and false at once. */
-export function useAfter(value: boolean, delay: number) {
-  const [later, setLater] = useState(value)
+/** Plays a chat one message at a time, out loud when the sound is on. */
+export function usePlayback(chat: Said[]) {
+  const [at, setAt] = useState(-1) // the message being said; -1 before the call is answered
+  const [playing, setPlaying] = useState(false)
   useEffect(() => {
-    if (!value) return setLater(false)
-    const timer = setTimeout(() => setLater(true), delay)
-    return () => clearTimeout(timer)
-  }, [value, delay])
-  return value && (delay === 0 || later)
-}
-
-/**
- * Plays step 3's passes when the viewer arrives from an earlier step, or asks again
- * (`replay` goes up). Otherwise it shows the end.
- */
-export function usePhase(step: number, animate: boolean, replay: number): Phase {
-  const [seen, setSeen] = useState({ step, replay, play: false, run: 0 })
-  if (seen.step !== step || seen.replay !== replay) {
-    const asked = seen.replay !== replay || seen.step < 3
-    setSeen({ step, replay, play: step === 3 && asked, run: seen.run + 1 })
-  }
-  const play = animate && seen.play
-  const [reached, setReached] = useState({ run: 0, phase: 0 as Phase })
-
-  useEffect(() => {
-    if (!play) return
-    const timers = PHASE_MS.map((ms, i) =>
-      setTimeout(() => setReached({ run: seen.run, phase: (i + 1) as Phase }), ms),
+    if (!playing || at < 0 || !chat[at]) return
+    speak({ lang: chat[at].lang, text: chat[at].text, en: chat[at].english })
+    const timer = setTimeout(
+      () => (at < chat.length - 1 ? setAt(at + 1) : setPlaying(false)),
+      Math.min(6500, Math.max(1600, 900 + chat[at].text.length * 42)),
     )
-    return () => timers.forEach(clearTimeout)
-  }, [play, seen.run])
+    return () => clearTimeout(timer)
+  }, [playing, at, chat])
+  return {
+    at,
+    playing,
+    ended: at === chat.length - 1 && !playing,
+    play() {
+      setAt(0)
+      setPlaying(true)
+    },
+    stop() {
+      setPlaying(false)
+      hush()
+    },
+    goTo(i: number) {
+      setPlaying(false)
+      setAt(i)
+      speak({ lang: chat[i].lang, text: chat[i].text, en: chat[i].english })
+    },
+  }
+}
 
-  if (step < 3) return 0
-  if (!play) return LAST_PHASE
-  return reached.run === seen.run ? reached.phase : 0
+/** Calls back once, the first time the element is well on screen. */
+export function useSeen(ref: RefObject<HTMLElement | null>, back: () => void) {
+  const latest = useRef(back)
+  latest.current = back
+  useEffect(() => {
+    const watch = new IntersectionObserver(
+      (e) => {
+        if (!e[0].isIntersecting) return
+        watch.disconnect()
+        latest.current()
+      },
+      { threshold: 0.45 },
+    )
+    watch.observe(ref.current!)
+    return () => watch.disconnect()
+  }, [ref])
 }
 
 /** The recorded live run. It is fetched only while that source is on, and dropped when it is off. */

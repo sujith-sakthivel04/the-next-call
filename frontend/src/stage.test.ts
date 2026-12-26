@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { daniel, elena, lesson, pastCases } from './data'
 import { recommend } from './policy'
-import { arrange, equalPositions, fate, isFaded, PHASE_MS, shortName, SNAP_MS, supportSentence, type Phase } from './stage'
+import { arrange, equalPositions, fate, isFaded, shortName, supportSentence, type Phase } from './stage'
 import { initial, reducer, type Action, type State } from './state'
 
 const asks = (s: State) => recommend(elena, lesson, pastCases, s.off, s.approved) === 'ask_another_question'
@@ -30,9 +30,10 @@ describe('approval', () => {
       [...code.matchAll(/dispatch\(\{ type: 'approve' \}\)/g)].map(() => file),
     )
     expect(senders).toEqual(['./App.tsx'])
-    expect(sources['./App.tsx']).toMatch(/onApprove=\{\(\) => \(source === 'sample' \? dispatch/)
-    expect(sources['./Scene.tsx'].match(/onApprove\}/g)).toHaveLength(1)
-    expect(sources['./Scene.tsx']).toMatch(/onClick=\{onApprove\}[\s\S]{0,300}Approve lesson/)
+    expect(sources['./App.tsx']).toMatch(/onApprove=\{\(\) => \{[\s\S]{0,120}source === 'sample' \? dispatch/)
+    // only the end of a full hold, or the keyboard, gets there
+    expect(sources['./Decide.tsx'].match(/onApprove\(\)/g)).toHaveLength(2)
+    expect(sources['./tour.ts']).not.toContain('onApprove')
   })
 })
 
@@ -87,14 +88,5 @@ describe('the wording', () => {
 
   it('labels events in plain words', () => {
     expect(Object.values(shortName)).toEqual(['SIM changed', 'New phone', 'Password reset', 'New payee', 'Limit raised'])
-  })
-})
-
-describe('step 3 timing', () => {
-  it('takes about six seconds and leaves time to read each caption', () => {
-    const gaps = PHASE_MS.map((ms, i) => ms - (PHASE_MS[i - 1] ?? 0))
-    expect(Math.min(...gaps)).toBeGreaterThanOrEqual(1200)
-    expect(PHASE_MS.at(-1)! + SNAP_MS).toBeGreaterThanOrEqual(5500)
-    expect(PHASE_MS.at(-1)! + SNAP_MS).toBeLessThanOrEqual(6500)
   })
 })

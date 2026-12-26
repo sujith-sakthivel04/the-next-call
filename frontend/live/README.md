@@ -29,7 +29,8 @@ npm run dev
 ```
 
 Open the address Vite prints and choose "Recorded live run". "Questions" in the top bar shows how each
-question the bank asks has done. The sample data has no such record, so the page is not offered there.
+question the bank asks has done, and "Decisions" replays what the agents saved. The sample data has no such
+records, so both pages say so there.
 
 To make a fresh copy (never write to `nextcall` itself), first stop the API, then:
 

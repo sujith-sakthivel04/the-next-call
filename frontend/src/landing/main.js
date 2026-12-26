@@ -3,12 +3,13 @@ import '@fontsource-variable/anybody/wdth.css'
 import '@fontsource-variable/gabarito'
 import '@fontsource/noto-sans-sc/400.css'
 import '@fontsource/noto-sans-sc/600.css'
+import { drawRing } from '../look/touch'
+import '../look/base.css'
 import './landing.css'
-import './buttons.js'
 import './clues.js'
 import './compare.js'
 import './cord.js'
-import { drawCursor } from './cursor.js'
+import './cursor.js'
 import { shutStory, shutTen } from './dialogs.js'
 import './footer.js'
 import './guess.js'
@@ -56,7 +57,7 @@ function frame(now) {
     }
   }
   drawHero(now, dt)
-  drawCursor()
+  drawRing()
   drawHow()
   for (const draw of scenes) draw(dt)
   light.draw(heat, knots())

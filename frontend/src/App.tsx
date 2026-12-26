@@ -1,202 +1,232 @@
-import { useEffect, useLayoutEffect, useReducer, useRef, useState } from 'react'
-import { liveStory, type Source } from './api'
+import { useEffect, useMemo, useReducer, useRef, useState } from 'react'
+import { liveCalls, liveStory, type Source } from './api'
+import Answer from './Answer'
+import Compare from './Compare'
+import Decide, { type Change } from './Decide'
 import Decisions from './Decisions'
-import Evidence from './Evidence'
-import { useLive, useMedia } from './hooks'
-import LiveEvidence from './LiveEvidence'
+import Drawer, { type Opened } from './Drawer'
+import Header, { pages, type Page } from './Header'
+import { useLive } from './hooks'
 import LiveStatus from './LiveStatus'
-import Notes from './Notes'
+import { mood } from './look/loop'
+import { DEEP, EMBER } from './look/silk'
+import Memory from './Memory'
 import Questions from './Questions'
-import Scene from './Scene'
-import { steps } from './stage'
+import Remember from './Remember'
 import { initial, reducer } from './state'
-import { sampleStory } from './story'
-import TopBar, { type Page } from './TopBar'
+import { sampleCalls, sampleStory, type Call } from './story'
+import { tourStops, useTour } from './tour'
 
-// Pinning needs room, and is motion in itself. Smaller windows stack the steps.
-const PINNED = '(min-width: 80rem) and (min-height: 40rem) and (prefers-reduced-motion: no-preference)'
+const pageNow = (): Page => pages.find(([id]) => `#${id}` === location.hash)?.[0] ?? 'calls'
+const PARTS = ['answer', 'remember', 'compare', 'decide']
 
 export default function App({ start = 'sample' }: { start?: Source }) {
   const [state, dispatch] = useReducer(reducer, initial)
-  const [pick, setPick] = useState<string | null>(null)
-  const [step, setStep] = useState(1)
-  const [replay, setReplay] = useState(0)
   const [source, setSource] = useState<Source>(start)
+  const [page, setPage] = useState<Page>(pageNow)
+  const [pick, setPick] = useState<string | null>(null)
   const [chosen, setChosen] = useState<string | null>(null)
-  const [page, setPage] = useState<Page>('steps')
-  const after = useRef<number | null>(null) // the step asked for while another page was open
+  const [found, setFound] = useState(false)
+  const [opened, setOpened] = useState<Omit<Opened, 'call'> & { id: string } | null>(null)
   const live = useLive(source)
-  const pinned = useMedia(PINNED)
-  const track = useRef<HTMLDivElement>(null)
-
-  /** How far the page must scroll for each step of the pinned stage. */
-  const stepHeight = () => track.current!.offsetHeight / steps.length
 
   // The one place the two sources meet: exactly one of them is on screen.
-  const story = source === 'sample' ? sampleStory(state) : live.live ? liveStory(live.live, chosen) : null
-  const ready = !!story
+  const story = useMemo(
+    () => (source === 'sample' ? sampleStory(state) : live.live ? liveStory(live.live, chosen) : null),
+    [source, state, live.live, chosen],
+  )
+  const calls = useMemo(() => (source === 'sample' ? sampleCalls(state) : live.live ? liveCalls(live.live) : null), [source, state, live.live])
+  const tour = useTour(story && calls ? tourStops(story, calls.past.length) : [])
+
+  const { changes, begin, forget } = useChanges(story?.open.map((c) => ({ name: c.name, result: c.result })), live.busy, live.error)
 
   useEffect(() => {
-    const follow = () => {
-      if (pinned && !track.current) return
-      const header = document.querySelector('header')!.offsetHeight
-      if (pinned) {
-        const passed = header - track.current!.getBoundingClientRect().top
-        setStep(Math.min(steps.length, Math.max(1, Math.round(passed / stepHeight()) + 1)))
-      } else {
-        // Stacked: the step whose section has reached the upper part of the screen.
-        const reached = [...document.querySelectorAll('section[id^="step-"]')].filter(
-          (s) => s.getBoundingClientRect().top < header + innerHeight / 3,
-        )
-        setStep(Math.max(1, reached.length))
-      }
+    const go = () => {
+      setPage(pageNow())
+      scrollTo({ top: 0, behavior: 'instant' })
     }
-    follow()
-    addEventListener('scroll', follow, { passive: true })
-    addEventListener('resize', follow)
+    const key = (e: KeyboardEvent) => {
+      if (!/^[1-4]$/.test(e.key) || e.ctrlKey || e.metaKey || e.altKey || (e.target as Element).closest('input,[role=dialog]')) return
+      document.getElementById(PARTS[+e.key - 1])?.scrollIntoView({ behavior: 'smooth' })
+    }
+    addEventListener('hashchange', go)
+    addEventListener('keydown', key)
     return () => {
-      removeEventListener('scroll', follow)
-      removeEventListener('resize', follow)
+      removeEventListener('hashchange', go)
+      removeEventListener('keydown', key)
     }
-  }, [pinned, ready, page])
-
-  // The steps are back on the page: go to the one that was asked for.
-  useLayoutEffect(() => {
-    if (page !== 'steps' || after.current === null) return
-    const n = after.current
-    after.current = null
-    goTo(n)
+  }, [])
+  useEffect(() => {
+    mood.colours = page === 'questions' ? EMBER : DEEP
+    mood.heat = 0
+    tour.quit()
   }, [page])
+  useEffect(() => {
+    if (tour.stop) setFound(!!tour.stop.search || tour.stop.part === 'compare')
+  }, [tour.stop?.part, tour.stop?.search])
 
-  function goTo(n: number) {
-    if (page !== 'steps') {
-      after.current = n
-      return setPage('steps')
-    }
-    setStep(n)
-    if (!story) return
-    // Choosing step 3, even when already there, plays it again.
-    if (n === 3) setReplay((r) => r + 1)
-    if (!pinned) return document.getElementById(`step-${n}`)!.scrollIntoView()
-    const header = document.querySelector('header')!.offsetHeight
-    const top = track.current!.getBoundingClientRect().top + scrollY - header
-    // Jump, so the lines travel straight from this step to the one chosen.
-    scrollTo({ top: top + (n - 1) * stepHeight(), behavior: 'instant' })
-  }
-
-  function onToggle(id: string, on: boolean) {
+  function onToggle(id: string, on: boolean, name: string) {
     // `on` is the state wanted: true turns a switched-off memory back on.
+    begin(on ? `You gave back ${name}` : `You took away ${name}`)
     if (source === 'sample') dispatch({ type: 'toggle', id })
     else live.toggle(id, on)
   }
 
-  function onPick(name: string) {
-    setPick(name)
-    const picked = story?.open.find((c) => c.name === name)
-    if (picked) setChosen(picked.id)
-  }
-
   function onSource(next: Source) {
+    tour.quit()
     setSource(next)
     setPick(null)
     setChosen(null)
-    setPage('steps')
-    setStep(1)
-    scrollTo({ top: 0, behavior: 'instant' })
+    setFound(false)
+    forget()
   }
 
-  const scene = (n: number) => (
-    <Scene
-      key={source}
-      step={n}
-      story={story!}
-      source={source}
-      onToggle={onToggle}
-      onApprove={() => (source === 'sample' ? dispatch({ type: 'approve' }) : live.demo('approve'))}
-      onWithdraw={() => live.demo('withdraw')}
-      busy={live.busy}
-      pick={pick}
-      onPick={onPick}
-      onChoose={(id) => {
-        setChosen(id)
-        setReplay((r) => r + 1)
-      }}
-      onStep={goTo}
-      animate={pinned}
-      replay={replay}
-    />
-  )
+  const open = (id: string, e?: { clientX: number; clientY: number }, compared?: string) =>
+    // Opened from the keyboard there is no place, so it opens from the middle.
+    setOpened({ id, x: e?.clientX || innerWidth / 2, y: e?.clientY || innerHeight / 2, compared })
+  const onOpen = (call: Call, e?: { clientX: number; clientY: number }) => open(call.item.id, e)
+  const openCall = opened && [...(calls?.open ?? []), ...(calls?.past ?? [])].find((c) => c.item.id === opened.id)
 
   return (
     <>
-      <TopBar
-        step={step}
-        onStep={goTo}
+      <Header
+        page={page}
         source={source}
         onSource={onSource}
-        page={page}
-        onPage={(next) => {
-          setPage(next)
-          scrollTo({ top: 0, behavior: 'instant' })
-        }}
-        reset={source === 'sample' ? 'Reset' : live.live?.demo?.changed ? 'Start again' : null}
+        reset={source === 'sample' ? (changes.length ? 'Reset' : null) : live.live?.demo?.changed ? 'Start again' : null}
         onReset={() => {
           if (source === 'sample') dispatch({ type: 'reset' })
           else live.demo('restart')
           setPick(null)
-          goTo(1)
+          forget()
         }}
       />
       <main>
-        {!story ? (
+        {!story || !calls ? (
           <LiveStatus error={live.error} onRetry={live.retry} />
-        ) : page === 'questions' && live.live ? (
-          <Questions live={live.live} />
-        ) : page === 'decisions' && live.live ? (
-          <Decisions live={live.live} />
+        ) : page === 'memory' ? (
+          <Memory story={story} past={calls.past} live={live.live} onOpen={onOpen} />
+        ) : page !== 'calls' ? (
+          !live.live ? (
+            <section className="part status-page">
+              <div className="w">
+                <h1>Only the recorded run has this.</h1>
+                <p className="lead">The sample data is made up, so no agent ever asked or decided anything in it.</p>
+                <button type="button" className="btn go" onClick={() => onSource('live')}>
+                  Open the recorded live run
+                </button>
+              </div>
+            </section>
+          ) : page === 'questions' ? (
+            <Questions live={live.live} />
+          ) : (
+            <Decisions live={live.live} />
+          )
         ) : (
           <>
-            {source === 'live' && live.error && (
-              <p role="alert" className="page py-2 font-semibold text-changed">
-                The change could not be confirmed. {live.error} Shown below: the last answers received.{' '}
-                <button type="button" onClick={live.retry} className="underline underline-offset-4">Load again</button>
-              </p>
-            )}
-            {pinned ? (
-              <div ref={track} style={{ height: `calc(${steps.length} * (100svh - 3.5rem))` }}>
-                <div className="sticky top-14 h-[calc(100svh-3.5rem)]">
-                  <div className="page flex h-full flex-col pt-[min(3vh,2rem)] pb-2">
-                    <div className="min-h-0 flex-1">{scene(step)}</div>
-                    <div className="mt-2">
-                      <Notes text={story.notes[step - 1]} />
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ) : (
-              steps.map((s, i) => (
-                <section key={s.name} id={`step-${i + 1}`} aria-label={`Step ${i + 1}: ${s.name}`} className="page scroll-mt-24 border-b border-rule py-10">
-                  {scene(i + 1)}
-                  <div className="mt-8">
-                    <Notes text={story.notes[i]} />
-                  </div>
-                </section>
-              ))
-            )}
-            {source === 'sample' ? (
-              <Evidence state={state} dispatch={dispatch} />
-            ) : (
-              <LiveEvidence live={live.live!} busy={live.busy} onToggle={onToggle} />
-            )}
+            <Answer
+              key={source}
+              story={story}
+              calls={calls.open}
+              pick={pick}
+              onPick={(name) => {
+                setPick(name)
+                const picked = story.open.find((c) => c.name === name)
+                if (picked && story.choices) setChosen(picked.id)
+              }}
+              onTour={tour.start}
+              touring={tour.at === 0}
+            />
+            <Remember story={story} past={calls.past} live={source === 'live'} found={found} onSearch={setFound} onChoose={setChosen} onOpen={onOpen} />
+            <Compare
+              story={story}
+              onChoose={setChosen}
+              play={tour.stop?.part === 'compare'}
+              onOpen={(id, e) => open(id, e, story.considered.find((c) => c.id === id)?.detail)}
+            />
+            <Decide
+              story={story}
+              busy={live.busy}
+              changes={changes}
+              onApprove={() => {
+                begin('You approved the lesson')
+                source === 'sample' ? dispatch({ type: 'approve' }) : live.demo('approve')
+              }}
+              onWithdraw={() => {
+                begin('You took the approval away')
+                live.demo('withdraw')
+              }}
+              onToggle={onToggle}
+            />
+            <nav className="part onward" aria-label="Go on">
+              <a href="#memory">
+                Open the memory <span>Search every finished call</span>
+              </a>
+              <a href="#questions">
+                See which question is wearing out <span>One rope for each question</span>
+              </a>
+              <a href="#decisions">
+                Replay a decision <span>Step by step, as the agents saved it</span>
+              </a>
+              <a href="/">
+                Back to the front page <span>And the 54 calls of the test</span>
+              </a>
+            </nav>
           </>
         )}
       </main>
-      <p className="sr-only" aria-live="polite">
-        {pinned && story && page === 'steps' ? `Step ${step} of ${steps.length}: ${story.headlines[step - 1]}` : ''}
-      </p>
-      <p className="sr-only" aria-live="polite">
+      {source === 'live' && live.live && live.error && (
+        <p role="alert" className="alert">
+          The change could not be confirmed. {live.error} Shown here: the last answers received.{' '}
+          <button type="button" className="link" onClick={live.retry}>
+            Load again
+          </button>
+        </p>
+      )}
+      {tour.stop && tour.at !== null && (
+        <div className="caption" role="status">
+          <i key={tour.at} style={{ animationDuration: `${tour.stop.seconds}s` }} aria-hidden />
+          <p>{tour.stop.say}</p>
+          <button type="button" className="btn" onClick={tour.quit}>
+            Stop
+          </button>
+        </div>
+      )}
+      {opened && openCall && <Drawer opened={{ ...opened, call: openCall }} busy={live.busy} onClose={() => setOpened(null)} onToggle={onToggle} />}
+      <p className="sr" aria-live="polite">
         {story?.open.map((c) => `${c.name}: ${c.result.toLowerCase()}. `).join('')}
       </p>
     </>
   )
+}
+
+type Result = { name: string; result: string }
+
+/** What the visitor changed, and what each change did to the recommendations. Kept on this screen only. */
+function useChanges(results: Result[] | undefined, busy: boolean, error: string | null) {
+  const [changes, setChanges] = useState<Change[]>([])
+  const pending = useRef<{ what: string; before: Result[] } | null>(null)
+  const [, poke] = useState(0)
+  useEffect(() => {
+    const p = pending.current
+    if (busy || !p || !results) return
+    pending.current = null
+    if (error) return // it may not have been saved, and the page says so
+    setChanges((all) => [
+      { id: (all[0]?.id ?? 0) + 1, what: p.what, results: results.map((r, i) => ({ name: r.name, before: p.before[i]?.result ?? r.result, after: r.result })) },
+      ...all.slice(0, 5),
+    ])
+  })
+  return {
+    changes,
+    begin(what: string) {
+      if (busy || !results) return
+      pending.current = { what, before: results }
+      poke((n) => n + 1)
+    },
+    forget() {
+      pending.current = null
+      setChanges([])
+    },
+  }
 }

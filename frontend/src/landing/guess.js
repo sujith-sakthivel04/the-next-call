@@ -1,4 +1,3 @@
-import { wire } from './buttons.js'
 import { L, NAME } from './replies.js'
 import { note, speak } from './sound.js'
 import { seam, stage } from './stage.js'
@@ -119,7 +118,6 @@ $('nextone').onclick = () => {
   b.textContent = 'Five more callers'
   b.className = 'btn'
   b.style.pointerEvents = 'auto'
-  wire(b)
   b.onclick = deal
   T.append(p, b)
 }

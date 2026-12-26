@@ -1,4 +1,3 @@
-import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { defineConfig } from 'vite'
 
@@ -7,7 +6,7 @@ const api = {
 }
 
 export default defineConfig({
-  plugins: [react(), tailwindcss()],
+  plugins: [react()],
   // Two pages: the landing page at / and the app at /app/.
   build: { rollupOptions: { input: ['index.html', 'app/index.html'] } },
   // The recorded live run is read through /api, so the backend needs no change.

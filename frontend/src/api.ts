@@ -1,7 +1,7 @@
 // Every API call and every conversion of an API answer lives here, so a change in the API
 // is a change to this file only. Nothing here decides a recommendation: it reports what the
 // API returned, and says "not recorded" where the API returned nothing.
-import type { Item, Mark, Story, Words } from './story'
+import type { Call, Item, Mark, Said, Story, Words } from './story'
 import { supportSentence, type Phase } from './stage'
 
 export const API = '/api' // Vite forwards this to the backend (vite.config.ts)
@@ -275,6 +275,10 @@ const eventNames: Record<string, [string, string]> = {
   password_reset: ['Password reset', 'Password reset'],
   payee_added: ['New payee', 'New payee added'],
   limit_increase: ['Limit raised', 'Daily limit raised'],
+  transfer_attempt: ['Transfer tried', 'Transfer attempted'],
+  login: ['Signed in', 'Signed in'],
+  login_failed: ['Sign-in failed', 'Sign-in failed'],
+  remote_session: ['Remote session', 'Remote session started'],
 }
 
 const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
@@ -627,6 +631,51 @@ export function questionsHeadline({ checks }: Live) {
   if (!checks.length) return `Questions: ${NOT_RECORDED}.`
   if (!worn) return 'No question is wearing out.'
   return worn === 1 ? 'One question is wearing out.' : `${['Two', 'Three', 'Four', 'Five'][worn - 2] ?? worn} questions are wearing out.`
+}
+
+// ---- every call on record ----
+
+const talk = (chat: ApiMessage[] | null | undefined, lang?: string | null): Said[] =>
+  (chat ?? []).map((m) => ({
+    from: m.sender === 'bank' ? 'bank' : 'customer',
+    lang: lang ?? undefined,
+    text: m.text,
+    english: m.english ?? undefined,
+  }))
+
+/** The open calls and all finished ones, each with its chat and its events. */
+export function liveCalls(live: Live): { open: Call[]; past: Call[] } {
+  const memories = Object.values(live.explained).flatMap((e) => e.memories ?? [])
+  const mekoId = (id: string) => memories.find((m) => m.subject_id === id && m.kind !== 'account_signals')?.meko_id ?? NOT_RECORDED
+  // A library case can be switched off only if the run used it, as before: the rest change nothing here.
+  const used = new Set([
+    ...live.cases.flatMap((c) => (latest(c)?.evidence?.past_case_ids ?? []).map(String)),
+    ...live.lessons.flatMap((l) => l.supporting_cases ?? []).map((s) => s.case_id),
+  ])
+  const customers = liveStory(live, null).open
+  return {
+    open: live.cases.map((c, i) => ({
+      item: customers[i],
+      outcome: 'open',
+      line: customers[i].quote,
+      note: '',
+      reason: c.reading?.reason ?? NOT_RECORDED,
+      chat: talk(c.chat, c.language),
+      mekoId: mekoId(c.id),
+    })),
+    past: live.past.map((p) => {
+      const item = { ...pastItem(p.id, p), switchable: !p.is_library || used.has(p.id) }
+      return {
+        item,
+        outcome: p.outcome === 'confirmed' ? 'takeover' : p.outcome === 'cleared' ? 'genuine' : 'unknown',
+        line: p.reading?.quote ? item.quote : item.answer,
+        note: p.note ?? NOT_RECORDED,
+        reason: p.reading?.reason ?? NOT_RECORDED,
+        chat: talk(p.chat, p.language),
+        mekoId: mekoId(p.id),
+      }
+    }),
+  }
 }
 
 // ---- one decision, step by step ----

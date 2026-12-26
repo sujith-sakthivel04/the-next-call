@@ -1,6 +1,6 @@
 // What the screen shows, whatever the source. This file builds it from the sample data;
 // api.ts builds the same shape from the recorded live run. The two are never combined.
-import { daniel, elena, eventText, languageName, lesson, openCases, pastCases, type Case, type PastCase } from './data'
+import { daniel, elena, eventText, languageName, lesson, reasonText, openCases, pastCases, type Case, type PastCase } from './data'
 import { compare, lessonState, recommend, supportingCases } from './policy'
 import { fate, phrase, shortName, steps, supportSentence, type Phase } from './stage'
 import type { State } from './state'
@@ -18,6 +18,23 @@ export interface Mark {
 export interface Words {
   text: string
   english?: string
+}
+
+/** One message of a chat. */
+export interface Said extends Words {
+  from: 'bank' | 'customer'
+  lang?: string
+}
+
+/** A whole call: its row, and what the row leaves out. */
+export interface Call {
+  item: Item
+  outcome: 'open' | 'takeover' | 'genuine' | 'unknown'
+  line: Words // the one sentence that stands for the call
+  note: string // how it ended
+  reason: string // as the conversation agent read it
+  chat: Said[]
+  mekoId: string
 }
 
 /** One row: an open case (a customer) or a finished case. */
@@ -186,5 +203,24 @@ export function sampleStory({ approved, off }: State): Story {
       needsApproval: !approved,
     },
     notes: sampleNotes,
+  }
+}
+
+export function sampleCalls(state: State): { open: Call[]; past: Call[] } {
+  const story = sampleStory(state)
+  const call = (c: Case, item: Item) => ({
+    item,
+    line: c.quote,
+    reason: reasonText[c.reason],
+    chat: c.chat.map((m) => ({ ...m, lang: c.language })),
+    mekoId: 'none, this is sample data',
+  })
+  return {
+    open: openCases.map((c, i) => ({ ...call(c, story.open[i]), outcome: 'open', note: '' })),
+    past: pastCases.map((c, i) => ({
+      ...call(c, { ...story.history[i], switchable: true }),
+      outcome: c.outcome === 'confirmed' ? 'takeover' : 'genuine',
+      note: c.note,
+    })),
   }
 }
