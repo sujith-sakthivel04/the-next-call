@@ -1,5 +1,9 @@
 """What the story, the stream and the API all do: review open cases, publish an approved lesson, take in a new
 case, record a follow-up answer and close a case."""
+import asyncio
+from contextlib import asynccontextmanager
+from weakref import WeakValueDictionary
+
 from . import db, policy, service, store
 from .agents import account, conversation, learning, report, review
 from .agents.base import FAILURES, STOPS, NeedsReading, Run
@@ -8,6 +12,18 @@ from .meko_client import MekoError
 
 class PublishFailed(Exception):
     pass
+
+
+_locks: WeakValueDictionary[tuple, asyncio.Lock] = WeakValueDictionary()
+
+
+@asynccontextmanager
+async def _one_at_a_time(subject_id: str):
+    """Two people closing the same case, or approving the same lesson, at the same moment would each share it with
+    Meko. The second one waits, and is then told it is done. Holds within one server process."""
+    lock = _locks.setdefault((id(asyncio.get_running_loop()), subject_id), asyncio.Lock())
+    async with lock:
+        yield
 
 
 async def _review(open_meko, packs, model, case_id: str, notice: str) -> dict:
@@ -71,6 +87,12 @@ async def review_open_cases(open_meko, model, notice: str, only: set[str] | None
 
 
 async def approve_and_publish(open_meko, model, lesson_id: str, approved_by: str) -> list[dict]:
+    async with _one_at_a_time(lesson_id):
+        await _publish(open_meko, lesson_id, approved_by)
+    return await review_open_cases(open_meko, model, "something was published")
+
+
+async def _publish(open_meko, lesson_id: str, approved_by: str) -> None:
     with db.connect() as conn:
         service.record_approval(conn, lesson_id, approved_by)
         packs = store.datapacks(conn)
@@ -85,7 +107,6 @@ async def approve_and_publish(open_meko, model, lesson_id: str, approved_by: str
     except FAILURES as e:
         raise PublishFailed(f"{lesson_id} is approved but was NOT published to Meko: {e}. The recommendations "
                             "are unchanged. Approve it again to retry.") from None
-    return await review_open_cases(open_meko, model, "something was published")
 
 
 async def save_report(open_meko, lesson_id: str) -> None:
@@ -125,6 +146,11 @@ async def follow_up(open_meko, model, case_id: str, question: str, passed: bool,
 async def close(open_meko, model, case_id: str, outcome: str, incident: str, note: str, by: str,
                 decided_on=None) -> dict:
     """Closes a case, shares it, and learns from it. Sending the same outcome again retries what failed."""
+    async with _one_at_a_time(case_id):
+        return await _close(open_meko, model, case_id, outcome, incident, note, by, decided_on)
+
+
+async def _close(open_meko, model, case_id: str, outcome: str, incident: str, note: str, by: str, decided_on) -> dict:
     packs = _packs()
     with db.connect() as conn:
         saved = conn.execute("SELECT outcome, incident FROM past_case_outcomes WHERE case_id = %s AND decided_by "

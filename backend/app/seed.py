@@ -5,6 +5,10 @@ from pathlib import Path
 
 from . import db, library, service
 
+
+class HoldsRun(Exception):
+    """The database holds a run with live agents, which a reset would erase for good."""
+
 SAMPLE = Path(__file__).with_name("sample_data.json")
 TABLES = ("lesson_reports, event_log, follow_ups, lesson_status, decisions, approvals, comparisons, memory_switches, lesson_supporting_cases, lessons, "
           "past_case_outcomes, chat_messages, account_events, cases, meko_memories, agent_runs, "
@@ -43,6 +47,14 @@ def _add_library(conn, check_question: str) -> None:
         _add_case(conn, case, "past", check_question, is_library=True)
         _add_outcome(conn, d["case_id"], f"LIB-{d['case_id']}",
                      "confirmed" if d["outcome"] == "confirmed_takeover" else "cleared", None, d["resolution_note"])
+
+
+def refuse_to_erase(conn) -> None:
+    """Called wherever a person can ask for a reset. A live run costs quota and cannot be made again as it was."""
+    if (conn.execute("SELECT to_regclass('agent_runs') AS t").fetchone()["t"]
+            and conn.execute("SELECT 1 FROM agent_runs LIMIT 1").fetchone()):
+        name = conn.execute("SELECT current_database() AS d").fetchone()["d"]
+        raise HoldsRun(f"The database {name} holds a saved run of the agents, and this would erase it.")
 
 
 def reset(conn, open_cases: bool = True) -> None:

@@ -54,6 +54,15 @@ def _past(meta: dict) -> policy.PastCase:
                            meta["passed_check"], _events(meta["events"]), not off, **_check(meta))
 
 
+def _as_approved(meta: dict) -> bool:
+    """The lesson in Meko names the approval and only cases that this app has for it."""
+    with db.connect() as conn:
+        approval = store.approval(conn, meta["lesson_id"])
+        cases = set(store.supporting_ids(conn, meta["lesson_id"]))
+    named = {s.get("case_id") for s in meta.get("supports", ())}
+    return bool(approval) and meta.get("approval_id") == approval["id"] and bool(named) and named <= cases
+
+
 def pick_questions(results: list[dict]) -> dict[str, dict]:
     """Every 'Ask:' line of the passages found, best passage first, with where it came from."""
     found = {}
@@ -110,13 +119,19 @@ async def run(meko, packs, model, case_id: str, notice: str = "something was pub
 
         for hit in await agent.search("lessons", query, 10):
             meta = hit.get("metadata") or {}
-            if meta.get("kind") != "lesson":
+            if meta.get("kind") != "lesson" or not meta.get("lesson_id"):
                 continue
             with db.connect() as conn:
                 known, retired = store.lesson(conn, meta["lesson_id"]), store.retired_ids(conn)
+            if meta["lesson_id"] in {l.id for l in lessons}:
+                agent.step(f"ignored memory {hit['id']}: {meta['lesson_id']} was already found")
+                continue
             if not known or meta["lesson_id"] in retired:
                 agent.step(f"ignored {meta['lesson_id']}: " + ("a person took it out of use" if known
                                                                else "this app has no approval for it"))
+                continue
+            if not _as_approved(meta):
+                agent.step(f"ignored memory {hit['id']}: it is not {meta['lesson_id']} as a person approved it")
                 continue
             memory_ids.append(hit["id"])
             supports = tuple(_past(s) for s in meta["supports"])
@@ -130,7 +145,7 @@ async def run(meko, packs, model, case_id: str, notice: str = "something was pub
         if lessons and not possible:
             agent.step("no lesson is about this check and event order, so nothing was searched or compared")
         if passed_check and possible:
-            hits = await agent.search("finished", query, CLOSEST)
+            hits = await agent.closest_cases(query, CLOSEST)
             if len(hits) < CLOSEST:
                 raise llm.GeminiError(f"Meko returned {len(hits)} finished cases, not {CLOSEST}")
             summaries, members = {}, {}
@@ -176,6 +191,9 @@ async def run(meko, packs, model, case_id: str, notice: str = "something was pub
         failure = str(e)
         agent.step(f"FAILED: {failure}")
         stop = e if isinstance(e, STOPS) else None
+    except (KeyError, IndexError, TypeError, AttributeError) as e:      # an answer in a form nobody expected
+        failure = f"an agent's evidence was not in the expected form ({type(e).__name__})"
+        agent.step(f"FAILED: {failure}")
 
     def decide():
         with db.connect() as conn:

@@ -38,19 +38,32 @@ as an artifact. Agents share findings only through Meko.
 
 ## Results
 
-One test, run once on 66 unseen chats in four languages, with the method frozen beforehand
-([full results](docs/final-results.md)):
+One test, run once on 66 synthetic chats in four languages, with the method frozen beforehand
+([full results](docs/final-results.md)). The last two rows were worked out later from the same saved answers
+(`python scripts/18_what_each_part_adds.py`):
 
-| Version | Coached caught, of 20 | Innocent flagged, of 40 | Prompt tokens |
+| Version | Coached caught, of 20 | Innocent flagged, of 40 | Changed or new scams caught, of 6 |
 |---|---|---|---|
-| No memory | 18 | 18 | 23,031 |
-| Keyword search, top 3 | 11 | 0 | 22,540 |
-| **Meko, top 3** | **20** | **1** | 23,551 |
-| All 80 past cases in the prompt | 19 | 0 | 246,787 |
+| Gemini, no memory | 18 | 18 | 5 |
+| Keyword search, top 3 | 11 | 0 | 0 |
+| **Meko, top 3** | **20** | **1** | **0** |
+| All 80 past cases in the prompt, 10 times the tokens | 19 | 0 | 0 |
+| Memory of event order alone, no Gemini and no Meko | 20 | 14 | 0 |
+| Meko, top 3, customer's reason alone | 20 | 11 | 3 |
 
-It missed all 3 chats from a scam it had never seen, and all 3 variants. Two things in the app differ from that
-test. The app needs two confirmed cases and an approval, while the test flagged on one matching case. And in the
-recorded run the app wrongly flagged Daniel, an innocent customer. The screen shows that as it happened.
+Memory finds the scam, and needing both the reason and the event order is what spares innocent customers.
+
+**What this does not show**
+
+- It is a small test. With 95% confidence, the real rates behind 20 of 20 and 1 of 40 could be as low as 84% caught
+  and as high as 13% flagged.
+- The 20 coached chats come from two invented scams, and memory held two confirmed cases of each. The chats were
+  written with the design in view, so they are not an outside test, and not real bank data.
+- The first time a scam is used, memory cannot help. It also missed all 3 cases where the scammer changed the order
+  of events. It is one more signal beside a bank's other checks, not a replacement for them.
+- The app is stricter than the test: it needs two confirmed cases and a person's approval, while the test flagged on
+  one. On the saved answers, needing two gives the same result.
+- In the recorded run the app wrongly flagged Daniel, an innocent customer. The screen shows that as it happened.
 
 ## Develop
 
@@ -67,8 +80,15 @@ Tests use stand-ins and never call Meko or Gemini. They wipe the database in `TE
     .venv/bin/python -m pytest -c backend/pytest.ini backend/tests tests
     cd frontend && npm ci && npm test && npm run build
 
-A run with live Meko and Gemini needs both keys in `.env` and four empty Meko datapacks. It wipes and reloads the app
-database first: `python backend/story.py`. To put a run into the demo: `python backend/demo_run.py <database address>`.
+A run with live Meko and Gemini needs both keys in `.env` and four empty Meko datapacks: `python backend/story.py`. It
+reloads the app database first, and stops if that database holds a saved run. To put a run into the demo: `python backend/demo_run.py <database address>`.
+
+### Keep a run
+
+A live run costs quota and cannot be repeated exactly, so save the database before anything else touches it:
+
+    docker compose exec db pg_dump -U nextcall -Fc -f /tmp/run.dump nextcall
+    docker compose cp db:/tmp/run.dump run.dump
 
 ## Where things are
 

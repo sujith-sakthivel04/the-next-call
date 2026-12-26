@@ -34,6 +34,21 @@ version 2, unchanged; moving to version 3 is separate work.
   separate copy (a Postgres schema). It allows reading, the memory switches, and taking away or giving the approval,
   and refuses everything else. It will not start if a Meko or Gemini key is set.
 
+- **Attacked on purpose** (`backend/tests/test_attack.py`). A finished case or lesson in Meko only counts if it agrees
+  with the bank's own record, so a memory written straight into the datapack, or one that Meko made by itself, cannot
+  flag or clear anyone. A case saved twice takes one of the 3 places, not two. Two people approving or closing at the
+  same moment do it once. An answer in an unexpected form goes to a person. A customer who does *not* pass the
+  check also goes to a person; before, the app said "keep monitoring". A reset, or a new run, refuses to erase a saved run.
+
+## Known limits
+
+- **Event order is brittle.** A scammer who swaps two steps is missed: 0 of 3 in the final test. The reason alone caught
+  those 3, but it also flags 11 of 40 innocent customers, so it cannot simply replace the order.
+- **A confirmed case joins a lesson without a new approval.** A wrongly confirmed case can be switched off, but its
+  outcome cannot be corrected in the app yet.
+- **Reading needs no sign-in.** Anyone who can reach the API can read the chats. Keep it on a private network.
+- The locks against two people at once hold within one server process, not across several.
+
 ## API
 
 | Method and path | What it does |

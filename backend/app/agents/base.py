@@ -3,10 +3,11 @@ from dataclasses import dataclass, field
 
 from psycopg.types.json import Jsonb
 
-from .. import budget, llm
+from .. import budget, db, llm, store
 from ..meko_client import MekoError
 
 FAILURES = (MekoError, llm.GeminiError, llm.QuotaExhausted, budget.LimitReached)
+MOST_HITS = 27                     # most results asked for when some of the closest had to be ignored
 STOPS = (llm.QuotaExhausted, budget.LimitReached)   # the whole run must stop, not just this case
 
 
@@ -59,6 +60,38 @@ class Run:
         return (await self.meko.call("memory_search", {
             "query": query, "conversation_id": self.conversation_id, "datapack_id": self.packs[role],
             "agent_id": self.agent_id, "limit": limit})).get("results", [])
+
+    async def closest_cases(self, query: str, limit: int, skip: str | None = None) -> list[dict]:
+        """The closest finished cases, each once, best first. A case saved twice (a retry after a lost answer) would
+        otherwise take two of the few places. A memory that does not agree with the bank's own record of that case
+        is ignored: anyone who can write to the datapack could otherwise invent a finished case."""
+        ask = limit + bool(skip)
+        while True:
+            hits, good, ignored = await self.search("finished", query, ask), {}, []
+            for hit in hits:
+                meta = hit.get("metadata") or {}
+                case_id = meta.get("case_id")
+                if not self._agrees(meta):
+                    ignored.append(f"ignored memory {hit.get('id')}: it does not match the bank's record of a "
+                                   "finished case")
+                elif case_id in good:
+                    ignored.append(f"ignored memory {hit.get('id')}: {case_id} was already found")
+                elif case_id != skip:
+                    good[case_id] = hit
+            if len(good) >= limit or len(hits) < ask or ask >= MOST_HITS:
+                for line in ignored:
+                    self.step(line)
+                return list(good.values())[:limit]
+            ask = min(ask * 3, MOST_HITS)
+
+    @staticmethod
+    def _agrees(meta: dict) -> bool:
+        if meta.get("kind") != "past_case" or not all(k in meta for k in ("events", "passed_check", "summary")):
+            return False
+        with db.connect() as conn:
+            known = conn.execute("SELECT outcome, incident FROM past_case_outcomes WHERE case_id = %s",
+                                 (str(meta.get("case_id")),)).fetchone()
+        return known == {"outcome": meta.get("outcome"), "incident": meta.get("incident")}
 
     async def read_memory(self, role: str, memory_id: str) -> dict:
         return await self.meko.call("memory_get_by_id", {

@@ -48,6 +48,7 @@ class Demo:
 
     def __init__(self, api):
         self.api = api
+        self.start = {}                    # answers about the start, which never changes: path -> messages
 
     async def __call__(self, scope, receive, send):
         if scope["type"] != "http":
@@ -59,7 +60,9 @@ class Demo:
         if method == "GET" and path == "/demo":
             return await JSONResponse({"changed": mine})(scope, receive, send)
         if method == "GET" and READS.fullmatch(path):
-            return await self._pass(visitor if mine else demo.START, scope, receive, send)
+            if mine:
+                return await self._pass(visitor, scope, receive, send)
+            return await self._from_start(path, scope, receive, send)
         approve = APPROVE.fullmatch(path)
         if not (method == "PUT" and SWITCH.fullmatch(path)
                 or method == "POST" and (approve or path in ("/demo/withdraw", "/demo/restart"))):
@@ -109,6 +112,24 @@ class Demo:
 
     async def _answer(self, body, visitor, scope, receive, send):
         await JSONResponse(body)(scope, receive, self._with_cookie(send, visitor, scope))
+
+    async def _from_start(self, path, scope, receive, send):
+        """Most visitors only look, and they all see the same. So each page is read from the database once."""
+        if path == "/health":
+            return await self._pass(demo.START, scope, receive, send)
+        if path not in self.start:
+            messages = []
+
+            async def keep(message):
+                messages.append(message)
+            await self._pass(demo.START, {**scope, "query_string": b""}, receive, keep)
+            if messages[0]["status"] != 200:        # an unknown id: answered, but never kept
+                for message in messages:
+                    await send(message)
+                return
+            self.start[path] = messages
+        for message in self.start[path]:
+            await send(dict(message))
 
     async def _pass(self, schema, scope, receive, send):
         token = db.SCHEMA.set(schema)

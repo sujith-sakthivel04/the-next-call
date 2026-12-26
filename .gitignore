@@ -10,3 +10,4 @@ data/ledger.jsonl
 data/phase0/runs/debug_raw.json
 data/global/runs_debug/
 backend/.cache/
+*.dump

@@ -133,7 +133,7 @@ def decide(case: OpenCase, lessons: list[Lesson]) -> Decision:
     if case.follow_ups and not case.follow_ups[-1].passed:
         return Decision(REVIEW, f'The customer did not pass the follow-up question "{check}".', evidence)
     if not case.passed_check:
-        return Decision(MONITOR, "The customer did not pass the check, so no lesson about it applies.", evidence)
+        return Decision(REVIEW, f'The customer did not pass "{case.check_question}".', evidence)
     if not live:
         return Decision(MONITOR, f'No approved lesson about "{check}" has two separate confirmed incidents.', evidence)
     if not any(same_order(case.events, p.events) for l in live for p in active_supports(l)):

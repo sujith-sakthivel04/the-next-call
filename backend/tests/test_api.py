@@ -99,6 +99,10 @@ def test_refusals_and_reset(client, fake):
     assert client.put(f"/memories/{ELENA}", json={"enabled": False}).status_code == 404
     switch(client, CASE_A, False)
     approve(client, expected=409)                  # one incident left
-    client.post("/reset")
+    assert client.post("/reset").status_code == 409     # it would erase the saved run
+    assert client.get("/lessons/LESSON-1").status_code == 200
+    with db.connect() as conn:
+        conn.execute("TRUNCATE agent_runs CASCADE")
+    assert client.post("/reset").status_code == 200
     assert results() == {ELENA: "monitor", DANIEL: "monitor"}
     assert client.get("/lessons/LESSON-1").status_code == 404

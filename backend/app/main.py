@@ -5,6 +5,7 @@ from typing import Annotated
 
 from fastapi import Depends, FastAPI, Request
 from fastapi.responses import JSONResponse, PlainTextResponse
+from psycopg import DataError
 
 from . import auth, budget, db, llm, models, seed, service, store, workflow
 from .meko_client import MekoError, open_meko
@@ -32,8 +33,14 @@ def not_found(request: Request, error: service.NotFound):
 
 
 @app.exception_handler(service.Refused)
+@app.exception_handler(seed.HoldsRun)
 def refused(request: Request, error: service.Refused):
     return JSONResponse(status_code=409, content={"detail": str(error)})
+
+
+@app.exception_handler(DataError)
+def unstorable(request: Request, error: DataError):
+    return JSONResponse(status_code=422, content={"detail": "This holds a value that cannot be stored."})
 
 
 @app.exception_handler(MekoError)
@@ -200,5 +207,6 @@ async def recheck(by: Reviewer):
 @app.post("/reset")
 def reset(by: Reviewer):
     with db.connect() as conn:
+        seed.refuse_to_erase(conn)
         seed.reset(conn)
     return {"status": "sample data reloaded"}

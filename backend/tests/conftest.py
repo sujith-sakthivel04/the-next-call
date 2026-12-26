@@ -41,12 +41,13 @@ def database():
 def client(database, monkeypatch):
     from fastapi.testclient import TestClient
 
+    from app import db, seed
     from app.main import app
 
     monkeypatch.setenv("REVIEWERS", "Test Reviewer=test-token-0123456789")
     with TestClient(app, headers={"Authorization": "Bearer test-token-0123456789"}) as client:
-        assert client.post("/reset").status_code == 200
-        with psycopg.connect(database) as conn:
+        with db.connect() as conn:
+            seed.reset(conn)
             conn.execute("DELETE FROM meko_datapacks")
         yield client
 

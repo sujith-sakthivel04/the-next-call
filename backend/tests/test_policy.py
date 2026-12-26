@@ -65,7 +65,7 @@ def test_reason_order_and_check_must_all_hold():
     assert result(case([A, B], {"A": False, "B": False}), live) == MONITOR
     reordered = ("password_reset", "device_registered", "payee_added")
     assert result(case([A, B], SAME, types=reordered), live) == MONITOR
-    assert result(case([A, B], SAME, passed=False), live) == MONITOR
+    assert result(case([A, B], SAME, passed=False), live) == REVIEW
 
 
 def test_missing_failed_or_incomplete_evidence_is_human_review():

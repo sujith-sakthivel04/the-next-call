@@ -174,3 +174,16 @@ def test_the_server_will_not_start_with_a_key(tmp_path):
     done = subprocess.run([sys.executable, demo_server.__file__], capture_output=True, text=True, timeout=60,
                           env={**os.environ, "GEMINI_API_KEY": "test-key"})
     assert done.returncode and "Refusing to start" in done.stderr
+
+
+def test_visitors_who_only_look_are_answered_without_the_database(app):
+    first = TestClient(app).get("/api/past-cases")
+    TestClient(app).put(f"/api/memories/{FRENCH}", json={"enabled": False})      # someone else's change
+    with db.connect() as conn:
+        conn.execute("ALTER SCHEMA demo_start RENAME TO demo_away")
+    try:
+        again = TestClient(app).get("/api/past-cases")
+    finally:
+        with db.connect() as conn:
+            conn.execute("ALTER SCHEMA demo_away RENAME TO demo_start")
+    assert again.status_code == 200 and again.json() == first.json()

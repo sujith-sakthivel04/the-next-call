@@ -108,8 +108,8 @@ async def confirmed(meko, packs, model, case_id: str, finding: dict | None) -> l
                 f["question"] for f in store.follow_ups(conn, case_id) if f["passed"]]
             published = store.memory_of(conn, "past_case", case_id) is not None
         # Search before publishing, so the case cannot find itself. On a second try it is already there.
-        hits = await agent.search("finished", f"Open case. Summary: {finding['summary']}", CLOSEST + published)
-        hits = [h for h in hits if h["metadata"]["case_id"] != case_id][:CLOSEST]
+        hits = await agent.closest_cases(f"Open case. Summary: {finding['summary']}", CLOSEST,
+                                         case_id if published else None)
         near = [h["metadata"] for h in hits]
         for hit in hits:
             agent.step(f"Meko returned {hit['metadata']['case_id']} (score {hit.get('score', 0):.3f}, "
