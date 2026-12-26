@@ -19,6 +19,7 @@ if __name__ == "__main__":                          # before anything below can 
     os.environ.update({k: "" for k in KEYS}, MEKO_MCP_URL="http://127.0.0.1:9", REVIEWERS="")
 sys.path[:0] = [str(ROOT / "backend"), str(ROOT / "src")]
 
+from psycopg import OperationalError                 # noqa: E402
 from anyio import to_thread                          # noqa: E402
 from starlette.applications import Starlette         # noqa: E402
 from starlette.responses import JSONResponse         # noqa: E402
@@ -53,6 +54,12 @@ class Demo:
     async def __call__(self, scope, receive, send):
         if scope["type"] != "http":
             return
+        try:
+            await self._answer_to(scope, receive, send)
+        except OperationalError:            # raised before anything was sent: main.py answers its own
+            await refuse(503, "The database cannot be reached. Try again soon.")(scope, receive, send)
+
+    async def _answer_to(self, scope, receive, send):
         path, method = scope["path"].removeprefix(scope.get("root_path", "")), scope["method"]
         headers = dict(scope["headers"])
         visitor = self._visitor(headers)

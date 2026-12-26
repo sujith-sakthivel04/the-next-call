@@ -1,7 +1,10 @@
 """Counts and limits every Gemini request, saves model names, and keeps answers for replay.
 The prompts and settings stay in src/nextcall (temperature 0)."""
+import asyncio
 import hashlib
 import json
+import os
+import threading
 from pathlib import Path
 
 from nextcall import gemini, meko
@@ -39,6 +42,13 @@ class _Counted:
         return response
 
 
+def _saved(path: Path) -> dict | None:
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):          # none yet, or an unreadable file: ask again
+        return None
+
+
 class Gemini:
     def __init__(self, reuse: bool = False):
         self.reuse = reuse
@@ -47,8 +57,8 @@ class Gemini:
         """call() uses nextcall's summarizer, comparer or generate. Answers are saved by input."""
         key = hashlib.sha256(json.dumps([gemini.MODEL, purpose, *key_parts], sort_keys=True).encode()).hexdigest()
         path = CACHE / f"{key}.json"
-        if self.reuse and path.exists():
-            return {**json.loads(path.read_text(encoding="utf-8")), "reused": True}
+        if self.reuse and (saved := _saved(path)):
+            return {**saved, "reused": True}
         if not isinstance(gemini._client, _Counted):
             gemini._client = _Counted(gemini.client())
         try:
@@ -58,8 +68,15 @@ class Gemini:
         except Exception as e:
             raise GeminiError(f"Gemini request failed ({type(e).__name__})") from e
         CACHE.mkdir(parents=True, exist_ok=True)
-        path.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
+        half = path.with_suffix(f".{os.getpid()}-{threading.get_ident()}")   # a crash never leaves half an answer behind
+        half.write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
+        half.replace(path)
         return {**out, "reused": False}
+
+
+async def ask(model, purpose: str, key_parts: list, call) -> dict:
+    """In a thread: a slow Gemini answer, or its retries, must not stop the API from answering everyone else."""
+    return await asyncio.to_thread(model.run, purpose, key_parts, call)
 
 
 def save_result(conn, purpose: str, subject_id: str, out: dict) -> None:

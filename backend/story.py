@@ -147,6 +147,8 @@ async def main() -> int:
     args.add_argument("--approve-as", help="approve without prompting, under this name")
     args.add_argument("--reuse-gemini", action="store_true")
     args.add_argument("--resume", action="store_true", help="carry on from the newly confirmed case")
+    args.add_argument("--gemini-limit", type=int, default=200, help="most Gemini calls for this run (200)")
+    args.add_argument("--search-limit", type=int, default=100, help="most Meko searches for this run (100)")
     args.add_argument("--erase-saved-run", action="store_true", help="wipe the run this database holds now")
     options = args.parse_args()
     if not options.resume and not options.erase_saved_run:
@@ -159,6 +161,7 @@ async def main() -> int:
             return 1
     sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
     approver = (lambda _: options.approve_as) if options.approve_as else ask_person
+    budget.start_step(options.gemini_limit, options.search_limit)
     start = budget.used()
     code = 0
     try:

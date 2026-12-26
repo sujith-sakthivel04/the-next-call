@@ -1,4 +1,5 @@
 """Live Meko, through the existing client. Returns parsed JSON and raises MekoError on any failure."""
+import asyncio
 import json
 from contextlib import asynccontextmanager
 
@@ -6,6 +7,7 @@ from nextcall import meko
 
 from . import budget
 
+WAIT = 60                          # seconds for one answer; without a limit a silent server would hold a case forever
 FORBIDDEN = ("memory_promote", "_delete", "_share", "_unshare")
 
 
@@ -30,7 +32,10 @@ class Meko:
             raise MekoError(f"{tool} is not allowed")
         budget.check_search(tool)
         try:
-            result = await meko.call(self.session, tool, args)
+            async with asyncio.timeout(WAIT):
+                result = await meko.call(self.session, tool, args)
+        except TimeoutError as e:
+            raise MekoError(f"{tool} failed: no answer in {WAIT} seconds") from e
         except Exception as e:
             raise MekoError(f"{tool} failed: {type(e).__name__}") from e
         body = parse(result)
@@ -52,9 +57,11 @@ async def open_meko():
         raise MekoError("MEKO_API_KEY is not set")
     connected = False
     try:
-        async with meko.session({"Authorization": f"Bearer {meko.KEY}"}) as session:
-            connected = True
-            yield Meko(session)
+        async with asyncio.timeout(WAIT) as waiting:
+            async with meko.session({"Authorization": f"Bearer {meko.KEY}"}) as session:
+                connected = True
+                waiting.reschedule(None)            # the limit is for connecting; each call has its own
+                yield Meko(session)
     except Exception as e:
         error = _leaf(e)
         if not connected:

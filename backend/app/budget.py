@@ -1,10 +1,11 @@
 """Call limits for the current step, counted from the ledger (data/ledger.jsonl, written for every call)."""
 import json
+import os
 
 from nextcall import meko
 
-# Step 2b allows 25 of each on top of what step 2 had already used.
-BEFORE_STEP = {"gemini": 15, "meko_searches": 8}
+# Counted from start_step(): the start of the API, or of a story or stream run.
+BEFORE_STEP = {"gemini": 0, "meko_searches": 0}
 STEP_LIMIT = {"gemini": 25, "meko_searches": 25}
 SEARCH_TOOLS = {"memory_search", "knowledgebase_search", "context_search", "datapack_search"}
 
@@ -16,10 +17,14 @@ class LimitReached(Exception):
 def used() -> dict:
     rows = []
     if meko.LEDGER.exists():
-        rows = [json.loads(line) for line in meko.LEDGER.read_text(encoding="utf-8").splitlines() if line.strip()]
-    return {"gemini": sum(r["tool"] == "gemini_request" for r in rows),
-            "meko_searches": sum(r["tool"] in SEARCH_TOOLS for r in rows),
-            "meko_calls": sum(not r["tool"].startswith("gemini") for r in rows)}
+        for line in meko.LEDGER.read_text(encoding="utf-8", errors="replace").splitlines():
+            try:
+                rows.append(json.loads(line)["tool"])
+            except (ValueError, KeyError, TypeError):
+                continue                   # half a line, left by a crash
+    return {"gemini": sum(tool == "gemini_request" for tool in rows),
+            "meko_searches": sum(tool in SEARCH_TOOLS for tool in rows),
+            "meko_calls": sum(not tool.startswith("gemini") for tool in rows)}
 
 
 def start_step(gemini: int, meko_searches: int) -> None:
@@ -29,9 +34,14 @@ def start_step(gemini: int, meko_searches: int) -> None:
         BEFORE_STEP[key], STEP_LIMIT[key] = now[key], limit
 
 
+def start_server() -> None:
+    """The API's limits, counted from its start."""
+    start_step(int(os.environ.get("GEMINI_CALL_LIMIT") or 100), int(os.environ.get("MEKO_SEARCH_LIMIT") or 100))
+
+
 def _check(key: str, name: str) -> None:
     if used()[key] >= BEFORE_STEP[key] + STEP_LIMIT[key]:
-        raise LimitReached(f"{name} limit of {STEP_LIMIT[key]} for this step reached")
+        raise LimitReached(f"{name} limit of {STEP_LIMIT[key]} for this run reached")
 
 
 def check_search(tool: str) -> None:

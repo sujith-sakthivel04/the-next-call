@@ -6,7 +6,7 @@ from nextcall import compare
 
 from .. import db, frozen, llm, policy, store
 from ..meko_client import MekoError
-from .base import FAILURES, STOPS, Run
+from .base import FAILURES, ODD, STOPS, Run
 from .playbook import asks
 
 AGENT = "nextcall_review"
@@ -22,9 +22,9 @@ async def _signals(agent: Run, case_id: str) -> tuple[dict, dict, list[str]]:
                          ("chat_finding", f"Chat finding for {case_id}:")):
         best = None
         for row in rows:
-            if row.get("data", "").startswith(prefix):
-                meta = (await agent.read_memory("signals", row["id"])).get("metadata") or {}
-                if meta.get("kind") == kind and meta.get("case_id") == case_id and (
+            if str(row.get("data")).startswith(prefix):
+                meta = (await agent.read_memory("signals", row["id"])).get("metadata")
+                if isinstance(meta, dict) and meta.get("kind") == kind and meta.get("case_id") == case_id and (
                         best is None or len(meta.get("follow_ups", ())) > len(best.get("follow_ups", ()))):
                     best, best_id = meta, row["id"]
         if best is None:
@@ -141,6 +141,12 @@ async def run(meko, packs, model, case_id: str, notice: str = "something was pub
                        f"{[p.id for p in supports]}")
         agent.step(f"{len(lessons)} approved lessons found")
 
+        with db.connect() as conn:             # only a check: the lesson itself is always read from Meko
+            lost = [l.id for l in store.policy_lessons(conn) if policy.can_apply(case(), l)
+                    and store.memory_of(conn, "lesson", l.id) and l.id not in {x.id for x in lessons}]
+        if lost:
+            raise MekoError(f"Meko did not return {', '.join(lost)}, which could apply to this case")
+
         possible = [l.id for l in lessons if policy.can_apply(case(), l)]
         if lessons and not possible:
             agent.step("no lesson is about this check and event order, so nothing was searched or compared")
@@ -160,7 +166,7 @@ async def run(meko, packs, model, case_id: str, notice: str = "something was pub
             # A finished case can belong to a lesson that was published before it.
             lessons = [replace(l, supports=l.supports + tuple(p for p in members.get(l.id, ()) if p.id not in
                                                               {s.id for s in l.supports})) for l in lessons]
-            out = model.run("compare", [compare.SYSTEM[2], chat["summary"], summaries],
+            out = await llm.ask(model, "compare", [compare.SYSTEM[2], chat["summary"], summaries],
                             lambda: compare.compare(2, chat["summary"], summaries))
             agent.step(llm.model_line(out))
             with db.connect() as conn:
@@ -191,7 +197,7 @@ async def run(meko, packs, model, case_id: str, notice: str = "something was pub
         failure = str(e)
         agent.step(f"FAILED: {failure}")
         stop = e if isinstance(e, STOPS) else None
-    except (KeyError, IndexError, TypeError, AttributeError) as e:      # an answer in a form nobody expected
+    except ODD as e:
         failure = f"an agent's evidence was not in the expected form ({type(e).__name__})"
         agent.step(f"FAILED: {failure}")
 

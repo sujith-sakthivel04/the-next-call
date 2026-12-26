@@ -38,8 +38,10 @@ def checked(text: str, chat: list[dict]) -> dict:
         found = {k: found[k] for k in ("reason", "check_message", "passed_check", "reason_message")}
     except (ValueError, KeyError, TypeError):
         raise llm.GeminiError("Gemini's chat reading was not in the expected form") from None
-    if found["passed_check"] not in (True, False, None):
+    if not isinstance(found["passed_check"], bool | None):          # 1 is not true
         raise llm.GeminiError("Gemini's passed_check was not true, false or null")
+    if not isinstance(found["reason"], str | None):
+        raise llm.GeminiError("Gemini's reason was not text or null")
     return {**found, "quote": _message(chat, found["reason_message"], "customer"),
             "check_asked": _message(chat, found["check_message"], "bank")}
 
@@ -68,7 +70,7 @@ async def run(meko, packs, model, case_id: str, saved_summary: str | None = None
         if trick := guard.steering(chat):
             return await _set_aside(agent, case_id, trick)
         raw = numbered(chat)
-        read = model.run("chat", [PROMPT, raw], lambda: gemini.generate(PROMPT, raw, json_mode=True))
+        read = await llm.ask(model, "chat", [PROMPT, raw], lambda: gemini.generate(PROMPT, raw, json_mode=True))
         agent.step(llm.model_line(read))
         with db.connect() as conn:
             llm.save_result(conn, "chat", case_id, read)
@@ -79,7 +81,7 @@ async def run(meko, packs, model, case_id: str, saved_summary: str | None = None
             types = {e["id"]: e for e in events}
             case = {"events": [{**s, "detail": types[s["id"]]["detail"]} for s in signals(events)],
                     "chat": [{"speaker": m["sender"], "text": guard.plain(m["text"])} for m in chat]}
-            summary = model.run("summary", [summarize.PROMPT, summarize.render(case)],
+            summary = await llm.ask(model, "summary", [summarize.PROMPT, summarize.render(case)],
                                 lambda: summarize.summarize(case))
             agent.step(llm.model_line(summary))
             with db.connect() as conn:

@@ -135,7 +135,8 @@ def test_review_agent_gets_no_lesson_directly():
         await review.run(fake, packs, model, ELENA)
 
     run(go())
-    assert latest(ELENA)["result"] == "monitor"
+    # Not "ask", because the lesson is only used from Meko. Not "monitor" either: a missing lesson hides a match.
+    assert latest(ELENA)["result"] == "human_review"
 
 
 def test_review_searches_as_the_final_test_did():

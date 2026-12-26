@@ -117,7 +117,7 @@ async def confirmed(meko, packs, model, case_id: str, finding: dict | None) -> l
         usable = near and finding["passed_check"] and new["outcome"] == "confirmed"
         if usable:
             summaries = {m["case_id"]: m["summary"] for m in near}
-            out = model.run("learn", [compare.SYSTEM[2], finding["summary"], summaries],
+            out = await llm.ask(model, "learn", [compare.SYSTEM[2], finding["summary"], summaries],
                             lambda: compare.compare(2, finding["summary"], summaries))
             agent.step(llm.model_line(out))
             with db.connect() as conn:

@@ -67,12 +67,12 @@ def test_an_invented_takeover_is_ignored():
     assert review(fake, model)["evidence"]["past_case_ids"] == [FRENCH, NEW, "CASE-3790"]
 
 
-def test_a_lesson_changed_in_meko_is_ignored():
+def test_a_lesson_changed_in_meko_is_not_used_and_a_person_looks():
     fake = FakeMeko()
     _, model, _ = run(up_to_published(fake))
     lesson = next(m for m in fake.memories.values() if m["metadata"]["kind"] == "lesson")
     lesson["metadata"]["supports"][0]["case_id"] = "CASE-3790"
-    assert review(fake, model)["result"] == "monitor"
+    assert review(fake, model)["result"] == "human_review"
 
 
 def test_an_answer_in_an_unexpected_form_goes_to_a_person():

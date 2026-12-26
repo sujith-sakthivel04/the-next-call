@@ -1,11 +1,20 @@
 """API request and response shapes."""
-from datetime import date, datetime
+from datetime import date, datetime, timezone
 from typing import Annotated, Literal
 
-from pydantic import AwareDatetime, BaseModel, Field, StringConstraints
+from pydantic import AfterValidator, AwareDatetime, BaseModel, Field, StringConstraints
 
 Text = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=500)]
 Id = Annotated[str, StringConstraints(pattern=r"^[A-Za-z0-9._-]{1,64}$")]
+
+
+def _in_range(at: datetime) -> datetime:
+    if not datetime(2000, 1, 1, tzinfo=timezone.utc) <= at < datetime(2100, 1, 1, tzinfo=timezone.utc):
+        raise ValueError("the date must be between 2000 and 2099")
+    return at
+
+
+When = Annotated[AwareDatetime, AfterValidator(_in_range)]
 Result = Literal["monitor", "ask_another_question", "human_review"]
 
 
@@ -216,7 +225,7 @@ class NewEvent(BaseModel):
     id: Id
     account_id: Id
     type: Annotated[str, StringConstraints(pattern=r"^[a-z_]{1,40}$")]
-    occurred_at: AwareDatetime
+    occurred_at: When
     detail: str = Field("", max_length=500)
 
 
@@ -226,7 +235,7 @@ class EventBatch(BaseModel):
 
 class NewMessage(BaseModel):
     sender: Literal["bank", "customer"]
-    text: Annotated[str, StringConstraints(min_length=1, max_length=2000)]
+    text: Annotated[str, StringConstraints(max_length=2000, pattern=r"\S")]
 
 
 class NewCase(BaseModel):
@@ -235,7 +244,7 @@ class NewCase(BaseModel):
     name: str | None = Field(None, max_length=100)
     language: Literal["en", "es", "fr", "zh"]
     check_question: Text
-    contacted_at: AwareDatetime
+    contacted_at: When
     chat: list[NewMessage] = Field(min_length=1, max_length=100)
 
 

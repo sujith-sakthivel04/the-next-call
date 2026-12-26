@@ -16,6 +16,11 @@ EVENTS = {"sim_change": "SIM changed", "device_registered": "new phone signed in
           "payee_added": "new payee added", "limit_increase": "daily limit raised"}
 
 
+def _line(text) -> str:
+    """On one line, so that text written by a person or a model cannot add a heading or a list to the report."""
+    return " ".join(str(text).split())
+
+
 def write(conn, lesson_id: str) -> str:
     view, row = service.lesson_view(conn, lesson_id), store.lesson(conn, lesson_id)
     past = {p["id"]: p for p in store.past_cases(conn)}
@@ -27,9 +32,9 @@ def write(conn, lesson_id: str) -> str:
                 f"- Outcome: {'confirmed takeover' if p['outcome'] == 'confirmed' else 'genuine customer'}, incident "
                 f"{p['incident']}, {p['decided_on'] or 'date not recorded'}",
                 f"- Chat language: {LANGUAGES.get(p['language'], p['language'])}",
-                f"- Reason given, as the conversation agent read it: {read['reason'] if read and read['reason'] else 'not recorded'}",
+                f"- Reason given, as the conversation agent read it: {_line(read['reason']) if read and read['reason'] else 'not recorded'}",
                 f"- Account events: {order}",
-                f"- Investigation note: {p['note']}",
+                f"- Investigation note: {_line(p['note'])}",
                 f"- Meko memory: {store.memory_of(conn, 'past_case', case_id) or 'not recorded'}", ""]
 
     lines = [f"# {lesson_id}: “{row['check_question']}” was not enough", "",

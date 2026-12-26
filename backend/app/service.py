@@ -177,12 +177,17 @@ def record_follow_up(conn, case_id: str, question: str, passed: bool, note: str,
     """The answer to the question that the latest recommendation suggested. Nothing else can be recorded."""
     db.lock(conn)
     _open(conn, case_id)
-    last = store.decisions(conn, case_id)[-1]
-    suggested = last["playbook"]["question"] if last["result"] == policy.ASK and last["playbook"] else None
+    last = next(iter(store.decisions(conn, case_id)[-1:]), None)      # none if taking the case in was cut short
+    suggested = last["playbook"]["question"] if last and last["result"] == policy.ASK and last["playbook"] else None
     if suggested is None:
         raise Refused(f"No follow-up question is suggested for {case_id} now.")
     if question != suggested:
         raise Refused(f'The question suggested now is "{suggested}".')
+    before = next((f for f in store.follow_ups(conn, case_id) if f["question"] == question), None)
+    if before and before["passed"] == passed:
+        return                             # saved before, but the review after it was cut short: review again
+    if before:
+        raise Refused("Another answer to this question is already recorded.")
     conn.execute("INSERT INTO follow_ups (case_id, decision_id, question, passed, note, recorded_by) "
                  "VALUES (%s, %s, %s, %s, %s, %s)", (case_id, last["id"], question, passed, note, by))
 

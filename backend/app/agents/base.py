@@ -8,7 +8,17 @@ from ..meko_client import MekoError
 
 FAILURES = (MekoError, llm.GeminiError, llm.QuotaExhausted, budget.LimitReached)
 MOST_HITS = 27                     # most results asked for when some of the closest had to be ignored
+ODD = (KeyError, IndexError, TypeError, AttributeError, ValueError)     # an answer in a form nobody expected
 STOPS = (llm.QuotaExhausted, budget.LimitReached)   # the whole run must stop, not just this case
+
+
+def _part(body, key: str, kind: type, tool: str):
+    """One part of a Meko answer. An answer without it is a failure: read as "nothing found", it could hide a match."""
+    found = body.get(key) if isinstance(body, dict) else None
+    if not isinstance(found, kind) or not found and kind is str \
+            or kind is list and not all(isinstance(row, dict) for row in found):
+        raise MekoError(f"{tool} gave an answer in an unexpected form")
+    return found
 
 
 class NeedsReading(Exception):
@@ -39,14 +49,14 @@ class Run:
         made = await self.meko.call("conversation_create", {
             "agent_id": self.agent_id, "datapack_id": self.packs["traces"],
             "title": f"{self.agent_id} {self.case_id or ''}".strip()})
-        self.conversation_id = made["id"]
+        self.conversation_id = _part(made, "id", str, "conversation_create")
         self.step(f"Meko conversation {self.conversation_id}")
 
     async def add_memory(self, role: str, kind: str, subject_id: str, text: str, metadata: str) -> str:
         made = await self.meko.call("memory_add", {
             "text": text, "metadata": metadata, "conversation_id": self.conversation_id,
             "agent_id": self.agent_id, "datapack_id": self.packs[role]})
-        added = [r for r in made.get("results", []) if r.get("event") == "ADD" and r.get("id")]
+        added = [r for r in _part(made, "results", list, "memory_add") if r.get("event") == "ADD" and r.get("id")]
         if len(added) != 1:
             raise MekoError(f"memory_add did not return one new id for {subject_id}")
         if added[0].get("memory") != text:
@@ -57,9 +67,9 @@ class Run:
 
     async def search(self, role: str, query: str, limit: int) -> list[dict]:
         self.step(f"memory_search in {role} (limit {limit}): {query}")
-        return (await self.meko.call("memory_search", {
+        return _part(await self.meko.call("memory_search", {
             "query": query, "conversation_id": self.conversation_id, "datapack_id": self.packs[role],
-            "agent_id": self.agent_id, "limit": limit})).get("results", [])
+            "agent_id": self.agent_id, "limit": limit}), "results", list, "memory_search")
 
     async def closest_cases(self, query: str, limit: int, skip: str | None = None) -> list[dict]:
         """The closest finished cases, each once, best first. A case saved twice (a retry after a lost answer) would
@@ -69,7 +79,7 @@ class Run:
         while True:
             hits, good, ignored = await self.search("finished", query, ask), {}, []
             for hit in hits:
-                meta = hit.get("metadata") or {}
+                meta = hit["metadata"] if isinstance(hit.get("metadata"), dict) else {}
                 case_id = meta.get("case_id")
                 if not self._agrees(meta):
                     ignored.append(f"ignored memory {hit.get('id')}: it does not match the bank's record of a "
@@ -94,17 +104,20 @@ class Run:
         return known == {"outcome": meta.get("outcome"), "incident": meta.get("incident")}
 
     async def read_memory(self, role: str, memory_id: str) -> dict:
-        return await self.meko.call("memory_get_by_id", {
+        found = await self.meko.call("memory_get_by_id", {
             "memory_id": memory_id, "conversation_id": self.conversation_id,
             "datapack_id": self.packs[role], "agent_id": self.agent_id})
+        if not isinstance(found, dict):
+            raise MekoError("memory_get_by_id gave an answer in an unexpected form")
+        return found
 
     async def list_memories(self, role: str) -> list[dict]:
         """Every page of the datapack."""
         rows, page = [], 1
         while True:
-            got = (await self.meko.call("memory_get_all", {
+            got = _part(await self.meko.call("memory_get_all", {
                 "conversation_id": self.conversation_id, "datapack_id": self.packs[role],
-                "agent_id": self.agent_id, "page": page, "page_size": 100})).get("memories", [])
+                "agent_id": self.agent_id, "page": page, "page_size": 100}), "memories", list, "memory_get_all")
             rows += got
             if len(got) < 100:
                 return rows
@@ -116,7 +129,7 @@ class Run:
             "conversation_id": self.conversation_id, "agent_id": self.agent_id, "datapack_id": self.packs["traces"],
             "input": f"Run {self.agent_id} for {self.case_id or 'the finished cases'}.",
             "output": "\n".join([*self.steps, f"Decided: {decided}"]), "reasoning": why})
-        self.message_id = made.get("message_id")
+        self.message_id = made.get("message_id") if isinstance(made, dict) else None
 
     def record(self, conn, failure: str | None = None) -> None:
         self.run_row = conn.execute(

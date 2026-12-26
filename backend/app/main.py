@@ -4,8 +4,9 @@ from types import SimpleNamespace
 from typing import Annotated
 
 from fastapi import Depends, FastAPI, Request
+from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse, PlainTextResponse
-from psycopg import DataError
+from psycopg import DataError, OperationalError
 
 from . import auth, budget, db, llm, models, seed, service, store, workflow
 from .meko_client import MekoError, open_meko
@@ -19,6 +20,7 @@ async def lifespan(app: FastAPI):
     with db.connect() as conn:
         db.migrate(conn)
         seed.seed_if_empty(conn)
+    budget.start_server()
     yield
 
 
@@ -41,6 +43,19 @@ def refused(request: Request, error: service.Refused):
 @app.exception_handler(DataError)
 def unstorable(request: Request, error: DataError):
     return JSONResponse(status_code=422, content={"detail": "This holds a value that cannot be stored."})
+
+
+@app.exception_handler(RequestValidationError)
+def invalid(request: Request, error: RequestValidationError):
+    """What is wrong and where, without repeating what was sent: broken characters could not be sent back."""
+    return JSONResponse(status_code=422, content={"detail": [
+        {"loc": [str(part).encode("utf-8", "replace").decode() for part in e["loc"]], "msg": e["msg"],
+         "type": e["type"]} for e in error.errors()]})
+
+
+@app.exception_handler(OperationalError)
+def database_down(request: Request, error: OperationalError):
+    return JSONResponse(status_code=503, content={"detail": "The database cannot be reached. Try again soon."})
 
 
 @app.exception_handler(MekoError)

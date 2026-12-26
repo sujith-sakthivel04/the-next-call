@@ -6,7 +6,7 @@ from weakref import WeakValueDictionary
 
 from . import db, policy, service, store
 from .agents import account, conversation, learning, report, review
-from .agents.base import FAILURES, STOPS, NeedsReading, Run
+from .agents.base import FAILURES, ODD, STOPS, NeedsReading, Run
 from .meko_client import MekoError
 
 
@@ -34,6 +34,8 @@ async def _review(open_meko, packs, model, case_id: str, notice: str) -> dict:
             return decision or await review.run(fresh, packs, model, case_id, notice)
     except MekoError as e:                 # no session at all: still never a guess
         return review.failed(case_id, str(e))
+    except ODD as e:
+        return review.failed(case_id, f"an answer was not in the expected form ({type(e).__name__})")
 
 
 async def _read(meko, packs, model, case_id: str) -> None:
@@ -104,7 +106,7 @@ async def _publish(open_meko, lesson_id: str, approved_by: str) -> None:
             await report.save(meko, packs, lesson_id)
     except STOPS:
         raise
-    except FAILURES as e:
+    except (*FAILURES, *ODD) as e:
         raise PublishFailed(f"{lesson_id} is approved but was NOT published to Meko: {e}. The recommendations "
                             "are unchanged. Approve it again to retry.") from None
 
@@ -137,16 +139,18 @@ async def take_in(open_meko, model, case: dict) -> dict:
 
 async def follow_up(open_meko, model, case_id: str, question: str, passed: bool, note: str, by: str) -> dict:
     """The answer goes to the bank's records, then through Meko to a fresh review."""
-    with db.connect() as conn:
-        service.record_follow_up(conn, case_id, question, passed, note, by)
-        packs = store.datapacks(conn)
-    return await _review(open_meko, packs, model, case_id, "a follow-up answer was recorded")
+    async with _one_at_a_time(case_id):
+        with db.connect() as conn:
+            service.record_follow_up(conn, case_id, question, passed, note, by)
+            packs = store.datapacks(conn)
+        return await _review(open_meko, packs, model, case_id, "a follow-up answer was recorded")
 
 
 async def close(open_meko, model, case_id: str, outcome: str, incident: str, note: str, by: str,
                 decided_on=None) -> dict:
     """Closes a case, shares it, and learns from it. Sending the same outcome again retries what failed."""
-    async with _one_at_a_time(case_id):
+    # One case at a time learns: two at once would not find each other, or would draft the same lesson twice.
+    async with _one_at_a_time(case_id), _one_at_a_time("learning"):
         return await _close(open_meko, model, case_id, outcome, incident, note, by, decided_on)
 
 
@@ -174,8 +178,8 @@ async def _close(open_meko, model, case_id: str, outcome: str, incident: str, no
                 await learning.publish_past_case(meko, packs, case_id, finding)
     except STOPS:
         raise
-    except (*FAILURES, NeedsReading) as e:
-        problem = str(e)
+    except (*FAILURES, *ODD, NeedsReading) as e:
+        problem = str(e) or type(e).__name__
     with db.connect() as conn:
         if not problem and not _learned(conn, case_id, outcome):
             problem = "the learning agent could not finish"
@@ -184,7 +188,7 @@ async def _close(open_meko, model, case_id: str, outcome: str, incident: str, no
                                 f"{problem}. Send the same outcome again to retry.")
         # Only a case with a question suggested can change: that question may have just been fooled.
         waiting = {c["id"] for c in store.cases(conn, "open")
-                   if store.decisions(conn, c["id"])[-1]["result"] == policy.ASK
+                   if any(d["result"] == policy.ASK for d in store.decisions(conn, c["id"])[-1:])
                    and policy.same_order(store.policy_events(conn, c["id"]), store.policy_events(conn, case_id))}
     decisions = await review_open_cases(open_meko, model, "a case was closed", waiting) \
         if waiting and outcome == "confirmed" else []

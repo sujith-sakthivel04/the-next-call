@@ -79,7 +79,7 @@ def lesson(conn, lesson_id: str) -> dict | None:
 
 
 def lesson_ids(conn) -> list[str]:
-    return [r["id"] for r in conn.execute("SELECT id FROM lessons ORDER BY id")]
+    return [r["id"] for r in conn.execute("SELECT id FROM lessons ORDER BY drafted_at, length(id), id")]
 
 
 def supporting_ids(conn, lesson_id: str) -> list[str]:

@@ -130,8 +130,8 @@ def decide(case: OpenCase, lessons: list[Lesson]) -> Decision:
         return Decision(REVIEW, "Missing evidence: it is not known whether the check was passed.", evidence)
     if not case.events:
         return Decision(REVIEW, "Missing evidence: the case has no account events.", evidence)
-    if case.follow_ups and not case.follow_ups[-1].passed:
-        return Decision(REVIEW, f'The customer did not pass the follow-up question "{check}".', evidence)
+    if failed := next((f.question for f in case.follow_ups if not f.passed), None):
+        return Decision(REVIEW, f'The customer did not pass the follow-up question "{failed}".', evidence)
     if not case.passed_check:
         return Decision(REVIEW, f'The customer did not pass "{case.check_question}".', evidence)
     if not live:
