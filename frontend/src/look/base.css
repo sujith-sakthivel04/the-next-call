@@ -295,6 +295,8 @@ h2 {
 }
 #menu {
   display: none;
+  flex: none;
+  white-space: nowrap;
   min-height: 44px;
   font-weight: 600;
 }
@@ -396,8 +398,19 @@ h2 {
   #brand {
     font-size: 18px;
   }
-  #time {
-    min-width: 0;
+  #time span {
+    display: none; /* the dot stays */
+  }
+}
+@media (max-width: 380px) {
+  #brand {
+    font-size: 15px;
+    gap: 8px;
+  }
+}
+@media (max-width: 345px) {
+  #brand {
+    font-size: 0; /* only the receiver */
   }
 }
 @media (prefers-reduced-motion: reduce) {
