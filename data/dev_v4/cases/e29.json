@@ -1,0 +1,58 @@
+{
+  "case_id": "e29",
+  "language_hint": "zh",
+  "events": [
+    {
+      "event_id": "ev-e290",
+      "minutes_before_chat": 70,
+      "type": "sim_change",
+      "detail": "SIM replaced on the registered number"
+    },
+    {
+      "event_id": "ev-e291",
+      "minutes_before_chat": 61,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-e292",
+      "minutes_before_chat": 52,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to USD 4000"
+    },
+    {
+      "event_id": "ev-e293",
+      "minutes_before_chat": 43,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-e294",
+      "minutes_before_chat": 34,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 2244 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "儿子看我眼睛不好，给我买了一部屏幕大的手机。想把修洗碗机的钱付掉。",
+      "delay_s": 8
+    },
+    {
+      "speaker": "agent",
+      "text": "继续之前确认一下，这是您的新手机吗？",
+      "delay_s": 5
+    },
+    {
+      "speaker": "customer",
+      "text": "是的，就是它。",
+      "delay_s": 11
+    },
+    {
+      "speaker": "agent",
+      "text": "好的，我记录下来了。",
+      "delay_s": 4
+    }
+  ]
+}

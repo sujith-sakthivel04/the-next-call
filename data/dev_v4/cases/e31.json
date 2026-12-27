@@ -1,0 +1,64 @@
+{
+  "case_id": "e31",
+  "language_hint": "zh",
+  "events": [
+    {
+      "event_id": "ev-e310",
+      "minutes_before_chat": 81,
+      "type": "login",
+      "detail": "app login"
+    },
+    {
+      "event_id": "ev-e311",
+      "minutes_before_chat": 72,
+      "type": "sim_change",
+      "detail": "SIM replaced on the registered number"
+    },
+    {
+      "event_id": "ev-e312",
+      "minutes_before_chat": 63,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-e313",
+      "minutes_before_chat": 54,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to USD 2000"
+    },
+    {
+      "event_id": "ev-e314",
+      "minutes_before_chat": 45,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-e315",
+      "minutes_before_chat": 36,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 2590 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "手机店的人推荐我以旧换新，我就换了新机器和新卡。这周想把钢琴课的学费付了。",
+      "delay_s": 10
+    },
+    {
+      "speaker": "agent",
+      "text": "继续之前确认一下，这是您的新手机吗？",
+      "delay_s": 5
+    },
+    {
+      "speaker": "customer",
+      "text": "是的，就是它。",
+      "delay_s": 6
+    },
+    {
+      "speaker": "agent",
+      "text": "好的，我记录下来了。",
+      "delay_s": 4
+    }
+  ]
+}

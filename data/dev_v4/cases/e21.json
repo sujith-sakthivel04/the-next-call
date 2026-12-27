@@ -1,0 +1,58 @@
+{
+  "case_id": "e21",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-e210",
+      "minutes_before_chat": 76,
+      "type": "sim_change",
+      "detail": "SIM replaced on the registered number"
+    },
+    {
+      "event_id": "ev-e211",
+      "minutes_before_chat": 67,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-e212",
+      "minutes_before_chat": 58,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to USD 3000"
+    },
+    {
+      "event_id": "ev-e213",
+      "minutes_before_chat": 49,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-e214",
+      "minutes_before_chat": 40,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 860 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "My grandchildren gave me a new mobile for my seventieth birthday. I'd like to pay the deposit for a dance class.",
+      "delay_s": 9
+    },
+    {
+      "speaker": "agent",
+      "text": "Before we go on, is this your new phone?",
+      "delay_s": 5
+    },
+    {
+      "speaker": "customer",
+      "text": "Yep, that is the one I use now.",
+      "delay_s": 9
+    },
+    {
+      "speaker": "agent",
+      "text": "Thanks, I have noted that.",
+      "delay_s": 4
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "case_id": "e18",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-e180",
+      "minutes_before_chat": 64,
+      "type": "login",
+      "detail": "app login"
+    },
+    {
+      "event_id": "ev-e181",
+      "minutes_before_chat": 55,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-e182",
+      "minutes_before_chat": 46,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-e183",
+      "minutes_before_chat": 37,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "My son's school trip has to be paid before noon. A glass of orange juice tipped all over my last phone and it never came back on.",
+      "delay_s": 15
+    },
+    {
+      "speaker": "agent",
+      "text": "Before we go on, is this your new phone?",
+      "delay_s": 5
+    },
+    {
+      "speaker": "customer",
+      "text": "Yep, that is the one I use now.",
+      "delay_s": 11
+    },
+    {
+      "speaker": "agent",
+      "text": "Thanks, I have noted that.",
+      "delay_s": 4
+    }
+  ]
+}

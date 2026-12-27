@@ -176,3 +176,51 @@ def judge_v3(events: list[dict], summary: str, past: dict[str, dict]) -> dict:
     return {"version": 3, "provided": list(past), "open_text": open_text, "past_texts": texts, "items": items,
             "result": result, "causes": causes, "failed": failed(items), "raw": res["text"],
             "model_version": res.get("model_version")}
+
+
+# ---- Version 4: version 2 unchanged, plus one question about the open case, asked only when v2 would flag. ----
+
+REASON_PROMPT_V4 = """You read a short text about a bank customer and a new phone.
+
+Copy the exact words from the text that state why the customer needed or got the new phone. Having, using or buying a new phone is not itself a reason. If the text states no reason, return null. Judge only what is written; never add a reason that is not stated.
+
+Reply with JSON only: {"reason": "<words copied exactly from the text>"} or {"reason": null}"""
+
+
+def check_reason_v4(answer: str, open_text: str) -> tuple[str, str | None]:
+    """(result, copied words). An answer that cannot be checked gives human_review."""
+    try:
+        data = json.loads(answer)
+    except ValueError:
+        return "human_review", None
+    if not isinstance(data, dict) or "reason" not in data:
+        return "human_review", None
+    words = data["reason"]
+    if words is None:
+        return "monitor", None
+    if isinstance(words, str) and copied_from(words, open_text):
+        return "ask_another_question", words
+    return "human_review", None
+
+
+def compare_v2_case(events: list[dict], summary: str, past: dict[str, dict]) -> dict:
+    """Version 2 as it is: same prompt, order checked in code. `past` is {id: {"summary", "events", "outcome"}}."""
+    res = compare(2, summary, {k: p["summary"] for k, p in past.items()})
+    items = {k: {"same_reason": res["items"].get(k, {}).get("same_reason"), "why": res["items"].get(k, {}).get("why", ""),
+                 "same_event_order": order.order_matches(events, p["events"])} for k, p in past.items()}
+    return {"items": items, "raw": res["text"], "model_version": res.get("model_version")}
+
+
+def judge_v4(events: list[dict], summary: str, past: dict[str, dict], v2: dict | None = None) -> dict:
+    """The whole of version 4 for one open case. `v2` may be a saved compare_v2_case() answer."""
+    v2 = v2 or compare_v2_case(events, summary, past)
+    flag, causes = decide(v2["items"], {k: p["outcome"] for k, p in past.items()})
+    open_text = reason_only(summary, events)
+    result, words, raw, model_version = "monitor", None, None, None
+    if flag and open_text:
+        out = gemini.generate(REASON_PROMPT_V4, "TEXT\n" + open_text, json_mode=True)
+        raw, model_version = out["text"], out.get("model_version")
+        result, words = check_reason_v4(raw, open_text)
+    return {"version": 4, "v2": v2, "v2_flag": flag, "causes": causes, "open_text": open_text,
+            "asked": raw is not None, "reason_words": words, "reason_raw": raw,
+            "model_version": model_version, "failed": failed(v2["items"]), "result": result}

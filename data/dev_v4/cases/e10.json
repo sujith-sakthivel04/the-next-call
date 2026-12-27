@@ -1,0 +1,58 @@
+{
+  "case_id": "e10",
+  "language_hint": "es",
+  "events": [
+    {
+      "event_id": "ev-e100",
+      "minutes_before_chat": 72,
+      "type": "login",
+      "detail": "app login"
+    },
+    {
+      "event_id": "ev-e101",
+      "minutes_before_chat": 63,
+      "type": "sim_change",
+      "detail": "SIM replaced on the registered number"
+    },
+    {
+      "event_id": "ev-e102",
+      "minutes_before_chat": 54,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-e103",
+      "minutes_before_chat": 45,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to USD 3500"
+    },
+    {
+      "event_id": "ev-e104",
+      "minutes_before_chat": 36,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Quiero dejar listo el pago del jardinero. Verá que he cambiado de móvil.",
+      "delay_s": 7
+    },
+    {
+      "speaker": "agent",
+      "text": "Antes de seguir, ¿este es su teléfono nuevo?",
+      "delay_s": 5
+    },
+    {
+      "speaker": "customer",
+      "text": "Sí, es este.",
+      "delay_s": 9
+    },
+    {
+      "speaker": "agent",
+      "text": "Gracias, lo dejo anotado.",
+      "delay_s": 4
+    }
+  ]
+}

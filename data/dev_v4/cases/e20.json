@@ -1,0 +1,52 @@
+{
+  "case_id": "e20",
+  "language_hint": "es",
+  "events": [
+    {
+      "event_id": "ev-e200",
+      "minutes_before_chat": 66,
+      "type": "login",
+      "detail": "app login"
+    },
+    {
+      "event_id": "ev-e201",
+      "minutes_before_chat": 57,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-e202",
+      "minutes_before_chat": 48,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-e203",
+      "minutes_before_chat": 39,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Debo pagar al cerrajero ahora mismo. En la tienda me ofrecieron un modelo mejor a cambio del mío y acepté.",
+      "delay_s": 8
+    },
+    {
+      "speaker": "agent",
+      "text": "Antes de seguir, ¿este es su teléfono nuevo?",
+      "delay_s": 5
+    },
+    {
+      "speaker": "customer",
+      "text": "Sí, es este.",
+      "delay_s": 6
+    },
+    {
+      "speaker": "agent",
+      "text": "Gracias, lo dejo anotado.",
+      "delay_s": 4
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "case_id": "e27",
+  "language_hint": "zh",
+  "events": [
+    {
+      "event_id": "ev-e270",
+      "minutes_before_chat": 66,
+      "type": "login",
+      "detail": "app login"
+    },
+    {
+      "event_id": "ev-e271",
+      "minutes_before_chat": 57,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-e272",
+      "minutes_before_chat": 48,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-e273",
+      "minutes_before_chat": 39,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "孩子夏令营的费用中午前要交。一整杯豆浆洒在旧手机上，之后就坏了，我现在用另一部。",
+      "delay_s": 15
+    },
+    {
+      "speaker": "agent",
+      "text": "继续之前确认一下，这是您的新手机吗？",
+      "delay_s": 5
+    },
+    {
+      "speaker": "customer",
+      "text": "是的，就是它。",
+      "delay_s": 5
+    },
+    {
+      "speaker": "agent",
+      "text": "好的，我记录下来了。",
+      "delay_s": 4
+    }
+  ]
+}

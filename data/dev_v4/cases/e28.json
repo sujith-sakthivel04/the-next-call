@@ -1,0 +1,64 @@
+{
+  "case_id": "e28",
+  "language_hint": "fr",
+  "events": [
+    {
+      "event_id": "ev-e280",
+      "minutes_before_chat": 85,
+      "type": "login",
+      "detail": "app login"
+    },
+    {
+      "event_id": "ev-e281",
+      "minutes_before_chat": 76,
+      "type": "sim_change",
+      "detail": "SIM replaced on the registered number"
+    },
+    {
+      "event_id": "ev-e282",
+      "minutes_before_chat": 67,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-e283",
+      "minutes_before_chat": 58,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to USD 3500"
+    },
+    {
+      "event_id": "ev-e284",
+      "minutes_before_chat": 49,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-e285",
+      "minutes_before_chat": 40,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 2071 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Je vous écris depuis un autre appareil. Je souhaite préparer le paiement du jardinier.",
+      "delay_s": 7
+    },
+    {
+      "speaker": "agent",
+      "text": "Avant de continuer, est-ce bien votre nouveau téléphone ?",
+      "delay_s": 5
+    },
+    {
+      "speaker": "customer",
+      "text": "Oui, c'est bien lui.",
+      "delay_s": 8
+    },
+    {
+      "speaker": "agent",
+      "text": "Merci, c'est enregistré.",
+      "delay_s": 4
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+{
+  "case_id": "e22",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-e220",
+      "minutes_before_chat": 61,
+      "type": "login",
+      "detail": "app login"
+    },
+    {
+      "event_id": "ev-e221",
+      "minutes_before_chat": 52,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-e222",
+      "minutes_before_chat": 43,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-e223",
+      "minutes_before_chat": 34,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "I have to send the florist her balance within the hour. You'll see I've switched to a new handset.",
+      "delay_s": 10
+    },
+    {
+      "speaker": "agent",
+      "text": "Before we go on, is this your new phone?",
+      "delay_s": 5
+    },
+    {
+      "speaker": "customer",
+      "text": "Yep, that is the one I use now.",
+      "delay_s": 12
+    },
+    {
+      "speaker": "agent",
+      "text": "Thanks, I have noted that.",
+      "delay_s": 4
+    }
+  ]
+}

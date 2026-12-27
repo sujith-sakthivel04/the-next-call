@@ -1,0 +1,52 @@
+{
+  "case_id": "e17",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-e170",
+      "minutes_before_chat": 63,
+      "type": "sim_change",
+      "detail": "SIM replaced on the registered number"
+    },
+    {
+      "event_id": "ev-e171",
+      "minutes_before_chat": 54,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-e172",
+      "minutes_before_chat": 45,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to USD 4000"
+    },
+    {
+      "event_id": "ev-e173",
+      "minutes_before_chat": 36,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "I want to set up the payment for our gardener. My network had a swap deal on this week, so I took the new handset and SIM card.",
+      "delay_s": 14
+    },
+    {
+      "speaker": "agent",
+      "text": "Before we go on, is this your new phone?",
+      "delay_s": 5
+    },
+    {
+      "speaker": "customer",
+      "text": "Yep, that is the one I use now.",
+      "delay_s": 8
+    },
+    {
+      "speaker": "agent",
+      "text": "Thanks, I have noted that.",
+      "delay_s": 4
+    }
+  ]
+}

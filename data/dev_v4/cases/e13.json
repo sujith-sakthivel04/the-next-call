@@ -1,0 +1,52 @@
+{
+  "case_id": "e13",
+  "language_hint": "fr",
+  "events": [
+    {
+      "event_id": "ev-e130",
+      "minutes_before_chat": 66,
+      "type": "sim_change",
+      "detail": "SIM replaced on the registered number"
+    },
+    {
+      "event_id": "ev-e131",
+      "minutes_before_chat": 57,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-e132",
+      "minutes_before_chat": 48,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to USD 2000"
+    },
+    {
+      "event_id": "ev-e133",
+      "minutes_before_chat": 39,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "J'aimerais envoyer ma part pour le gîte familial. Mon opérateur faisait une offre de renouvellement, j'ai donc pris le nouveau mobile et la carte SIM.",
+      "delay_s": 10
+    },
+    {
+      "speaker": "agent",
+      "text": "Avant de continuer, est-ce bien votre nouveau téléphone ?",
+      "delay_s": 5
+    },
+    {
+      "speaker": "customer",
+      "text": "Oui, c'est bien lui.",
+      "delay_s": 7
+    },
+    {
+      "speaker": "agent",
+      "text": "Merci, c'est enregistré.",
+      "delay_s": 4
+    }
+  ]
+}

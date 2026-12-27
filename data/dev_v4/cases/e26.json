@@ -1,0 +1,46 @@
+{
+  "case_id": "e26",
+  "language_hint": "zh",
+  "events": [
+    {
+      "event_id": "ev-e260",
+      "minutes_before_chat": 56,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-e261",
+      "minutes_before_chat": 47,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-e262",
+      "minutes_before_chat": 38,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "婚宴的订金一小时内得打过去。旧手机在出租车上丢了，一直没找回来，只好另买一部。",
+      "delay_s": 14
+    },
+    {
+      "speaker": "agent",
+      "text": "继续之前确认一下，这是您的新手机吗？",
+      "delay_s": 5
+    },
+    {
+      "speaker": "customer",
+      "text": "是的，就是它。",
+      "delay_s": 13
+    },
+    {
+      "speaker": "agent",
+      "text": "好的，我记录下来了。",
+      "delay_s": 4
+    }
+  ]
+}

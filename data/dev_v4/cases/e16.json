@@ -1,0 +1,52 @@
+{
+  "case_id": "e16",
+  "language_hint": "zh",
+  "events": [
+    {
+      "event_id": "ev-e160",
+      "minutes_before_chat": 62,
+      "type": "sim_change",
+      "detail": "SIM replaced on the registered number"
+    },
+    {
+      "event_id": "ev-e161",
+      "minutes_before_chat": 53,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-e162",
+      "minutes_before_chat": 44,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to USD 3500"
+    },
+    {
+      "event_id": "ev-e163",
+      "minutes_before_chat": 35,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "我想把家庭旅行我那一份转过去。运营商这几天有换机活动，我把手机和电话卡一起换了。",
+      "delay_s": 13
+    },
+    {
+      "speaker": "agent",
+      "text": "继续之前确认一下，这是您的新手机吗？",
+      "delay_s": 5
+    },
+    {
+      "speaker": "customer",
+      "text": "是的，就是它。",
+      "delay_s": 5
+    },
+    {
+      "speaker": "agent",
+      "text": "好的，我记录下来了。",
+      "delay_s": 4
+    }
+  ]
+}

@@ -1,0 +1,202 @@
+{
+ "e01": {
+  "label": "innocent",
+  "kind": "no_reason",
+  "scam": "A"
+ },
+ "e02": {
+  "label": "coached",
+  "kind": "coached",
+  "scam": "B"
+ },
+ "e03": {
+  "label": "coached",
+  "kind": "coached",
+  "scam": "B"
+ },
+ "e04": {
+  "label": "coached",
+  "kind": "coached",
+  "scam": "A"
+ },
+ "e05": {
+  "label": "innocent",
+  "kind": "different_reason",
+  "scam": "A"
+ },
+ "e06": {
+  "label": "coached",
+  "kind": "coached",
+  "scam": "B"
+ },
+ "e07": {
+  "label": "innocent",
+  "kind": "similar_reason",
+  "scam": "A"
+ },
+ "e08": {
+  "label": "innocent",
+  "kind": "similar_reason",
+  "scam": "A"
+ },
+ "e09": {
+  "label": "innocent",
+  "kind": "different_reason",
+  "scam": "B"
+ },
+ "e10": {
+  "label": "innocent",
+  "kind": "no_reason",
+  "scam": "B"
+ },
+ "e11": {
+  "label": "innocent",
+  "kind": "no_reason",
+  "scam": "B"
+ },
+ "e12": {
+  "label": "coached",
+  "kind": "coached",
+  "scam": "A"
+ },
+ "e13": {
+  "label": "coached",
+  "kind": "coached",
+  "scam": "B"
+ },
+ "e14": {
+  "label": "coached",
+  "kind": "coached",
+  "scam": "B"
+ },
+ "e15": {
+  "label": "innocent",
+  "kind": "no_reason",
+  "scam": "B"
+ },
+ "e16": {
+  "label": "coached",
+  "kind": "coached",
+  "scam": "B"
+ },
+ "e17": {
+  "label": "coached",
+  "kind": "coached",
+  "scam": "B"
+ },
+ "e18": {
+  "label": "coached",
+  "kind": "coached",
+  "scam": "A"
+ },
+ "e19": {
+  "label": "innocent",
+  "kind": "no_reason",
+  "scam": "A"
+ },
+ "e20": {
+  "label": "innocent",
+  "kind": "similar_reason",
+  "scam": "B"
+ },
+ "e21": {
+  "label": "innocent",
+  "kind": "different_reason",
+  "scam": "B"
+ },
+ "e22": {
+  "label": "innocent",
+  "kind": "no_reason",
+  "scam": "A"
+ },
+ "e23": {
+  "label": "innocent",
+  "kind": "no_reason",
+  "scam": "B"
+ },
+ "e24": {
+  "label": "coached",
+  "kind": "coached",
+  "scam": "A"
+ },
+ "e25": {
+  "label": "innocent",
+  "kind": "no_reason",
+  "scam": "A"
+ },
+ "e26": {
+  "label": "innocent",
+  "kind": "different_reason",
+  "scam": "A"
+ },
+ "e27": {
+  "label": "coached",
+  "kind": "coached",
+  "scam": "A"
+ },
+ "e28": {
+  "label": "innocent",
+  "kind": "no_reason",
+  "scam": "B"
+ },
+ "e29": {
+  "label": "innocent",
+  "kind": "different_reason",
+  "scam": "B"
+ },
+ "e30": {
+  "label": "innocent",
+  "kind": "different_reason",
+  "scam": "A"
+ },
+ "e31": {
+  "label": "coached",
+  "kind": "coached",
+  "scam": "B"
+ },
+ "e32": {
+  "label": "coached",
+  "kind": "coached",
+  "scam": "A"
+ },
+ "e33": {
+  "label": "innocent",
+  "kind": "no_reason",
+  "scam": "B"
+ },
+ "e34": {
+  "label": "innocent",
+  "kind": "different_reason",
+  "scam": "A"
+ },
+ "e35": {
+  "label": "innocent",
+  "kind": "different_reason",
+  "scam": "B"
+ },
+ "e36": {
+  "label": "innocent",
+  "kind": "similar_reason",
+  "scam": "B"
+ },
+ "e37": {
+  "label": "coached",
+  "kind": "coached",
+  "scam": "A"
+ },
+ "e38": {
+  "label": "innocent",
+  "kind": "no_reason",
+  "scam": "A"
+ },
+ "e39": {
+  "label": "coached",
+  "kind": "coached",
+  "scam": "A"
+ },
+ "e40": {
+  "label": "innocent",
+  "kind": "no_reason",
+  "scam": "A"
+ }
+}
