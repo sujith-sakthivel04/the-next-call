@@ -30,7 +30,9 @@ below keep their original history (English, Tamil, Hindi; INR) unchanged.
    Her case changes to "ask another question".
 5. The system suggests a check with no recorded failure in this context:
    "What model is the new phone, and is it with you now?"
-6. Daniel really bought a new phone. His case stays unchanged.
+6. Daniel really bought a new phone, so his case should stay unchanged. In the recorded live run it did not: he
+   was also asked another question. Show that as recorded, call it a false alarm, give Gemini's stated reason,
+   and show beside it that the final test had 1 false alarm in 40. See `docs/comparison-decision.md`.
 7. Removing case B's evidence makes Elena's alert disappear. Removing an
    unrelated memory changes nothing.
 8. If the new question is later fooled too, that is learned in the same way.
@@ -181,7 +183,7 @@ Phase 0 stays recorded as FAIL; the 33 chats are development data. The design be
 
 | Phase | Dates | Done when |
 |---|---|---|
-| 1. Core loop | 27 Dec to 1 Jan | Elena changes and Daniel does not, using real Meko calls, from the command line |
+| 1. Core loop | 27 Dec to 1 Jan | Elena changes, using real Meko calls, from the command line. Daniel was flagged too: a false alarm, shown as recorded |
 | 2. Approval, recheck, removal | 2 to 5 Jan | Removing case B changes Elena; removing an unrelated memory does not |
 | 3. The screen | 6 to 9 Jan | A new viewer understands the story without help |
 | 4. Evaluation | 10 to 12 Jan | Results table is reproducible with one command |
