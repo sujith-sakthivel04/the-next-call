@@ -1,0 +1,21 @@
+{
+ "items": {
+  "p24": {
+   "same_reason": true,
+   "why": "Both customers obtained a new phone and SIM from a provider or store.",
+   "same_event_order": true
+  },
+  "p38": {
+   "same_reason": true,
+   "why": "Both customers got a new phone and SIM due to a store promotion.",
+   "same_event_order": true
+  },
+  "p40": {
+   "same_reason": false,
+   "why": "The open case mentions buying a newer phone at a store, whereas this past case mentions losing the phone.",
+   "same_event_order": true
+  }
+ },
+ "raw": "[\n  {\n    \"case_id\": \"p24\",\n    \"same_reason\": true,\n    \"why\": \"Both customers obtained a new phone and SIM from a provider or store.\"\n  },\n  {\n    \"case_id\": \"p38\",\n    \"same_reason\": true,\n    \"why\": \"Both customers got a new phone and SIM due to a store promotion.\"\n  },\n  {\n    \"case_id\": \"p40\",\n    \"same_reason\": false,\n    \"why\": \"The open case mentions buying a newer phone at a store, whereas this past case mentions losing the phone.\"\n  }\n]",
+ "model_version": "gemini-3.5-flash-lite"
+}

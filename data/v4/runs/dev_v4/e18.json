@@ -1,0 +1,43 @@
+{
+ "case_id": "e18",
+ "provided": [
+  "p08",
+  "p18",
+  "p21"
+ ],
+ "version": 4,
+ "v2": {
+  "items": {
+   "p08": {
+    "same_reason": true,
+    "why": "Both customers had their phones damaged by water.",
+    "same_event_order": true
+   },
+   "p18": {
+    "same_reason": true,
+    "why": "Both customers needed a new phone due to water damage.",
+    "same_event_order": true
+   },
+   "p21": {
+    "same_reason": false,
+    "why": "The open case involves water damage while this past case involves giving the phone to a nephew.",
+    "same_event_order": true
+   }
+  },
+  "raw": "[\n  {\n    \"case_id\": \"p08\",\n    \"same_reason\": true,\n    \"why\": \"Both customers had their phones damaged by water.\"\n  },\n  {\n    \"case_id\": \"p18\",\n    \"same_reason\": true,\n    \"why\": \"Both customers needed a new phone due to water damage.\"\n  },\n  {\n    \"case_id\": \"p21\",\n    \"same_reason\": false,\n    \"why\": \"The open case involves water damage while this past case involves giving the phone to a nephew.\"\n  }\n]",
+  "model_version": "gemini-3.5-flash-lite"
+ },
+ "v2_flag": true,
+ "causes": [
+  "p08",
+  "p18"
+ ],
+ "open_text": "The customer explained that liquid spilled on their old phone, rendering it unusable.",
+ "asked": true,
+ "reason_words": "liquid spilled on their old phone, rendering it unusable",
+ "reason_raw": "{\"reason\": \"liquid spilled on their old phone, rendering it unusable\"}",
+ "model_version": "gemini-3.5-flash-lite",
+ "failed": [],
+ "result": "ask_another_question",
+ "prompt_sha256": "712f9ac50da3dd5b6a589ae61d4a3509565db1829bed9cd0c64ae19b18ec9481"
+}

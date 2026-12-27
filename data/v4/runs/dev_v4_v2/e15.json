@@ -1,0 +1,21 @@
+{
+ "items": {
+  "p24": {
+   "same_reason": false,
+   "why": "The customer in the past case got a new phone due to a provider swap deal, whereas the open case customer needed it to send money for a holiday cottage.",
+   "same_event_order": true
+  },
+  "p38": {
+   "same_reason": false,
+   "why": "The past case customer mentioned a store promotion for changing phones, which differs from the open case customer's holiday cottage reason.",
+   "same_event_order": true
+  },
+  "p40": {
+   "same_reason": false,
+   "why": "The past case customer lost their phone, which is a different explanation than the holiday cottage reason given in the open case.",
+   "same_event_order": true
+  }
+ },
+ "raw": "[\n  {\n    \"case_id\": \"p24\",\n    \"same_reason\": false,\n    \"why\": \"The customer in the past case got a new phone due to a provider swap deal, whereas the open case customer needed it to send money for a holiday cottage.\"\n  },\n  {\n    \"case_id\": \"p38\",\n    \"same_reason\": false,\n    \"why\": \"The past case customer mentioned a store promotion for changing phones, which differs from the open case customer's holiday cottage reason.\"\n  },\n  {\n    \"case_id\": \"p40\",\n    \"same_reason\": false,\n    \"why\": \"The past case customer lost their phone, which is a different explanation than the holiday cottage reason given in the open case.\"\n  }\n]",
+ "model_version": "gemini-3.5-flash-lite"
+}

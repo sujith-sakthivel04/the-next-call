@@ -1,0 +1,21 @@
+{
+ "items": {
+  "p08": {
+   "same_reason": true,
+   "why": "Both customers replaced their phone due to physical damage or accident involving water versus a bicycle fall.",
+   "same_event_order": true
+  },
+  "p18": {
+   "same_reason": true,
+   "why": "Both customers needed a new phone because of an accidental drop outdoors.",
+   "same_event_order": true
+  },
+  "p21": {
+   "same_reason": false,
+   "why": "The open case involves an accidental fall, whereas this past case involved giving the phone to a nephew.",
+   "same_event_order": true
+  }
+ },
+ "raw": "[\n  {\n    \"case_id\": \"p08\",\n    \"same_reason\": true,\n    \"why\": \"Both customers replaced their phone due to physical damage or accident involving water versus a bicycle fall.\"\n  },\n  {\n    \"case_id\": \"p18\",\n    \"same_reason\": true,\n    \"why\": \"Both customers needed a new phone because of an accidental drop outdoors.\"\n  },\n  {\n    \"case_id\": \"p21\",\n    \"same_reason\": false,\n    \"why\": \"The open case involves an accidental fall, whereas this past case involved giving the phone to a nephew.\"\n  }\n]",
+ "model_version": "gemini-3.5-flash-lite"
+}

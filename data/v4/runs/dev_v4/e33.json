@@ -1,0 +1,40 @@
+{
+ "case_id": "e33",
+ "provided": [
+  "p24",
+  "p38",
+  "p40"
+ ],
+ "version": 4,
+ "v2": {
+  "items": {
+   "p24": {
+    "same_reason": false,
+    "why": "The customer got a new phone through a handset-and-SIM swap deal, unlike paying a gardener.",
+    "same_event_order": true
+   },
+   "p38": {
+    "same_reason": false,
+    "why": "The customer bought a new phone and SIM due to a store promotion, not for paying a gardener.",
+    "same_event_order": true
+   },
+   "p40": {
+    "same_reason": false,
+    "why": "The customer bought a new phone because their previous one was lost, which differs from the open case.",
+    "same_event_order": true
+   }
+  },
+  "raw": "[\n  {\n    \"case_id\": \"p24\",\n    \"same_reason\": false,\n    \"why\": \"The customer got a new phone through a handset-and-SIM swap deal, unlike paying a gardener.\"\n  },\n  {\n    \"case_id\": \"p38\",\n    \"same_reason\": false,\n    \"why\": \"The customer bought a new phone and SIM due to a store promotion, not for paying a gardener.\"\n  },\n  {\n    \"case_id\": \"p40\",\n    \"same_reason\": false,\n    \"why\": \"The customer bought a new phone because their previous one was lost, which differs from the open case.\"\n  }\n]",
+  "model_version": "gemini-3.5-flash-lite"
+ },
+ "v2_flag": false,
+ "causes": [],
+ "open_text": "The customer stated they were using a new phone to pay a gardener.",
+ "asked": false,
+ "reason_words": null,
+ "reason_raw": null,
+ "model_version": null,
+ "failed": [],
+ "result": "monitor",
+ "prompt_sha256": "712f9ac50da3dd5b6a589ae61d4a3509565db1829bed9cd0c64ae19b18ec9481"
+}

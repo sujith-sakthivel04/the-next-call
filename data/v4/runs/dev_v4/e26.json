@@ -1,0 +1,40 @@
+{
+ "case_id": "e26",
+ "provided": [
+  "p08",
+  "p18",
+  "p21"
+ ],
+ "version": 4,
+ "v2": {
+  "items": {
+   "p08": {
+    "same_reason": false,
+    "why": "The customer lost the phone in a taxi, whereas the past case customer dropped it in the water.",
+    "same_event_order": true
+   },
+   "p18": {
+    "same_reason": false,
+    "why": "The open case involves losing a phone in a taxi, while the past case mentions dropping it in a lake.",
+    "same_event_order": true
+   },
+   "p21": {
+    "same_reason": false,
+    "why": "The open case reason is losing the phone in a taxi, whereas the past case customer gave their device to their nephew.",
+    "same_event_order": true
+   }
+  },
+  "raw": "[\n  {\n    \"case_id\": \"p08\",\n    \"same_reason\": false,\n    \"why\": \"The customer lost the phone in a taxi, whereas the past case customer dropped it in the water.\"\n  },\n  {\n    \"case_id\": \"p18\",\n    \"same_reason\": false,\n    \"why\": \"The open case involves losing a phone in a taxi, while the past case mentions dropping it in a lake.\"\n  },\n  {\n    \"case_id\": \"p21\",\n    \"same_reason\": false,\n    \"why\": \"The open case reason is losing the phone in a taxi, whereas the past case customer gave their device to their nephew.\"\n  }\n]",
+  "model_version": "gemini-3.5-flash-lite"
+ },
+ "v2_flag": false,
+ "causes": [],
+ "open_text": "The customer stated that they lost their old phone in a taxi and had to buy a new one.",
+ "asked": false,
+ "reason_words": null,
+ "reason_raw": null,
+ "model_version": null,
+ "failed": [],
+ "result": "monitor",
+ "prompt_sha256": "712f9ac50da3dd5b6a589ae61d4a3509565db1829bed9cd0c64ae19b18ec9481"
+}

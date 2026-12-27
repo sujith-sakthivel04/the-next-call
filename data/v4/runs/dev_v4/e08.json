@@ -1,0 +1,40 @@
+{
+ "case_id": "e08",
+ "provided": [
+  "p08",
+  "p18",
+  "p21"
+ ],
+ "version": 4,
+ "v2": {
+  "items": {
+   "p08": {
+    "same_reason": true,
+    "why": "Both customers replaced their phone due to accidental liquid damage.",
+    "same_event_order": false
+   },
+   "p18": {
+    "same_reason": true,
+    "why": "Both customers replaced their phone due to accidental liquid damage.",
+    "same_event_order": false
+   },
+   "p21": {
+    "same_reason": false,
+    "why": "The past case involved giving the phone to a nephew, unlike the open case's liquid damage.",
+    "same_event_order": false
+   }
+  },
+  "raw": "[\n  {\n    \"case_id\": \"p08\",\n    \"same_reason\": true,\n    \"why\": \"Both customers replaced their phone due to accidental liquid damage.\"\n  },\n  {\n    \"case_id\": \"p18\",\n    \"same_reason\": true,\n    \"why\": \"Both customers replaced their phone due to accidental liquid damage.\"\n  },\n  {\n    \"case_id\": \"p21\",\n    \"same_reason\": false,\n    \"why\": \"The past case involved giving the phone to a nephew, unlike the open case's liquid damage.\"\n  }\n]",
+  "model_version": "gemini-3.5-flash-lite"
+ },
+ "v2_flag": false,
+ "causes": [],
+ "open_text": "The customer stated they got a new phone because they spilled coffee on the old one, which no longer turns on.",
+ "asked": false,
+ "reason_words": null,
+ "reason_raw": null,
+ "model_version": null,
+ "failed": [],
+ "result": "monitor",
+ "prompt_sha256": "712f9ac50da3dd5b6a589ae61d4a3509565db1829bed9cd0c64ae19b18ec9481"
+}
