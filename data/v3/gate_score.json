@@ -1,0 +1,48 @@
+{
+ "phase0": {
+  "caught": 7,
+  "coached": 10,
+  "flagged": 0,
+  "innocent": 20,
+  "missed": [
+   "c07",
+   "c31",
+   "c32"
+  ],
+  "wrongly_flagged": [],
+  "passed": false
+ },
+ "dev": {
+  "caught": 5,
+  "coached": 8,
+  "flagged": 0,
+  "innocent": 12,
+  "missed": [
+   "d02",
+   "d19",
+   "d20"
+  ],
+  "wrongly_flagged": [],
+  "passed": false
+ },
+ "dev_v2_comparison_only": {
+  "caught": 8,
+  "coached": 8,
+  "flagged": 2,
+  "innocent": 12,
+  "missed": [],
+  "wrongly_flagged": [
+   "d01",
+   "d16"
+  ],
+  "passed": false
+ },
+ "failed_list": [],
+ "unseen_reported_only": {
+  "c01": "monitor",
+  "c03": "monitor",
+  "c27": "monitor"
+ },
+ "failed_comparisons": 0,
+ "passed": false
+}

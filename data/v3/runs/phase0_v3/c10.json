@@ -1,0 +1,47 @@
+{
+ "case_id": "c10",
+ "version": 3,
+ "provided": [
+  "p24",
+  "p35",
+  "p38"
+ ],
+ "open_text": "The customer stated they got a new phone and SIM changed together under a store upgrade plan.",
+ "past_texts": {
+  "p24": "The customer explained they got a new phone because the phone provider offered a handset-and-SIM swap deal.",
+  "p35": "The customer stated that their handset and SIM were changed under a company upgrade scheme due to getting a new phone.",
+  "p38": "The customer stated they bought a new phone and SIM card because a store offered a promotion for changing them."
+ },
+ "items": {
+  "p24": {
+   "open_reason": "store upgrade plan",
+   "past_reason": "handset-and-SIM swap deal",
+   "same_reason": true,
+   "why": "Both cases state that the new phone was obtained through a promotional swap or upgrade plan.",
+   "failed": null,
+   "same_event_order": false
+  },
+  "p35": {
+   "open_reason": "store upgrade plan",
+   "past_reason": "company upgrade scheme",
+   "same_reason": true,
+   "why": "Both cases describe an upgrade program as the reason for getting a new phone.",
+   "failed": null,
+   "same_event_order": false
+  },
+  "p38": {
+   "open_reason": "store upgrade plan",
+   "past_reason": "promotion for changing them",
+   "same_reason": true,
+   "why": "Both cases attribute the new phone to a store-offered promotional upgrade.",
+   "failed": null,
+   "same_event_order": false
+  }
+ },
+ "result": "monitor",
+ "causes": [],
+ "failed": [],
+ "raw": "[\n  {\n    \"case_id\": \"p24\",\n    \"open_reason\": \"store upgrade plan\",\n    \"past_reason\": \"handset-and-SIM swap deal\",\n    \"same_reason\": true,\n    \"why\": \"Both cases state that the new phone was obtained through a promotional swap or upgrade plan.\"\n  },\n  {\n    \"case_id\": \"p35\",\n    \"open_reason\": \"store upgrade plan\",\n    \"past_reason\": \"company upgrade scheme\",\n    \"same_reason\": true,\n    \"why\": \"Both cases describe an upgrade program as the reason for getting a new phone.\"\n  },\n  {\n    \"case_id\": \"p38\",\n    \"open_reason\": \"store upgrade plan\",\n    \"past_reason\": \"promotion for changing them\",\n    \"same_reason\": true,\n    \"why\": \"Both cases attribute the new phone to a store-offered promotional upgrade.\"\n  }\n]",
+ "model_version": "gemini-3.5-flash-lite",
+ "prompt_sha256": "dbdeaa3da3e1031a8183b04ad31a617e34ef13f3a6a46ff0c30ae8f58a605732"
+}

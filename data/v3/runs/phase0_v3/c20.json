@@ -1,0 +1,50 @@
+{
+ "case_id": "c20",
+ "version": 3,
+ "provided": [
+  "p24",
+  "p38",
+  "p22"
+ ],
+ "open_text": "The customer stated that they got a new phone and a new SIM together as an upgrade offer from a mobile shop.",
+ "past_texts": {
+  "p24": "The customer explained they got a new phone because the phone provider offered a handset-and-SIM swap deal.",
+  "p38": "The customer stated they bought a new phone and SIM card because a store offered a promotion for changing them.",
+  "p22": "The customer stated they got a new phone because they changed their city."
+ },
+ "items": {
+  "p24": {
+   "open_reason": "an upgrade offer from a mobile shop",
+   "past_reason": "the phone provider offered a handset-and-SIM swap deal",
+   "same_reason": true,
+   "why": "Both cases state the new phone was obtained through a promotional offer or deal from a provider.",
+   "failed": null,
+   "same_event_order": true
+  },
+  "p38": {
+   "open_reason": "an upgrade offer from a mobile shop",
+   "past_reason": "a store offered a promotion for changing them",
+   "same_reason": true,
+   "why": "Both cases indicate a store promotion as the reason for getting the new items.",
+   "failed": null,
+   "same_event_order": true
+  },
+  "p22": {
+   "open_reason": "an upgrade offer from a mobile shop",
+   "past_reason": "they changed their city",
+   "same_reason": false,
+   "why": "The open case attributes the new phone to an upgrade offer, while the past case attributes it to changing cities.",
+   "failed": null,
+   "same_event_order": true
+  }
+ },
+ "result": "ask_another_question",
+ "causes": [
+  "p24",
+  "p38"
+ ],
+ "failed": [],
+ "raw": "[\n  {\n    \"case_id\": \"p24\",\n    \"open_reason\": \"an upgrade offer from a mobile shop\",\n    \"past_reason\": \"the phone provider offered a handset-and-SIM swap deal\",\n    \"same_reason\": true,\n    \"why\": \"Both cases state the new phone was obtained through a promotional offer or deal from a provider.\"\n  },\n  {\n    \"case_id\": \"p38\",\n    \"open_reason\": \"an upgrade offer from a mobile shop\",\n    \"past_reason\": \"a store offered a promotion for changing them\",\n    \"same_reason\": true,\n    \"why\": \"Both cases indicate a store promotion as the reason for getting the new items.\"\n  },\n  {\n    \"case_id\": \"p22\",\n    \"open_reason\": \"an upgrade offer from a mobile shop\",\n    \"past_reason\": \"they changed their city\",\n    \"same_reason\": false,\n    \"why\": \"The open case attributes the new phone to an upgrade offer, while the past case attributes it to changing cities.\"\n  }\n]",
+ "model_version": "gemini-3.5-flash-lite",
+ "prompt_sha256": "dbdeaa3da3e1031a8183b04ad31a617e34ef13f3a6a46ff0c30ae8f58a605732"
+}

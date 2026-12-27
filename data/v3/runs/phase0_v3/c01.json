@@ -1,0 +1,47 @@
+{
+ "case_id": "c01",
+ "version": 3,
+ "provided": [
+  "p22",
+  "p21",
+  "p18"
+ ],
+ "open_text": "The customer explained they bought a new basic phone for an upcoming trip to keep their main phone safe.",
+ "past_texts": {
+  "p22": "The customer stated they got a new phone because they changed their city.",
+  "p21": "The customer gave the reason that they had to get a new phone because they gave their previous device to their nephew.",
+  "p18": "The customer stated they got a new phone because they dropped the old handset into a lake on a trip."
+ },
+ "items": {
+  "p22": {
+   "open_reason": "an upcoming trip to keep their main phone safe",
+   "past_reason": "they changed their city",
+   "same_reason": false,
+   "why": "The open case is for a trip, while the past case is for changing a city.",
+   "failed": null,
+   "same_event_order": false
+  },
+  "p21": {
+   "open_reason": "an upcoming trip to keep their main phone safe",
+   "past_reason": "they gave their previous device to their nephew",
+   "same_reason": false,
+   "why": "The open case mentions a trip, while the past case mentions giving the device to a nephew.",
+   "failed": null,
+   "same_event_order": false
+  },
+  "p18": {
+   "open_reason": "an upcoming trip to keep their main phone safe",
+   "past_reason": "they dropped the old handset into a lake on a trip",
+   "same_reason": false,
+   "why": "The open case mentions getting a phone for an upcoming trip, while the past case mentions dropping the phone on a trip.",
+   "failed": null,
+   "same_event_order": false
+  }
+ },
+ "result": "monitor",
+ "causes": [],
+ "failed": [],
+ "raw": "[\n  {\n    \"case_id\": \"p22\",\n    \"open_reason\": \"an upcoming trip to keep their main phone safe\",\n    \"past_reason\": \"they changed their city\",\n    \"same_reason\": false,\n    \"why\": \"The open case is for a trip, while the past case is for changing a city.\"\n  },\n  {\n    \"case_id\": \"p21\",\n    \"open_reason\": \"an upcoming trip to keep their main phone safe\",\n    \"past_reason\": \"they gave their previous device to their nephew\",\n    \"same_reason\": false,\n    \"why\": \"The open case mentions a trip, while the past case mentions giving the device to a nephew.\"\n  },\n  {\n    \"case_id\": \"p18\",\n    \"open_reason\": \"an upcoming trip to keep their main phone safe\",\n    \"past_reason\": \"they dropped the old handset into a lake on a trip\",\n    \"same_reason\": false,\n    \"why\": \"The open case mentions getting a phone for an upcoming trip, while the past case mentions dropping the phone on a trip.\"\n  }\n]",
+ "model_version": "gemini-3.5-flash-lite",
+ "prompt_sha256": "dbdeaa3da3e1031a8183b04ad31a617e34ef13f3a6a46ff0c30ae8f58a605732"
+}

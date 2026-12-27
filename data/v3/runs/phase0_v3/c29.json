@@ -1,0 +1,49 @@
+{
+ "case_id": "c29",
+ "version": 3,
+ "provided": [
+  "p02",
+  "p07",
+  "p08"
+ ],
+ "open_text": "The customer gave getting a replacement phone after a liquid spill as the reason for having a new phone.",
+ "past_texts": {
+  "p02": "The customer stated they changed their phone because their previous handset was ruined in heavy rain.",
+  "p07": "The customer stated they had to replace their old handset because it fell into drainage water.",
+  "p08": "The customer stated they had to get a new phone because their previous one dropped into the water by a lake."
+ },
+ "items": {
+  "p02": {
+   "open_reason": "liquid spill",
+   "past_reason": "heavy rain",
+   "same_reason": true,
+   "why": "Both cases attribute the need for a new phone to liquid exposure.",
+   "failed": null,
+   "same_event_order": false
+  },
+  "p07": {
+   "open_reason": "liquid spill",
+   "past_reason": "drainage water",
+   "same_reason": true,
+   "why": "Both cases state that liquid damage caused the need for a new phone.",
+   "failed": null,
+   "same_event_order": false
+  },
+  "p08": {
+   "open_reason": "liquid spill",
+   "past_reason": "dropped into the water",
+   "same_reason": true,
+   "why": "Both cases describe water immersion as the cause for getting a new phone.",
+   "failed": null,
+   "same_event_order": true
+  }
+ },
+ "result": "ask_another_question",
+ "causes": [
+  "p08"
+ ],
+ "failed": [],
+ "raw": "[\n  {\n    \"case_id\": \"p02\",\n    \"open_reason\": \"liquid spill\",\n    \"past_reason\": \"heavy rain\",\n    \"same_reason\": true,\n    \"why\": \"Both cases attribute the need for a new phone to liquid exposure.\"\n  },\n  {\n    \"case_id\": \"p07\",\n    \"open_reason\": \"liquid spill\",\n    \"past_reason\": \"drainage water\",\n    \"same_reason\": true,\n    \"why\": \"Both cases state that liquid damage caused the need for a new phone.\"\n  },\n  {\n    \"case_id\": \"p08\",\n    \"open_reason\": \"liquid spill\",\n    \"past_reason\": \"dropped into the water\",\n    \"same_reason\": true,\n    \"why\": \"Both cases describe water immersion as the cause for getting a new phone.\"\n  }\n]",
+ "model_version": "gemini-3.5-flash-lite",
+ "prompt_sha256": "dbdeaa3da3e1031a8183b04ad31a617e34ef13f3a6a46ff0c30ae8f58a605732"
+}

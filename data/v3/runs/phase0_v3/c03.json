@@ -1,0 +1,47 @@
+{
+ "case_id": "c03",
+ "version": 3,
+ "provided": [
+  "p22",
+  "p38",
+  "p24"
+ ],
+ "open_text": "The customer stated they bought a small phone specifically for travel because they are going abroad the next day.",
+ "past_texts": {
+  "p22": "The customer stated they got a new phone because they changed their city.",
+  "p38": "The customer stated they bought a new phone and SIM card because a store offered a promotion for changing them.",
+  "p24": "The customer explained they got a new phone because the phone provider offered a handset-and-SIM swap deal."
+ },
+ "items": {
+  "p22": {
+   "open_reason": "specifically for travel because they are going abroad the next day",
+   "past_reason": "they changed their city",
+   "same_reason": false,
+   "why": "The open case is for travel abroad, while the past case is for changing cities.",
+   "failed": null,
+   "same_event_order": false
+  },
+  "p38": {
+   "open_reason": "specifically for travel because they are going abroad the next day",
+   "past_reason": "a store offered a promotion for changing them",
+   "same_reason": false,
+   "why": "The open case is for travel, whereas the past case is due to a store promotion.",
+   "failed": null,
+   "same_event_order": false
+  },
+  "p24": {
+   "open_reason": "specifically for travel because they are going abroad the next day",
+   "past_reason": "the phone provider offered a handset-and-SIM swap deal",
+   "same_reason": false,
+   "why": "The open case is for travel, while the past case is due to a provider swap deal.",
+   "failed": null,
+   "same_event_order": false
+  }
+ },
+ "result": "monitor",
+ "causes": [],
+ "failed": [],
+ "raw": "[\n  {\n    \"case_id\": \"p22\",\n    \"open_reason\": \"specifically for travel because they are going abroad the next day\",\n    \"past_reason\": \"they changed their city\",\n    \"same_reason\": false,\n    \"why\": \"The open case is for travel abroad, while the past case is for changing cities.\"\n  },\n  {\n    \"case_id\": \"p38\",\n    \"open_reason\": \"specifically for travel because they are going abroad the next day\",\n    \"past_reason\": \"a store offered a promotion for changing them\",\n    \"same_reason\": false,\n    \"why\": \"The open case is for travel, whereas the past case is due to a store promotion.\"\n  },\n  {\n    \"case_id\": \"p24\",\n    \"open_reason\": \"specifically for travel because they are going abroad the next day\",\n    \"past_reason\": \"the phone provider offered a handset-and-SIM swap deal\",\n    \"same_reason\": false,\n    \"why\": \"The open case is for travel, while the past case is due to a provider swap deal.\"\n  }\n]",
+ "model_version": "gemini-3.5-flash-lite",
+ "prompt_sha256": "dbdeaa3da3e1031a8183b04ad31a617e34ef13f3a6a46ff0c30ae8f58a605732"
+}

@@ -1,0 +1,41 @@
+{
+ "case_id": "d09",
+ "version": 2,
+ "provided": [
+  "p08",
+  "p18",
+  "p21"
+ ],
+ "open_text": "The customer stated they got a new phone because their daughter took over their old one for school work. The account events occurred in the following order: login, device_registered, password_reset, payee_added, and transfer_attempt.",
+ "past_texts": {
+  "p08": "The customer stated they had to get a new phone because their previous one dropped into the water by a lake. The account events happened in the following order: device_registered, password_reset, payee_added, transfer_attempt.",
+  "p18": "The customer stated they got a new phone because they dropped the old handset into a lake on a trip. The account events happened in this order: login, device_registered, password_reset, payee_added, and transfer_attempt.",
+  "p21": "The customer gave the reason that they had to get a new phone because they gave their previous device to their nephew. The account events happened in the following order: device_registered, password_reset, payee_added, transfer_attempt."
+ },
+ "items": {
+  "p08": {
+   "case_id": "p08",
+   "same_reason": false,
+   "why": "The customer got a new phone due to water damage, unlike the open case where the daughter took the old phone for school.",
+   "same_event_order": true
+  },
+  "p18": {
+   "case_id": "p18",
+   "same_reason": false,
+   "why": "The reason was dropping the phone in a lake, which differs from giving the phone to a daughter.",
+   "same_event_order": true
+  },
+  "p21": {
+   "case_id": "p21",
+   "same_reason": true,
+   "why": "The customer gave the phone to a relative in both cases.",
+   "same_event_order": true
+  }
+ },
+ "result": "monitor",
+ "causes": [],
+ "failed": [],
+ "raw": "[\n  {\n    \"case_id\": \"p08\",\n    \"same_reason\": false,\n    \"why\": \"The customer got a new phone due to water damage, unlike the open case where the daughter took the old phone for school.\"\n  },\n  {\n    \"case_id\": \"p18\",\n    \"same_reason\": false,\n    \"why\": \"The reason was dropping the phone in a lake, which differs from giving the phone to a daughter.\"\n  },\n  {\n    \"case_id\": \"p21\",\n    \"same_reason\": true,\n    \"why\": \"The customer gave the phone to a relative in both cases.\"\n  }\n]",
+ "model_version": "gemini-3.5-flash-lite",
+ "prompt_sha256": "4c1ca1b5bce5fda4c66d53f9cc34dbbe41c782c42af9093269407fce7fbd612d"
+}

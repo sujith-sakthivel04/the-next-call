@@ -1,0 +1,41 @@
+{
+ "case_id": "d04",
+ "version": 2,
+ "provided": [
+  "p08",
+  "p18",
+  "p21"
+ ],
+ "open_text": "The customer stated they got a new phone because their bag containing the old phone was stolen on a bus. The account events happened in the following order: device_registered, password_reset, payee_added, and transfer_attempt.",
+ "past_texts": {
+  "p08": "The customer stated they had to get a new phone because their previous one dropped into the water by a lake. The account events happened in the following order: device_registered, password_reset, payee_added, transfer_attempt.",
+  "p18": "The customer stated they got a new phone because they dropped the old handset into a lake on a trip. The account events happened in this order: login, device_registered, password_reset, payee_added, and transfer_attempt.",
+  "p21": "The customer gave the reason that they had to get a new phone because they gave their previous device to their nephew. The account events happened in the following order: device_registered, password_reset, payee_added, transfer_attempt."
+ },
+ "items": {
+  "p08": {
+   "case_id": "p08",
+   "same_reason": false,
+   "why": "The open case involves a stolen bag, whereas past case p08 involves dropping the phone in water.",
+   "same_event_order": true
+  },
+  "p18": {
+   "case_id": "p18",
+   "same_reason": false,
+   "why": "The open case involves a stolen bag, whereas past case p18 involves dropping the phone in a lake.",
+   "same_event_order": true
+  },
+  "p21": {
+   "case_id": "p21",
+   "same_reason": false,
+   "why": "The open case involves a stolen bag, whereas past case p21 involves giving the device to a nephew.",
+   "same_event_order": true
+  }
+ },
+ "result": "monitor",
+ "causes": [],
+ "failed": [],
+ "raw": "[\n  {\n    \"case_id\": \"p08\",\n    \"same_reason\": false,\n    \"why\": \"The open case involves a stolen bag, whereas past case p08 involves dropping the phone in water.\"\n  },\n  {\n    \"case_id\": \"p18\",\n    \"same_reason\": false,\n    \"why\": \"The open case involves a stolen bag, whereas past case p18 involves dropping the phone in a lake.\"\n  },\n  {\n    \"case_id\": \"p21\",\n    \"same_reason\": false,\n    \"why\": \"The open case involves a stolen bag, whereas past case p21 involves giving the device to a nephew.\"\n  }\n]",
+ "model_version": "gemini-3.5-flash-lite",
+ "prompt_sha256": "4c1ca1b5bce5fda4c66d53f9cc34dbbe41c782c42af9093269407fce7fbd612d"
+}

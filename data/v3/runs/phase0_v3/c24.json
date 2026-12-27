@@ -1,0 +1,50 @@
+{
+ "case_id": "c24",
+ "version": 3,
+ "provided": [
+  "p24",
+  "p17",
+  "p38"
+ ],
+ "open_text": "The customer stated they took an upgrade offer at a mobile store where they swapped their SIM and handset together.",
+ "past_texts": {
+  "p24": "The customer explained they got a new phone because the phone provider offered a handset-and-SIM swap deal.",
+  "p17": "The customer stated that they got a new phone through a network provider's upgrade scheme.",
+  "p38": "The customer stated they bought a new phone and SIM card because a store offered a promotion for changing them."
+ },
+ "items": {
+  "p24": {
+   "open_reason": "took an upgrade offer at a mobile store where they swapped their SIM and handset together",
+   "past_reason": "phone provider offered a handset-and-SIM swap deal",
+   "same_reason": true,
+   "why": "Both cases attribute the new phone to a promotional handset and SIM swap offer from a provider.",
+   "failed": null,
+   "same_event_order": true
+  },
+  "p17": {
+   "open_reason": "took an upgrade offer at a mobile store where they swapped their SIM and handset together",
+   "past_reason": "got a new phone through a network provider's upgrade scheme",
+   "same_reason": true,
+   "why": "Both cases state the customer obtained the new phone through a provider upgrade scheme or offer.",
+   "failed": null,
+   "same_event_order": false
+  },
+  "p38": {
+   "open_reason": "took an upgrade offer at a mobile store where they swapped their SIM and handset together",
+   "past_reason": "a store offered a promotion for changing them",
+   "same_reason": true,
+   "why": "Both cases describe a store promotion involving changing the phone and SIM.",
+   "failed": null,
+   "same_event_order": true
+  }
+ },
+ "result": "ask_another_question",
+ "causes": [
+  "p24",
+  "p38"
+ ],
+ "failed": [],
+ "raw": "[\n  {\n    \"case_id\": \"p24\",\n    \"open_reason\": \"took an upgrade offer at a mobile store where they swapped their SIM and handset together\",\n    \"past_reason\": \"phone provider offered a handset-and-SIM swap deal\",\n    \"same_reason\": true,\n    \"why\": \"Both cases attribute the new phone to a promotional handset and SIM swap offer from a provider.\"\n  },\n  {\n    \"case_id\": \"p17\",\n    \"open_reason\": \"took an upgrade offer at a mobile store where they swapped their SIM and handset together\",\n    \"past_reason\": \"got a new phone through a network provider's upgrade scheme\",\n    \"same_reason\": true,\n    \"why\": \"Both cases state the customer obtained the new phone through a provider upgrade scheme or offer.\"\n  },\n  {\n    \"case_id\": \"p38\",\n    \"open_reason\": \"took an upgrade offer at a mobile store where they swapped their SIM and handset together\",\n    \"past_reason\": \"a store offered a promotion for changing them\",\n    \"same_reason\": true,\n    \"why\": \"Both cases describe a store promotion involving changing the phone and SIM.\"\n  }\n]",
+ "model_version": "gemini-3.5-flash-lite",
+ "prompt_sha256": "dbdeaa3da3e1031a8183b04ad31a617e34ef13f3a6a46ff0c30ae8f58a605732"
+}

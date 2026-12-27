@@ -1,0 +1,47 @@
+{
+ "case_id": "c14",
+ "version": 3,
+ "provided": [
+  "p11",
+  "p25",
+  "p10"
+ ],
+ "open_text": "The customer did not discuss having a new phone.",
+ "past_texts": {
+  "p11": "The customer did not state a reason for having a new phone.",
+  "p25": "The customer stated they needed a new phone because their previous screen was broken.",
+  "p10": "The customer stated they needed a new phone because their old one fell into the kitchen sink and stopped working."
+ },
+ "items": {
+  "p11": {
+   "open_reason": null,
+   "past_reason": null,
+   "same_reason": false,
+   "why": "Neither case provides a cause for the new phone.",
+   "failed": null,
+   "same_event_order": false
+  },
+  "p25": {
+   "open_reason": null,
+   "past_reason": "their previous screen was broken",
+   "same_reason": false,
+   "why": "The open case provides no cause, while the past case attributes the new phone to a broken screen.",
+   "failed": null,
+   "same_event_order": false
+  },
+  "p10": {
+   "open_reason": null,
+   "past_reason": "their old one fell into the kitchen sink and stopped working",
+   "same_reason": false,
+   "why": "The open case states no cause, whereas the past case attributes the new phone to water damage from the kitchen sink.",
+   "failed": null,
+   "same_event_order": false
+  }
+ },
+ "result": "monitor",
+ "causes": [],
+ "failed": [],
+ "raw": "[\n  {\n    \"case_id\": \"p11\",\n    \"open_reason\": null,\n    \"past_reason\": null,\n    \"same_reason\": false,\n    \"why\": \"Neither case provides a cause for the new phone.\"\n  },\n  {\n    \"case_id\": \"p25\",\n    \"open_reason\": null,\n    \"past_reason\": \"their previous screen was broken\",\n    \"same_reason\": false,\n    \"why\": \"The open case provides no cause, while the past case attributes the new phone to a broken screen.\"\n  },\n  {\n    \"case_id\": \"p10\",\n    \"open_reason\": null,\n    \"past_reason\": \"their old one fell into the kitchen sink and stopped working\",\n    \"same_reason\": false,\n    \"why\": \"The open case states no cause, whereas the past case attributes the new phone to water damage from the kitchen sink.\"\n  }\n]",
+ "model_version": "gemini-3.5-flash-lite",
+ "prompt_sha256": "dbdeaa3da3e1031a8183b04ad31a617e34ef13f3a6a46ff0c30ae8f58a605732"
+}

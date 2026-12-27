@@ -1,0 +1,47 @@
+{
+ "case_id": "c23",
+ "version": 3,
+ "provided": [
+  "p19",
+  "p11",
+  "p18"
+ ],
+ "open_text": "The customer did not discuss having a new phone.",
+ "past_texts": {
+  "p19": "The customer did not mention a reason for having a new phone.",
+  "p11": "The customer did not state a reason for having a new phone.",
+  "p18": "The customer stated they got a new phone because they dropped the old handset into a lake on a trip."
+ },
+ "items": {
+  "p19": {
+   "open_reason": null,
+   "past_reason": null,
+   "same_reason": false,
+   "why": "Neither case provides a cause for the new phone.",
+   "failed": null,
+   "same_event_order": false
+  },
+  "p11": {
+   "open_reason": null,
+   "past_reason": null,
+   "same_reason": false,
+   "why": "Both cases lack any stated cause for getting a new phone.",
+   "failed": null,
+   "same_event_order": false
+  },
+  "p18": {
+   "open_reason": null,
+   "past_reason": "dropped the old handset into a lake on a trip",
+   "same_reason": false,
+   "why": "The open case does not state a cause, while the past case does.",
+   "failed": null,
+   "same_event_order": false
+  }
+ },
+ "result": "monitor",
+ "causes": [],
+ "failed": [],
+ "raw": "[\n  {\n    \"case_id\": \"p19\",\n    \"open_reason\": null,\n    \"past_reason\": null,\n    \"same_reason\": false,\n    \"why\": \"Neither case provides a cause for the new phone.\"\n  },\n  {\n    \"case_id\": \"p11\",\n    \"open_reason\": null,\n    \"past_reason\": null,\n    \"same_reason\": false,\n    \"why\": \"Both cases lack any stated cause for getting a new phone.\"\n  },\n  {\n    \"case_id\": \"p18\",\n    \"open_reason\": null,\n    \"past_reason\": \"dropped the old handset into a lake on a trip\",\n    \"same_reason\": false,\n    \"why\": \"The open case does not state a cause, while the past case does.\"\n  }\n]",
+ "model_version": "gemini-3.5-flash-lite",
+ "prompt_sha256": "dbdeaa3da3e1031a8183b04ad31a617e34ef13f3a6a46ff0c30ae8f58a605732"
+}

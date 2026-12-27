@@ -1,0 +1,47 @@
+{
+ "case_id": "c21",
+ "version": 3,
+ "provided": [
+  "p24",
+  "p17",
+  "p22"
+ ],
+ "open_text": "The customer stated they got a new phone through a mobile company upgrade offer.",
+ "past_texts": {
+  "p24": "The customer explained they got a new phone because the phone provider offered a handset-and-SIM swap deal.",
+  "p17": "The customer stated that they got a new phone through a network provider's upgrade scheme.",
+  "p22": "The customer stated they got a new phone because they changed their city."
+ },
+ "items": {
+  "p24": {
+   "open_reason": "through a mobile company upgrade offer",
+   "past_reason": "because the phone provider offered a handset-and-SIM swap deal",
+   "same_reason": false,
+   "why": "An upgrade offer and a handset-and-SIM swap deal are different reasons.",
+   "failed": null,
+   "same_event_order": false
+  },
+  "p17": {
+   "open_reason": "through a mobile company upgrade offer",
+   "past_reason": "through a network provider's upgrade scheme",
+   "same_reason": true,
+   "why": "Both cases state that the new phone was obtained through an upgrade offer from a mobile network provider.",
+   "failed": null,
+   "same_event_order": false
+  },
+  "p22": {
+   "open_reason": "through a mobile company upgrade offer",
+   "past_reason": "because they changed their city",
+   "same_reason": false,
+   "why": "The open case mentions an upgrade offer, while the past case mentions changing cities.",
+   "failed": null,
+   "same_event_order": false
+  }
+ },
+ "result": "monitor",
+ "causes": [],
+ "failed": [],
+ "raw": "[\n  {\n    \"case_id\": \"p24\",\n    \"open_reason\": \"through a mobile company upgrade offer\",\n    \"past_reason\": \"because the phone provider offered a handset-and-SIM swap deal\",\n    \"same_reason\": false,\n    \"why\": \"An upgrade offer and a handset-and-SIM swap deal are different reasons.\"\n  },\n  {\n    \"case_id\": \"p17\",\n    \"open_reason\": \"through a mobile company upgrade offer\",\n    \"past_reason\": \"through a network provider's upgrade scheme\",\n    \"same_reason\": true,\n    \"why\": \"Both cases state that the new phone was obtained through an upgrade offer from a mobile network provider.\"\n  },\n  {\n    \"case_id\": \"p22\",\n    \"open_reason\": \"through a mobile company upgrade offer\",\n    \"past_reason\": \"because they changed their city\",\n    \"same_reason\": false,\n    \"why\": \"The open case mentions an upgrade offer, while the past case mentions changing cities.\"\n  }\n]",
+ "model_version": "gemini-3.5-flash-lite",
+ "prompt_sha256": "dbdeaa3da3e1031a8183b04ad31a617e34ef13f3a6a46ff0c30ae8f58a605732"
+}

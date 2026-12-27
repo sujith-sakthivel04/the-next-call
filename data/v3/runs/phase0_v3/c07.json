@@ -1,0 +1,47 @@
+{
+ "case_id": "c07",
+ "version": 3,
+ "provided": [
+  "p22",
+  "p24",
+  "p17"
+ ],
+ "open_text": "The customer stated they got a new phone and a fresh SIM as part of an upgrade after moving to a new carrier plan.",
+ "past_texts": {
+  "p22": "The customer stated they got a new phone because they changed their city.",
+  "p24": "The customer explained they got a new phone because the phone provider offered a handset-and-SIM swap deal.",
+  "p17": "The customer stated that they got a new phone through a network provider's upgrade scheme."
+ },
+ "items": {
+  "p22": {
+   "open_reason": "moving to a new carrier plan",
+   "past_reason": "they changed their city",
+   "same_reason": false,
+   "why": "The open case attributes the new phone to a carrier plan change, whereas the past case attributes it to changing cities.",
+   "failed": null,
+   "same_event_order": true
+  },
+  "p24": {
+   "open_reason": "moving to a new carrier plan",
+   "past_reason": "the phone provider offered a handset-and-SIM swap deal",
+   "same_reason": false,
+   "why": "The open case mentions a carrier plan upgrade, while the past case mentions a provider swap deal.",
+   "failed": null,
+   "same_event_order": true
+  },
+  "p17": {
+   "open_reason": "moving to a new carrier plan",
+   "past_reason": "they got a new phone through a network provider's upgrade scheme",
+   "same_reason": true,
+   "why": "Both cases state that the new phone was obtained through an upgrade scheme with their network or carrier provider.",
+   "failed": null,
+   "same_event_order": false
+  }
+ },
+ "result": "monitor",
+ "causes": [],
+ "failed": [],
+ "raw": "[\n  {\n    \"case_id\": \"p22\",\n    \"open_reason\": \"moving to a new carrier plan\",\n    \"past_reason\": \"they changed their city\",\n    \"same_reason\": false,\n    \"why\": \"The open case attributes the new phone to a carrier plan change, whereas the past case attributes it to changing cities.\"\n  },\n  {\n    \"case_id\": \"p24\",\n    \"open_reason\": \"moving to a new carrier plan\",\n    \"past_reason\": \"the phone provider offered a handset-and-SIM swap deal\",\n    \"same_reason\": false,\n    \"why\": \"The open case mentions a carrier plan upgrade, while the past case mentions a provider swap deal.\"\n  },\n  {\n    \"case_id\": \"p17\",\n    \"open_reason\": \"moving to a new carrier plan\",\n    \"past_reason\": \"they got a new phone through a network provider's upgrade scheme\",\n    \"same_reason\": true,\n    \"why\": \"Both cases state that the new phone was obtained through an upgrade scheme with their network or carrier provider.\"\n  }\n]",
+ "model_version": "gemini-3.5-flash-lite",
+ "prompt_sha256": "dbdeaa3da3e1031a8183b04ad31a617e34ef13f3a6a46ff0c30ae8f58a605732"
+}

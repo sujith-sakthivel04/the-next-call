@@ -1,0 +1,47 @@
+{
+ "case_id": "c13",
+ "version": 3,
+ "provided": [
+  "p24",
+  "p21",
+  "p15"
+ ],
+ "open_text": "The customer stated they switched to a new phone because the old one had become slow and their daughter wanted it for school.",
+ "past_texts": {
+  "p24": "The customer explained they got a new phone because the phone provider offered a handset-and-SIM swap deal.",
+  "p21": "The customer gave the reason that they had to get a new phone because they gave their previous device to their nephew.",
+  "p15": "The customer stated that the new phone was a dedicated handset for the kids' online classes."
+ },
+ "items": {
+  "p24": {
+   "open_reason": "the old one had become slow and their daughter wanted it for school",
+   "past_reason": "the phone provider offered a handset-and-SIM swap deal",
+   "same_reason": false,
+   "why": "The open case cites a slow phone and school use, while the past case cites a provider deal.",
+   "failed": null,
+   "same_event_order": false
+  },
+  "p21": {
+   "open_reason": "the old one had become slow and their daughter wanted it for school",
+   "past_reason": "they gave their previous device to their nephew",
+   "same_reason": false,
+   "why": "The open case involves a slow phone and school needs, whereas the past case involves giving the device to a nephew.",
+   "failed": null,
+   "same_event_order": true
+  },
+  "p15": {
+   "open_reason": "the old one had become slow and their daughter wanted it for school",
+   "past_reason": null,
+   "same_reason": false,
+   "why": "The open case states a cause, but the past case states no cause for the new phone.",
+   "failed": null,
+   "same_event_order": false
+  }
+ },
+ "result": "monitor",
+ "causes": [],
+ "failed": [],
+ "raw": "[\n  {\n    \"case_id\": \"p24\",\n    \"open_reason\": \"the old one had become slow and their daughter wanted it for school\",\n    \"past_reason\": \"the phone provider offered a handset-and-SIM swap deal\",\n    \"same_reason\": false,\n    \"why\": \"The open case cites a slow phone and school use, while the past case cites a provider deal.\"\n  },\n  {\n    \"case_id\": \"p21\",\n    \"open_reason\": \"the old one had become slow and their daughter wanted it for school\",\n    \"past_reason\": \"they gave their previous device to their nephew\",\n    \"same_reason\": false,\n    \"why\": \"The open case involves a slow phone and school needs, whereas the past case involves giving the device to a nephew.\"\n  },\n  {\n    \"case_id\": \"p15\",\n    \"open_reason\": \"the old one had become slow and their daughter wanted it for school\",\n    \"past_reason\": null,\n    \"same_reason\": false,\n    \"why\": \"The open case states a cause, but the past case states no cause for the new phone.\"\n  }\n]",
+ "model_version": "gemini-3.5-flash-lite",
+ "prompt_sha256": "dbdeaa3da3e1031a8183b04ad31a617e34ef13f3a6a46ff0c30ae8f58a605732"
+}

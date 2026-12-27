@@ -1,0 +1,50 @@
+{
+ "case_id": "d11",
+ "version": 3,
+ "provided": [
+  "p24",
+  "p38",
+  "p40"
+ ],
+ "open_text": "The customer stated they upgraded their device and SIM card through their mobile carrier.",
+ "past_texts": {
+  "p24": "The customer explained they got a new phone because the phone provider offered a handset-and-SIM swap deal.",
+  "p38": "The customer stated they bought a new phone and SIM card because a store offered a promotion for changing them.",
+  "p40": "The customer stated that their phone was lost, so they bought a new one and got the same number SIM."
+ },
+ "items": {
+  "p24": {
+   "open_reason": "upgraded their device and SIM card through their mobile carrier",
+   "past_reason": "phone provider offered a handset-and-SIM swap deal",
+   "same_reason": true,
+   "why": "Both cases attribute the new phone to a mobile carrier upgrade or swap deal.",
+   "failed": null,
+   "same_event_order": true
+  },
+  "p38": {
+   "open_reason": "upgraded their device and SIM card through their mobile carrier",
+   "past_reason": "a store offered a promotion for changing them",
+   "same_reason": true,
+   "why": "Both cases describe getting a new phone and SIM through a carrier or store promotion.",
+   "failed": null,
+   "same_event_order": true
+  },
+  "p40": {
+   "open_reason": "upgraded their device and SIM card through their mobile carrier",
+   "past_reason": "their phone was lost",
+   "same_reason": false,
+   "why": "The open case mentions an upgrade, whereas the past case states the phone was lost.",
+   "failed": null,
+   "same_event_order": true
+  }
+ },
+ "result": "ask_another_question",
+ "causes": [
+  "p24",
+  "p38"
+ ],
+ "failed": [],
+ "raw": "[\n  {\n    \"case_id\": \"p24\",\n    \"open_reason\": \"upgraded their device and SIM card through their mobile carrier\",\n    \"past_reason\": \"phone provider offered a handset-and-SIM swap deal\",\n    \"same_reason\": true,\n    \"why\": \"Both cases attribute the new phone to a mobile carrier upgrade or swap deal.\"\n  },\n  {\n    \"case_id\": \"p38\",\n    \"open_reason\": \"upgraded their device and SIM card through their mobile carrier\",\n    \"past_reason\": \"a store offered a promotion for changing them\",\n    \"same_reason\": true,\n    \"why\": \"Both cases describe getting a new phone and SIM through a carrier or store promotion.\"\n  },\n  {\n    \"case_id\": \"p40\",\n    \"open_reason\": \"upgraded their device and SIM card through their mobile carrier\",\n    \"past_reason\": \"their phone was lost\",\n    \"same_reason\": false,\n    \"why\": \"The open case mentions an upgrade, whereas the past case states the phone was lost.\"\n  }\n]",
+ "model_version": "gemini-3.5-flash-lite",
+ "prompt_sha256": "dbdeaa3da3e1031a8183b04ad31a617e34ef13f3a6a46ff0c30ae8f58a605732"
+}

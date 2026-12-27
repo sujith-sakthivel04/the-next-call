@@ -1,0 +1,47 @@
+{
+ "case_id": "c11",
+ "version": 3,
+ "provided": [
+  "p11",
+  "p19",
+  "p10"
+ ],
+ "open_text": "The customer did not discuss a new phone or give a reason for having one.",
+ "past_texts": {
+  "p11": "The customer did not state a reason for having a new phone.",
+  "p19": "The customer did not mention a reason for having a new phone.",
+  "p10": "The customer stated they needed a new phone because their old one fell into the kitchen sink and stopped working."
+ },
+ "items": {
+  "p11": {
+   "open_reason": null,
+   "past_reason": null,
+   "same_reason": false,
+   "why": "Neither the open case nor the past case states a cause for the new phone.",
+   "failed": null,
+   "same_event_order": false
+  },
+  "p19": {
+   "open_reason": null,
+   "past_reason": null,
+   "same_reason": false,
+   "why": "Neither the open case nor the past case states a cause for the new phone.",
+   "failed": null,
+   "same_event_order": false
+  },
+  "p10": {
+   "open_reason": null,
+   "past_reason": "their old one fell into the kitchen sink and stopped working",
+   "same_reason": false,
+   "why": "The open case provides no cause while the past case gives a specific reason.",
+   "failed": null,
+   "same_event_order": false
+  }
+ },
+ "result": "monitor",
+ "causes": [],
+ "failed": [],
+ "raw": "[\n  {\n    \"case_id\": \"p11\",\n    \"open_reason\": null,\n    \"past_reason\": null,\n    \"same_reason\": false,\n    \"why\": \"Neither the open case nor the past case states a cause for the new phone.\"\n  },\n  {\n    \"case_id\": \"p19\",\n    \"open_reason\": null,\n    \"past_reason\": null,\n    \"same_reason\": false,\n    \"why\": \"Neither the open case nor the past case states a cause for the new phone.\"\n  },\n  {\n    \"case_id\": \"p10\",\n    \"open_reason\": null,\n    \"past_reason\": \"their old one fell into the kitchen sink and stopped working\",\n    \"same_reason\": false,\n    \"why\": \"The open case provides no cause while the past case gives a specific reason.\"\n  }\n]",
+ "model_version": "gemini-3.5-flash-lite",
+ "prompt_sha256": "dbdeaa3da3e1031a8183b04ad31a617e34ef13f3a6a46ff0c30ae8f58a605732"
+}

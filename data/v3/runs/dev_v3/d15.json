@@ -1,0 +1,47 @@
+{
+ "case_id": "d15",
+ "version": 3,
+ "provided": [
+  "p24",
+  "p38",
+  "p40"
+ ],
+ "open_text": "The customer stated they changed their number and phone due to receiving too many telemarketing calls.",
+ "past_texts": {
+  "p24": "The customer explained they got a new phone because the phone provider offered a handset-and-SIM swap deal.",
+  "p38": "The customer stated they bought a new phone and SIM card because a store offered a promotion for changing them.",
+  "p40": "The customer stated that their phone was lost, so they bought a new one and got the same number SIM."
+ },
+ "items": {
+  "p24": {
+   "open_reason": "receiving too many telemarketing calls",
+   "past_reason": "the phone provider offered a handset-and-SIM swap deal",
+   "same_reason": false,
+   "why": "The open case is due to telemarketing calls, while the past case is due to a provider deal.",
+   "failed": null,
+   "same_event_order": true
+  },
+  "p38": {
+   "open_reason": "receiving too many telemarketing calls",
+   "past_reason": "a store offered a promotion for changing them",
+   "same_reason": false,
+   "why": "The open case mentions telemarketing calls as the cause, whereas the past case cites a store promotion.",
+   "failed": null,
+   "same_event_order": true
+  },
+  "p40": {
+   "open_reason": "receiving too many telemarketing calls",
+   "past_reason": "their phone was lost",
+   "same_reason": false,
+   "why": "The open case is caused by telemarketing calls, while the past case is caused by a lost phone.",
+   "failed": null,
+   "same_event_order": true
+  }
+ },
+ "result": "monitor",
+ "causes": [],
+ "failed": [],
+ "raw": "[\n  {\n    \"case_id\": \"p24\",\n    \"open_reason\": \"receiving too many telemarketing calls\",\n    \"past_reason\": \"the phone provider offered a handset-and-SIM swap deal\",\n    \"same_reason\": false,\n    \"why\": \"The open case is due to telemarketing calls, while the past case is due to a provider deal.\"\n  },\n  {\n    \"case_id\": \"p38\",\n    \"open_reason\": \"receiving too many telemarketing calls\",\n    \"past_reason\": \"a store offered a promotion for changing them\",\n    \"same_reason\": false,\n    \"why\": \"The open case mentions telemarketing calls as the cause, whereas the past case cites a store promotion.\"\n  },\n  {\n    \"case_id\": \"p40\",\n    \"open_reason\": \"receiving too many telemarketing calls\",\n    \"past_reason\": \"their phone was lost\",\n    \"same_reason\": false,\n    \"why\": \"The open case is caused by telemarketing calls, while the past case is caused by a lost phone.\"\n  }\n]",
+ "model_version": "gemini-3.5-flash-lite",
+ "prompt_sha256": "dbdeaa3da3e1031a8183b04ad31a617e34ef13f3a6a46ff0c30ae8f58a605732"
+}

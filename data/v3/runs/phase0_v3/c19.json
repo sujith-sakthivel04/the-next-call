@@ -1,0 +1,47 @@
+{
+ "case_id": "c19",
+ "version": 3,
+ "provided": [
+  "p31",
+  "p39",
+  "p01"
+ ],
+ "open_text": "The customer stated they added their child's tuition teacher as a new payee and needed to increase the UPI limit.",
+ "past_texts": {
+  "p31": "The customer stated they got a new phone for their son's online classes.",
+  "p39": "The customer stated they swapped phones with their sister.",
+  "p01": "The customer stated that their employer provided a fresh number and handset due to changing teams."
+ },
+ "items": {
+  "p31": {
+   "open_reason": null,
+   "past_reason": "online classes",
+   "same_reason": false,
+   "why": "The open case does not state a cause for getting a new phone.",
+   "failed": null,
+   "same_event_order": false
+  },
+  "p39": {
+   "open_reason": null,
+   "past_reason": null,
+   "same_reason": false,
+   "why": "Neither case states a cause for getting a new phone.",
+   "failed": null,
+   "same_event_order": false
+  },
+  "p01": {
+   "open_reason": null,
+   "past_reason": "changing teams",
+   "same_reason": false,
+   "why": "The open case does not state why the customer has a new phone.",
+   "failed": null,
+   "same_event_order": false
+  }
+ },
+ "result": "monitor",
+ "causes": [],
+ "failed": [],
+ "raw": "[\n  {\n    \"case_id\": \"p31\",\n    \"open_reason\": null,\n    \"past_reason\": \"online classes\",\n    \"same_reason\": false,\n    \"why\": \"The open case does not state a cause for getting a new phone.\"\n  },\n  {\n    \"case_id\": \"p39\",\n    \"open_reason\": null,\n    \"past_reason\": null,\n    \"same_reason\": false,\n    \"why\": \"Neither case states a cause for getting a new phone.\"\n  },\n  {\n    \"case_id\": \"p01\",\n    \"open_reason\": null,\n    \"past_reason\": \"changing teams\",\n    \"same_reason\": false,\n    \"why\": \"The open case does not state why the customer has a new phone.\"\n  }\n]",
+ "model_version": "gemini-3.5-flash-lite",
+ "prompt_sha256": "dbdeaa3da3e1031a8183b04ad31a617e34ef13f3a6a46ff0c30ae8f58a605732"
+}
