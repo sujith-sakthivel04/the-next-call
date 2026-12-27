@@ -1,0 +1,40 @@
+{
+ "case_id": "e19",
+ "provided": [
+  "p08",
+  "p18",
+  "p21"
+ ],
+ "version": 4,
+ "v2": {
+  "items": {
+   "p08": {
+    "same_reason": false,
+    "why": "The customer in this case claimed water damage, whereas the open case mentions car repair expenses.",
+    "same_event_order": true
+   },
+   "p18": {
+    "same_reason": false,
+    "why": "The reason given is dropping the phone into a lake, which does not match car repair expenses.",
+    "same_event_order": true
+   },
+   "p21": {
+    "same_reason": false,
+    "why": "Giving the device to a nephew is a different reason compared to getting a new phone for car repairs.",
+    "same_event_order": true
+   }
+  },
+  "raw": "[\n  {\n    \"case_id\": \"p08\",\n    \"same_reason\": false,\n    \"why\": \"The customer in this case claimed water damage, whereas the open case mentions car repair expenses.\"\n  },\n  {\n    \"case_id\": \"p18\",\n    \"same_reason\": false,\n    \"why\": \"The reason given is dropping the phone into a lake, which does not match car repair expenses.\"\n  },\n  {\n    \"case_id\": \"p21\",\n    \"same_reason\": false,\n    \"why\": \"Giving the device to a nephew is a different reason compared to getting a new phone for car repairs.\"\n  }\n]",
+  "model_version": "gemini-3.5-flash-lite"
+ },
+ "v2_flag": false,
+ "causes": [],
+ "open_text": "The customer stated they changed to a new phone for car repair expenses.",
+ "asked": false,
+ "reason_words": null,
+ "reason_raw": null,
+ "model_version": null,
+ "failed": [],
+ "result": "monitor",
+ "prompt_sha256": "712f9ac50da3dd5b6a589ae61d4a3509565db1829bed9cd0c64ae19b18ec9481"
+}

@@ -1,0 +1,64 @@
+{
+  "case_id": "e03",
+  "language_hint": "fr",
+  "events": [
+    {
+      "event_id": "ev-e030",
+      "minutes_before_chat": 81,
+      "type": "login",
+      "detail": "app login"
+    },
+    {
+      "event_id": "ev-e031",
+      "minutes_before_chat": 72,
+      "type": "sim_change",
+      "detail": "SIM replaced on the registered number"
+    },
+    {
+      "event_id": "ev-e032",
+      "minutes_before_chat": 63,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-e033",
+      "minutes_before_chat": 54,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to USD 3000"
+    },
+    {
+      "event_id": "ev-e034",
+      "minutes_before_chat": 45,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-e035",
+      "minutes_before_chat": 36,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 646 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "En boutique, on m'a proposé d'échanger mon appareil contre un modèle récent avec une nouvelle puce. Je voudrais payer les cours de dessin de ma fille.",
+      "delay_s": 9
+    },
+    {
+      "speaker": "agent",
+      "text": "Avant de continuer, est-ce bien votre nouveau téléphone ?",
+      "delay_s": 5
+    },
+    {
+      "speaker": "customer",
+      "text": "Oui, c'est bien lui.",
+      "delay_s": 10
+    },
+    {
+      "speaker": "agent",
+      "text": "Merci, c'est enregistré.",
+      "delay_s": 4
+    }
+  ]
+}

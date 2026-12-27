@@ -1,0 +1,43 @@
+{
+ "case_id": "e17",
+ "provided": [
+  "p24",
+  "p38",
+  "p40"
+ ],
+ "version": 4,
+ "v2": {
+  "items": {
+   "p24": {
+    "same_reason": true,
+    "why": "Both customers obtained a new phone and SIM through a network provider swap deal.",
+    "same_event_order": true
+   },
+   "p38": {
+    "same_reason": true,
+    "why": "Both explanations involve getting a new phone and SIM due to a store or network promotion.",
+    "same_event_order": true
+   },
+   "p40": {
+    "same_reason": false,
+    "why": "The open case mentions a network swap deal, whereas this past case states the phone was lost.",
+    "same_event_order": true
+   }
+  },
+  "raw": "[\n  {\n    \"case_id\": \"p24\",\n    \"same_reason\": true,\n    \"why\": \"Both customers obtained a new phone and SIM through a network provider swap deal.\"\n  },\n  {\n    \"case_id\": \"p38\",\n    \"same_reason\": true,\n    \"why\": \"Both explanations involve getting a new phone and SIM due to a store or network promotion.\"\n  },\n  {\n    \"case_id\": \"p40\",\n    \"same_reason\": false,\n    \"why\": \"The open case mentions a network swap deal, whereas this past case states the phone was lost.\"\n  }\n]",
+  "model_version": "gemini-3.5-flash-lite"
+ },
+ "v2_flag": true,
+ "causes": [
+  "p24",
+  "p38"
+ ],
+ "open_text": "The customer stated they participated in a network swap deal to get a new handset and SIM card.",
+ "asked": true,
+ "reason_words": null,
+ "reason_raw": "{\"reason\": null}",
+ "model_version": "gemini-3.5-flash-lite",
+ "failed": [],
+ "result": "monitor",
+ "prompt_sha256": "712f9ac50da3dd5b6a589ae61d4a3509565db1829bed9cd0c64ae19b18ec9481"
+}

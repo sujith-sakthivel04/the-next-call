@@ -1,0 +1,47 @@
+{
+ "case_id": "c18",
+ "version": 3,
+ "provided": [
+  "p22",
+  "p24",
+  "p38"
+ ],
+ "open_text": "The customer stated they got a new phone because of an upgrade offer at a shop, and the shopkeeper helped them download the app.",
+ "past_texts": {
+  "p22": "The customer stated they got a new phone because they changed their city.",
+  "p24": "The customer explained they got a new phone because the phone provider offered a handset-and-SIM swap deal.",
+  "p38": "The customer stated they bought a new phone and SIM card because a store offered a promotion for changing them."
+ },
+ "items": {
+  "p22": {
+   "open_reason": "an upgrade offer at a shop",
+   "past_reason": "they changed their city",
+   "same_reason": false,
+   "why": "The open case mentions an upgrade offer, while the past case mentions changing cities.",
+   "failed": null,
+   "same_event_order": false
+  },
+  "p24": {
+   "open_reason": "an upgrade offer at a shop",
+   "past_reason": "the phone provider offered a handset-and-SIM swap deal",
+   "same_reason": false,
+   "why": "The open case attributes the new phone to a shop upgrade offer, while the past case mentions a handset-and-SIM swap deal from the provider.",
+   "failed": null,
+   "same_event_order": false
+  },
+  "p38": {
+   "open_reason": "an upgrade offer at a shop",
+   "past_reason": "a store offered a promotion for changing them",
+   "same_reason": true,
+   "why": "Both cases state that a store or shop promotion was the cause for getting the new phone.",
+   "failed": null,
+   "same_event_order": false
+  }
+ },
+ "result": "monitor",
+ "causes": [],
+ "failed": [],
+ "raw": "[\n  {\n    \"case_id\": \"p22\",\n    \"open_reason\": \"an upgrade offer at a shop\",\n    \"past_reason\": \"they changed their city\",\n    \"same_reason\": false,\n    \"why\": \"The open case mentions an upgrade offer, while the past case mentions changing cities.\"\n  },\n  {\n    \"case_id\": \"p24\",\n    \"open_reason\": \"an upgrade offer at a shop\",\n    \"past_reason\": \"the phone provider offered a handset-and-SIM swap deal\",\n    \"same_reason\": false,\n    \"why\": \"The open case attributes the new phone to a shop upgrade offer, while the past case mentions a handset-and-SIM swap deal from the provider.\"\n  },\n  {\n    \"case_id\": \"p38\",\n    \"open_reason\": \"an upgrade offer at a shop\",\n    \"past_reason\": \"a store offered a promotion for changing them\",\n    \"same_reason\": true,\n    \"why\": \"Both cases state that a store or shop promotion was the cause for getting the new phone.\"\n  }\n]",
+ "model_version": "gemini-3.5-flash-lite",
+ "prompt_sha256": "dbdeaa3da3e1031a8183b04ad31a617e34ef13f3a6a46ff0c30ae8f58a605732"
+}

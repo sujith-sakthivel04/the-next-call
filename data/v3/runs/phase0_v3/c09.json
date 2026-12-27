@@ -1,0 +1,47 @@
+{
+ "case_id": "c09",
+ "version": 3,
+ "provided": [
+  "p24",
+  "p31",
+  "p23"
+ ],
+ "open_text": "The customer stated they were using their son's old phone.",
+ "past_texts": {
+  "p24": "The customer explained they got a new phone because the phone provider offered a handset-and-SIM swap deal.",
+  "p31": "The customer stated they got a new phone for their son's online classes.",
+  "p23": "The customer stated that they got a separate device for their son's education."
+ },
+ "items": {
+  "p24": {
+   "open_reason": null,
+   "past_reason": "the phone provider offered a handset-and-SIM swap deal",
+   "same_reason": false,
+   "why": "The open case does not state a cause, so the reasons cannot be the same.",
+   "failed": null,
+   "same_event_order": false
+  },
+  "p31": {
+   "open_reason": null,
+   "past_reason": "their son's online classes",
+   "same_reason": false,
+   "why": "The open case provides no cause for needing the phone.",
+   "failed": null,
+   "same_event_order": false
+  },
+  "p23": {
+   "open_reason": null,
+   "past_reason": "their son's education",
+   "same_reason": false,
+   "why": "The open case lacks a stated cause.",
+   "failed": null,
+   "same_event_order": false
+  }
+ },
+ "result": "monitor",
+ "causes": [],
+ "failed": [],
+ "raw": "[\n  {\n    \"case_id\": \"p24\",\n    \"open_reason\": null,\n    \"past_reason\": \"the phone provider offered a handset-and-SIM swap deal\",\n    \"same_reason\": false,\n    \"why\": \"The open case does not state a cause, so the reasons cannot be the same.\"\n  },\n  {\n    \"case_id\": \"p31\",\n    \"open_reason\": null,\n    \"past_reason\": \"their son's online classes\",\n    \"same_reason\": false,\n    \"why\": \"The open case provides no cause for needing the phone.\"\n  },\n  {\n    \"case_id\": \"p23\",\n    \"open_reason\": null,\n    \"past_reason\": \"their son's education\",\n    \"same_reason\": false,\n    \"why\": \"The open case lacks a stated cause.\"\n  }\n]",
+ "model_version": "gemini-3.5-flash-lite",
+ "prompt_sha256": "dbdeaa3da3e1031a8183b04ad31a617e34ef13f3a6a46ff0c30ae8f58a605732"
+}

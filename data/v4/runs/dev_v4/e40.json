@@ -1,0 +1,43 @@
+{
+ "case_id": "e40",
+ "provided": [
+  "p08",
+  "p18",
+  "p21"
+ ],
+ "version": 4,
+ "v2": {
+  "items": {
+   "p08": {
+    "same_reason": true,
+    "why": "Both customers replaced their phone due to water damage from dropping it in a lake.",
+    "same_event_order": true
+   },
+   "p18": {
+    "same_reason": true,
+    "why": "Both customers explained they needed a new phone because they dropped their old one into a lake.",
+    "same_event_order": true
+   },
+   "p21": {
+    "same_reason": false,
+    "why": "The open case mentions getting a new phone to pay for a repair, while this past case mentions giving the old device to a nephew.",
+    "same_event_order": true
+   }
+  },
+  "raw": "[\n  {\n    \"case_id\": \"p08\",\n    \"same_reason\": true,\n    \"why\": \"Both customers replaced their phone due to water damage from dropping it in a lake.\"\n  },\n  {\n    \"case_id\": \"p18\",\n    \"same_reason\": true,\n    \"why\": \"Both customers explained they needed a new phone because they dropped their old one into a lake.\"\n  },\n  {\n    \"case_id\": \"p21\",\n    \"same_reason\": false,\n    \"why\": \"The open case mentions getting a new phone to pay for a repair, while this past case mentions giving the old device to a nephew.\"\n  }\n]",
+  "model_version": "gemini-3.5-flash-lite"
+ },
+ "v2_flag": true,
+ "causes": [
+  "p08",
+  "p18"
+ ],
+ "open_text": "The customer stated they are now using a new phone to pay for a repair.",
+ "asked": true,
+ "reason_words": "to pay for a repair",
+ "reason_raw": "{\"reason\": \"to pay for a repair\"}",
+ "model_version": "gemini-3.5-flash-lite",
+ "failed": [],
+ "result": "ask_another_question",
+ "prompt_sha256": "712f9ac50da3dd5b6a589ae61d4a3509565db1829bed9cd0c64ae19b18ec9481"
+}

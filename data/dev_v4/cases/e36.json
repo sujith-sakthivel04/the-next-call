@@ -1,0 +1,52 @@
+{
+  "case_id": "e36",
+  "language_hint": "zh",
+  "events": [
+    {
+      "event_id": "ev-e360",
+      "minutes_before_chat": 61,
+      "type": "login",
+      "detail": "app login"
+    },
+    {
+      "event_id": "ev-e361",
+      "minutes_before_chat": 52,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-e362",
+      "minutes_before_chat": 43,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-e363",
+      "minutes_before_chat": 34,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "开锁师傅的费用现在就要付。营业厅做活动，让我把旧手机换成了新款。",
+      "delay_s": 15
+    },
+    {
+      "speaker": "agent",
+      "text": "继续之前确认一下，这是您的新手机吗？",
+      "delay_s": 5
+    },
+    {
+      "speaker": "customer",
+      "text": "是的，就是它。",
+      "delay_s": 10
+    },
+    {
+      "speaker": "agent",
+      "text": "好的，我记录下来了。",
+      "delay_s": 4
+    }
+  ]
+}

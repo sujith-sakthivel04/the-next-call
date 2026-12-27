@@ -1,0 +1,47 @@
+{
+ "case_id": "c31",
+ "version": 3,
+ "provided": [
+  "p24",
+  "p22",
+  "p35"
+ ],
+ "open_text": "The customer stated that they got a new phone due to a company upgrade offer and changed both their SIM and phone simultaneously.",
+ "past_texts": {
+  "p24": "The customer explained they got a new phone because the phone provider offered a handset-and-SIM swap deal.",
+  "p22": "The customer stated they got a new phone because they changed their city.",
+  "p35": "The customer stated that their handset and SIM were changed under a company upgrade scheme due to getting a new phone."
+ },
+ "items": {
+  "p24": {
+   "open_reason": "due to a company upgrade offer",
+   "past_reason": "because the phone provider offered a handset-and-SIM swap deal",
+   "same_reason": false,
+   "why": "The open case mentions a company upgrade offer, while the past case mentions a provider handset-and-SIM swap deal.",
+   "failed": null,
+   "same_event_order": true
+  },
+  "p22": {
+   "open_reason": "due to a company upgrade offer",
+   "past_reason": "because they changed their city",
+   "same_reason": false,
+   "why": "The open case cites a company upgrade offer, whereas the past case cites changing cities.",
+   "failed": null,
+   "same_event_order": true
+  },
+  "p35": {
+   "open_reason": "due to a company upgrade offer",
+   "past_reason": "under a company upgrade scheme due to getting a new phone",
+   "same_reason": true,
+   "why": "Both cases state that the new phone was obtained due to a company upgrade program.",
+   "failed": null,
+   "same_event_order": false
+  }
+ },
+ "result": "monitor",
+ "causes": [],
+ "failed": [],
+ "raw": "[\n  {\n    \"case_id\": \"p24\",\n    \"open_reason\": \"due to a company upgrade offer\",\n    \"past_reason\": \"because the phone provider offered a handset-and-SIM swap deal\",\n    \"same_reason\": false,\n    \"why\": \"The open case mentions a company upgrade offer, while the past case mentions a provider handset-and-SIM swap deal.\"\n  },\n  {\n    \"case_id\": \"p22\",\n    \"open_reason\": \"due to a company upgrade offer\",\n    \"past_reason\": \"because they changed their city\",\n    \"same_reason\": false,\n    \"why\": \"The open case cites a company upgrade offer, whereas the past case cites changing cities.\"\n  },\n  {\n    \"case_id\": \"p35\",\n    \"open_reason\": \"due to a company upgrade offer\",\n    \"past_reason\": \"under a company upgrade scheme due to getting a new phone\",\n    \"same_reason\": true,\n    \"why\": \"Both cases state that the new phone was obtained due to a company upgrade program.\"\n  }\n]",
+ "model_version": "gemini-3.5-flash-lite",
+ "prompt_sha256": "dbdeaa3da3e1031a8183b04ad31a617e34ef13f3a6a46ff0c30ae8f58a605732"
+}

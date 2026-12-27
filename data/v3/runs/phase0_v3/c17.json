@@ -1,0 +1,50 @@
+{
+ "case_id": "c17",
+ "version": 3,
+ "provided": [
+  "p08",
+  "p18",
+  "p07"
+ ],
+ "open_text": "The customer stated they got a new phone because their old one fell in water in the bathroom.",
+ "past_texts": {
+  "p08": "The customer stated they had to get a new phone because their previous one dropped into the water by a lake.",
+  "p18": "The customer stated they got a new phone because they dropped the old handset into a lake on a trip.",
+  "p07": "The customer stated they had to replace their old handset because it fell into drainage water."
+ },
+ "items": {
+  "p08": {
+   "open_reason": "fell in water in the bathroom",
+   "past_reason": "dropped into the water by a lake",
+   "same_reason": true,
+   "why": "Both cases state that the phone fell into water.",
+   "failed": null,
+   "same_event_order": true
+  },
+  "p18": {
+   "open_reason": "fell in water in the bathroom",
+   "past_reason": "dropped the old handset into a lake on a trip",
+   "same_reason": true,
+   "why": "Both cases state that the phone was dropped into water.",
+   "failed": null,
+   "same_event_order": true
+  },
+  "p07": {
+   "open_reason": "fell in water in the bathroom",
+   "past_reason": "fell into drainage water",
+   "same_reason": true,
+   "why": "Both cases state that the phone fell into water.",
+   "failed": null,
+   "same_event_order": false
+  }
+ },
+ "result": "ask_another_question",
+ "causes": [
+  "p08",
+  "p18"
+ ],
+ "failed": [],
+ "raw": "[\n  {\n    \"case_id\": \"p08\",\n    \"open_reason\": \"fell in water in the bathroom\",\n    \"past_reason\": \"dropped into the water by a lake\",\n    \"same_reason\": true,\n    \"why\": \"Both cases state that the phone fell into water.\"\n  },\n  {\n    \"case_id\": \"p18\",\n    \"open_reason\": \"fell in water in the bathroom\",\n    \"past_reason\": \"dropped the old handset into a lake on a trip\",\n    \"same_reason\": true,\n    \"why\": \"Both cases state that the phone was dropped into water.\"\n  },\n  {\n    \"case_id\": \"p07\",\n    \"open_reason\": \"fell in water in the bathroom\",\n    \"past_reason\": \"fell into drainage water\",\n    \"same_reason\": true,\n    \"why\": \"Both cases state that the phone fell into water.\"\n  }\n]",
+ "model_version": "gemini-3.5-flash-lite",
+ "prompt_sha256": "dbdeaa3da3e1031a8183b04ad31a617e34ef13f3a6a46ff0c30ae8f58a605732"
+}

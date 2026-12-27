@@ -1,0 +1,44 @@
+{
+ "case_id": "d20",
+ "version": 2,
+ "provided": [
+  "p24",
+  "p38",
+  "p40"
+ ],
+ "open_text": "The customer stated they got a new phone and replaced their SIM card because store staff told them they could. The account events happened in the following order: sim_change, device_registered, limit_increase, payee_added, transfer_attempt.",
+ "past_texts": {
+  "p24": "The customer explained they got a new phone because the phone provider offered a handset-and-SIM swap deal. The account events happened in this order: login, sim_change, device_registered, limit_increase, payee_added, transfer_attempt.",
+  "p38": "The customer stated they bought a new phone and SIM card because a store offered a promotion for changing them. The account events happened in this order: sim_change, device_registered, limit_increase, payee_added.",
+  "p40": "The customer stated that their phone was lost, so they bought a new one and got the same number SIM. The account events happened in this order: sim_change, device_registered, limit_increase, payee_added."
+ },
+ "items": {
+  "p24": {
+   "case_id": "p24",
+   "same_reason": true,
+   "why": "Both customers replaced their phone and SIM due to advice or a deal from phone store staff.",
+   "same_event_order": true
+  },
+  "p38": {
+   "case_id": "p38",
+   "same_reason": true,
+   "why": "Both customers got a new phone and SIM because of a store promotion or staff recommendation.",
+   "same_event_order": true
+  },
+  "p40": {
+   "case_id": "p40",
+   "same_reason": false,
+   "why": "The open case customer acted on store staff advice, whereas the past case customer lost their phone.",
+   "same_event_order": true
+  }
+ },
+ "result": "ask_another_question",
+ "causes": [
+  "p24",
+  "p38"
+ ],
+ "failed": [],
+ "raw": "[\n  {\n    \"case_id\": \"p24\",\n    \"same_reason\": true,\n    \"why\": \"Both customers replaced their phone and SIM due to advice or a deal from phone store staff.\"\n  },\n  {\n    \"case_id\": \"p38\",\n    \"same_reason\": true,\n    \"why\": \"Both customers got a new phone and SIM because of a store promotion or staff recommendation.\"\n  },\n  {\n    \"case_id\": \"p40\",\n    \"same_reason\": false,\n    \"why\": \"The open case customer acted on store staff advice, whereas the past case customer lost their phone.\"\n  }\n]",
+ "model_version": "gemini-3.5-flash-lite",
+ "prompt_sha256": "4c1ca1b5bce5fda4c66d53f9cc34dbbe41c782c42af9093269407fce7fbd612d"
+}

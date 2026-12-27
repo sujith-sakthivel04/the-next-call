@@ -1,0 +1,47 @@
+{
+ "case_id": "c25",
+ "version": 3,
+ "provided": [
+  "p31",
+  "p20",
+  "p18"
+ ],
+ "open_text": "The customer stated they got a new phone at the office and their IT colleague installed the app on it.",
+ "past_texts": {
+  "p31": "The customer stated they got a new phone for their son's online classes.",
+  "p20": "The customer stated they received the phone from an apartment lucky draw.",
+  "p18": "The customer stated they got a new phone because they dropped the old handset into a lake on a trip."
+ },
+ "items": {
+  "p31": {
+   "open_reason": null,
+   "past_reason": "for their son's online classes",
+   "same_reason": false,
+   "why": "The open case does not state a cause for the new phone.",
+   "failed": null,
+   "same_event_order": false
+  },
+  "p20": {
+   "open_reason": null,
+   "past_reason": "from an apartment lucky draw",
+   "same_reason": false,
+   "why": "The open case does not state a cause for the new phone.",
+   "failed": null,
+   "same_event_order": false
+  },
+  "p18": {
+   "open_reason": null,
+   "past_reason": "because they dropped the old handset into a lake on a trip",
+   "same_reason": false,
+   "why": "The open case does not state a cause for the new phone.",
+   "failed": null,
+   "same_event_order": true
+  }
+ },
+ "result": "monitor",
+ "causes": [],
+ "failed": [],
+ "raw": "[\n  {\n    \"case_id\": \"p31\",\n    \"open_reason\": null,\n    \"past_reason\": \"for their son's online classes\",\n    \"same_reason\": false,\n    \"why\": \"The open case does not state a cause for the new phone.\"\n  },\n  {\n    \"case_id\": \"p20\",\n    \"open_reason\": null,\n    \"past_reason\": \"from an apartment lucky draw\",\n    \"same_reason\": false,\n    \"why\": \"The open case does not state a cause for the new phone.\"\n  },\n  {\n    \"case_id\": \"p18\",\n    \"open_reason\": null,\n    \"past_reason\": \"because they dropped the old handset into a lake on a trip\",\n    \"same_reason\": false,\n    \"why\": \"The open case does not state a cause for the new phone.\"\n  }\n]",
+ "model_version": "gemini-3.5-flash-lite",
+ "prompt_sha256": "dbdeaa3da3e1031a8183b04ad31a617e34ef13f3a6a46ff0c30ae8f58a605732"
+}

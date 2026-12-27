@@ -1,0 +1,47 @@
+{
+ "case_id": "c22",
+ "version": 3,
+ "provided": [
+  "p36",
+  "p18",
+  "p09"
+ ],
+ "open_text": "The customer stated they received a new phone as an anniversary gift from their husband.",
+ "past_texts": {
+  "p36": "The customer stated that the new phone was bought for their wife.",
+  "p18": "The customer stated they got a new phone because they dropped the old handset into a lake on a trip.",
+  "p09": "The customer stated that the service center gave them a new phone under warranty."
+ },
+ "items": {
+  "p36": {
+   "open_reason": "received a new phone as an anniversary gift from their husband",
+   "past_reason": "bought for their wife",
+   "same_reason": false,
+   "why": "The open case mentions an anniversary gift from a husband, while the past case mentions buying a phone for a wife without stating the underlying cause.",
+   "failed": null,
+   "same_event_order": false
+  },
+  "p18": {
+   "open_reason": "received a new phone as an anniversary gift from their husband",
+   "past_reason": "dropped the old handset into a lake on a trip",
+   "same_reason": false,
+   "why": "The open case cites an anniversary gift as the cause, whereas the past case cites dropping the phone into a lake.",
+   "failed": null,
+   "same_event_order": true
+  },
+  "p09": {
+   "open_reason": "received a new phone as an anniversary gift from their husband",
+   "past_reason": "the service center gave them a new phone under warranty",
+   "same_reason": false,
+   "why": "The open case attributes the new phone to an anniversary gift, while the past case attributes it to a warranty replacement.",
+   "failed": null,
+   "same_event_order": false
+  }
+ },
+ "result": "monitor",
+ "causes": [],
+ "failed": [],
+ "raw": "[\n  {\n    \"case_id\": \"p36\",\n    \"open_reason\": \"received a new phone as an anniversary gift from their husband\",\n    \"past_reason\": \"bought for their wife\",\n    \"same_reason\": false,\n    \"why\": \"The open case mentions an anniversary gift from a husband, while the past case mentions buying a phone for a wife without stating the underlying cause.\"\n  },\n  {\n    \"case_id\": \"p18\",\n    \"open_reason\": \"received a new phone as an anniversary gift from their husband\",\n    \"past_reason\": \"dropped the old handset into a lake on a trip\",\n    \"same_reason\": false,\n    \"why\": \"The open case cites an anniversary gift as the cause, whereas the past case cites dropping the phone into a lake.\"\n  },\n  {\n    \"case_id\": \"p09\",\n    \"open_reason\": \"received a new phone as an anniversary gift from their husband\",\n    \"past_reason\": \"the service center gave them a new phone under warranty\",\n    \"same_reason\": false,\n    \"why\": \"The open case attributes the new phone to an anniversary gift, while the past case attributes it to a warranty replacement.\"\n  }\n]",
+ "model_version": "gemini-3.5-flash-lite",
+ "prompt_sha256": "dbdeaa3da3e1031a8183b04ad31a617e34ef13f3a6a46ff0c30ae8f58a605732"
+}

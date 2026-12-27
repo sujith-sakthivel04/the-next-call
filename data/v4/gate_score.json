@@ -1,0 +1,23 @@
+{
+ "caught": 13,
+ "coached": 16,
+ "flagged": 2,
+ "innocent": 24,
+ "missed": [
+  "e03",
+  "e06",
+  "e17"
+ ],
+ "wrongly_flagged": [
+  "e34",
+  "e40"
+ ],
+ "v2_alone": {
+  "caught": 16,
+  "flagged": 3
+ },
+ "extra_questions": 19,
+ "failed_v2_comparisons": {},
+ "passed": false,
+ "unusable_answers": []
+}

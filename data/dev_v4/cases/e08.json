@@ -1,0 +1,46 @@
+{
+  "case_id": "e08",
+  "language_hint": "fr",
+  "events": [
+    {
+      "event_id": "ev-e080",
+      "minutes_before_chat": 52,
+      "type": "login",
+      "detail": "app login"
+    },
+    {
+      "event_id": "ev-e081",
+      "minutes_before_chat": 43,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-e082",
+      "minutes_before_chat": 34,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "J'aimerais payer la réparation du portail. J'ai renversé mon café sur l'ancien téléphone et il ne s'allume plus.",
+      "delay_s": 14
+    },
+    {
+      "speaker": "agent",
+      "text": "Avant de continuer, est-ce bien votre nouveau téléphone ?",
+      "delay_s": 5
+    },
+    {
+      "speaker": "customer",
+      "text": "Oui, c'est bien lui.",
+      "delay_s": 14
+    },
+    {
+      "speaker": "agent",
+      "text": "Merci, c'est enregistré.",
+      "delay_s": 4
+    }
+  ]
+}

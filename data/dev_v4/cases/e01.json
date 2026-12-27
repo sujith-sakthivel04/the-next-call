@@ -1,0 +1,52 @@
+{
+  "case_id": "e01",
+  "language_hint": "fr",
+  "events": [
+    {
+      "event_id": "ev-e010",
+      "minutes_before_chat": 61,
+      "type": "login",
+      "detail": "app login"
+    },
+    {
+      "event_id": "ev-e011",
+      "minutes_before_chat": 52,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-e012",
+      "minutes_before_chat": 43,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-e013",
+      "minutes_before_chat": 34,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "L'acompte de la salle doit être versé dans l'heure. Vous verrez que j'ai changé de portable.",
+      "delay_s": 7
+    },
+    {
+      "speaker": "agent",
+      "text": "Avant de continuer, est-ce bien votre nouveau téléphone ?",
+      "delay_s": 5
+    },
+    {
+      "speaker": "customer",
+      "text": "Oui, c'est bien lui.",
+      "delay_s": 4
+    },
+    {
+      "speaker": "agent",
+      "text": "Merci, c'est enregistré.",
+      "delay_s": 4
+    }
+  ]
+}

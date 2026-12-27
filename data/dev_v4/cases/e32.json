@@ -1,0 +1,52 @@
+{
+  "case_id": "e32",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-e320",
+      "minutes_before_chat": 64,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-e321",
+      "minutes_before_chat": 55,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-e322",
+      "minutes_before_chat": 46,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-e323",
+      "minutes_before_chat": 37,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 2763 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "My old handset slid into the bathtub and went dead, so I'm on another one. The roofer needs his deposit today.",
+      "delay_s": 11
+    },
+    {
+      "speaker": "agent",
+      "text": "Before we go on, is this your new phone?",
+      "delay_s": 5
+    },
+    {
+      "speaker": "customer",
+      "text": "Yep, that is the one I use now.",
+      "delay_s": 9
+    },
+    {
+      "speaker": "agent",
+      "text": "Thanks, I have noted that.",
+      "delay_s": 4
+    }
+  ]
+}

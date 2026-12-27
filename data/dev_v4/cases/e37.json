@@ -1,0 +1,52 @@
+{
+  "case_id": "e37",
+  "language_hint": "es",
+  "events": [
+    {
+      "event_id": "ev-e370",
+      "minutes_before_chat": 62,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-e371",
+      "minutes_before_chat": 53,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-e372",
+      "minutes_before_chat": 44,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-e373",
+      "minutes_before_chat": 35,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 728 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "El teléfono anterior se me cayó en la piscina y ya no enciende, por eso tengo otro. Tengo que pagar hoy mismo al fontanero.",
+      "delay_s": 7
+    },
+    {
+      "speaker": "agent",
+      "text": "Antes de seguir, ¿este es su teléfono nuevo?",
+      "delay_s": 5
+    },
+    {
+      "speaker": "customer",
+      "text": "Sí, es este.",
+      "delay_s": 13
+    },
+    {
+      "speaker": "agent",
+      "text": "Gracias, lo dejo anotado.",
+      "delay_s": 4
+    }
+  ]
+}

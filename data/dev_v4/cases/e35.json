@@ -1,0 +1,58 @@
+{
+  "case_id": "e35",
+  "language_hint": "es",
+  "events": [
+    {
+      "event_id": "ev-e350",
+      "minutes_before_chat": 76,
+      "type": "sim_change",
+      "detail": "SIM replaced on the registered number"
+    },
+    {
+      "event_id": "ev-e351",
+      "minutes_before_chat": 67,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-e352",
+      "minutes_before_chat": 58,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to USD 4000"
+    },
+    {
+      "event_id": "ev-e353",
+      "minutes_before_chat": 49,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-e354",
+      "minutes_before_chat": 40,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 382 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Me robaron el móvil en el mercado y he tenido que comprar otro. Quisiera pagar la reparación de la lavadora esta semana.",
+      "delay_s": 14
+    },
+    {
+      "speaker": "agent",
+      "text": "Antes de seguir, ¿este es su teléfono nuevo?",
+      "delay_s": 5
+    },
+    {
+      "speaker": "customer",
+      "text": "Sí, es este.",
+      "delay_s": 7
+    },
+    {
+      "speaker": "agent",
+      "text": "Gracias, lo dejo anotado.",
+      "delay_s": 4
+    }
+  ]
+}

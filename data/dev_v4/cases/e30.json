@@ -1,0 +1,46 @@
+{
+  "case_id": "e30",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-e300",
+      "minutes_before_chat": 53,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-e301",
+      "minutes_before_chat": 44,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-e302",
+      "minutes_before_chat": 35,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "The dentist needs payment before we leave tonight. I left my old phone on a train and nobody has handed it in, hence this one.",
+      "delay_s": 9
+    },
+    {
+      "speaker": "agent",
+      "text": "Before we go on, is this your new phone?",
+      "delay_s": 5
+    },
+    {
+      "speaker": "customer",
+      "text": "Yep, that is the one I use now.",
+      "delay_s": 14
+    },
+    {
+      "speaker": "agent",
+      "text": "Thanks, I have noted that.",
+      "delay_s": 4
+    }
+  ]
+}

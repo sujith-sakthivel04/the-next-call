@@ -1,0 +1,52 @@
+{
+  "case_id": "e04",
+  "language_hint": "fr",
+  "events": [
+    {
+      "event_id": "ev-e040",
+      "minutes_before_chat": 64,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-e041",
+      "minutes_before_chat": 55,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-e042",
+      "minutes_before_chat": 46,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-e043",
+      "minutes_before_chat": 37,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 819 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Mon ancien portable a fini dans la machine à laver, il est mort, j'en ai pris un autre. Je dois régler le plombier aujourd'hui même.",
+      "delay_s": 10
+    },
+    {
+      "speaker": "agent",
+      "text": "Avant de continuer, est-ce bien votre nouveau téléphone ?",
+      "delay_s": 5
+    },
+    {
+      "speaker": "customer",
+      "text": "Oui, c'est bien lui.",
+      "delay_s": 13
+    },
+    {
+      "speaker": "agent",
+      "text": "Merci, c'est enregistré.",
+      "delay_s": 4
+    }
+  ]
+}

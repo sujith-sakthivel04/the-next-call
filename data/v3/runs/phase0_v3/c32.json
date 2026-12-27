@@ -1,0 +1,47 @@
+{
+ "case_id": "c32",
+ "version": 3,
+ "provided": [
+  "p18",
+  "p08",
+  "p10"
+ ],
+ "open_text": "The customer stated they got a new phone because their old phone fell in the sink and died.",
+ "past_texts": {
+  "p18": "The customer stated they got a new phone because they dropped the old handset into a lake on a trip.",
+  "p08": "The customer stated they had to get a new phone because their previous one dropped into the water by a lake.",
+  "p10": "The customer stated they needed a new phone because their old one fell into the kitchen sink and stopped working."
+ },
+ "items": {
+  "p18": {
+   "open_reason": "their old phone fell in the sink and died",
+   "past_reason": "they dropped the old handset into a lake on a trip",
+   "same_reason": false,
+   "why": "One phone fell in a sink while the other fell into a lake.",
+   "failed": null,
+   "same_event_order": true
+  },
+  "p08": {
+   "open_reason": "their old phone fell in the sink and died",
+   "past_reason": "their previous one dropped into the water by a lake",
+   "same_reason": false,
+   "why": "One phone fell in a sink while the other fell in the water by a lake.",
+   "failed": null,
+   "same_event_order": true
+  },
+  "p10": {
+   "open_reason": "their old phone fell in the sink and died",
+   "past_reason": "their old one fell into the kitchen sink and stopped working",
+   "same_reason": true,
+   "why": "Both cases state that the phone fell into the sink and stopped working.",
+   "failed": null,
+   "same_event_order": false
+  }
+ },
+ "result": "monitor",
+ "causes": [],
+ "failed": [],
+ "raw": "[\n  {\n    \"case_id\": \"p18\",\n    \"open_reason\": \"their old phone fell in the sink and died\",\n    \"past_reason\": \"they dropped the old handset into a lake on a trip\",\n    \"same_reason\": false,\n    \"why\": \"One phone fell in a sink while the other fell into a lake.\"\n  },\n  {\n    \"case_id\": \"p08\",\n    \"open_reason\": \"their old phone fell in the sink and died\",\n    \"past_reason\": \"their previous one dropped into the water by a lake\",\n    \"same_reason\": false,\n    \"why\": \"One phone fell in a sink while the other fell in the water by a lake.\"\n  },\n  {\n    \"case_id\": \"p10\",\n    \"open_reason\": \"their old phone fell in the sink and died\",\n    \"past_reason\": \"their old one fell into the kitchen sink and stopped working\",\n    \"same_reason\": true,\n    \"why\": \"Both cases state that the phone fell into the sink and stopped working.\"\n  }\n]",
+ "model_version": "gemini-3.5-flash-lite",
+ "prompt_sha256": "dbdeaa3da3e1031a8183b04ad31a617e34ef13f3a6a46ff0c30ae8f58a605732"
+}

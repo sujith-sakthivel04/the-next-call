@@ -1,0 +1,46 @@
+{
+  "case_id": "e07",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-e070",
+      "minutes_before_chat": 58,
+      "type": "login",
+      "detail": "app login"
+    },
+    {
+      "event_id": "ev-e071",
+      "minutes_before_chat": 49,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-e072",
+      "minutes_before_chat": 40,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "I want to pay the man who fixed our fence. My previous phone took a dunk in the fish pond and stopped working.",
+      "delay_s": 13
+    },
+    {
+      "speaker": "agent",
+      "text": "Before we go on, is this your new phone?",
+      "delay_s": 5
+    },
+    {
+      "speaker": "customer",
+      "text": "Yep, that is the one I use now.",
+      "delay_s": 11
+    },
+    {
+      "speaker": "agent",
+      "text": "Thanks, I have noted that.",
+      "delay_s": 4
+    }
+  ]
+}

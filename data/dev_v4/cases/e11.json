@@ -1,0 +1,64 @@
+{
+  "case_id": "e11",
+  "language_hint": "es",
+  "events": [
+    {
+      "event_id": "ev-e110",
+      "minutes_before_chat": 82,
+      "type": "login",
+      "detail": "app login"
+    },
+    {
+      "event_id": "ev-e111",
+      "minutes_before_chat": 73,
+      "type": "sim_change",
+      "detail": "SIM replaced on the registered number"
+    },
+    {
+      "event_id": "ev-e112",
+      "minutes_before_chat": 64,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-e113",
+      "minutes_before_chat": 55,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to USD 4000"
+    },
+    {
+      "event_id": "ev-e114",
+      "minutes_before_chat": 46,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-e115",
+      "minutes_before_chat": 37,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 2030 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Les escribo desde otro aparato. Necesito abonar el curso de cocina cuando se pueda.",
+      "delay_s": 8
+    },
+    {
+      "speaker": "agent",
+      "text": "Antes de seguir, ¿este es su teléfono nuevo?",
+      "delay_s": 5
+    },
+    {
+      "speaker": "customer",
+      "text": "Sí, es este.",
+      "delay_s": 12
+    },
+    {
+      "speaker": "agent",
+      "text": "Gracias, lo dejo anotado.",
+      "delay_s": 4
+    }
+  ]
+}

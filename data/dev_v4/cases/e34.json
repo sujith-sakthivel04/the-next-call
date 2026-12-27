@@ -1,0 +1,46 @@
+{
+  "case_id": "e34",
+  "language_hint": "es",
+  "events": [
+    {
+      "event_id": "ev-e340",
+      "minutes_before_chat": 57,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-e341",
+      "minutes_before_chat": 48,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-e342",
+      "minutes_before_chat": 39,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "La señal del salón de fiestas tiene que salir en una hora. La pantalla del viejo se hizo añicos al caerme de la bicicleta, así que tengo otro.",
+      "delay_s": 13
+    },
+    {
+      "speaker": "agent",
+      "text": "Antes de seguir, ¿este es su teléfono nuevo?",
+      "delay_s": 5
+    },
+    {
+      "speaker": "customer",
+      "text": "Sí, es este.",
+      "delay_s": 4
+    },
+    {
+      "speaker": "agent",
+      "text": "Gracias, lo dejo anotado.",
+      "delay_s": 4
+    }
+  ]
+}

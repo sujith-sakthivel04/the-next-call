@@ -1,0 +1,64 @@
+{
+  "case_id": "e02",
+  "language_hint": "en",
+  "events": [
+    {
+      "event_id": "ev-e020",
+      "minutes_before_chat": 80,
+      "type": "login",
+      "detail": "app login"
+    },
+    {
+      "event_id": "ev-e021",
+      "minutes_before_chat": 71,
+      "type": "sim_change",
+      "detail": "SIM replaced on the registered number"
+    },
+    {
+      "event_id": "ev-e022",
+      "minutes_before_chat": 62,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-e023",
+      "minutes_before_chat": 53,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to USD 2500"
+    },
+    {
+      "event_id": "ev-e024",
+      "minutes_before_chat": 44,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-e025",
+      "minutes_before_chat": 35,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 473 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Someone at the phone shop talked me into trading up to a newer model with a new SIM. I'd like to pay the piano tuner sometime this week.",
+      "delay_s": 8
+    },
+    {
+      "speaker": "agent",
+      "text": "Before we go on, is this your new phone?",
+      "delay_s": 5
+    },
+    {
+      "speaker": "customer",
+      "text": "Yep, that is the one I use now.",
+      "delay_s": 7
+    },
+    {
+      "speaker": "agent",
+      "text": "Thanks, I have noted that.",
+      "delay_s": 4
+    }
+  ]
+}

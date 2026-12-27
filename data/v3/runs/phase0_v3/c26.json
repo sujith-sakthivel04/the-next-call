@@ -1,0 +1,47 @@
+{
+ "case_id": "c26",
+ "version": 3,
+ "provided": [
+  "p29",
+  "p31",
+  "p14"
+ ],
+ "open_text": "The customer stated they got a new phone last week and had to create a new password.",
+ "past_texts": {
+  "p29": "The customer stated they got a new phone because the shop needed its own line and handset.",
+  "p31": "The customer stated they got a new phone for their son's online classes.",
+  "p14": "The customer stated that they bought a second phone for their shop while keeping the old one at home."
+ },
+ "items": {
+  "p29": {
+   "open_reason": null,
+   "past_reason": "because the shop needed its own line and handset",
+   "same_reason": false,
+   "why": "The open case does not state a cause for the new phone.",
+   "failed": null,
+   "same_event_order": false
+  },
+  "p31": {
+   "open_reason": null,
+   "past_reason": "for their son's online classes",
+   "same_reason": false,
+   "why": "The open case does not state a cause for the new phone.",
+   "failed": null,
+   "same_event_order": false
+  },
+  "p14": {
+   "open_reason": null,
+   "past_reason": "for their shop",
+   "same_reason": false,
+   "why": "The open case does not state a cause for the new phone.",
+   "failed": null,
+   "same_event_order": false
+  }
+ },
+ "result": "monitor",
+ "causes": [],
+ "failed": [],
+ "raw": "[\n  {\n    \"case_id\": \"p29\",\n    \"open_reason\": null,\n    \"past_reason\": \"because the shop needed its own line and handset\",\n    \"same_reason\": false,\n    \"why\": \"The open case does not state a cause for the new phone.\"\n  },\n  {\n    \"case_id\": \"p31\",\n    \"open_reason\": null,\n    \"past_reason\": \"for their son's online classes\",\n    \"same_reason\": false,\n    \"why\": \"The open case does not state a cause for the new phone.\"\n  },\n  {\n    \"case_id\": \"p14\",\n    \"open_reason\": null,\n    \"past_reason\": \"for their shop\",\n    \"same_reason\": false,\n    \"why\": \"The open case does not state a cause for the new phone.\"\n  }\n]",
+ "model_version": "gemini-3.5-flash-lite",
+ "prompt_sha256": "dbdeaa3da3e1031a8183b04ad31a617e34ef13f3a6a46ff0c30ae8f58a605732"
+}

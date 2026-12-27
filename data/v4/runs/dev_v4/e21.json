@@ -1,0 +1,40 @@
+{
+ "case_id": "e21",
+ "provided": [
+  "p24",
+  "p38",
+  "p40"
+ ],
+ "version": 4,
+ "v2": {
+  "items": {
+   "p24": {
+    "same_reason": false,
+    "why": "The open case mentions a birthday gift, whereas past case p24 involves a handset-and-SIM swap deal.",
+    "same_event_order": true
+   },
+   "p38": {
+    "same_reason": false,
+    "why": "The open case mentions a birthday gift, whereas past case p38 involves a store promotion for changing phones.",
+    "same_event_order": true
+   },
+   "p40": {
+    "same_reason": false,
+    "why": "The open case mentions a birthday gift, whereas past case p40 involves a lost phone.",
+    "same_event_order": true
+   }
+  },
+  "raw": "[\n  {\n    \"case_id\": \"p24\",\n    \"same_reason\": false,\n    \"why\": \"The open case mentions a birthday gift, whereas past case p24 involves a handset-and-SIM swap deal.\"\n  },\n  {\n    \"case_id\": \"p38\",\n    \"same_reason\": false,\n    \"why\": \"The open case mentions a birthday gift, whereas past case p38 involves a store promotion for changing phones.\"\n  },\n  {\n    \"case_id\": \"p40\",\n    \"same_reason\": false,\n    \"why\": \"The open case mentions a birthday gift, whereas past case p40 involves a lost phone.\"\n  }\n]",
+  "model_version": "gemini-3.5-flash-lite"
+ },
+ "v2_flag": false,
+ "causes": [],
+ "open_text": "The customer stated they received a new mobile phone as a birthday gift from their grandchildren.",
+ "asked": false,
+ "reason_words": null,
+ "reason_raw": null,
+ "model_version": null,
+ "failed": [],
+ "result": "monitor",
+ "prompt_sha256": "712f9ac50da3dd5b6a589ae61d4a3509565db1829bed9cd0c64ae19b18ec9481"
+}

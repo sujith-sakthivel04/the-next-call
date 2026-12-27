@@ -1,0 +1,52 @@
+{
+  "case_id": "e39",
+  "language_hint": "fr",
+  "events": [
+    {
+      "event_id": "ev-e390",
+      "minutes_before_chat": 64,
+      "type": "login",
+      "detail": "app login"
+    },
+    {
+      "event_id": "ev-e391",
+      "minutes_before_chat": 55,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-e392",
+      "minutes_before_chat": 46,
+      "type": "password_reset",
+      "detail": "app password reset completed"
+    },
+    {
+      "event_id": "ev-e393",
+      "minutes_before_chat": 37,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "La caution de la crèche doit partir avant midi. Mon téléphone précédent est tombé dans un seau plein d'eau et ne démarre plus.",
+      "delay_s": 9
+    },
+    {
+      "speaker": "agent",
+      "text": "Avant de continuer, est-ce bien votre nouveau téléphone ?",
+      "delay_s": 5
+    },
+    {
+      "speaker": "customer",
+      "text": "Oui, c'est bien lui.",
+      "delay_s": 8
+    },
+    {
+      "speaker": "agent",
+      "text": "Merci, c'est enregistré.",
+      "delay_s": 4
+    }
+  ]
+}

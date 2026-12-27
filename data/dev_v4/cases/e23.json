@@ -1,0 +1,64 @@
+{
+  "case_id": "e23",
+  "language_hint": "zh",
+  "events": [
+    {
+      "event_id": "ev-e230",
+      "minutes_before_chat": 80,
+      "type": "login",
+      "detail": "app login"
+    },
+    {
+      "event_id": "ev-e231",
+      "minutes_before_chat": 71,
+      "type": "sim_change",
+      "detail": "SIM replaced on the registered number"
+    },
+    {
+      "event_id": "ev-e232",
+      "minutes_before_chat": 62,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-e233",
+      "minutes_before_chat": 53,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to USD 4000"
+    },
+    {
+      "event_id": "ev-e234",
+      "minutes_before_chat": 44,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-e235",
+      "minutes_before_chat": 35,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 1206 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "您应该能看到，我换手机了。有空想把书法班的报名费交了。",
+      "delay_s": 11
+    },
+    {
+      "speaker": "agent",
+      "text": "继续之前确认一下，这是您的新手机吗？",
+      "delay_s": 5
+    },
+    {
+      "speaker": "customer",
+      "text": "是的，就是它。",
+      "delay_s": 4
+    },
+    {
+      "speaker": "agent",
+      "text": "好的，我记录下来了。",
+      "delay_s": 4
+    }
+  ]
+}

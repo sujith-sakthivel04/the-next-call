@@ -1,0 +1,49 @@
+{
+ "case_id": "c04",
+ "version": 3,
+ "provided": [
+  "p22",
+  "p24",
+  "p17"
+ ],
+ "open_text": "The customer stated they got a new phone because they upgraded their plan, which came with a new device and SIM.",
+ "past_texts": {
+  "p22": "The customer stated they got a new phone because they changed their city.",
+  "p24": "The customer explained they got a new phone because the phone provider offered a handset-and-SIM swap deal.",
+  "p17": "The customer stated that they got a new phone through a network provider's upgrade scheme."
+ },
+ "items": {
+  "p22": {
+   "open_reason": "upgraded their plan",
+   "past_reason": "changed their city",
+   "same_reason": false,
+   "why": "The open case mentions an upgraded plan, whereas the past case mentions changing a city.",
+   "failed": null,
+   "same_event_order": true
+  },
+  "p24": {
+   "open_reason": "upgraded their plan",
+   "past_reason": "the phone provider offered a handset-and-SIM swap deal",
+   "same_reason": true,
+   "why": "Both cases describe obtaining a new phone through a plan or provider upgrade arrangement.",
+   "failed": null,
+   "same_event_order": true
+  },
+  "p17": {
+   "open_reason": "upgraded their plan",
+   "past_reason": "a network provider's upgrade scheme",
+   "same_reason": true,
+   "why": "Both cases attribute the new phone to a network provider upgrade.",
+   "failed": null,
+   "same_event_order": false
+  }
+ },
+ "result": "ask_another_question",
+ "causes": [
+  "p24"
+ ],
+ "failed": [],
+ "raw": "[\n  {\n    \"case_id\": \"p22\",\n    \"open_reason\": \"upgraded their plan\",\n    \"past_reason\": \"changed their city\",\n    \"same_reason\": false,\n    \"why\": \"The open case mentions an upgraded plan, whereas the past case mentions changing a city.\"\n  },\n  {\n    \"case_id\": \"p24\",\n    \"open_reason\": \"upgraded their plan\",\n    \"past_reason\": \"the phone provider offered a handset-and-SIM swap deal\",\n    \"same_reason\": true,\n    \"why\": \"Both cases describe obtaining a new phone through a plan or provider upgrade arrangement.\"\n  },\n  {\n    \"case_id\": \"p17\",\n    \"open_reason\": \"upgraded their plan\",\n    \"past_reason\": \"a network provider's upgrade scheme\",\n    \"same_reason\": true,\n    \"why\": \"Both cases attribute the new phone to a network provider upgrade.\"\n  }\n]",
+ "model_version": "gemini-3.5-flash-lite",
+ "prompt_sha256": "dbdeaa3da3e1031a8183b04ad31a617e34ef13f3a6a46ff0c30ae8f58a605732"
+}

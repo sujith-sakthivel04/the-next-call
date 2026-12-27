@@ -1,0 +1,47 @@
+{
+ "case_id": "c05",
+ "version": 3,
+ "provided": [
+  "p11",
+  "p29",
+  "p02"
+ ],
+ "open_text": "The customer did not discuss having a new phone.",
+ "past_texts": {
+  "p11": "The customer did not state a reason for having a new phone.",
+  "p29": "The customer stated they got a new phone because the shop needed its own line and handset.",
+  "p02": "The customer stated they changed their phone because their previous handset was ruined in heavy rain."
+ },
+ "items": {
+  "p11": {
+   "open_reason": null,
+   "past_reason": null,
+   "same_reason": false,
+   "why": "Neither the open case nor the past case states a cause for the new phone.",
+   "failed": null,
+   "same_event_order": false
+  },
+  "p29": {
+   "open_reason": null,
+   "past_reason": "the shop needed its own line and handset",
+   "same_reason": false,
+   "why": "The open case provides no cause, while the past case states a specific reason.",
+   "failed": null,
+   "same_event_order": false
+  },
+  "p02": {
+   "open_reason": null,
+   "past_reason": "their previous handset was ruined in heavy rain",
+   "same_reason": false,
+   "why": "The open case does not discuss having a new phone or any cause, while the past case gives a specific reason.",
+   "failed": null,
+   "same_event_order": false
+  }
+ },
+ "result": "monitor",
+ "causes": [],
+ "failed": [],
+ "raw": "[\n  {\n    \"case_id\": \"p11\",\n    \"open_reason\": null,\n    \"past_reason\": null,\n    \"same_reason\": false,\n    \"why\": \"Neither the open case nor the past case states a cause for the new phone.\"\n  },\n  {\n    \"case_id\": \"p29\",\n    \"open_reason\": null,\n    \"past_reason\": \"the shop needed its own line and handset\",\n    \"same_reason\": false,\n    \"why\": \"The open case provides no cause, while the past case states a specific reason.\"\n  },\n  {\n    \"case_id\": \"p02\",\n    \"open_reason\": null,\n    \"past_reason\": \"their previous handset was ruined in heavy rain\",\n    \"same_reason\": false,\n    \"why\": \"The open case does not discuss having a new phone or any cause, while the past case gives a specific reason.\"\n  }\n]",
+ "model_version": "gemini-3.5-flash-lite",
+ "prompt_sha256": "dbdeaa3da3e1031a8183b04ad31a617e34ef13f3a6a46ff0c30ae8f58a605732"
+}

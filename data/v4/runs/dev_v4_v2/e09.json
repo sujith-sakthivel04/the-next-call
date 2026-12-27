@@ -1,0 +1,21 @@
+{
+ "items": {
+  "p24": {
+   "same_reason": false,
+   "why": "The open case mentions a chewed phone, while the past case mentions an upgrade deal.",
+   "same_event_order": true
+  },
+  "p38": {
+   "same_reason": false,
+   "why": "The open case mentions a damaged phone from a dog, while the past case mentions a store promotion.",
+   "same_event_order": true
+  },
+  "p40": {
+   "same_reason": false,
+   "why": "The open case mentions a dog chewing the phone, whereas the past case mentions a lost phone.",
+   "same_event_order": true
+  }
+ },
+ "raw": "[\n  {\n    \"case_id\": \"p24\",\n    \"same_reason\": false,\n    \"why\": \"The open case mentions a chewed phone, while the past case mentions an upgrade deal.\"\n  },\n  {\n    \"case_id\": \"p38\",\n    \"same_reason\": false,\n    \"why\": \"The open case mentions a damaged phone from a dog, while the past case mentions a store promotion.\"\n  },\n  {\n    \"case_id\": \"p40\",\n    \"same_reason\": false,\n    \"why\": \"The open case mentions a dog chewing the phone, whereas the past case mentions a lost phone.\"\n  }\n]",
+ "model_version": "gemini-3.5-flash-lite"
+}

@@ -1,0 +1,142 @@
+{
+ "d01": {
+  "text": "The customer stated they were using a new phone and wanted to check if a transfer could go through today. The account events happened in the following order: sim_change, device_registered, limit_increase, payee_added, transfer_attempt.",
+  "prompt_tokens": 331,
+  "output_tokens": 50,
+  "model_requested": "gemini-3.5-flash-lite",
+  "model_version": "gemini-3.5-flash-lite"
+ },
+ "d02": {
+  "text": "The customer stated they needed a new phone because their previous handset was ruined by a spilled mug of tea. The account events occurred in the following order: device_registered, password_reset, payee_added, and transfer_attempt.",
+  "prompt_tokens": 308,
+  "output_tokens": 47,
+  "model_requested": "gemini-3.5-flash-lite",
+  "model_version": "gemini-3.5-flash-lite"
+ },
+ "d03": {
+  "text": "The customer stated they moved for work last month and changed to a local phone number and phone. The account events happened in the following order: sim_change, device_registered, limit_increase, payee_added, transfer_attempt.",
+  "prompt_tokens": 333,
+  "output_tokens": 48,
+  "model_requested": "gemini-3.5-flash-lite",
+  "model_version": "gemini-3.5-flash-lite"
+ },
+ "d04": {
+  "text": "The customer stated they got a new phone because their bag containing the old phone was stolen on a bus. The account events happened in the following order: device_registered, password_reset, payee_added, and transfer_attempt.",
+  "prompt_tokens": 301,
+  "output_tokens": 47,
+  "model_requested": "gemini-3.5-flash-lite",
+  "model_version": "gemini-3.5-flash-lite"
+ },
+ "d05": {
+  "text": "The customer stated they were using a new phone and wanted to ensure a payment to their builder would go through. The account events happened in this order: login, device_registered, password_reset, payee_added.",
+  "prompt_tokens": 289,
+  "output_tokens": 44,
+  "model_requested": "gemini-3.5-flash-lite",
+  "model_version": "gemini-3.5-flash-lite"
+ },
+ "d06": {
+  "text": "The customer explained they accepted an offer from their mobile operator's store to upgrade to a newer model with a new SIM card. The account events occurred in this order: sim_change, device_registered, limit_increase, payee_added, and transfer_attempt.",
+  "prompt_tokens": 346,
+  "output_tokens": 55,
+  "model_requested": "gemini-3.5-flash-lite",
+  "model_version": "gemini-3.5-flash-lite"
+ },
+ "d07": {
+  "text": "The customer stated they were writing from their new phone to send money to their brother. The account events happened in this order: device_registered, then password_reset, and finally payee_added.",
+  "prompt_tokens": 269,
+  "output_tokens": 40,
+  "model_requested": "gemini-3.5-flash-lite",
+  "model_version": "gemini-3.5-flash-lite"
+ },
+ "d08": {
+  "text": "The customer stated that their previous phone was dropped into a washing basin and ruined. The account events happened in this order: device_registered, password_reset, payee_added, transfer_attempt.",
+  "prompt_tokens": 305,
+  "output_tokens": 40,
+  "model_requested": "gemini-3.5-flash-lite",
+  "model_version": "gemini-3.5-flash-lite"
+ },
+ "d09": {
+  "text": "The customer stated they got a new phone because their daughter took over their old one for school work. The account events occurred in the following order: login, device_registered, password_reset, payee_added, and transfer_attempt.",
+  "prompt_tokens": 317,
+  "output_tokens": 48,
+  "model_requested": "gemini-3.5-flash-lite",
+  "model_version": "gemini-3.5-flash-lite"
+ },
+ "d10": {
+  "text": "The customer stated they had a new phone to add a driving school account for their son's lessons. The account events occurred in this order: device_registered, password_reset, payee_added.",
+  "prompt_tokens": 284,
+  "output_tokens": 41,
+  "model_requested": "gemini-3.5-flash-lite",
+  "model_version": "gemini-3.5-flash-lite"
+ },
+ "d11": {
+  "text": "The customer stated they upgraded their device and SIM card through their mobile carrier. The account events happened in the following order: sim_change, device_registered, limit_increase, payee_added, and transfer_attempt.",
+  "prompt_tokens": 334,
+  "output_tokens": 45,
+  "model_requested": "gemini-3.5-flash-lite",
+  "model_version": "gemini-3.5-flash-lite"
+ },
+ "d12": {
+  "text": "The customer stated they were using a new phone because they wanted to know if a payment for a renovation contractor would arrive today. The account events happened in the following order: sim_change, device_registered, limit_increase, payee_added, transfer_attempt.",
+  "prompt_tokens": 321,
+  "output_tokens": 54,
+  "model_requested": "gemini-3.5-flash-lite",
+  "model_version": "gemini-3.5-flash-lite"
+ },
+ "d13": {
+  "text": "The customer stated they upgraded to a newer handset with a fresh SIM because the network shop offered it. The account events happened in the following order: login, sim_change, device_registered, limit_increase, payee_added, and transfer_attempt.",
+  "prompt_tokens": 346,
+  "output_tokens": 52,
+  "model_requested": "gemini-3.5-flash-lite",
+  "model_version": "gemini-3.5-flash-lite"
+ },
+ "d14": {
+  "text": "The customer stated they received a work phone from their new employer. The account events happened in this exact order: sim_change, device_registered, limit_increase, payee_added.",
+  "prompt_tokens": 300,
+  "output_tokens": 38,
+  "model_requested": "gemini-3.5-flash-lite",
+  "model_version": "gemini-3.5-flash-lite"
+ },
+ "d15": {
+  "text": "The customer stated they changed their number and phone due to receiving too many telemarketing calls. The account events occurred in the following order: sim_change, device_registered, limit_increase, payee_added, transfer_attempt.",
+  "prompt_tokens": 339,
+  "output_tokens": 47,
+  "model_requested": "gemini-3.5-flash-lite",
+  "model_version": "gemini-3.5-flash-lite"
+ },
+ "d16": {
+  "text": "The customer stated they had a new phone. The account events happened in this order: sim_change, device_registered, limit_increase, payee_added, transfer_attempt.",
+  "prompt_tokens": 327,
+  "output_tokens": 37,
+  "model_requested": "gemini-3.5-flash-lite",
+  "model_version": "gemini-3.5-flash-lite"
+ },
+ "d17": {
+  "text": "The customer stated they got a new phone because the battery of their old phone was swelling and would not charge. The account events happened in the following order: login, device_registered, password_reset, and payee_added.",
+  "prompt_tokens": 291,
+  "output_tokens": 46,
+  "model_requested": "gemini-3.5-flash-lite",
+  "model_version": "gemini-3.5-flash-lite"
+ },
+ "d18": {
+  "text": "The customer stated that they got a new phone because they spilled water on their old one, which stopped turning on. The account events occurred in the following order: login, device_registered, password_reset, payee_added, and transfer_attempt.",
+  "prompt_tokens": 336,
+  "output_tokens": 51,
+  "model_requested": "gemini-3.5-flash-lite",
+  "model_version": "gemini-3.5-flash-lite"
+ },
+ "d19": {
+  "text": "The customer stated that their mobile device was damaged by rain. The account events happened in the following order: device_registered, password_reset, payee_added.",
+  "prompt_tokens": 276,
+  "output_tokens": 33,
+  "model_requested": "gemini-3.5-flash-lite",
+  "model_version": "gemini-3.5-flash-lite"
+ },
+ "d20": {
+  "text": "The customer stated they got a new phone and replaced their SIM card because store staff told them they could. The account events happened in the following order: sim_change, device_registered, limit_increase, payee_added, transfer_attempt.",
+  "prompt_tokens": 330,
+  "output_tokens": 50,
+  "model_requested": "gemini-3.5-flash-lite",
+  "model_version": "gemini-3.5-flash-lite"
+ }
+}

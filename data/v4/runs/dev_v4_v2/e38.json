@@ -1,0 +1,21 @@
+{
+ "items": {
+  "p08": {
+   "same_reason": false,
+   "why": "The customer in the open case needed a tow truck, while the past customer dropped their phone in a lake.",
+   "same_event_order": true
+  },
+  "p18": {
+   "same_reason": false,
+   "why": "The open case reason involves paying for a tow truck, whereas the past case involved dropping the phone in a lake.",
+   "same_event_order": true
+  },
+  "p21": {
+   "same_reason": false,
+   "why": "The open case customer needed to pay for a tow, while the past case customer gave their device to their nephew.",
+   "same_event_order": true
+  }
+ },
+ "raw": "[\n  {\n    \"case_id\": \"p08\",\n    \"same_reason\": false,\n    \"why\": \"The customer in the open case needed a tow truck, while the past customer dropped their phone in a lake.\"\n  },\n  {\n    \"case_id\": \"p18\",\n    \"same_reason\": false,\n    \"why\": \"The open case reason involves paying for a tow truck, whereas the past case involved dropping the phone in a lake.\"\n  },\n  {\n    \"case_id\": \"p21\",\n    \"same_reason\": false,\n    \"why\": \"The open case customer needed to pay for a tow, while the past case customer gave their device to their nephew.\"\n  }\n]",
+ "model_version": "gemini-3.5-flash-lite"
+}

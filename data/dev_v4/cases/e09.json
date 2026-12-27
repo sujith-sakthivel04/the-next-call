@@ -1,0 +1,58 @@
+{
+  "case_id": "e09",
+  "language_hint": "fr",
+  "events": [
+    {
+      "event_id": "ev-e090",
+      "minutes_before_chat": 71,
+      "type": "sim_change",
+      "detail": "SIM replaced on the registered number"
+    },
+    {
+      "event_id": "ev-e091",
+      "minutes_before_chat": 62,
+      "type": "device_registered",
+      "detail": "new device registered on account"
+    },
+    {
+      "event_id": "ev-e092",
+      "minutes_before_chat": 53,
+      "type": "limit_increase",
+      "detail": "daily transfer limit increase requested to USD 3000"
+    },
+    {
+      "event_id": "ev-e093",
+      "minutes_before_chat": 44,
+      "type": "payee_added",
+      "detail": "new payee added, first-transfer limit applies"
+    },
+    {
+      "event_id": "ev-e094",
+      "minutes_before_chat": 35,
+      "type": "transfer_attempt",
+      "detail": "transfer attempted USD 1684 to new payee"
+    }
+  ],
+  "chat": [
+    {
+      "speaker": "customer",
+      "text": "Mon chien a mâchouillé mon portable, il a fallu le remplacer. Je voudrais régler l'accordeur dans la semaine.",
+      "delay_s": 15
+    },
+    {
+      "speaker": "agent",
+      "text": "Avant de continuer, est-ce bien votre nouveau téléphone ?",
+      "delay_s": 5
+    },
+    {
+      "speaker": "customer",
+      "text": "Oui, c'est bien lui.",
+      "delay_s": 6
+    },
+    {
+      "speaker": "agent",
+      "text": "Merci, c'est enregistré.",
+      "delay_s": 4
+    }
+  ]
+}
