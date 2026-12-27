@@ -1,6 +1,7 @@
 // Small pieces that several parts of the app share.
 import type { ReactNode } from 'react'
 import { note } from './look/sound'
+import type { FalseAlarm } from './story'
 
 export function Switch({ name, on, busy, onToggle }: { name: string; on: boolean; busy?: boolean; onToggle: () => void }) {
   return (
@@ -53,5 +54,28 @@ export function Quote({ words, lang, className = '' }: { words: { text: string; 
       <p lang={lang}>“{words.text}”</p>
       {words.english && <p className="english">{words.english}</p>}
     </div>
+  )
+}
+
+/** Says that a recommendation on screen is wrong, why the agents gave it, and how often that happened in the test. */
+export function FalseAlarmNote({ of }: { of: FalseAlarm }) {
+  return (
+    <aside className="false-alarm" aria-label={`${of.name} is a false alarm`}>
+      <h3>{of.name} is a false alarm.</h3>
+      <p>
+        {of.name} really bought a new phone, so asking again is a mistake. We wrote this synthetic case, so we know. The agents did not, and their
+        result is shown uncorrected.
+      </p>
+      {of.reasons.length ? (
+        of.reasons.map((r) => (
+          <p key={r.about}>
+            Gemini’s reason for matching {r.about}: <q>{r.why}</q>
+          </p>
+        ))
+      ) : (
+        <p>Gemini’s reason: not recorded.</p>
+      )}
+      <p className="small">In the final test, this way of comparing raised 1 false alarm among 40 genuine customers.</p>
+    </aside>
   )
 }

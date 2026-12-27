@@ -1,7 +1,7 @@
 # What branch app-stronger adds
 
 Built and tested with stand-ins for Meko and Gemini. **Not yet run live.** The comparison step is still
-version 2, unchanged; moving to version 3 is separate work.
+version 2, unchanged. Versions 3 and 4 were tried and failed (`comparison-decision.md`).
 
 ## What is new
 
@@ -28,8 +28,13 @@ version 2, unchanged; moving to version 3 is separate work.
   not every wording: `python scripts/17_tricks.py --run` (25 Gemini calls) measures what Gemini does without them.
   **Not run yet.**
 - **Case reports.** Publishing a lesson also saves a one-page report to Meko as an artifact, written by code, and
-  reads it back to check it. If that fails, the approval still stands. The shape of Meko's answer is assumed from the
-  tool's description: run `python backend/checks/meko_check.py artifact` once before relying on it.
+  reads it back to check it. If that fails, the approval still stands. Checked live on 27 Dec 2026
+  with a throwaway file (`docs/meko-notes.md`); not yet with a real lesson.
+- **Meko's self-learning.** The playbook is looked up with `context_search`, the only search Meko's self-learning
+  measures, and with `knowledgebase_search` if that finds nothing. The 3 closest finished cases still come from the
+  tested `memory_search`. `GET /learnings` is Meko's saved view of those searches; its advice never reaches an agent.
+- **A person approves the live run.** `story.py --stop-at-draft` stops at the drafted lesson, `live_server.py` shows it
+  on the screen, and `story.py --finish` completes the run ([steps](live-run.md)). Only stand-ins so far.
 - **Public demo.** `backend/demo_server.py` serves one recorded run. The first change a visitor makes gives them a
   separate copy (a Postgres schema). It allows reading, the memory switches, and taking away or giving the approval,
   and refuses everything else. It will not start if a Meko or Gemini key is set.

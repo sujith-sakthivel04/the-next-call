@@ -27,6 +27,7 @@ class FakeMeko:
         self.nearest = nearest or list(NEAREST)
         self.calls, self.memories, self.conversations, self.count = [], {}, [], 0
         self.packs, self.artifacts = {}, {}
+        self.context = True                   # whether context_search finds the playbook
 
     def _id(self, kind):
         self.count += 1
@@ -81,11 +82,18 @@ class FakeMeko:
             text = (HERE.parent / "playbook.md").read_text(encoding="utf-8")
             hit = MEKO[tool]["results"][0]
             return {"results": [{**hit, "chunk_text": text[text.index("## The phone itself"):]}]}
-        if tool == "artifact_put":            # shape assumed from the tool's description, not yet seen live
+        if tool == "context_search":          # shape seen live on 27 Dec; its playbook part was empty then
+            hits = (await self.call("knowledgebase_search", args))["results"] if self.context else []
+            return {"results": {"knowledge_base": hits, "memory": [], "conversation": {"hits": [], "thread": []}},
+                    "match_quality": "high" if hits else "low", "agent_hint": "Test advice that must be ignored."}
+        if tool == "selflearning_status":     # as seen live on 27 Dec
+            return copy.deepcopy(MEKO[tool])
+        if tool == "artifact_put":            # shape seen live on 27 Dec
             data = base64.b64decode(args["content_base64"])
             digest = hashlib.sha256(data).hexdigest()
             self.artifacts[digest] = {**args, "data": data}
-            return {"content_hash": digest, "filename": args["filename"]}
+            return {"artifact_id": self._id("artifact"), "content_hash": digest, "filename": args["filename"],
+                    "content_type": args["content_type"], "size_bytes": len(data), "stored_in": "test"}
         if tool == "artifact_get":
             found = self.artifacts[args["content_hash"]]
             return {"content_base64": base64.b64encode(found["data"]).decode(), "filename": found["filename"]}

@@ -701,6 +701,21 @@ button.who:hover strong {
   font-weight: 400;
   margin-top: 6px;
 }
+.false-alarm {
+  margin-top: 26px;
+  padding-left: 22px;
+  border-left: 4px solid var(--sun);
+  max-width: 62em;
+  font-size: clamp(18px, 1.4vw, 22px);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.false-alarm p {
+  margin-top: 8px;
+}
+.false-alarm q {
+  color: #ffd9a0;
+}
 .log {
   margin-top: 26px;
 }

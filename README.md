@@ -35,7 +35,8 @@ model. If the next question is fooled as well, that is learned in the same way.
 
 **What Meko holds:** agent findings, finished cases and approved lessons as memories in separate datapacks; the fraud
 playbook in the knowledge base; every agent run as a conversation with its steps; and a case report for each lesson
-as an artifact. Agents share findings only through Meko.
+as an artifact. Agents share findings only through Meko. The playbook is looked up with Meko's `context_search`, the
+search that its self-learning measures; the Memory page shows what Meko says about those searches.
 
 ## Results
 
@@ -64,7 +65,12 @@ Memory finds the scam, and needing both the reason and the event order is what s
   of events. It is one more signal beside a bank's other checks, not a replacement for them.
 - The app is stricter than the test: it needs two confirmed cases and a person's approval, while the test flagged on
   one. On the saved answers, needing two gives the same result.
-- In the recorded run the app wrongly flagged Daniel, an innocent customer. The screen shows that as it happened.
+- In the recorded run the app wrongly flagged Daniel, an innocent customer. The screen shows that as it happened,
+  calls it a false alarm, and gives Gemini's reason. That is one error; the final test had 1 false alarm in 40.
+- We tried twice to fix that kind of error, each time with new chats and a pass mark fixed beforehand, and both
+  attempts failed. Version 3 flagged 0 of 32 innocent customers but caught only 12 of 18 coached ones
+  ([results](docs/compare-v3-results.md)). Version 4 caught 13 of 16, where 14 were needed, and flagged 2 of 24
+  ([results](docs/compare-v4-results.md)). So the app keeps version 2, the one that passed the final test.
 
 ## Develop
 
@@ -81,7 +87,8 @@ Tests use stand-ins and never call Meko or Gemini. They wipe the database in `TE
     .venv/bin/python -m pytest -c backend/pytest.ini backend/tests tests
     cd frontend && npm ci && npm test && npm run build
 
-A run with live Meko and Gemini needs both keys in `.env` and four empty Meko datapacks: `python backend/story.py`. It
+A run with live Meko and Gemini needs both keys in `.env` and four empty Meko datapacks: `python backend/story.py`. To
+approve the lesson on the screen yourself, see [a live run you approve](docs/live-run.md). `story.py`
 reloads the app database first, and stops if that database holds a saved run. To put a run into the demo: `python backend/demo_run.py <database address>`.
 
 ### Keep a run

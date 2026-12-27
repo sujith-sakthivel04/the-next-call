@@ -81,3 +81,15 @@ with the text "No chat finding.", so that datapack holds 85 memories, one of the
   `ask_another_question`. **Daniel: also `ask_another_question`, which is wrong.** His summary says only that
   he purchased a new phone; Gemini answered `same_reason: true` against both broken-screen cases.
 - Nothing was deleted other than that one memory.
+
+## Artifacts and self-learning, checked live (27 Dec 2026)
+
+- `artifact_put` answers with `artifact_id`, `content_hash`, `filename`, `content_type`, `size_bytes` and
+  `stored_in`. The hash is the SHA-256 of the file. `artifact_get` gave the same bytes back, in `content_base64`.
+- `context_search` answers with `results` in three parts (`knowledge_base`, `memory`, `conversation`),
+  `match_quality`, `token_savings` and `agent_hint`. Our check found nothing in the knowledge base, so the form of
+  those items has **not been seen live**. The app reads them as `knowledgebase_search` items, and asks
+  `knowledgebase_search` itself if it finds none.
+- `selflearning_status` counts only `context_search`. Two seconds after a search it still showed 0.
+- `agent_hint` and the to-do list are text from outside. No agent reads them; the to-do titles are shown to people.
+- The 3 closest finished cases still come from `memory_search`, because that is what the final test measured.

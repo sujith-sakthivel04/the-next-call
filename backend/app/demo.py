@@ -23,7 +23,7 @@ APPROVED = "approved by a demo visitor"
 # In an order that keeps every reference valid. Datapack ids and the event log are left out: the demo needs neither.
 TABLES = ("cases", "account_events", "chat_messages", "past_case_outcomes", "comparisons", "lessons",
           "lesson_supporting_cases", "approvals", "agent_runs", "decisions", "meko_memories", "gemini_results",
-          "follow_ups", "lesson_status", "lesson_reports")
+          "follow_ups", "lesson_status", "lesson_reports", "meko_learnings")
 PRIVATE = re.compile(r"[\w.+-]+@[\w-]+\.\w+|\bBearer\b|\bAIza[\w-]{20,}|postgres(ql)?://", re.I)
 
 
@@ -122,7 +122,7 @@ def make_copy(schema: str, approved: bool = True) -> None:
         _fresh(conn, schema)
         for table in TABLES:
             keep = sql.SQL("true") if approved else {
-                "approvals": sql.SQL("false"), "lesson_reports": sql.SQL("false"), "lesson_status": sql.SQL("false"),
+                "approvals": sql.SQL("false"), "meko_learnings": sql.SQL("false"), "lesson_reports": sql.SQL("false"), "lesson_status": sql.SQL("false"),
                 "meko_memories": sql.SQL("kind <> 'lesson'"),
                 "decisions": sql.SQL("created_at < (SELECT min(approved_at) FROM {}.approvals)").format(
                     sql.Identifier(START)),

@@ -5,7 +5,7 @@ import { Floor, longest, place, useCanvas, Wave } from './canvas'
 import { useDecision } from './hooks'
 import { note } from './look/sound'
 import { CREAM, rgba, still, SUN, t } from './look/util'
-import { Quote, Source } from './parts'
+import { FalseAlarmNote, Quote, Source } from './parts'
 
 export default function Decisions({ live }: { live: Live }) {
   const choices = decisionChoices(live)
@@ -186,6 +186,7 @@ function stops(w: Walkthrough): [string, ReactNode][] {
         <p className={`big verdict-big ${w.flagged ? 'hot' : ''}`}>{w.result}</p>
         <p className="lead">{w.rule}</p>
         <p className="small">Code checks the order of events and applies this rule. No language model decides. Made after: {w.trigger}.</p>
+        {w.falseAlarm && <FalseAlarmNote of={w.falseAlarm} />}
       </>,
     ],
     ...(w.ask

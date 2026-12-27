@@ -38,6 +38,26 @@ async def _signals(agent: Run, case_id: str) -> tuple[dict, dict, list[str]]:
     return found["account_signals"], found["chat_finding"], used
 
 
+async def _playbook(agent: Run, ask: str) -> dict[str, dict]:
+    """The playbook's questions for this case. context_search is the only search that Meko's self-learning counts, so
+    it comes first; it leaves out weak matches, and then the plain search answers. Its advice to agents
+    (agent_hint) is not read: text from outside is never an instruction."""
+    where = {"query": ask, "conversation_id": agent.conversation_id, "datapack_id": agent.packs["lessons"],
+             "agent_id": AGENT, "limit": 5}
+    try:
+        agent.step(f"context_search in the playbook: {ask}")
+        body = await agent.meko.call("context_search", {**where, "force_source": "knowledge_base"})
+        found = pick_questions(body["results"]["knowledge_base"])
+        agent.step(f"context_search found {len(found)} questions, match quality {str(body.get('match_quality'))[:20]}")
+    except (MekoError, *ODD) as e:
+        agent.step(f"context_search gave no usable answer ({type(e).__name__})")
+        found = {}
+    if found:
+        return found
+    agent.step(f"knowledgebase_search: {ask}")
+    return pick_questions((await agent.meko.call("knowledgebase_search", where)).get("results", []))
+
+
 def _events(rows) -> tuple:
     return tuple(policy.Event(e["id"], e["type"], -float(e["minutes_before_chat"])) for e in rows)
 
@@ -183,10 +203,7 @@ async def run(meko, packs, model, case_id: str, notice: str = "something was pub
 
         if policy.decide(*_all_on(case(), lessons)).result == policy.ASK:
             ask = f"Safe follow-up question for a customer who says this is their new phone. {chat['summary']}"
-            agent.step(f"knowledgebase_search: {ask}")
-            passages = pick_questions((await agent.meko.call("knowledgebase_search", {
-                "query": ask, "conversation_id": agent.conversation_id, "datapack_id": packs["lessons"],
-                "agent_id": AGENT, "limit": 5})).get("results", []))
+            passages = await _playbook(agent, ask)
             if not passages:
                 raise llm.GeminiError("no follow-up question found in the knowledge base")
             with db.connect() as conn:

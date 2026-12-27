@@ -1,6 +1,6 @@
 // Everything on record: the lessons, and every finished call, to search, filter and open.
 import { useMemo, useState } from 'react'
-import { API, dateTime, NOT_RECORDED, type Live } from './api'
+import { API, dateTime, NOT_RECORDED, type ApiLearnings, type Live } from './api'
 import { bump, Floor, longest, place } from './canvas'
 import { Choice, Source } from './parts'
 import type { Show } from './Remember'
@@ -74,9 +74,40 @@ export default function Memory({ story, past, live, onOpen }: Props) {
         <h2 className="again">What it learned from them</h2>
         {live ? live.lessons.map((l) => <Lesson key={l.id} live={live} id={l.id} />) : <p className="lesson">{story.lesson.text}</p>}
         {live && !live.lessons.length && <p>Lessons: {NOT_RECORDED}.</p>}
+        {live && <Learnings of={live.learnings ?? null} />}
       </div>
       <Source>All of it is synthetic data. Events are drawn by their real minutes, each call on its own scale.</Source>
     </section>
+  )
+}
+
+/** Meko's own measure of its searches. Its advice is shown to people, and no agent reads it. */
+function Learnings({ of }: { of: ApiLearnings | null }) {
+  return (
+    <>
+      <h2 className="again">How well its search works</h2>
+      {of ? (
+        <article className="lesson learnings">
+          <p>
+            {of.searches
+              ? `Meko counted ${of.searches} playbook ${of.searches === 1 ? 'search' : 'searches'}. ${of.strong} found a strong match.`
+              : 'Meko had not counted any playbook searches yet.'}
+          </p>
+          <dl>
+            <dt>Match</dt>
+            <dd>
+              {of.bands.high} strong, {of.bands.mid} middling, {of.bands.low} weak
+            </dd>
+            <dt>Meko suggests</dt>
+            <dd>{of.to_do.join('. ') || 'Nothing to improve'}</dd>
+            <dt>Asked</dt>
+            <dd>{dateTime(of.read_at)}</dd>
+          </dl>
+        </article>
+      ) : (
+        <p>Meko’s view of its own searches: {NOT_RECORDED} in this run.</p>
+      )}
+    </>
   )
 }
 

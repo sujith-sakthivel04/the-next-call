@@ -336,7 +336,8 @@ CHANGES = [("post", "/events"), ("post", "/cases"), ("post", f"/cases/{ELENA}/fo
            ("post", f"/cases/{ELENA}/outcome"), ("post", "/lessons/LESSON-1/approve"),
            ("post", "/lessons/LESSON-1/reject"), ("post", "/lessons/LESSON-1/retire"),
            ("post", "/lessons/LESSON-1/keep"), ("post", "/lessons/LESSON-1/report"),
-           ("put", "/memories/CASE-3105"), ("post", "/recheck"), ("post", "/reset")]
+           ("put", "/memories/CASE-3105"), ("post", "/learnings"), ("post", "/recheck"),
+           ("post", "/reset")]
 
 
 @pytest.mark.parametrize("header", ["", "Bearer wrong-token-0123456789", "Bearer ", "test-token-0123456789",

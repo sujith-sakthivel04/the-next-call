@@ -147,6 +147,17 @@ class Lesson(BaseModel):
     supporting_cases: list[Support]
 
 
+class Learnings(BaseModel):
+    """What Meko said about the playbook searches, as saved."""
+    searches: int
+    strong: int
+    quality_pct: float | None
+    bands: dict[str, int]
+    to_do: list[str]
+    since: str
+    read_at: datetime
+
+
 class Reason(BaseModel):
     reason: Text
 

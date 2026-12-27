@@ -5,7 +5,7 @@ import { useCanvas } from './canvas'
 import { chord, note } from './look/sound'
 import { mood, ripple } from './look/loop'
 import { clamp, CREAM, HOT, JADE, rgba, still, SUN, t } from './look/util'
-import { Quote, Source, Switch } from './parts'
+import { FalseAlarmNote, Quote, Source, Switch } from './parts'
 import type { Item, Story } from './story'
 
 export interface Change {
@@ -272,6 +272,11 @@ export default function Decide({ story, busy, changes, onApprove, onWithdraw, on
           <p className="calm">Nobody is asked anything more. The bank just keeps watching.</p>
         )}
       </div>
+      {story.falseAlarm && (
+        <div className="w">
+          <FalseAlarmNote of={story.falseAlarm} />
+        </div>
+      )}
       {changes.length > 0 && (
         <div className="w log">
           <h3>What you changed</h3>

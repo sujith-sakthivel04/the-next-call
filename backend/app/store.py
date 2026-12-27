@@ -78,6 +78,11 @@ def lesson(conn, lesson_id: str) -> dict | None:
     return conn.execute("SELECT * FROM lessons WHERE id = %s", (lesson_id,)).fetchone()
 
 
+def learnings(conn) -> dict | None:
+    row = conn.execute("SELECT status, read_at FROM meko_learnings ORDER BY id DESC LIMIT 1").fetchone()
+    return row and {**row["status"], "read_at": row["read_at"]}
+
+
 def lesson_ids(conn) -> list[str]:
     return [r["id"] for r in conn.execute("SELECT id FROM lessons ORDER BY drafted_at, length(id), id")]
 

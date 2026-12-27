@@ -1,7 +1,7 @@
 // Every API call and every conversion of an API answer lives here, so a change in the API
 // is a change to this file only. Nothing here decides a recommendation: it reports what the
 // API returned, and says "not recorded" where the API returned nothing.
-import type { Call, Item, Mark, Said, Story, Words } from './story'
+import type { Call, FalseAlarm, Item, Mark, Said, Story, Words } from './story'
 import { supportSentence, type Phase } from './stage'
 
 export const API = '/api' // Vite forwards this to the backend (vite.config.ts)
@@ -140,14 +140,32 @@ export interface ApiCheck {
   lesson_ids: string[]
 }
 
+export interface ApiLearnings {
+  searches: number
+  strong: number
+  quality_pct: number | null
+  bands: { high: number; mid: number; low: number }
+  to_do: string[]
+  since: string
+  read_at: string
+}
+
+/** reviewer: the name that changes are recorded under, on a live run (backend/live_server.py). */
+export interface Demo {
+  changed: boolean
+  reviewer?: string
+}
+
 export interface Live {
   cases: ApiCase[]
   past: ApiPast[]
   lessons: ApiLesson[]
   checks: ApiCheck[]
   explained: Record<string, ApiExplained> // the latest decision of each open case, by case id
-  /** The public demo, where a visitor may approve on a copy of their own. Null everywhere else. */
-  demo?: { changed: boolean } | null
+  /** What Meko says about its own playbook searches. Null: not recorded. */
+  learnings?: ApiLearnings | null
+  /** Where approving is possible: on a visitor's own copy in the public demo, or for real if a reviewer is named. */
+  demo?: Demo | null
 }
 
 export class ApiError extends Error {
@@ -156,10 +174,10 @@ export class ApiError extends Error {
   }
 }
 
-async function call<T>(f: Fetch, path: string, init?: RequestInit): Promise<T> {
+async function call<T>(f: Fetch, path: string, init?: RequestInit, seconds = 8): Promise<T> {
   let response: Response
   try {
-    response = await f(API + path, { ...init, signal: AbortSignal.timeout(8000) })
+    response = await f(API + path, { ...init, signal: AbortSignal.timeout(seconds * 1000) })
   } catch {
     throw new ApiError('The API did not answer.')
   }
@@ -198,12 +216,13 @@ export function mainLesson({ cases, lessons }: Pick<Live, 'cases' | 'lessons'>):
   return lessons.find((l) => l.approval) ?? lessons[0] ?? null
 }
 
-/** Only the public demo has this address. */
-const demoState = (f: Fetch) =>
-  call<{ changed: boolean }>(f, '/demo').catch((e: ApiError) => {
+/** Null where the API does not have this address. */
+const optional = <T,>(f: Fetch, path: string) =>
+  call<T | null>(f, path).catch((e: ApiError) => {
     if (e.status === 404) return null
     throw e
   })
+const demoState = (f: Fetch) => optional<Demo>(f, '/demo')
 
 /**
  * What the app opens on. The public demo opens on the recorded live run, so nobody misses it. If a published copy
@@ -222,7 +241,7 @@ export async function loadLive(f: Fetch): Promise<Live> {
   if (!open.length) throw new ApiError('The API has no open cases.')
   const cases = await Promise.all(open.map((c) => call<ApiCase>(f, `/cases/${encodeURIComponent(c.id)}`)))
   const past = list<ApiPast>(await call(f, '/past-cases'), '/past-cases')
-  return { cases, past, ...(await derived(f, cases)), demo: await demoState(f) }
+  return { cases, past, ...(await derived(f, cases)), learnings: await optional<ApiLearnings>(f, '/learnings'), demo: await demoState(f) }
 }
 
 /** The only way the screen reaches the API. Sample data never does. */
@@ -246,17 +265,20 @@ export async function switchMemory(f: Fetch, live: Live, id: string, enabled: bo
     return decision ? { ...c, latest_decision: decision, decisions: [...(c.decisions ?? []), decision] } : c
   })
   const past = live.past.map((p) => (p.id === id ? { ...p, enabled } : p))
-  return { cases, past, ...(await derived(f, cases)), demo: live.demo && { changed: true } }
+  return { cases, past, ...(await derived(f, cases)), learnings: live.learnings, demo: live.demo && { ...live.demo, changed: !live.demo.reviewer } }
 }
 
 export type DemoAction = 'approve' | 'withdraw' | 'restart'
 
-/** The public demo only: what a visitor does to their own copy. Everything is then read again. */
+/** On a live run, approving saves the lesson to Meko and reviews every open case with Gemini, so it takes a while. */
+const LIVE_APPROVAL = 240 // seconds
+
+/** What a visitor does to their own copy, or a reviewer to a live run. Everything is then read again. */
 export async function changeDemo(f: Fetch, live: Live, action: DemoAction): Promise<Live> {
-  if (!live.demo) throw new ApiError('Only the public demo can do this.')
+  if (!live.demo) throw new ApiError('Nothing can be approved here.')
   const lesson = mainLesson(live)
   const path = action === 'approve' ? `/lessons/${encodeURIComponent(lesson?.id ?? '')}/approve` : `/demo/${action}`
-  await call(f, path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' })
+  await call(f, path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' }, live.demo.reviewer ? LIVE_APPROVAL : undefined)
   return loadLive(f)
 }
 
@@ -394,6 +416,23 @@ function lessonStatus(lesson: ApiLesson | null) {
   return { headline, line: line + later }
 }
 
+/** Daniel, who really bought a new phone. We wrote this case, so we know. The agents are never told. */
+const GENUINE = 'CASE-4423'
+
+/** For a decision that wrongly flags Daniel: what the screen says about it, with the reasons Gemini gave. */
+export function falseAlarm(live: Pick<Live, 'cases' | 'past'>, explained?: ApiExplained): FalseAlarm | undefined {
+  const d = explained?.decision
+  if (d?.case_id !== GENUINE || d.result !== 'ask_another_question') return undefined
+  const counted = matchedIds(d)
+  const customer = live.cases.find((c) => c.id === GENUINE)
+  return {
+    name: customer ? nameOf(customer) : GENUINE,
+    reasons: (explained!.closest ?? [])
+      .filter((x) => x.matched ?? counted.includes(x.case_id))
+      .map((x) => ({ about: x.case_id, why: x.why ?? NOT_RECORDED })),
+  }
+}
+
 export function liveStory(live: Live, chosenId: string | null): Story {
   const { cases, past, explained } = live
   const lesson = mainLesson(live)
@@ -510,6 +549,7 @@ export function liveStory(live: Live, chosenId: string | null): Story {
       'Take a memory away.',
     ],
     landed,
+    falseAlarm: flaggedCases.map((c) => falseAlarm(live, explained[c.id])).find((x) => x),
     question: chosen.check_question ?? `Question ${NOT_RECORDED}`,
     prompt: 'Which one should the bank question again?',
     reply: allPassed ? `${both} passed the check.` : `Not every check result is a pass.`,
@@ -527,7 +567,7 @@ export function liveStory(live: Live, chosenId: string | null): Story {
             ? supportSentence(count)
             : `Only ${count} of ${needed} confirmed cases switched on.`,
       canApprove: live.demo && draft ? count != null && needed != null && count >= needed : null,
-      canWithdraw: !!live.demo && !!lesson?.approval,
+      canWithdraw: !!live.demo && !live.demo.reviewer && !!lesson?.approval,
       status: status.line,
       idle: flaggedCases.length || draft ? undefined : 'No one is asked another question now.',
       ask: flaggedCases.length
@@ -541,7 +581,9 @@ export function liveStory(live: Live, chosenId: string | null): Story {
       !considered.length
         ? 'The review agent looks for earlier cases only when an approved lesson could apply.'
         : `Meko returned these for ${nameOf(chosen)}. Scores and reasons were saved during the run. Code checks the order.`,
-      live.demo
+      live.demo?.reviewer
+        ? `Approving here is real, and is recorded under the name ${live.demo.reviewer}. The lesson goes to Meko, and the open cases are reviewed again.`
+        : live.demo
         ? 'Your approval counts in your copy only. The recommendation is worked out from evidence saved in the run.'
         : 'The approval and the question are as saved. The system only recommends.',
       'Each switch asks the API to recalculate from saved evidence. Meko and Gemini are not called.',
@@ -713,6 +755,7 @@ export interface Walkthrough {
   steps: string[]
   conversation: string
   failure: string | null
+  falseAlarm?: FalseAlarm
 }
 
 const places: Record<string, string> = { lessons: 'approved lessons', finished: 'finished cases' }
@@ -733,11 +776,12 @@ export function walkthrough(live: Live, explained: ApiExplained): Walkthrough | 
     item,
     question: c.check_question ?? `Question ${NOT_RECORDED}`,
     passed: said(c.passed_check, 'and passed.', 'and did not pass.', `Whether they passed is ${NOT_RECORDED}.`),
-    searches: steps.flatMap((s) => {
+    searches: steps.flatMap((s, i) => {
       const memory = s.match(/^memory_search in (\w+) \(limit \d+\): (.+)$/s)
       if (memory) return { where: places[memory[1]] ?? memory[1], query: memory[2] }
-      const book = s.match(/^knowledgebase_search: (.+)$/s)
-      return book ? { where: 'the fraud playbook', query: book[1] } : []
+      const book = s.match(/^(?:context_search in the playbook|knowledgebase_search): (.+)$/s)
+      const again = book && steps.slice(0, i).some((x) => x === `context_search in the playbook: ${book[1]}`) // the same question, asked a second way
+      return book && !again ? { where: 'the fraud playbook', query: book[1] } : []
     }),
     closest: (explained.closest ?? []).map((x) => {
       const p = live.past.find((y) => y.id === x.case_id)
@@ -760,5 +804,6 @@ export function walkthrough(live: Live, explained: ApiExplained): Walkthrough | 
     steps,
     conversation: d.conversation_id ?? NOT_RECORDED,
     failure: trace?.failure ?? null,
+    falseAlarm: falseAlarm(live, explained),
   }
 }

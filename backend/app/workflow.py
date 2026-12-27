@@ -5,7 +5,7 @@ from contextlib import asynccontextmanager
 from weakref import WeakValueDictionary
 
 from . import db, policy, service, store
-from .agents import account, conversation, learning, report, review
+from .agents import account, conversation, learning, learnings, report, review
 from .agents.base import FAILURES, ODD, STOPS, NeedsReading, Run
 from .meko_client import MekoError
 
@@ -119,6 +119,13 @@ async def save_report(open_meko, lesson_id: str) -> None:
     async with open_meko() as meko:
         if not await report.save(meko, packs, lesson_id):
             raise PublishFailed(f"The case report for {lesson_id} was not saved to Meko. Try again.")
+
+
+async def save_learnings(open_meko) -> dict:
+    """What Meko says about the playbook searches so far. Its count can lag behind by a few minutes."""
+    packs = _packs()
+    async with open_meko() as meko:
+        return await learnings.read(meko, packs)
 
 
 def _packs() -> dict:

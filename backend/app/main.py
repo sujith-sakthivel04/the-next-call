@@ -152,6 +152,19 @@ def list_checks():
         return service.check_records(conn)
 
 
+@app.get("/learnings", response_model=models.Learnings | None)
+def get_learnings():
+    with db.connect() as conn:
+        return store.learnings(conn)
+
+
+@app.post("/learnings", response_model=models.Learnings)
+async def read_learnings(by: Reviewer):
+    """Asks Meko again."""
+    await workflow.save_learnings(services.open_meko)
+    return get_learnings()
+
+
 @app.post("/events")
 def add_events(body: models.EventBatch, by: Reviewer):
     with db.connect() as conn:

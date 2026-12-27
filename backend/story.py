@@ -2,6 +2,12 @@
 
     python backend/story.py --approve-as "Your Name"
 
+or, to approve the lesson on the screen yourself:
+
+    python backend/story.py --new-database --stop-at-draft
+    python backend/live_server.py --name "Your Name"
+    python backend/story.py --finish
+
 --reuse-gemini replays saved Gemini answers for identical inputs (for a rerun when quota is short)."""
 import argparse
 import asyncio
@@ -87,8 +93,8 @@ async def story(open_session, model, approver, post=None, wait: float = 15) -> l
     return stages
 
 
-async def from_confirmation(open_session, model, approver, packs, stage) -> None:
-    """Everything from the newly confirmed case onwards."""
+async def confirm(open_session, model, packs) -> str | None:
+    """The newly confirmed case is read, shared and learned from. Returns the drafted lesson."""
     title(f"{NEWLY_CONFIRMED} is newly confirmed: the learning agent runs")
     async with open_session() as meko:
         with db.connect() as conn:
@@ -99,6 +105,15 @@ async def from_confirmation(open_session, model, approver, packs, stage) -> None
         drafts = await learning.confirmed(meko, packs, model, NEWLY_CONFIRMED, finding)
     lesson_id = drafts[0] if drafts else None      # the sample case was asked one question: at most one draft
     print(f"  draft: {lesson_id or 'none'}")
+    return lesson_id
+
+
+async def from_confirmation(open_session, model, approver, packs, stage) -> None:
+    """Everything from the newly confirmed case onwards."""
+    lesson_id = await confirm(open_session, model, packs)
+    if approver is None:
+        title("STOPPED AT THE DRAFT, for a person to approve it on the screen" if lesson_id else "There is no draft")
+        return
 
     title("Lesson approved, published and rechecked")
     name = lesson_id and approver(lesson_id)
@@ -137,21 +152,65 @@ async def resume(open_session, model, approver) -> list[tuple[str, dict]]:
     return stages
 
 
+async def finish(open_session, model) -> bool:
+    """After a person approved the lesson on the screen: does again what failed, and asks Meko how its searches did."""
+    with db.connect() as conn:
+        unpublished = [a for i in store.lesson_ids(conn)
+                       if (a := store.approval(conn, i)) and not store.memory_of(conn, "lesson", i)]
+    for a in unpublished:
+        title(f"Published again, because it failed before: {a['lesson_id']}, approved by {a['approved_by']}")
+        await workflow.approve_and_publish(open_session, model, a["lesson_id"], a["approved_by"])
+    with db.connect() as conn:
+        published = [i for i in store.lesson_ids(conn) if store.memory_of(conn, "lesson", i)]
+        failed = {c["id"] for c in store.cases(conn, "open")
+                  if ((store.decisions(conn, c["id"])[-1]["inputs"] or {}).get("case") or {}).get("failure")}
+        unsaved = [i for i in published if not store.report(conn, i)]
+    if not published:
+        print("No lesson is approved and published yet. Approve it on the screen first (backend/live_server.py).")
+        return False
+    if failed:
+        title(f"Reviewed again, because it failed before: {sorted(failed)}")
+        await workflow.review_open_cases(open_session, model, "a failed review", failed)
+    for lesson_id in unsaved:
+        await workflow.save_report(open_session, lesson_id)
+    title("Meko's own view of the playbook searches")
+    print(f"  {await workflow.save_learnings(open_session)}")
+    title("After approval")
+    show()
+    return True
+
+
 def ask_person(lesson_id: str) -> str | None:
     answer = input(f"Approve {lesson_id}? Type your name to approve, or press Enter to refuse: ").strip()
     return answer or None
 
 
 async def main() -> int:
-    args = argparse.ArgumentParser(description=__doc__)
+    args = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     args.add_argument("--approve-as", help="approve without prompting, under this name")
     args.add_argument("--reuse-gemini", action="store_true")
     args.add_argument("--resume", action="store_true", help="carry on from the newly confirmed case")
     args.add_argument("--gemini-limit", type=int, default=200, help="most Gemini calls for this run (200)")
     args.add_argument("--search-limit", type=int, default=100, help="most Meko searches for this run (100)")
+    args.add_argument("--new-database", action="store_true", help="first make the database that DATABASE_URL names")
+    args.add_argument("--stop-at-draft", action="store_true",
+                      help="stop once a lesson is drafted, to approve it on the screen (backend/live_server.py)")
+    args.add_argument("--finish", action="store_true", help="after that approval: complete the run and show it")
     args.add_argument("--erase-saved-run", action="store_true", help="wipe the run this database holds now")
     options = args.parse_args()
-    if not options.resume and not options.erase_saved_run:
+    if options.stop_at_draft and (options.approve_as or options.finish):
+        args.error("--stop-at-draft leaves the approval to the screen, so it cannot go with --approve-as or --finish")
+    if options.new_database and (options.resume or options.finish):
+        args.error("--new-database starts a run, so it cannot go with --resume or --finish")
+    try:
+        if options.new_database:
+            db.create(db.database_url())
+        with db.connect() as conn:
+            db.refuse_older(conn)
+    except db.OlderRun as e:
+        print(f"STOPPED: {e} Nothing was changed.")
+        return 1
+    if not options.resume and not options.finish and not options.erase_saved_run:
         try:
             with db.connect() as conn:
                 seed.refuse_to_erase(conn)
@@ -161,12 +220,17 @@ async def main() -> int:
             return 1
     sys.stdout.reconfigure(encoding="utf-8", line_buffering=True)
     approver = (lambda _: options.approve_as) if options.approve_as else ask_person
+    if options.stop_at_draft:
+        approver = None
     budget.start_step(options.gemini_limit, options.search_limit)
     start = budget.used()
     code = 0
     try:
-        run = resume if options.resume else story
-        await run(open_meko, llm.Gemini(options.reuse_gemini), approver)
+        model = llm.Gemini(options.reuse_gemini)
+        if options.finish:
+            code = 0 if await finish(open_meko, model) else 1
+        else:
+            await (resume if options.resume else story)(open_meko, model, approver)
     except (llm.QuotaExhausted, budget.LimitReached) as e:
         print(f"\nSTOPPED: {e}. Nothing after this point ran.")
         code = 2

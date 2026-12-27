@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import Answer from './Answer'
-import { changeDemo, decisionChoices, firstSource, liveCalls, liveStory, loadDecision, loadLive, mainLesson, matchedIds, openSource, questionsHeadline, switchMemory, walkthrough, type Live } from './api'
+import { changeDemo, decisionChoices, falseAlarm, firstSource, liveCalls, liveStory, loadDecision, loadLive, mainLesson, matchedIds, openSource, questionsHeadline, switchMemory, walkthrough, type Live } from './api'
 import Compare from './Compare'
 import Decide from './Decide'
 import Decisions from './Decisions'
@@ -260,7 +260,7 @@ describe('the public demo', () => {
     const live = await loadLive(api.fetch)
     expect(live.demo).toBeNull()
     expect(every(liveStory(live, null))).not.toMatch(/Approve lesson|Take the approval away/)
-    await expect(changeDemo(api.fetch, live, 'approve')).rejects.toThrow('Only the public demo')
+    await expect(changeDemo(api.fetch, live, 'approve')).rejects.toThrow('Nothing can be approved here')
     expect(api.calls.every((c) => c.startsWith('GET '))).toBe(true)
   })
 })
@@ -376,5 +376,77 @@ describe('odd records on screen', () => {
     const html = renderToStaticMarkup(<Remember story={liveStory(unknown, null)} past={liveCalls(unknown).past} live found onSearch={nothing} onChoose={nothing} onOpen={nothing} />)
     expect(html).toContain('Outcome not recorded')
     expect(html).not.toContain('class="jade"')
+  })
+})
+
+/** The fake customers, with Daniel under the id he has in the run. */
+async function withDaniel(options: Parameters<typeof fakeApi>[0] = {}) {
+  const live = await loadLive(fakeApi(options).fetch)
+  const text = JSON.stringify(live).replaceAll('"C-2"', '"CASE-4423"')
+  return JSON.parse(text) as Live
+}
+
+describe('the false alarm', () => {
+  it('is named beside the recommendation, with Gemini’s reason and the test’s number', async () => {
+    const live = await withDaniel()
+    const story = liveStory(live, null)
+    const html = words(screen(story, 4))
+    expect(html).toContain('Daniel is a false alarm.')
+    expect(html).toContain('1 false alarm among 40 genuine customers')
+    const reasons = live.explained['CASE-4423'].closest!.filter((c) => story.falseAlarm!.reasons.some((r) => r.about === c.case_id))
+    expect(reasons.length).toBeGreaterThan(0)
+    for (const r of reasons) expect(html).toContain(r.why!)
+    expect(story.open.find((c) => c.name === 'Daniel')!.result).toBe('Ask another question') // shown as it was
+    expect(tourStops(story, 3).at(-1)!.say).toContain('false alarm')
+  })
+
+  it('is gone when Daniel is not flagged, and never about Elena or the sample', async () => {
+    const calm = await withDaniel({ danielFlagged: false })
+    expect(liveStory(calm, null).falseAlarm).toBeUndefined()
+    expect(words(screen(liveStory(calm, null), 4))).not.toContain('false alarm')
+    expect(falseAlarm(calm, calm.explained['C-1'])).toBeUndefined()
+    expect(sampleStory({ ...initial, approved: true }).falseAlarm).toBeUndefined()
+  })
+
+  it('says so when the reason was not recorded', async () => {
+    const live = await withDaniel()
+    live.explained['CASE-4423'].closest = null
+    expect(words(screen(liveStory(live, null), 4))).toContain('Gemini’s reason: not recorded.')
+  })
+
+  it('is part of the replayed decision', async () => {
+    const live = await withDaniel()
+    expect(walkthrough(live, live.explained['CASE-4423'])!.falseAlarm!.name).toBe('Daniel')
+    expect(walkthrough(live, live.explained['C-1'])!.falseAlarm).toBeUndefined()
+  })
+})
+
+describe('a live run on this computer', () => {
+  it('names the reviewer, and offers neither taking the approval back nor starting again', async () => {
+    const api = fakeApi({ demo: true })
+    const live = { ...(await loadLive(api.fetch)), demo: { changed: false, reviewer: 'Asha' } }
+    const story = liveStory(live, null)
+    expect(story.lesson.canWithdraw).toBe(false)
+    expect(story.notes.join(' ')).toContain('recorded under the name Asha')
+    expect((await switchMemory(api.fetch, live, 'P-1', false)).demo).toEqual({ changed: false, reviewer: 'Asha' })
+  })
+})
+
+describe('Meko’s view of its own searches', () => {
+  const learnings = { searches: 4, strong: 3, quality_pct: 75, bands: { high: 3, mid: 1, low: 0 }, to_do: ['Fake advice'], since: '2026-12-14', read_at: '2026-12-28T06:00:00Z' }
+  it('is shown as saved, or as not recorded', async () => {
+    const live = await loadLive(fakeApi().fetch)
+    expect(live.learnings).toBeNull()
+    expect(memory(live)).toContain('Meko’s view of its own searches: not recorded in this run.')
+    expect(memory({ ...live, learnings })).toContain('Meko counted 4 playbook searches. 3 found a strong match.')
+    expect(memory({ ...live, learnings })).toContain('Fake advice')
+    expect(memory({ ...live, learnings: { ...learnings, searches: 0 } })).toContain('had not counted any')
+  })
+
+  it('counts one playbook question once, whichever search answered it', async () => {
+    const live = await loadLive(fakeApi().fetch)
+    const found = live.explained['C-1']
+    found.trace!.steps = ['context_search in the playbook: fake ask', 'context_search found 0 questions, match quality low', 'knowledgebase_search: fake ask']
+    expect(walkthrough(live, found)!.searches).toEqual([{ where: 'the fraud playbook', query: 'fake ask' }])
   })
 })

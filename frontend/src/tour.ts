@@ -31,7 +31,7 @@ export function tourStops(story: Story, calls: number): Stop[] {
       part: 'decide',
       seconds: 11,
       say: lesson.ask
-        ? `So the bank recommends one better question: ${lesson.ask.question}`
+        ? `So the bank recommends one better question: ${lesson.ask.question}${story.falseAlarm ? ` For ${story.falseAlarm.name} that is a false alarm, and we show it.` : ''}`
         : lesson.canApprove
           ? 'Now it is your turn. Hold the button to approve what the bank has learned.'
           : 'Nobody is asked anything more, because the lesson is not in use.',

@@ -60,6 +60,12 @@ export interface Item {
   switchable: boolean
 }
 
+/** A recommendation that we know is wrong. The agents did not. */
+export interface FalseAlarm {
+  name: string
+  reasons: { about: string; why: string }[] // as Gemini gave them, one for each earlier case it matched
+}
+
 export interface Story {
   open: Item[]
   history: Item[] // step 2
@@ -71,6 +77,7 @@ export interface Story {
   orange: boolean
   headlines: string[]
   landed?: [string, string]
+  falseAlarm?: FalseAlarm // the live run only
   question: string
   prompt: string
   reply: string

@@ -150,5 +150,50 @@
     "status": "accepted",
     "message_id": "8cb059e5eb9cebc330b6dec57117f40e",
     "conversation_id": "dc312010d39b4d7aa413acb16e7258b3"
+  },
+  "selflearning_status": {
+    "datapack_id": "test-pack",
+    "window": {
+      "from": "2026-12-14T00:00:00Z",
+      "to": "2026-12-28T00:00:00Z"
+    },
+    "quality": {
+      "pct": null,
+      "potential_pct": null,
+      "searches": 0,
+      "high": 0
+    },
+    "todos": [
+      {
+        "id": "add_content",
+        "group": "setup",
+        "state": "done",
+        "title": "Add your first document or memory"
+      },
+      {
+        "id": "first_searches",
+        "group": "setup",
+        "state": "todo",
+        "title": "Run your first searches from an agent"
+      }
+    ],
+    "open_fixes": [],
+    "breakdown": {
+      "totals": {
+        "avg_score": null,
+        "avg_elapsed_ms": null,
+        "searches": 0,
+        "zero_results": 0
+      },
+      "by_band": {
+        "high": 0,
+        "mid": 0,
+        "low": 0
+      },
+      "by_category": [],
+      "by_reason": []
+    },
+    "history": [],
+    "hint": "Nothing to fix in this window."
   }
 }
