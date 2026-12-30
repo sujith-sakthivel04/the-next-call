@@ -23,3 +23,6 @@ so running it again some minutes later may show more. Windows: set the address w
 - If the first command stops halfway, run it again with `--resume` in place of `--new-database`. That works once the
   open cases were loaded, and the run is then a resumed one, not a clean one.
 - Whatever Daniel's result is, it is shown as it came out.
+
+To see that Meko still holds what the bank recorded, run `python backend/checks/memory_check.py` with `DATABASE_URL` set to
+the run's database. It only reads: about 100 `memory_get_by_id` calls, no searches and no Gemini.
