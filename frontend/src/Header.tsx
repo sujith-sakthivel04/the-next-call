@@ -6,9 +6,12 @@ import { ac, note, toggleSound } from './look/sound'
 import { clamp, still, t } from './look/util'
 import { Choice } from './parts'
 
-export type Page = 'calls' | 'memory' | 'questions' | 'decisions'
+export type Page = 'calls' | 'agents' | 'stream' | 'fool' | 'memory' | 'questions' | 'decisions'
 export const pages: [Page, string][] = [
   ['calls', 'Calls'],
+  ['agents', 'Agents'],
+  ['stream', 'Stream'],
+  ['fool', 'Fool it'],
   ['memory', 'Memory'],
   ['questions', 'Questions'],
   ['decisions', 'Decisions'],

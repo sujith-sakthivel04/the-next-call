@@ -100,6 +100,20 @@ def test_the_approval_is_worked_out_again_and_not_replayed(app):
     assert results(visitor) == CALM
 
 
+def test_the_agents_page_gets_what_each_run_saved_and_used(app):
+    visitor = TestClient(app)
+    runs = visitor.get("/api/runs").json()
+    assert [r["id"] for r in runs] == sorted(r["id"] for r in runs) and all(r["steps"] for r in runs)
+    saved = [m["meko_id"] for r in runs for m in r["saved"]]
+    with db.connect() as conn:
+        assert sorted(saved) == sorted(m["meko_id"] for m in conn.execute(
+            "SELECT meko_id FROM meko_memories WHERE run_id IS NOT NULL"))
+    review = [r for r in runs if r["agent_id"] == "nextcall_review" and r["case_id"] == ELENA][-1]
+    assert {m["role"] for m in review["used"]} >= {"signals", "finished", "lessons"}
+    switch(visitor, False)                                           # a visitor's switch is not something an agent did
+    assert visitor.get("/api/runs").json() == runs
+
+
 def test_start_again(app):
     visitor = TestClient(app)
     switch(visitor, False)

@@ -1,10 +1,13 @@
 import { useEffect, useMemo, useReducer, useRef, useState } from 'react'
 import { liveCalls, liveStory, type Source } from './api'
+import Agents from './Agents'
 import Answer from './Answer'
 import Compare from './Compare'
 import Decide, { type Change } from './Decide'
 import Decisions from './Decisions'
 import Drawer, { type Opened } from './Drawer'
+import Fool from './Fool'
+import Stream from './Stream'
 import Header, { pages, type Page } from './Header'
 import { useLive } from './hooks'
 import LiveStatus from './LiveStatus'
@@ -117,6 +120,12 @@ export default function App({ start = 'sample' }: { start?: Source }) {
                 </button>
               </div>
             </section>
+          ) : page === 'agents' ? (
+            <Agents live={live.live} />
+          ) : page === 'stream' ? (
+            <Stream />
+          ) : page === 'fool' ? (
+            <Fool />
           ) : page === 'questions' ? (
             <Questions live={live.live} />
           ) : (
@@ -159,6 +168,15 @@ export default function App({ start = 'sample' }: { start?: Source }) {
               onToggle={onToggle}
             />
             <nav className="part onward" aria-label="Go on">
+              <a href="#agents">
+                Watch the agents work <span>Everything they put into Meko, step by step</span>
+              </a>
+              <a href="#stream">
+                2,000 events <span>Sixteen days at one bank, call by call</span>
+              </a>
+              <a href="#fool">
+                Try to fool it <span>Play the scammer, and see what gives you away</span>
+              </a>
               <a href="#memory">
                 Open the memory <span>Search every finished call</span>
               </a>

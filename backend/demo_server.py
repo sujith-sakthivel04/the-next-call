@@ -29,7 +29,7 @@ from starlette.staticfiles import StaticFiles        # noqa: E402
 from app import db, demo, main, models, service      # noqa: E402
 
 READS = re.compile(r"/(health|cases|cases/[\w-]+|decisions/\d+|past-cases|lessons|lessons/[\w-]+|"
-                   r"lessons/[\w-]+/report|checks|learnings)")
+                   r"lessons/[\w-]+/report|checks|learnings|runs)")
 SWITCH = re.compile(r"/memories/[\w-]+")
 APPROVE = re.compile(r"/lessons/([\w-]+)/approve")
 COOKIE = "visitor"

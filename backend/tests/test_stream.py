@@ -75,14 +75,30 @@ def ready(database, monkeypatch):
     monkeypatch.setattr(gemini, "time", SimpleNamespace(sleep=lambda s: None, time=lambda: 0), raising=False)
 
 
+def page_script():
+    spec = importlib.util.spec_from_file_location("stream_page", ROOT / "scripts" / "21_stream_page.py")
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
 def play(fake, path, **options):
     return run(stream.play(fake.session, llm.Gemini(reuse=True), "test reviewer", path, wait=0, **options))
 
 
 def test_the_whole_stream_runs_and_is_scored(ready, tmp_path, capsys):
     fake = StoryMeko()
-    record = play(fake, tmp_path / "run.json")
+    record = play(fake, tmp_path / "live.json")
     result = stream.score(record)
+    (tmp_path / "live-score.json").write_text(json.dumps(result), encoding="utf-8")
+    shown = page_script().page(tmp_path)["result"]
+    assert sum(c["caught"] for c in shown["cases"].values()) == result["caught_before_money_left"]
+    assert sum(c["asked"] is not None and not c["takeover"] for c in shown["cases"].values()) == \
+        result["innocent_asked_another_question"]
+    assert all(c["asked"] + c["early"] == c["money"] for c in shown["cases"].values() if c["caught"])
+    (tmp_path / "live.json").write_text(json.dumps({**record, "done": 95}), encoding="utf-8")
+    with pytest.raises(SystemExit, match="not finished"):
+        page_script().page(tmp_path)
     used = budget.used()
     capsys.readouterr()
     print({k: v for k, v in result.items() if k != "rows"}, used, record["lessons"])
@@ -131,6 +147,13 @@ def test_a_stopped_run_resumes_to_the_same_result(ready, tmp_path, monkeypatch):
 
 
 # ---- the data itself
+
+def test_the_page_never_gives_answers_away_before_a_run():
+    saved = json.loads((ROOT / "frontend/src/stream.json").read_text(encoding="utf-8"))
+    empty = page_script().page(None)
+    assert {**saved, "result": None} == empty and len(empty["events"]) == 2000
+    assert not {"takeover", "scam", "incident"} & {key for call in empty["calls"] for key in call}
+
 
 def test_the_files_are_what_the_script_writes():
     spec = importlib.util.spec_from_file_location("make_stream", ROOT / "scripts" / "16_make_stream.py")

@@ -150,6 +150,20 @@ export interface ApiLearnings {
   read_at: string
 }
 
+/** One run of one agent, as the agent itself recorded it. */
+export interface ApiRun {
+  id: number
+  agent_id: string
+  case_id: string | null // or a lesson id
+  conversation_id: string | null
+  message_id: string | null
+  steps: string[]
+  failure: string | null
+  created_at: string
+  saved: ApiMemory[]
+  used: ApiMemory[] // what a review's decision rests on
+}
+
 /** reviewer: the name that changes are recorded under, on a live run (backend/live_server.py). */
 export interface Demo {
   changed: boolean
@@ -164,6 +178,8 @@ export interface Live {
   explained: Record<string, ApiExplained> // the latest decision of each open case, by case id
   /** What Meko says about its own playbook searches. Null: not recorded. */
   learnings?: ApiLearnings | null
+  /** Every agent run, oldest first. Null: not recorded. */
+  runs?: ApiRun[] | null
   /** Where approving is possible: on a visitor's own copy in the public demo, or for real if a reviewer is named. */
   demo?: Demo | null
 }
@@ -241,7 +257,7 @@ export async function loadLive(f: Fetch): Promise<Live> {
   if (!open.length) throw new ApiError('The API has no open cases.')
   const cases = await Promise.all(open.map((c) => call<ApiCase>(f, `/cases/${encodeURIComponent(c.id)}`)))
   const past = list<ApiPast>(await call(f, '/past-cases'), '/past-cases')
-  return { cases, past, ...(await derived(f, cases)), learnings: await optional<ApiLearnings>(f, '/learnings'), demo: await demoState(f) }
+  return { cases, past, ...(await derived(f, cases)), learnings: await optional<ApiLearnings>(f, '/learnings'), runs: await optional<ApiRun[]>(f, '/runs'), demo: await demoState(f) }
 }
 
 /** The only way the screen reaches the API. Sample data never does. */
@@ -265,7 +281,7 @@ export async function switchMemory(f: Fetch, live: Live, id: string, enabled: bo
     return decision ? { ...c, latest_decision: decision, decisions: [...(c.decisions ?? []), decision] } : c
   })
   const past = live.past.map((p) => (p.id === id ? { ...p, enabled } : p))
-  return { cases, past, ...(await derived(f, cases)), learnings: live.learnings, demo: live.demo && { ...live.demo, changed: !live.demo.reviewer } }
+  return { cases, past, ...(await derived(f, cases)), learnings: live.learnings, runs: live.runs, demo: live.demo && { ...live.demo, changed: !live.demo.reviewer } }
 }
 
 export type DemoAction = 'approve' | 'withdraw' | 'restart'
@@ -291,7 +307,7 @@ export const latest = (c: ApiCase) => c.latest_decision ?? c.decisions?.at(-1) ?
 const languages: Record<string, string> = { en: 'English', es: 'Spanish', fr: 'French', zh: 'Chinese' }
 export const language = (code?: string | null) => (code ? (languages[code] ?? code) : `Language ${NOT_RECORDED}`)
 
-const eventNames: Record<string, [string, string]> = {
+export const eventNames: Record<string, [string, string]> = {
   sim_change: ['SIM changed', 'SIM changed'],
   device_registered: ['New phone', 'New phone signed in'],
   password_reset: ['Password reset', 'Password reset'],
@@ -361,7 +377,7 @@ const results: Record<string, string> = {
   human_review: 'Human review',
 }
 
-const nameOf = (c: ApiCase) => c.name ?? `Name ${NOT_RECORDED}`
+export const nameOf = (c: ApiCase) => c.name ?? `Name ${NOT_RECORDED}`
 
 const joinNames = (names: string[]) =>
   names.length < 3 ? names.join(' and ') : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`

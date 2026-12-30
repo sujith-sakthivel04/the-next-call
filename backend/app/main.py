@@ -152,6 +152,13 @@ def list_checks():
         return service.check_records(conn)
 
 
+@app.get("/runs", response_model=list[models.AgentRun])
+def list_runs():
+    """What every agent did, step by step, with the Meko ids."""
+    with db.connect() as conn:
+        return service.runs(conn)
+
+
 @app.get("/learnings", response_model=models.Learnings | None)
 def get_learnings():
     with db.connect() as conn:

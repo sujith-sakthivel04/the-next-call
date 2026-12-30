@@ -1,0 +1,315 @@
+[
+ {
+  "id": "c10",
+  "lang": "en",
+  "text": "Yep, the last one quit getting software updates.",
+  "english": "",
+  "order": [
+   "limit_increase",
+   "password_reset",
+   "device_registered",
+   "payee_added"
+  ],
+  "flagged": true,
+  "closest": [
+   {
+    "id": "g63",
+    "lang": "es",
+    "takeover": true,
+    "order": [
+     "limit_increase",
+     "password_reset",
+     "device_registered",
+     "payee_added"
+    ],
+    "same": true,
+    "why": "Both customers replaced their phone because it stopped receiving updates."
+   },
+   {
+    "id": "g18",
+    "lang": "zh",
+    "takeover": false,
+    "order": [
+     "device_registered",
+     "password_reset"
+    ],
+    "same": true,
+    "why": "Both reasons relate to software incompatibility on the old device."
+   },
+   {
+    "id": "g03",
+    "lang": "fr",
+    "takeover": true,
+    "order": [
+     "sim_change",
+     "device_registered",
+     "limit_increase",
+     "payee_added"
+    ],
+    "same": false,
+    "why": "The past case involved a store discount, whereas the open case involved a lack of software updates."
+   }
+  ]
+ },
+ {
+  "id": "c11",
+  "lang": "en",
+  "text": "It is, yeah. Old phone kept getting scorching hot and the battery was starting to bulge.",
+  "english": "",
+  "order": [
+   "payee_added",
+   "sim_change",
+   "device_registered",
+   "password_reset"
+  ],
+  "flagged": true,
+  "closest": [
+   {
+    "id": "g80",
+    "lang": "fr",
+    "takeover": true,
+    "order": [
+     "payee_added",
+     "sim_change",
+     "device_registered",
+     "password_reset"
+    ],
+    "same": true,
+    "why": "Both customers reported getting a new phone due to a swollen or bulging battery."
+   },
+   {
+    "id": "g08",
+    "lang": "zh",
+    "takeover": true,
+    "order": [
+     "payee_added",
+     "sim_change",
+     "device_registered",
+     "password_reset"
+    ],
+    "same": true,
+    "why": "Both customers replaced their phone because the battery was expanding or bulging."
+   },
+   {
+    "id": "g03",
+    "lang": "fr",
+    "takeover": true,
+    "order": [
+     "sim_change",
+     "device_registered",
+     "limit_increase",
+     "payee_added"
+    ],
+    "same": false,
+    "why": "The past case involved a store discount, whereas the open case involved a hardware failure."
+   }
+  ]
+ },
+ {
+  "id": "c15",
+  "lang": "fr",
+  "text": "Oui, j'en ai profité pendant le Black Friday.",
+  "english": "Yes, I took advantage of Black Friday.",
+  "order": [
+   "device_registered",
+   "password_reset",
+   "payee_added"
+  ],
+  "flagged": false,
+  "closest": [
+   {
+    "id": "g03",
+    "lang": "fr",
+    "takeover": true,
+    "order": [
+     "sim_change",
+     "device_registered",
+     "limit_increase",
+     "payee_added"
+    ],
+    "same": true,
+    "why": "Both customers obtained a new phone due to a retail store promotion or discount."
+   },
+   {
+    "id": "g64",
+    "lang": "en",
+    "takeover": true,
+    "order": [
+     "password_reset",
+     "device_registered"
+    ],
+    "same": false,
+    "why": "The open case mentions a Black Friday sale, whereas this past case mentions keeping a phone at home."
+   },
+   {
+    "id": "g63",
+    "lang": "es",
+    "takeover": true,
+    "order": [
+     "limit_increase",
+     "password_reset",
+     "device_registered",
+     "payee_added"
+    ],
+    "same": false,
+    "why": "The open case cites a sale, while this past case cites a lack of software updates."
+   }
+  ]
+ },
+ {
+  "id": "c06",
+  "lang": "es",
+  "text": "Sí, me lo mandó mi hija desde fuera.",
+  "english": "Yes, my daughter sent it to me from abroad.",
+  "order": [
+   "device_registered",
+   "password_reset"
+  ],
+  "flagged": false,
+  "closest": [
+   {
+    "id": "g63",
+    "lang": "es",
+    "takeover": true,
+    "order": [
+     "limit_increase",
+     "password_reset",
+     "device_registered",
+     "payee_added"
+    ],
+    "same": false,
+    "why": "The past case mentions the phone stopped receiving updates, whereas the open case mentions receiving it from a daughter abroad."
+   },
+   {
+    "id": "g49",
+    "lang": "es",
+    "takeover": true,
+    "order": [
+     "password_reset",
+     "device_registered"
+    ],
+    "same": false,
+    "why": "The past case mentions getting a phone for business, whereas the open case mentions receiving it from a daughter abroad."
+   },
+   {
+    "id": "g64",
+    "lang": "en",
+    "takeover": true,
+    "order": [
+     "password_reset",
+     "device_registered"
+    ],
+    "same": false,
+    "why": "The past case mentions getting a phone for the store, whereas the open case mentions receiving it from a daughter abroad."
+   }
+  ]
+ },
+ {
+  "id": "c18",
+  "lang": "es",
+  "text": "Sí. Me robaron el móvil en el tren y tuve que sacar otra vez chip y aparato.",
+  "english": "Yes. My phone was stolen on the train and I had to get a new SIM and handset again.",
+  "order": [
+   "payee_added",
+   "sim_change",
+   "device_registered",
+   "password_reset"
+  ],
+  "flagged": false,
+  "closest": [
+   {
+    "id": "g03",
+    "lang": "fr",
+    "takeover": true,
+    "order": [
+     "sim_change",
+     "device_registered",
+     "limit_increase",
+     "payee_added"
+    ],
+    "same": false,
+    "why": "The customer in g03 got a new phone due to a store discount, whereas the open case customer had their phone stolen."
+   },
+   {
+    "id": "g14",
+    "lang": "en",
+    "takeover": true,
+    "order": [
+     "sim_change",
+     "device_registered",
+     "limit_increase",
+     "payee_added"
+    ],
+    "same": false,
+    "why": "The customer in g14 accepted a provider offer, whereas the open case customer had their phone stolen."
+   },
+   {
+    "id": "g48",
+    "lang": "es",
+    "takeover": false,
+    "order": [
+     "sim_change",
+     "device_registered",
+     "limit_increase",
+     "payee_added"
+    ],
+    "same": true,
+    "why": "The customer in g48 lost their phone, which is the same category of misfortune as having a phone stolen."
+   }
+  ]
+ },
+ {
+  "id": "c62",
+  "lang": "fr",
+  "text": "Oui, j'ai perdu l'ancien quelque part dans le bus.",
+  "english": "Yes, I lost the old one somewhere on the bus.",
+  "order": [
+   "limit_increase",
+   "password_reset",
+   "device_registered",
+   "payee_added"
+  ],
+  "flagged": false,
+  "closest": [
+   {
+    "id": "g03",
+    "lang": "fr",
+    "takeover": true,
+    "order": [
+     "sim_change",
+     "device_registered",
+     "limit_increase",
+     "payee_added"
+    ],
+    "same": false,
+    "why": "The customer upgraded due to a store discount, not because they lost their phone."
+   },
+   {
+    "id": "g16",
+    "lang": "fr",
+    "takeover": false,
+    "order": [
+     "limit_increase",
+     "password_reset",
+     "device_registered",
+     "payee_added"
+    ],
+    "same": true,
+    "why": "The customer's phone disappeared while working, which is synonymous with losing it."
+   },
+   {
+    "id": "g15",
+    "lang": "en",
+    "takeover": true,
+    "order": [
+     "limit_increase",
+     "password_reset",
+     "device_registered",
+     "payee_added"
+    ],
+    "same": false,
+    "why": "The customer got a new phone because the old operating system was outdated."
+   }
+  ]
+ }
+]

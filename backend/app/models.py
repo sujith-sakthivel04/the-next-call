@@ -199,6 +199,15 @@ class Memory(BaseModel):
     subject_id: str                    # case id or lesson id
 
 
+class AgentRun(Trace):
+    """One agent run. The memories a review's decision rests on are in used."""
+    id: int
+    conversation_id: str | None        # Meko could not create one if it was down
+    case_id: str | None                # or a lesson id
+    saved: list[Memory]
+    used: list[Memory]
+
+
 class DecisionDetail(BaseModel):
     decision: Decision
     closest: list[Closest]

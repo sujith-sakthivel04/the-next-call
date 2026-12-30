@@ -98,6 +98,21 @@ def explain(conn, decision_id: int) -> dict:
     return {"decision": row, "closest": closest, "trace": run or None, "memories": memories}
 
 
+def runs(conn) -> list[dict]:
+    """Every agent run in the order it ended: its Meko conversation, its own steps, the memories it saved, and the
+    memories its decision rests on."""
+    saved, used = {}, {}
+    for m in conn.execute("SELECT meko_id, role, kind, subject_id, run_id FROM meko_memories ORDER BY run_id, meko_id"):
+        saved.setdefault(m["run_id"], []).append(m)
+    for m in conn.execute("SELECT DISTINCT m.meko_id, m.role, m.kind, m.subject_id, d.conversation_id FROM decisions d "
+                          "JOIN meko_memories m ON d.memory_ids @> to_jsonb(m.meko_id) WHERE d.trigger NOT LIKE 'memory %' "
+                          "AND d.conversation_id IS NOT NULL ORDER BY m.role, m.meko_id"):
+        used.setdefault(m["conversation_id"], []).append(m)
+    return [{**r, "saved": saved.get(r["id"], []), "used": used.get(r["conversation_id"], [])}
+            for r in conn.execute("SELECT id, agent_id, case_id, conversation_id, message_id, steps, failure, created_at "
+                                  "FROM agent_runs ORDER BY id").fetchall()]
+
+
 def lesson_view(conn, lesson_id: str) -> dict:
     row = store.lesson(conn, lesson_id)
     if row is None:

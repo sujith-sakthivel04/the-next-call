@@ -81,14 +81,27 @@ Changes need the header `Authorization: Bearer <token>`.
 
 The recorded live run shows Meko's scores, the saved reasons, the event-order checks, the review agent's
 steps and what each Meko memory holds. The Decisions page explains one decision step by step. The Questions page draws `GET /checks`: which questions takeovers
-got past, and with which events. To run it, see `frontend/live/README.md`.
+got past, and with which events. 
+
+Three pages show the whole thing working:
+
+- **Agents** replays the run: which agent put what into Meko, and who took it out, read from the steps each agent
+  saved (`GET /runs`). A step the page does not know is left out of the map and still stands in the agent's record.
+- **Fool it** lets a visitor play the scammer. The excuses, the closest calls and Gemini's answers are saved ones from
+  the final test (`scripts/20_fool_data.py`); only the event order is worked out in the browser, with the final test's
+  rule. It makes no Meko or Gemini calls, and it shows the weak spot: two swapped steps get through.
+- **Stream** plays the 2,000 events. It shows no results until a finished live run is exported:
+  `python scripts/21_stream_page.py data/stream/runs`, then build the frontend again. An unfinished run is refused.
+
+To run it, see `frontend/live/README.md`.
 
 ## The stream, live
 
     python backend/stream.py --gemini-limit 200 --search-limit 200
 
 It wipes the app database and needs four empty datapacks. The stand-in run used about 150 Gemini calls, retries
-not included. If the quota ends, continue with `--resume`. Results go to `data/stream/runs/`.
+not included. If the quota ends, continue with `--resume`. Results go to `data/stream/runs/`; then fill the Stream page
+(see *The screen*).
 
 The stand-in tests use a reader that is never wrong and a made-up search order. Their catch counts check the
 code. They are not results and must not be quoted.
