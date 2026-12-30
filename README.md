@@ -15,6 +15,8 @@ You need Docker. This starts the screen, its API and a database, and needs no ke
 
     docker compose -f docker-compose.demo.yml up --build
 
+If another program uses port 8080, set `DEMO_PORT` first, for example to 8081, and open that port instead.
+
 Open http://localhost:8080 for the landing page, then **Open the app**. It opens on
 **Recorded live run**: one saved run with live Meko and Gemini. You can switch memories off, take the approval away
 and give it yourself. Your changes stay in your own copy. The answers are worked out again from the saved evidence
@@ -65,11 +67,11 @@ Memory finds the scam, and needing both the reason and the event order is what s
   of events. It is one more signal beside a bank's other checks, not a replacement for them.
 - The app is stricter than the test: it needs two confirmed cases and a person's approval, while the test flagged on
   one. On the saved answers, needing two gives the same result.
-- In the recorded run the app wrongly flagged Daniel, an innocent customer. The screen shows that as it happened,
-  calls it a false alarm, and gives Gemini's reason. That is one error; the final test had 1 false alarm in 40.
-- Daniel's result varies from run to run. In a later live run (30 Dec), Gemini first said that Daniel's reason matched
-  both broken-screen cases. A few minutes later, on the same input, it said that it matched neither, and Daniel was not
-  flagged. We did not add retries or voting to hide this. Read any single result with that in mind.
+- In the recorded run (30 December 2026, the lesson approved by a person on the screen) the app wrongly flagged Daniel,
+  an innocent customer. The screen shows that as it happened, calls it a false alarm, and gives Gemini's reason. The
+  final test had 1 false alarm in 40.
+- Daniel is not a rare slip. He was wrongly matched in 3 of the 4 live reviews so far. In the fourth, a retry on the same
+  input minutes after a wrong match, he was not. We did not add retries or voting to hide this.
 - We tried twice to fix that kind of error, each time with new chats and a pass mark fixed beforehand, and both
   attempts failed. Version 3 flagged 0 of 32 innocent customers but caught only 12 of 18 coached ones
   ([results](docs/compare-v3-results.md)). Version 4 caught 13 of 16, where 14 were needed, and flagged 2 of 24

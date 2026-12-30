@@ -30,10 +30,10 @@ below keep their original history (English, Tamil, Hindi; INR) unchanged.
    Her case changes to "ask another question".
 5. The system suggests a check with no recorded failure in this context:
    "What model is the new phone, and is it with you now?"
-6. Daniel really bought a new phone, so his case should stay unchanged. In the recorded live run it did not: he
+6. Daniel really bought a new phone, so his case should stay unchanged. In the recorded live run (30 Dec) it did not: he
    was also asked another question. Show that as recorded, call it a false alarm, give Gemini's stated reason,
-   and show beside it that the final test had 1 false alarm in 40. The result varies: on 30 Dec the same input
-   was matched once and not matched minutes later. Say so, and add no retries or voting. See `docs/comparison-decision.md`.
+   and show beside it that the final test had 1 false alarm in 40. He was wrongly matched
+   in 3 of 4 live reviews, and not in one retry on the same input. Say so, and add no retries or voting. See `docs/comparison-decision.md`.
 7. Removing case B's evidence makes Elena's alert disappear. Removing an
    unrelated memory changes nothing.
 8. If the new question is later fooled too, that is learned in the same way.

@@ -87,14 +87,13 @@ with the text "No chat finding.", so that datapack holds 85 memories, one of the
 - `artifact_put` answers with `artifact_id`, `content_hash`, `filename`, `content_type`, `size_bytes` and
   `stored_in`. The hash is the SHA-256 of the file. `artifact_get` gave the same bytes back, in `content_base64`.
 - `context_search` answers with `results` in three parts (`knowledge_base`, `memory`, `conversation`),
-  `match_quality`, `token_savings` and `agent_hint`. Our check found nothing in the knowledge base, and the
-  run of 30 Dec did not save what came back, so the form of those items has **not been seen live**. The app reads them as `knowledgebase_search` items, and asks
-  `knowledgebase_search` itself if it finds none.
+  `match_quality`, `token_savings` and `agent_hint`. Our check found nothing in the knowledge base; the
+  recorded run did (below). If it finds no question, the app asks `knowledgebase_search` itself.
 - `selflearning_status` counts only `context_search`. Two seconds after a search it still showed 0.
 - `agent_hint` and the to-do list are text from outside. No agent reads them; the to-do titles are shown to people.
 - The 3 closest finished cases still come from `memory_search`, because that is what the final test measured.
 
-## The live run of 30 Dec 2026
+## The first live run of 30 Dec 2026
 
 - **Worked:** a person approved LESSON-1 on the screen, it was published, and its case report was saved as an artifact and
   read back unchanged.
@@ -103,3 +102,10 @@ with the text "No chat finding.", so that datapack holds 85 memories, one of the
   lines too, and the steps say how many passages came back.
 - **Daniel varied.** Same input, minutes apart: Gemini matched both broken-screen cases, then neither.
 - `selflearning_status` counted the 3 `context_search` calls: 0 strong, 3 middling, 0 weak.
+
+## The recorded run (30 Dec 2026)
+
+A fresh run in a new database, with no errors, retries or code changes. `context_search` returned 4 passages with 3
+questions for Elena and 3 with 2 for Daniel, so its items do carry `chunk_text`, like those of `knowledgebase_search`.
+Elena: `ask_another_question`, on CASE-3587 and CASE-3105. Daniel: `ask_another_question` on CASE-3587, a false alarm.
+Meko's own view of the 2 playbook searches: 0 strong, 2 middling.

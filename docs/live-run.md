@@ -16,6 +16,8 @@ Gemini. Then stop the server with Ctrl+C and run:
 That repeats only what failed, saves what Meko says about its searches, and prints the result. Meko's count can lag,
 so running it again some minutes later may show more. Windows: set the address with `$env:DATABASE_URL = "..."`.
 
+- Meko's Free plan allows ten datapacks created in total, and its docs say that deleting one does not free its place. If
+  none are left, empty four old ones and save them with `backend/use_datapacks.py`.
 - The name you give is saved with the approval, and is public if the run goes into the demo.
 - The live server listens on this computer only. It allows reading, the memory switches and the approval.
 - If the first command stops halfway, run it again with `--resume` in place of `--new-database`. That works once the
