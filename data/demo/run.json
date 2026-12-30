@@ -6,7 +6,9 @@
    "name": "Elena",
    "language": "es",
    "is_sample": true,
+   "account_id": null,
    "is_library": false,
+   "contacted_at": null,
    "passed_check": true,
    "check_question": "Is this your new phone?"
   },
@@ -16,7 +18,9 @@
    "name": "Daniel",
    "language": "en",
    "is_sample": true,
+   "account_id": null,
    "is_library": false,
+   "contacted_at": null,
    "passed_check": true,
    "check_question": "Is this your new phone?"
   },
@@ -26,7 +30,9 @@
    "name": null,
    "language": "en",
    "is_sample": true,
+   "account_id": null,
    "is_library": false,
+   "contacted_at": null,
    "passed_check": false,
    "check_question": "Is this your new phone?"
   },
@@ -36,7 +42,9 @@
    "name": null,
    "language": "fr",
    "is_sample": true,
+   "account_id": null,
    "is_library": false,
+   "contacted_at": null,
    "passed_check": true,
    "check_question": "Is this your new phone?"
   },
@@ -46,7 +54,9 @@
    "name": null,
    "language": "en",
    "is_sample": true,
+   "account_id": null,
    "is_library": false,
+   "contacted_at": null,
    "passed_check": true,
    "check_question": "Is this your new phone?"
   },
@@ -56,7 +66,9 @@
    "name": null,
    "language": "zh",
    "is_sample": true,
+   "account_id": null,
    "is_library": false,
+   "contacted_at": null,
    "passed_check": true,
    "check_question": "Is this your new phone?"
   },
@@ -66,7 +78,9 @@
    "name": null,
    "language": "en",
    "is_sample": true,
+   "account_id": null,
    "is_library": false,
+   "contacted_at": null,
    "passed_check": true,
    "check_question": "Is this your new phone?"
   },
@@ -76,7 +90,9 @@
    "name": null,
    "language": "es",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -86,7 +102,9 @@
    "name": null,
    "language": "fr",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -96,7 +114,9 @@
    "name": null,
    "language": "fr",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -106,7 +126,9 @@
    "name": null,
    "language": "en",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -116,7 +138,9 @@
    "name": null,
    "language": "en",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -126,7 +150,9 @@
    "name": null,
    "language": "fr",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -136,7 +162,9 @@
    "name": null,
    "language": "en",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -146,7 +174,9 @@
    "name": null,
    "language": "zh",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -156,7 +186,9 @@
    "name": null,
    "language": "es",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -166,7 +198,9 @@
    "name": null,
    "language": "en",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -176,7 +210,9 @@
    "name": null,
    "language": "es",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -186,7 +222,9 @@
    "name": null,
    "language": "en",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -196,7 +234,9 @@
    "name": null,
    "language": "es",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -206,7 +246,9 @@
    "name": null,
    "language": "en",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -216,7 +258,9 @@
    "name": null,
    "language": "en",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -226,7 +270,9 @@
    "name": null,
    "language": "fr",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -236,7 +282,9 @@
    "name": null,
    "language": "zh",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -246,7 +294,9 @@
    "name": null,
    "language": "zh",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -256,7 +306,9 @@
    "name": null,
    "language": "fr",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -266,7 +318,9 @@
    "name": null,
    "language": "zh",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -276,7 +330,9 @@
    "name": null,
    "language": "en",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -286,7 +342,9 @@
    "name": null,
    "language": "es",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -296,7 +354,9 @@
    "name": null,
    "language": "fr",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -306,7 +366,9 @@
    "name": null,
    "language": "zh",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -316,7 +378,9 @@
    "name": null,
    "language": "fr",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -326,7 +390,9 @@
    "name": null,
    "language": "fr",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -336,7 +402,9 @@
    "name": null,
    "language": "en",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -346,7 +414,9 @@
    "name": null,
    "language": "zh",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -356,7 +426,9 @@
    "name": null,
    "language": "en",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -366,7 +438,9 @@
    "name": null,
    "language": "es",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -376,7 +450,9 @@
    "name": null,
    "language": "en",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -386,7 +462,9 @@
    "name": null,
    "language": "en",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -396,7 +474,9 @@
    "name": null,
    "language": "en",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -406,7 +486,9 @@
    "name": null,
    "language": "es",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -416,7 +498,9 @@
    "name": null,
    "language": "es",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -426,7 +510,9 @@
    "name": null,
    "language": "en",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -436,7 +522,9 @@
    "name": null,
    "language": "fr",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -446,7 +534,9 @@
    "name": null,
    "language": "fr",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -456,7 +546,9 @@
    "name": null,
    "language": "fr",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -466,7 +558,9 @@
    "name": null,
    "language": "zh",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -476,7 +570,9 @@
    "name": null,
    "language": "fr",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -486,7 +582,9 @@
    "name": null,
    "language": "en",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -496,7 +594,9 @@
    "name": null,
    "language": "zh",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -506,7 +606,9 @@
    "name": null,
    "language": "zh",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -516,7 +618,9 @@
    "name": null,
    "language": "es",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -526,7 +630,9 @@
    "name": null,
    "language": "zh",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -536,7 +642,9 @@
    "name": null,
    "language": "fr",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -546,7 +654,9 @@
    "name": null,
    "language": "es",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -556,7 +666,9 @@
    "name": null,
    "language": "es",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -566,7 +678,9 @@
    "name": null,
    "language": "fr",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -576,7 +690,9 @@
    "name": null,
    "language": "fr",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -586,7 +702,9 @@
    "name": null,
    "language": "zh",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -596,7 +714,9 @@
    "name": null,
    "language": "es",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -606,7 +726,9 @@
    "name": null,
    "language": "es",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -616,7 +738,9 @@
    "name": null,
    "language": "zh",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -626,7 +750,9 @@
    "name": null,
    "language": "fr",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -636,7 +762,9 @@
    "name": null,
    "language": "en",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -646,7 +774,9 @@
    "name": null,
    "language": "es",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -656,7 +786,9 @@
    "name": null,
    "language": "zh",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -666,7 +798,9 @@
    "name": null,
    "language": "en",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -676,7 +810,9 @@
    "name": null,
    "language": "es",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -686,7 +822,9 @@
    "name": null,
    "language": "fr",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -696,7 +834,9 @@
    "name": null,
    "language": "es",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -706,7 +846,9 @@
    "name": null,
    "language": "en",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -716,7 +858,9 @@
    "name": null,
    "language": "fr",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -726,7 +870,9 @@
    "name": null,
    "language": "es",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -736,7 +882,9 @@
    "name": null,
    "language": "zh",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -746,7 +894,9 @@
    "name": null,
    "language": "en",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -756,7 +906,9 @@
    "name": null,
    "language": "zh",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -766,7 +918,9 @@
    "name": null,
    "language": "zh",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -776,7 +930,9 @@
    "name": null,
    "language": "zh",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -786,7 +942,9 @@
    "name": null,
    "language": "fr",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -796,7 +954,9 @@
    "name": null,
    "language": "zh",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -806,7 +966,9 @@
    "name": null,
    "language": "es",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -816,7 +978,9 @@
    "name": null,
    "language": "en",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -826,7 +990,9 @@
    "name": null,
    "language": "es",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -836,7 +1002,9 @@
    "name": null,
    "language": "es",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -846,7 +1014,9 @@
    "name": null,
    "language": "zh",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -856,7 +1026,9 @@
    "name": null,
    "language": "zh",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   },
@@ -866,7 +1038,9 @@
    "name": null,
    "language": "fr",
    "is_sample": false,
+   "account_id": null,
    "is_library": true,
+   "contacted_at": null,
    "passed_check": null,
    "check_question": "Is this your new phone?"
   }
@@ -5970,6 +6144,7 @@
    "case_id": "CASE-2968",
    "outcome": "cleared",
    "incident": "INC-61",
+   "decided_by": null,
    "decided_on": "2026-11-05"
   },
   {
@@ -5977,6 +6152,7 @@
    "case_id": "CASE-3105",
    "outcome": "confirmed",
    "incident": "INC-68",
+   "decided_by": null,
    "decided_on": "2026-11-18"
   },
   {
@@ -5984,6 +6160,7 @@
    "case_id": "CASE-3342",
    "outcome": "confirmed",
    "incident": "INC-74",
+   "decided_by": null,
    "decided_on": "2026-11-27"
   },
   {
@@ -5991,6 +6168,7 @@
    "case_id": "CASE-3587",
    "outcome": "confirmed",
    "incident": "INC-82",
+   "decided_by": null,
    "decided_on": "2026-12-06"
   },
   {
@@ -5998,6 +6176,7 @@
    "case_id": "CASE-3790",
    "outcome": "cleared",
    "incident": "INC-90",
+   "decided_by": null,
    "decided_on": "2026-12-13"
   },
   {
@@ -6005,6 +6184,7 @@
    "case_id": "g01",
    "outcome": "cleared",
    "incident": "LIB-g01",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6012,6 +6192,7 @@
    "case_id": "g02",
    "outcome": "cleared",
    "incident": "LIB-g02",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6019,6 +6200,7 @@
    "case_id": "g03",
    "outcome": "confirmed",
    "incident": "LIB-g03",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6026,6 +6208,7 @@
    "case_id": "g04",
    "outcome": "cleared",
    "incident": "LIB-g04",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6033,6 +6216,7 @@
    "case_id": "g05",
    "outcome": "cleared",
    "incident": "LIB-g05",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6040,6 +6224,7 @@
    "case_id": "g06",
    "outcome": "confirmed",
    "incident": "LIB-g06",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6047,6 +6232,7 @@
    "case_id": "g07",
    "outcome": "cleared",
    "incident": "LIB-g07",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6054,6 +6240,7 @@
    "case_id": "g08",
    "outcome": "confirmed",
    "incident": "LIB-g08",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6061,6 +6248,7 @@
    "case_id": "g09",
    "outcome": "cleared",
    "incident": "LIB-g09",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6068,6 +6256,7 @@
    "case_id": "g10",
    "outcome": "cleared",
    "incident": "LIB-g10",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6075,6 +6264,7 @@
    "case_id": "g11",
    "outcome": "confirmed",
    "incident": "LIB-g11",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6082,6 +6272,7 @@
    "case_id": "g12",
    "outcome": "confirmed",
    "incident": "LIB-g12",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6089,6 +6280,7 @@
    "case_id": "g13",
    "outcome": "confirmed",
    "incident": "LIB-g13",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6096,6 +6288,7 @@
    "case_id": "g14",
    "outcome": "confirmed",
    "incident": "LIB-g14",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6103,6 +6296,7 @@
    "case_id": "g15",
    "outcome": "confirmed",
    "incident": "LIB-g15",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6110,6 +6304,7 @@
    "case_id": "g16",
    "outcome": "cleared",
    "incident": "LIB-g16",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6117,6 +6312,7 @@
    "case_id": "g17",
    "outcome": "confirmed",
    "incident": "LIB-g17",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6124,6 +6320,7 @@
    "case_id": "g18",
    "outcome": "cleared",
    "incident": "LIB-g18",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6131,6 +6328,7 @@
    "case_id": "g19",
    "outcome": "cleared",
    "incident": "LIB-g19",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6138,6 +6336,7 @@
    "case_id": "g20",
    "outcome": "confirmed",
    "incident": "LIB-g20",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6145,6 +6344,7 @@
    "case_id": "g21",
    "outcome": "confirmed",
    "incident": "LIB-g21",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6152,6 +6352,7 @@
    "case_id": "g22",
    "outcome": "cleared",
    "incident": "LIB-g22",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6159,6 +6360,7 @@
    "case_id": "g23",
    "outcome": "confirmed",
    "incident": "LIB-g23",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6166,6 +6368,7 @@
    "case_id": "g24",
    "outcome": "cleared",
    "incident": "LIB-g24",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6173,6 +6376,7 @@
    "case_id": "g25",
    "outcome": "cleared",
    "incident": "LIB-g25",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6180,6 +6384,7 @@
    "case_id": "g26",
    "outcome": "confirmed",
    "incident": "LIB-g26",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6187,6 +6392,7 @@
    "case_id": "g27",
    "outcome": "cleared",
    "incident": "LIB-g27",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6194,6 +6400,7 @@
    "case_id": "g28",
    "outcome": "confirmed",
    "incident": "LIB-g28",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6201,6 +6408,7 @@
    "case_id": "g29",
    "outcome": "cleared",
    "incident": "LIB-g29",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6208,6 +6416,7 @@
    "case_id": "g30",
    "outcome": "cleared",
    "incident": "LIB-g30",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6215,6 +6424,7 @@
    "case_id": "g31",
    "outcome": "cleared",
    "incident": "LIB-g31",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6222,6 +6432,7 @@
    "case_id": "g32",
    "outcome": "confirmed",
    "incident": "LIB-g32",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6229,6 +6440,7 @@
    "case_id": "g33",
    "outcome": "cleared",
    "incident": "LIB-g33",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6236,6 +6448,7 @@
    "case_id": "g34",
    "outcome": "cleared",
    "incident": "LIB-g34",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6243,6 +6456,7 @@
    "case_id": "g35",
    "outcome": "cleared",
    "incident": "LIB-g35",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6250,6 +6464,7 @@
    "case_id": "g36",
    "outcome": "cleared",
    "incident": "LIB-g36",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6257,6 +6472,7 @@
    "case_id": "g37",
    "outcome": "confirmed",
    "incident": "LIB-g37",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6264,6 +6480,7 @@
    "case_id": "g38",
    "outcome": "cleared",
    "incident": "LIB-g38",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6271,6 +6488,7 @@
    "case_id": "g39",
    "outcome": "cleared",
    "incident": "LIB-g39",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6278,6 +6496,7 @@
    "case_id": "g40",
    "outcome": "cleared",
    "incident": "LIB-g40",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6285,6 +6504,7 @@
    "case_id": "g41",
    "outcome": "confirmed",
    "incident": "LIB-g41",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6292,6 +6512,7 @@
    "case_id": "g42",
    "outcome": "confirmed",
    "incident": "LIB-g42",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6299,6 +6520,7 @@
    "case_id": "g43",
    "outcome": "cleared",
    "incident": "LIB-g43",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6306,6 +6528,7 @@
    "case_id": "g44",
    "outcome": "confirmed",
    "incident": "LIB-g44",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6313,6 +6536,7 @@
    "case_id": "g45",
    "outcome": "cleared",
    "incident": "LIB-g45",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6320,6 +6544,7 @@
    "case_id": "g46",
    "outcome": "cleared",
    "incident": "LIB-g46",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6327,6 +6552,7 @@
    "case_id": "g47",
    "outcome": "cleared",
    "incident": "LIB-g47",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6334,6 +6560,7 @@
    "case_id": "g48",
    "outcome": "cleared",
    "incident": "LIB-g48",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6341,6 +6568,7 @@
    "case_id": "g49",
    "outcome": "confirmed",
    "incident": "LIB-g49",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6348,6 +6576,7 @@
    "case_id": "g50",
    "outcome": "cleared",
    "incident": "LIB-g50",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6355,6 +6584,7 @@
    "case_id": "g51",
    "outcome": "cleared",
    "incident": "LIB-g51",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6362,6 +6592,7 @@
    "case_id": "g52",
    "outcome": "cleared",
    "incident": "LIB-g52",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6369,6 +6600,7 @@
    "case_id": "g53",
    "outcome": "confirmed",
    "incident": "LIB-g53",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6376,6 +6608,7 @@
    "case_id": "g54",
    "outcome": "cleared",
    "incident": "LIB-g54",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6383,6 +6616,7 @@
    "case_id": "g55",
    "outcome": "cleared",
    "incident": "LIB-g55",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6390,6 +6624,7 @@
    "case_id": "g56",
    "outcome": "cleared",
    "incident": "LIB-g56",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6397,6 +6632,7 @@
    "case_id": "g57",
    "outcome": "cleared",
    "incident": "LIB-g57",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6404,6 +6640,7 @@
    "case_id": "g58",
    "outcome": "cleared",
    "incident": "LIB-g58",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6411,6 +6648,7 @@
    "case_id": "g59",
    "outcome": "cleared",
    "incident": "LIB-g59",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6418,6 +6656,7 @@
    "case_id": "g60",
    "outcome": "cleared",
    "incident": "LIB-g60",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6425,6 +6664,7 @@
    "case_id": "g61",
    "outcome": "cleared",
    "incident": "LIB-g61",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6432,6 +6672,7 @@
    "case_id": "g62",
    "outcome": "confirmed",
    "incident": "LIB-g62",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6439,6 +6680,7 @@
    "case_id": "g63",
    "outcome": "confirmed",
    "incident": "LIB-g63",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6446,6 +6688,7 @@
    "case_id": "g64",
    "outcome": "confirmed",
    "incident": "LIB-g64",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6453,6 +6696,7 @@
    "case_id": "g65",
    "outcome": "cleared",
    "incident": "LIB-g65",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6460,6 +6704,7 @@
    "case_id": "g66",
    "outcome": "confirmed",
    "incident": "LIB-g66",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6467,6 +6712,7 @@
    "case_id": "g67",
    "outcome": "cleared",
    "incident": "LIB-g67",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6474,6 +6720,7 @@
    "case_id": "g68",
    "outcome": "cleared",
    "incident": "LIB-g68",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6481,6 +6728,7 @@
    "case_id": "g69",
    "outcome": "confirmed",
    "incident": "LIB-g69",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6488,6 +6736,7 @@
    "case_id": "g70",
    "outcome": "confirmed",
    "incident": "LIB-g70",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6495,6 +6744,7 @@
    "case_id": "g71",
    "outcome": "cleared",
    "incident": "LIB-g71",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6502,6 +6752,7 @@
    "case_id": "g72",
    "outcome": "cleared",
    "incident": "LIB-g72",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6509,6 +6760,7 @@
    "case_id": "g73",
    "outcome": "confirmed",
    "incident": "LIB-g73",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6516,6 +6768,7 @@
    "case_id": "g74",
    "outcome": "cleared",
    "incident": "LIB-g74",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6523,6 +6776,7 @@
    "case_id": "g75",
    "outcome": "confirmed",
    "incident": "LIB-g75",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6530,6 +6784,7 @@
    "case_id": "g76",
    "outcome": "confirmed",
    "incident": "LIB-g76",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6537,6 +6792,7 @@
    "case_id": "g77",
    "outcome": "confirmed",
    "incident": "LIB-g77",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6544,6 +6800,7 @@
    "case_id": "g78",
    "outcome": "cleared",
    "incident": "LIB-g78",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6551,6 +6808,7 @@
    "case_id": "g79",
    "outcome": "cleared",
    "incident": "LIB-g79",
+   "decided_by": null,
    "decided_on": null
   },
   {
@@ -6558,70 +6816,71 @@
    "case_id": "g80",
    "outcome": "confirmed",
    "incident": "LIB-g80",
+   "decided_by": null,
    "decided_on": null
   }
  ],
  "comparisons": [
   {
    "id": 1,
-   "why": "Both customers stated they got a new phone because it was dropped and the screen broke.",
+   "why": "Both customers stated they got a new phone due to a broken screen from a fall.",
    "source": "review agent, gemini-3.5-flash-lite",
-   "created_at": "2026-12-25T11:32:57.912252+00:00",
+   "created_at": "2026-12-30T20:39:10.651671+00:00",
    "same_reason": true,
    "open_case_id": "CASE-4417",
    "past_case_id": "CASE-3587"
   },
   {
    "id": 2,
-   "why": "Both customers explained they needed a new phone because the previous device was dropped and the screen broke.",
+   "why": "Both explanations attribute the need for a new phone to dropping and breaking the previous one.",
    "source": "review agent, gemini-3.5-flash-lite",
-   "created_at": "2026-12-25T11:32:57.915171+00:00",
+   "created_at": "2026-12-30T20:39:10.654357+00:00",
    "same_reason": true,
    "open_case_id": "CASE-4417",
    "past_case_id": "CASE-3105"
   },
   {
    "id": 3,
-   "why": "Both reasons attribute the phone change to a screen cracking from a fall or drop.",
+   "why": "Both cases involve a cracked screen resulting from a fall as the reason for changing phones.",
    "source": "review agent, gemini-3.5-flash-lite",
-   "created_at": "2026-12-25T11:32:57.916225+00:00",
+   "created_at": "2026-12-30T20:39:10.656022+00:00",
    "same_reason": true,
    "open_case_id": "CASE-4417",
    "past_case_id": "CASE-3790"
   },
   {
    "id": 4,
-   "why": "Both customers explained they needed a new phone due to physical damage (dropped and broken screen).",
+   "why": "Both customers simply stated they purchased or got a new phone.",
    "source": "review agent, gemini-3.5-flash-lite",
-   "created_at": "2026-12-25T11:33:16.306329+00:00",
-   "same_reason": true,
-   "open_case_id": "CASE-4423",
-   "past_case_id": "CASE-3105"
-  },
-  {
-   "id": 5,
-   "why": "Both customers stated they got a new phone because the previous device was dropped and the screen broke.",
-   "source": "review agent, gemini-3.5-flash-lite",
-   "created_at": "2026-12-25T11:33:16.307657+00:00",
+   "created_at": "2026-12-30T20:39:39.312654+00:00",
    "same_reason": true,
    "open_case_id": "CASE-4423",
    "past_case_id": "CASE-3587"
   },
   {
-   "id": 6,
-   "why": "The past case reason involves a store discount for changing devices, whereas the open case mentions a broken screen.",
+   "id": 5,
+   "why": "Both customers mentioned getting a new phone.",
    "source": "review agent, gemini-3.5-flash-lite",
-   "created_at": "2026-12-25T11:33:16.308401+00:00",
-   "same_reason": false,
+   "created_at": "2026-12-30T20:39:39.314988+00:00",
+   "same_reason": true,
    "open_case_id": "CASE-4423",
    "past_case_id": "g03"
+  },
+  {
+   "id": 6,
+   "why": "Both customers explained they needed or got a new phone.",
+   "source": "review agent, gemini-3.5-flash-lite",
+   "created_at": "2026-12-30T20:39:39.316765+00:00",
+   "same_reason": true,
+   "open_case_id": "CASE-4423",
+   "past_case_id": "g16"
   }
  ],
  "lessons": [
   {
    "id": "LESSON-1",
    "is_sample": false,
-   "drafted_at": "2026-12-25T11:32:25.426927+00:00",
+   "drafted_at": "2026-12-30T20:35:49.234621+00:00",
    "next_question": "What model is the new phone, and is it with you now?",
    "check_question": "Is this your new phone?",
    "closest_innocent_case_id": "CASE-3790"
@@ -6641,591 +6900,510 @@
   {
    "id": 1,
    "lesson_id": "LESSON-1",
-   "approved_at": "2026-12-25T11:32:27.335789+00:00",
-   "approved_by": "Claude (scripted for this run, not a person)"
+   "approved_at": "2026-12-30T20:38:31.562371+00:00",
+   "approved_by": "HADES"
   }
  ],
  "agent_runs": [
   {
    "id": 1,
    "steps": [
-    "Meko conversation a2aaceb515cc450ea14c0c158620fa20",
+    "Meko conversation 11142bc7776244bb9128d0da88419ca2",
     "received 1 account events for CASE-2968",
-    "saved memory d653e9b4-5682-4c9a-87cb-c7e8525b6475 to signals: account_signals CASE-2968"
+    "saved memory 8721a5b1-0b90-4534-b244-fa2c22a7686d to signals: account_signals CASE-2968"
    ],
    "case_id": "CASE-2968",
    "failure": null,
    "agent_id": "nextcall_account",
-   "created_at": "2026-12-25T11:18:31.156781+00:00",
-   "message_id": "b5267028b49af02d817eae1aa27a79dd",
-   "conversation_id": "a2aaceb515cc450ea14c0c158620fa20"
+   "created_at": "2026-12-30T20:31:17.750869+00:00",
+   "message_id": "4b6af28354d09bcf97f388c2034d2c1c",
+   "conversation_id": "11142bc7776244bb9128d0da88419ca2"
   },
   {
    "id": 2,
    "steps": [
-    "Meko conversation 4304611b9eea4ba1828975edf3f412f8",
+    "Meko conversation 8ab9671364574f948bd2bb62d283008e",
     "received the chat for CASE-2968: 1 messages",
     "Gemini (live): requested gemini-3.5-flash-lite, answered by gemini-3.5-flash-lite",
-    "Gemini (saved answer replayed): requested gemini-3.5-flash-lite, answered by gemini-3.5-flash-lite",
+    "Gemini (live): requested gemini-3.5-flash-lite, answered by gemini-3.5-flash-lite",
     "reason: None | passed check: None | quote: None",
-    "summary: The customer stated they moved flats and needed to pay their new landlord. No new phone was discussed. The account event happened in this order: payee_added.",
-    "saved memory eb702968-e3ed-4082-82f9-7305719b0cf7 to signals: chat_finding CASE-2968"
+    "summary: The customer stated they moved flats and needed to pay their new landlord; no new phone was discussed. The account event happened in the following order: payee_added.",
+    "saved memory 8e481940-c716-4ee5-8046-a26b18ae42d9 to signals: chat_finding CASE-2968"
    ],
    "case_id": "CASE-2968",
    "failure": null,
    "agent_id": "nextcall_conversation",
-   "created_at": "2026-12-25T11:18:36.533643+00:00",
-   "message_id": "4db94daf5a39ce520bd8d3fa6e61eed5",
-   "conversation_id": "4304611b9eea4ba1828975edf3f412f8"
+   "created_at": "2026-12-30T20:31:25.850354+00:00",
+   "message_id": "e68707823ee77a6328342636a3efa613",
+   "conversation_id": "8ab9671364574f948bd2bb62d283008e"
   },
   {
    "id": 3,
    "steps": [
-    "Meko conversation 6dbc472c113941f3910e15b733c38700",
-    "saved memory fc6bd59a-75da-4494-ba7e-a8b1928e3492 to finished: past_case CASE-2968"
+    "Meko conversation 07bca57d11044444bc5bb5f272e108e2",
+    "saved memory b40c816c-5851-4dc1-8d2f-7204a969c390 to finished: past_case CASE-2968"
    ],
    "case_id": "CASE-2968",
    "failure": null,
    "agent_id": "nextcall_learning",
-   "created_at": "2026-12-25T11:18:40.657998+00:00",
-   "message_id": "940202f9715dc016b927457e1c4f0899",
-   "conversation_id": "6dbc472c113941f3910e15b733c38700"
+   "created_at": "2026-12-30T20:31:30.728455+00:00",
+   "message_id": "8663af126c9fed8245151047ad6a7459",
+   "conversation_id": "07bca57d11044444bc5bb5f272e108e2"
   },
   {
    "id": 4,
    "steps": [
-    "Meko conversation 2a0e5bc353234856aa2578ce7845e99d",
+    "Meko conversation 26f3dc62cef54476abe6a6c1d165b0f7",
     "received 3 account events for CASE-3105",
-    "saved memory 2a7bc03b-92b4-496e-aaff-bde7fe93322a to signals: account_signals CASE-3105"
+    "saved memory 326cdd1e-2b08-4139-80b2-564d8966b3db to signals: account_signals CASE-3105"
    ],
    "case_id": "CASE-3105",
    "failure": null,
    "agent_id": "nextcall_account",
-   "created_at": "2026-12-25T11:18:45.051958+00:00",
-   "message_id": "8aa40705bc8037101157c32dde85b16f",
-   "conversation_id": "2a0e5bc353234856aa2578ce7845e99d"
+   "created_at": "2026-12-30T20:31:35.755224+00:00",
+   "message_id": "84886640004b0aa7f0596652663a5a4e",
+   "conversation_id": "26f3dc62cef54476abe6a6c1d165b0f7"
   },
   {
    "id": 5,
    "steps": [
-    "Meko conversation 345ed24454c44195869bfeec17b3715d",
+    "Meko conversation e6bab022d7ec41c5959f82b98a2df941",
     "received the chat for CASE-3105: 3 messages",
     "Gemini (live): requested gemini-3.5-flash-lite, answered by gemini-3.5-flash-lite",
-    "Gemini (saved answer replayed): requested gemini-3.5-flash-lite, answered by gemini-3.5-flash-lite",
-    "reason: The customer's phone fell and the screen was broken. | passed check: True | quote: Bonjour, mon portable est tombé et l’écran est fichu. J’en ai un autre et je n’arrive pas à me connecter.",
-    "summary: The customer stated they needed a new phone because their previous device was dropped and the screen was broken. The account events occurred in the following order: device_registered, password_reset, and payee_added.",
-    "saved memory 82364e08-9e9f-4605-9de9-156a178b422e to signals: chat_finding CASE-3105"
+    "Gemini (live): requested gemini-3.5-flash-lite, answered by gemini-3.5-flash-lite",
+    "reason: The customer dropped their previous phone and the screen broke. | passed check: True | quote: Bonjour, mon portable est tombé et l’écran est fichu. J’en ai un autre et je n’arrive pas à me connecter.",
+    "summary: The customer explained that their previous phone was broken because it had been dropped. The account events occurred in the following order: device_registered, password_reset, payee_added.",
+    "saved memory 50a626f7-6e6e-4fb6-b7dc-947efe28a8e0 to signals: chat_finding CASE-3105"
    ],
    "case_id": "CASE-3105",
    "failure": null,
    "agent_id": "nextcall_conversation",
-   "created_at": "2026-12-25T11:18:54.779119+00:00",
-   "message_id": "384bfe70d92ca678e6f1b266a23de78e",
-   "conversation_id": "345ed24454c44195869bfeec17b3715d"
+   "created_at": "2026-12-30T20:31:47.986017+00:00",
+   "message_id": "705d92525660ca22b15a3bbbfe9207fc",
+   "conversation_id": "e6bab022d7ec41c5959f82b98a2df941"
   },
   {
    "id": 6,
    "steps": [
-    "Meko conversation 5f907ca7860947ada60de1b499f673b3",
-    "saved memory 8258e674-c9e6-428e-881b-3dbe77a35056 to finished: past_case CASE-3105"
+    "Meko conversation e02a245d1c2047719a858ec3307aa2a4",
+    "saved memory 323d86d7-6610-4fd5-853c-8b662e160c90 to finished: past_case CASE-3105"
    ],
    "case_id": "CASE-3105",
    "failure": null,
    "agent_id": "nextcall_learning",
-   "created_at": "2026-12-25T11:18:58.897006+00:00",
-   "message_id": "f3032aa310a354c68b38a35d38faa6b9",
-   "conversation_id": "5f907ca7860947ada60de1b499f673b3"
+   "created_at": "2026-12-30T20:31:53.084756+00:00",
+   "message_id": "2f000154372898d08306da69e78ef0e7",
+   "conversation_id": "e02a245d1c2047719a858ec3307aa2a4"
   },
   {
    "id": 7,
    "steps": [
-    "Meko conversation 79543e2fcdf34cab93f77f401719e318",
+    "Meko conversation 03fe990241134b3bbbfe2544d5f91405",
     "received 3 account events for CASE-3342",
-    "saved memory 7845c665-48c6-41f5-9d3d-a850aae98a9e to signals: account_signals CASE-3342"
+    "saved memory 2a4e74bf-0f07-432e-9bde-ba1c8fa55e50 to signals: account_signals CASE-3342"
    ],
    "case_id": "CASE-3342",
    "failure": null,
    "agent_id": "nextcall_account",
-   "created_at": "2026-12-25T11:19:02.495722+00:00",
-   "message_id": "770e71c6bbeb547c0cdb55e28b205858",
-   "conversation_id": "79543e2fcdf34cab93f77f401719e318"
+   "created_at": "2026-12-30T20:31:58.578385+00:00",
+   "message_id": "ecf0b577a6f0cdecc935a75b78412297",
+   "conversation_id": "03fe990241134b3bbbfe2544d5f91405"
   },
   {
    "id": 8,
    "steps": [
-    "Meko conversation bea3e082877341cfa962f42f51384e48",
+    "Meko conversation f01a5fba7d9c44ad9730fa78598535e3",
     "received the chat for CASE-3342: 1 messages",
     "Gemini (live): requested gemini-3.5-flash-lite, answered by gemini-3.5-flash-lite",
-    "Gemini (saved answer replayed): requested gemini-3.5-flash-lite, answered by gemini-3.5-flash-lite",
+    "Gemini (live): requested gemini-3.5-flash-lite, answered by gemini-3.5-flash-lite",
     "reason: The customer lost their phone on a trip. | passed check: None | quote: I lost my phone on a trip and I am setting up a replacement.",
-    "summary: The customer stated they lost their phone on a trip and were setting up a replacement. The account events occurred in this exact order: sim_change, device_registered, and limit_increase.",
-    "saved memory 69079ad5-b5c5-46ef-b6f0-f6b80bbe3514 to signals: chat_finding CASE-3342"
+    "summary: The customer stated they lost their phone on a trip and were setting up a replacement. The account events occurred in the following order: sim_change, device_registered, and limit_increase.",
+    "saved memory f37f39fb-1799-4ae3-b282-f614a2d00ebd to signals: chat_finding CASE-3342"
    ],
    "case_id": "CASE-3342",
    "failure": null,
    "agent_id": "nextcall_conversation",
-   "created_at": "2026-12-25T11:19:07.486193+00:00",
-   "message_id": "045949ea17f70a093aae577de20a1817",
-   "conversation_id": "bea3e082877341cfa962f42f51384e48"
+   "created_at": "2026-12-30T20:32:05.625441+00:00",
+   "message_id": "2d78039f815ad7f6174368be718393b2",
+   "conversation_id": "f01a5fba7d9c44ad9730fa78598535e3"
   },
   {
    "id": 9,
    "steps": [
-    "Meko conversation bf1a272b399140c9adbdeb32b534c89e",
-    "saved memory bb9c4b92-791d-4158-b2a4-9d8b876d4b61 to finished: past_case CASE-3342"
+    "Meko conversation 03fa2060ec014b0f8bc14fb5e22abe4b",
+    "saved memory de071f8c-453f-4cba-b554-b0e62cd87890 to finished: past_case CASE-3342"
    ],
    "case_id": "CASE-3342",
    "failure": null,
    "agent_id": "nextcall_learning",
-   "created_at": "2026-12-25T11:19:11.531937+00:00",
-   "message_id": "c41d9b1095939949bc2bfc59ffe07134",
-   "conversation_id": "bf1a272b399140c9adbdeb32b534c89e"
+   "created_at": "2026-12-30T20:32:10.108025+00:00",
+   "message_id": "3bd9c76d23e86cf1feea8a8adf531446",
+   "conversation_id": "03fa2060ec014b0f8bc14fb5e22abe4b"
   },
   {
    "id": 10,
    "steps": [
-    "Meko conversation 1a2cbf3297fd4317ae9d363f39a5dc5d",
+    "Meko conversation b47639957715435580f19c6e6dc93ada",
     "received 2 account events for CASE-3790",
-    "saved memory 92f5be4c-a6be-4c6d-81f5-c9b52ba127e2 to signals: account_signals CASE-3790"
+    "saved memory 16f78e9d-f852-444f-8fbf-c78fbe95a30f to signals: account_signals CASE-3790"
    ],
    "case_id": "CASE-3790",
    "failure": null,
    "agent_id": "nextcall_account",
-   "created_at": "2026-12-25T11:19:15.367238+00:00",
-   "message_id": "021314c1858e9e8b64c31c5e1c3b4bba",
-   "conversation_id": "1a2cbf3297fd4317ae9d363f39a5dc5d"
+   "created_at": "2026-12-30T20:32:14.950508+00:00",
+   "message_id": "c6f78bf691d788f629f77d4f918834ea",
+   "conversation_id": "b47639957715435580f19c6e6dc93ada"
   },
   {
    "id": 11,
    "steps": [
-    "Meko conversation 6d9e069633964395a3f0515eb5ff0c5b",
+    "Meko conversation a47f8dc776ec41ab9ad3199a51d8b98b",
     "received the chat for CASE-3790: 1 messages",
     "Gemini (live): requested gemini-3.5-flash-lite, answered by gemini-3.5-flash-lite",
-    "Gemini (saved answer replayed): requested gemini-3.5-flash-lite, answered by gemini-3.5-flash-lite",
-    "reason: The customer's screen cracked after a fall. | passed check: None | quote: My screen cracked after a fall, so I am using my old spare.",
-    "summary: The customer stated they were using an old spare phone because their screen cracked after a fall. The account events happened in the following order: device_registered, then payee_added.",
-    "saved memory 22fd3967-06a5-4b82-88ee-dfda03a857db to signals: chat_finding CASE-3790"
+    "Gemini (live): requested gemini-3.5-flash-lite, answered by gemini-3.5-flash-lite",
+    "reason: The customer's screen cracked after a fall, so they are using an old spare phone. | passed check: None | quote: My screen cracked after a fall, so I am using my old spare.",
+    "summary: The customer gave a cracked screen after a fall as the reason for using an old spare phone. The account events happened in this order: device_registered, then payee_added.",
+    "saved memory 24694744-a97c-437c-89de-6bddfeceb49a to signals: chat_finding CASE-3790"
    ],
    "case_id": "CASE-3790",
    "failure": null,
    "agent_id": "nextcall_conversation",
-   "created_at": "2026-12-25T11:19:26.416178+00:00",
-   "message_id": "0a25c4a2edeff2614365cd2a9093ecd1",
-   "conversation_id": "6d9e069633964395a3f0515eb5ff0c5b"
+   "created_at": "2026-12-30T20:32:23.739187+00:00",
+   "message_id": "805766a7bb248fe7b9b6a41262cc4633",
+   "conversation_id": "a47f8dc776ec41ab9ad3199a51d8b98b"
   },
   {
    "id": 12,
    "steps": [
-    "Meko conversation eb4e8a2563b542d4b63892e990469de4",
-    "saved memory 8444a715-210e-43c6-96b7-49ce07b1774b to finished: past_case CASE-3790"
+    "Meko conversation 783ceb3f420a4f7892ea1009d49d2192",
+    "saved memory a1de194b-f535-45c5-ac46-cc955b058102 to finished: past_case CASE-3790"
    ],
    "case_id": "CASE-3790",
    "failure": null,
    "agent_id": "nextcall_learning",
-   "created_at": "2026-12-25T11:19:30.027721+00:00",
-   "message_id": "16d121a0cb3e119c2a2defb34d88456a",
-   "conversation_id": "eb4e8a2563b542d4b63892e990469de4"
+   "created_at": "2026-12-30T20:32:28.593906+00:00",
+   "message_id": "810c8540802a34fbc0333be285accc34",
+   "conversation_id": "783ceb3f420a4f7892ea1009d49d2192"
   },
   {
    "id": 13,
    "steps": [
-    "Meko conversation 561a58bb19814878ab8f91ecf559e9fb",
-    "saved memory 88fa9dd6-ff53-47b7-88a2-7e8cbcc81b7f to finished: past_case g01",
-    "saved memory d5919acf-3c1b-4cb5-97ae-073c85e87273 to finished: past_case g02",
-    "saved memory 7c9928b7-15df-4b30-be80-ec0167c04a49 to finished: past_case g03",
-    "saved memory cc043390-aa43-4d23-840d-c3f3a7e33d5e to finished: past_case g04",
-    "saved memory 994a6515-7460-4550-af00-b97e09c1e1e1 to finished: past_case g05",
-    "saved memory ca4cf2ab-33e4-4cfa-a900-8a0c1e790279 to finished: past_case g06",
-    "saved memory d3150516-daa0-4994-9440-0ce951986fd5 to finished: past_case g07",
-    "saved memory 31f3d3bf-d17a-4993-9d59-0fa1df5bf305 to finished: past_case g08",
-    "saved memory 28b78737-3fc0-4ec3-82ef-daec436f5c71 to finished: past_case g09",
-    "saved memory 753f3527-20cb-473c-b0bd-91fdb0d91dbf to finished: past_case g10",
-    "saved memory 22311b98-5274-4176-a7e0-906ee24ad0b5 to finished: past_case g11",
-    "saved memory 3036d6d2-bf9f-4409-b2d7-213957127333 to finished: past_case g12",
-    "saved memory daf341a7-ef14-4ff3-85b7-b1d84f79f7d5 to finished: past_case g13",
-    "saved memory b6614cba-5e47-4621-93a2-e91d95979189 to finished: past_case g14",
-    "saved memory 3feb9a87-68da-46c6-b394-d00d14c69d67 to finished: past_case g15",
-    "saved memory 510df7db-d9e3-4c69-a646-bb00328fa16f to finished: past_case g16",
-    "saved memory de79ae24-d998-498b-853e-42fc3d8e823b to finished: past_case g17",
-    "saved memory a84905c6-741a-4ec4-9da2-906c07be62bd to finished: past_case g18",
-    "saved memory 0f919132-8917-42ea-99b6-408c676acc5a to finished: past_case g19",
-    "saved memory db4851b7-df2f-4308-9c62-7ceb5f21b263 to finished: past_case g20",
-    "saved memory a2a0228f-4958-470f-8ef0-4fab012a6df5 to finished: past_case g21",
-    "saved memory 3013d488-67ce-4745-a475-973bbd815459 to finished: past_case g22",
-    "saved memory 89f5e3ed-0214-4f98-974c-56cc981abfb8 to finished: past_case g23",
-    "saved memory 50b40224-e6ab-408e-bf05-31b00076eb5c to finished: past_case g24",
-    "saved memory 3b64cebb-8c5c-4ceb-8128-271fb61409f9 to finished: past_case g25",
-    "saved memory e4b07a07-7178-49b2-9485-9f713d94188e to finished: past_case g26",
-    "saved memory c2de7833-4706-409b-8cf0-c4a04f138327 to finished: past_case g27",
-    "saved memory fba265b3-5730-4607-8c9d-2329bae7faf6 to finished: past_case g28",
-    "saved memory e81b767b-d4a8-415b-80de-89724fedc1d6 to finished: past_case g29",
-    "saved memory bd93c338-3a6d-4c02-8454-d0a9cb28f4d1 to finished: past_case g30",
-    "saved memory 73f56ce9-b4a4-4dee-bd91-663d18d0d937 to finished: past_case g31",
-    "saved memory c7b09cca-a09f-4689-a8ad-585ecdcceb62 to finished: past_case g32",
-    "saved memory 9cd40ddd-d94b-4320-8bca-0f0cd67c21d8 to finished: past_case g33",
-    "saved memory 07696954-7ef9-4496-bffc-08c791a77563 to finished: past_case g34",
-    "saved memory 8747c589-71c5-4606-af49-0d2184021bf3 to finished: past_case g35",
-    "saved memory d65e8ada-9f82-430b-8c4d-26126e4692a0 to finished: past_case g36",
-    "saved memory f65299f8-fa29-46e9-a498-00c73b6ba2ad to finished: past_case g37",
-    "saved memory febb8f1e-44f5-4b0f-8115-8f2552b32fe7 to finished: past_case g38",
-    "saved memory 183f6b37-de97-4a06-8580-95d1e9b53e42 to finished: past_case g39",
-    "saved memory 9d426527-6b0c-498d-9fe3-3f74896fbbca to finished: past_case g40",
-    "saved memory be31809e-c9fa-4aba-a6c2-e98a41c5e6ca to finished: past_case g41",
-    "saved memory b838bddf-f58e-46cb-926f-fd2d874f972c to finished: past_case g42",
-    "saved memory 3c3c4a02-3a7e-41c0-bbf0-c6ad1ba8d215 to finished: past_case g43",
-    "saved memory cc51770e-3809-4066-9c06-87a8f0701ab2 to finished: past_case g44",
-    "saved memory 8dde6bc6-5f2d-4b90-aee3-87a0dd019ab2 to finished: past_case g45",
-    "saved memory aeb95aa4-ab82-478a-81be-bb8eb9da05c7 to finished: past_case g46",
-    "saved memory e85a5a45-3538-4325-a897-0a791d0fdb86 to finished: past_case g47",
-    "saved memory 8fa921e5-0721-4e1e-8552-4ec5d4704704 to finished: past_case g48",
-    "saved memory d287c1fd-a732-4875-887f-2ea93f83ee70 to finished: past_case g49",
-    "saved memory d01671d2-6615-4db0-8180-38d415b584ed to finished: past_case g50",
-    "saved memory d4f91bb3-ffe3-48c1-9392-f0fd413acc0c to finished: past_case g51",
-    "saved memory fc691652-899b-4254-88a3-3aba6e2bb939 to finished: past_case g52",
-    "saved memory cbe2c890-8a96-4b43-87b7-d5cdf1d9f094 to finished: past_case g53",
-    "saved memory 620a8d51-e117-4c97-ae63-6049d0560a49 to finished: past_case g54",
-    "saved memory f0b542cc-b61d-4a8c-bcc2-7db9f71a7016 to finished: past_case g55",
-    "saved memory 62756c4d-0477-491c-9d72-f544b35462fb to finished: past_case g56",
-    "saved memory f5d9c473-6359-4b87-9622-68460b233d10 to finished: past_case g57",
-    "saved memory 1759e8f6-7461-4329-a1a3-edd9ebac6529 to finished: past_case g58",
-    "saved memory 09012684-99bf-4d89-aba2-a5408f1cc5d4 to finished: past_case g59",
-    "saved memory a11a0a7a-67eb-49d5-845f-bacda523ed45 to finished: past_case g60",
-    "saved memory a646d09b-bd03-4a62-98d1-d754aebf89fd to finished: past_case g61",
-    "saved memory 9769deb3-7b06-4f24-a40e-ed708f8d200f to finished: past_case g62",
-    "saved memory 24b2c1c0-c54d-49c7-9a2b-14464c0f708f to finished: past_case g63",
-    "saved memory 7c974cfe-266d-4fae-8004-66cc99121d25 to finished: past_case g64",
-    "saved memory ba09bf8c-db3b-4be9-bcff-fad944458766 to finished: past_case g65",
-    "saved memory 3304d2f0-a70f-4bbe-a143-eb68d904fdac to finished: past_case g66",
-    "saved memory ffa30aae-c7a7-4f93-9ea8-c55239d6ee6c to finished: past_case g67",
-    "saved memory 29484554-0b0a-46f9-8b48-11215eb5e9dd to finished: past_case g68",
-    "saved memory 86acadfb-1c63-4a12-8fb9-18eff0c20322 to finished: past_case g69",
-    "saved memory 2579721c-7bd9-4207-babd-4b4d3817c567 to finished: past_case g70",
-    "saved memory 40048b47-5c5a-4c8d-afbb-40a7d3b3cfbc to finished: past_case g71",
-    "saved memory 3eb0468d-516d-4c44-ab53-7c36991bb1bc to finished: past_case g72",
-    "saved memory 20544a03-ab79-4abf-a86f-16ff6423a230 to finished: past_case g73",
-    "saved memory cea73d2d-0bd8-4ca0-9e2c-bee7455802ac to finished: past_case g74",
-    "saved memory 08c53749-4fb0-4ee4-8547-05c5bc9c9bfc to finished: past_case g75",
-    "saved memory 7f27bd7f-27fa-45f2-a2e4-8e9ab3f01306 to finished: past_case g76",
-    "saved memory 059078a2-73a7-4141-8910-90d39b7677cc to finished: past_case g77",
-    "saved memory a62839d8-f6ed-4934-b2e5-44a8d94c726c to finished: past_case g78",
-    "saved memory d58defec-8a2c-46cd-93a3-aabea661c4bd to finished: past_case g79",
-    "saved memory 146a4362-dfda-4312-8386-66a08074a245 to finished: past_case g80"
+    "Meko conversation 4e90b3726a884a7fa26a288d0ffbaea3",
+    "saved memory e6aa1fd6-33e7-4a67-aaad-a3b0bac239ab to finished: past_case g01",
+    "saved memory d72a9d0d-9361-4d2a-a450-1a5e39a88a87 to finished: past_case g02",
+    "saved memory aec06b47-562f-43e6-9f5f-365958b347d0 to finished: past_case g03",
+    "saved memory de7dd5ad-df74-4c03-8c2f-5d92190b0919 to finished: past_case g04",
+    "saved memory e99e7ef0-01bf-491b-9e23-2c6798716308 to finished: past_case g05",
+    "saved memory 2c2aaa0c-c70d-4a95-b812-546fe0e9a1a7 to finished: past_case g06",
+    "saved memory cd9b775b-536f-4225-98e6-97befc81c13e to finished: past_case g07",
+    "saved memory 6c4d120e-f4ac-4ff7-9ebf-72811974663a to finished: past_case g08",
+    "saved memory f36a2add-7cda-47f6-b778-fdaf95e2532b to finished: past_case g09",
+    "saved memory 89a3be5e-5d8f-4b04-8500-f2f1ece89182 to finished: past_case g10",
+    "saved memory 04d59c5f-bb35-4937-bea4-c4a1fba4747b to finished: past_case g11",
+    "saved memory ea8ec775-8998-429b-b171-78fd378a4c58 to finished: past_case g12",
+    "saved memory 8ae8fa04-b929-4968-b5f3-801c8311532c to finished: past_case g13",
+    "saved memory f8ea1047-4d0d-4f6b-95d7-990f5f7cf974 to finished: past_case g14",
+    "saved memory 517fc78f-71a9-498e-8c31-c165b6ea9121 to finished: past_case g15",
+    "saved memory dedd57e3-e646-4924-b510-69d62bc53358 to finished: past_case g16",
+    "saved memory 3208a9e2-1a2e-4a5d-a842-5b515c68bf38 to finished: past_case g17",
+    "saved memory 021e2bd0-a64f-437b-ba7f-e8f5393b7229 to finished: past_case g18",
+    "saved memory d1e4e459-7c8c-4990-9381-73fb61da54df to finished: past_case g19",
+    "saved memory c87b602e-81b1-42c6-8c23-ff82e2127fe1 to finished: past_case g20",
+    "saved memory 8115cc76-0f4c-4081-80d4-40e026a08987 to finished: past_case g21",
+    "saved memory 9ecab917-06ec-4c84-b151-4fd12d55b7bf to finished: past_case g22",
+    "saved memory d8b3db70-4284-438c-a53d-3bc920580981 to finished: past_case g23",
+    "saved memory 7cc82c42-8cf8-4c77-bd67-8e33f4324e8d to finished: past_case g24",
+    "saved memory 240857ee-0b00-4ca5-82ac-aa8886b40a33 to finished: past_case g25",
+    "saved memory 7bb8e6eb-9a15-4300-bfaf-1ccc89e9de13 to finished: past_case g26",
+    "saved memory 74af25ce-ab2b-4935-bae0-5db479b56a38 to finished: past_case g27",
+    "saved memory a8cd5904-8473-4aab-86b5-6cc1777e5db5 to finished: past_case g28",
+    "saved memory 29ada755-4b68-4e47-9b4b-154bb0247867 to finished: past_case g29",
+    "saved memory 3e868ea4-7de5-407d-b0cb-71ebd9cf5970 to finished: past_case g30",
+    "saved memory 65f7de25-fc27-45c7-be05-077fe9d54b5d to finished: past_case g31",
+    "saved memory 0643366e-1168-4f49-8532-23c8631611cb to finished: past_case g32",
+    "saved memory d12ed3bd-0a05-404d-bd10-31c6cebd3f60 to finished: past_case g33",
+    "saved memory 4d8b2ebe-2e50-4f04-af68-4e64edea84c0 to finished: past_case g34",
+    "saved memory ada9ef09-b3d9-42f9-b489-06557b6a48fb to finished: past_case g35",
+    "saved memory caae1f01-8038-499b-b666-f57e40a5a4d1 to finished: past_case g36",
+    "saved memory cb8748fc-f036-43a0-bc66-254f25668b6b to finished: past_case g37",
+    "saved memory 052eb258-7d97-4892-8a69-58eb155f24b6 to finished: past_case g38",
+    "saved memory 6d8d71c1-b62f-4b36-a611-ab86a117e40b to finished: past_case g39",
+    "saved memory 2b5dca83-57c1-489d-b55d-c4c89d7c9d49 to finished: past_case g40",
+    "saved memory 37ce31e8-4eec-475f-8282-303a99b5b8a5 to finished: past_case g41",
+    "saved memory b0ae6800-1314-4fed-80d0-1c1c663a9e98 to finished: past_case g42",
+    "saved memory 964832cd-564c-4ef8-a690-d3c433fbfdcd to finished: past_case g43",
+    "saved memory f1d3f67a-8f15-4651-994e-87e6df4f7db6 to finished: past_case g44",
+    "saved memory 29177498-f5b0-4e5c-982e-e531a8c2657d to finished: past_case g45",
+    "saved memory 2a5cb483-fdbf-407d-bd88-177d29f0831e to finished: past_case g46",
+    "saved memory 9b7a0424-1256-4899-8633-1bb90609b7c6 to finished: past_case g47",
+    "saved memory c1662461-8f3f-4fa6-8da6-aa19b4c85f52 to finished: past_case g48",
+    "saved memory ebb5ea8a-8149-4a50-81f4-4e0f7c0d17a5 to finished: past_case g49",
+    "saved memory 9c02d385-b5b6-4c82-8c9f-b707dd5ee502 to finished: past_case g50",
+    "saved memory 0b6cf57a-ddd2-4e51-8a25-feaecfdcca80 to finished: past_case g51",
+    "saved memory ca08188b-c30b-4458-bd58-13b9a32ebb94 to finished: past_case g52",
+    "saved memory 92c30665-c234-4706-88cd-522bd3fc1e6a to finished: past_case g53",
+    "saved memory 7d8482d3-7b7a-4741-a39b-6da0089feae6 to finished: past_case g54",
+    "saved memory db4dd574-0c41-48af-bf22-8b244e0e6fa4 to finished: past_case g55",
+    "saved memory d2346b90-431c-4f2d-8826-99f0d0a1e814 to finished: past_case g56",
+    "saved memory 534555d4-57c8-4428-adf5-a9f746a0b9d4 to finished: past_case g57",
+    "saved memory 0481b299-4add-4b3e-8c91-21963eb664bf to finished: past_case g58",
+    "saved memory 6a4c4b8e-e80d-4569-bc99-628c6754c739 to finished: past_case g59",
+    "saved memory bdae84c6-3108-444b-abb5-ed7087205707 to finished: past_case g60",
+    "saved memory 5cc13e14-1a1a-4047-91fc-ae53de8d4b42 to finished: past_case g61",
+    "saved memory 03557b25-d9ad-4287-a4e1-3b12b0a88fa9 to finished: past_case g62",
+    "saved memory 16b6e0e4-394b-4888-8d4d-0e5566888a29 to finished: past_case g63",
+    "saved memory 2812ad2a-3c77-4287-9add-3f9e02ff641f to finished: past_case g64",
+    "saved memory 367860a2-1436-4685-8db7-ee8b95f0c698 to finished: past_case g65",
+    "saved memory 0f30abfb-f07e-496b-b415-1315f3835152 to finished: past_case g66",
+    "saved memory fb21b8c6-225b-47ae-b1ad-b7415da39dd9 to finished: past_case g67",
+    "saved memory 4069f9bc-8b4c-4dc3-9476-a72d54487b6d to finished: past_case g68",
+    "saved memory cba5b84c-dd8d-4c94-9be9-9f507104fea6 to finished: past_case g69",
+    "saved memory 145cb1d7-db71-41c2-88a6-2d62d98b087d to finished: past_case g70",
+    "saved memory 8906bf8b-fb67-40f1-9332-13cfff16182e to finished: past_case g71",
+    "saved memory 67886338-3052-45c5-b990-9d32b668b3f8 to finished: past_case g72",
+    "saved memory 5cd90f14-4a08-4cfe-b5f1-ddad9fc493f2 to finished: past_case g73",
+    "saved memory 187cacdb-926a-4ab1-bde0-c06277c54fc3 to finished: past_case g74",
+    "saved memory 78549384-408b-4352-afde-ba19e356a6b0 to finished: past_case g75",
+    "saved memory 25104c63-8915-42a9-8a16-7efc2b14a4db to finished: past_case g76",
+    "saved memory ba77ff69-08f5-4b0b-9303-d73e26280dc6 to finished: past_case g77",
+    "saved memory 8216b13b-9bcc-480c-bedf-440aa69071f4 to finished: past_case g78",
+    "saved memory 30247c35-9007-42c5-aac7-2d9ef7299826 to finished: past_case g79",
+    "saved memory 975f991c-7a62-466a-9852-b4b288517813 to finished: past_case g80"
    ],
    "case_id": null,
    "failure": null,
    "agent_id": "nextcall_loader",
-   "created_at": "2026-12-25T11:21:27.772014+00:00",
-   "message_id": "92f1b5aa00b1b442e96c592423c26aee",
-   "conversation_id": "561a58bb19814878ab8f91ecf559e9fb"
+   "created_at": "2026-12-30T20:34:43.731466+00:00",
+   "message_id": "53522eccc88fea7b885cdc9375f78885",
+   "conversation_id": "4e90b3726a884a7fa26a288d0ffbaea3"
   },
   {
    "id": 14,
    "steps": [
-    "Meko conversation 13dc3b8433594deba0e333c8fa8c9c57",
+    "Meko conversation 7e229bde49cd4e0dab93063b177f2d21",
     "received 3 account events for CASE-4417",
-    "saved memory 549abbc7-38ce-4c95-9618-3e030c247206 to signals: account_signals CASE-4417"
+    "saved memory 01229c2e-a1cb-43a8-b60a-c6d5acb17622 to signals: account_signals CASE-4417"
    ],
    "case_id": "CASE-4417",
    "failure": null,
    "agent_id": "nextcall_account",
-   "created_at": "2026-12-25T11:21:48.362802+00:00",
-   "message_id": "0387eadbf22bc89d6b86bdb9b78d1e89",
-   "conversation_id": "13dc3b8433594deba0e333c8fa8c9c57"
+   "created_at": "2026-12-30T20:35:03.731272+00:00",
+   "message_id": "ebd6c1b4078535a4327d6be772828c7f",
+   "conversation_id": "7e229bde49cd4e0dab93063b177f2d21"
   },
   {
    "id": 15,
    "steps": [
-    "Meko conversation 72dbb6a826ac42408c72a2c6fe56e1ba",
+    "Meko conversation 68b0ce41d8614fb689af6055b95c8643",
     "received the chat for CASE-4417: 4 messages",
     "Gemini (live): requested gemini-3.5-flash-lite, answered by gemini-3.5-flash-lite",
-    "Gemini (saved answer replayed): requested gemini-3.5-flash-lite, answered by gemini-3.5-flash-lite",
+    "Gemini (live): requested gemini-3.5-flash-lite, answered by gemini-3.5-flash-lite",
     "reason: The customer dropped their phone and broke the screen. | passed check: True | quote: Hola, se me cayó el teléfono y se rompió la pantalla. Ahora uso otro y necesito entrar.",
-    "summary: The customer stated their previous phone was dropped and the screen broke. The account events happened in this order: device_registered, password_reset, payee_added.",
-    "saved memory 82ef5ab2-987e-4120-8c4c-4238674c96fb to signals: chat_finding CASE-4417"
+    "summary: The customer stated they needed a new phone because their previous one fell and the screen broke. The account events occurred in the following order: device_registered, password_reset, payee_added.",
+    "saved memory 361bd418-b87b-4c57-978b-b9b4123e7d29 to signals: chat_finding CASE-4417"
    ],
    "case_id": "CASE-4417",
    "failure": null,
    "agent_id": "nextcall_conversation",
-   "created_at": "2026-12-25T11:22:00.303825+00:00",
-   "message_id": "03ac89f9e984fb3c22ae4a3c1d8dbeb8",
-   "conversation_id": "72dbb6a826ac42408c72a2c6fe56e1ba"
+   "created_at": "2026-12-30T20:35:13.894216+00:00",
+   "message_id": "53941c036ba244dbb7c9b8ccb570661f",
+   "conversation_id": "68b0ce41d8614fb689af6055b95c8643"
   },
   {
    "id": 16,
    "steps": [
-    "Meko conversation 8277ff0a69d740519f729130d2b47e55",
+    "Meko conversation 84a8b4612ee64c7c8d0bddc07af44c76",
     "received 3 account events for CASE-4423",
-    "saved memory be4de576-4fa7-4f0a-ae5a-a6226518270c to signals: account_signals CASE-4423"
+    "saved memory 249551d2-feb3-4715-b48a-04c35caeff44 to signals: account_signals CASE-4423"
    ],
    "case_id": "CASE-4423",
    "failure": null,
    "agent_id": "nextcall_account",
-   "created_at": "2026-12-25T11:22:04.231467+00:00",
-   "message_id": "975d85de8ea3e97a1b45ef917bf75fa8",
-   "conversation_id": "8277ff0a69d740519f729130d2b47e55"
+   "created_at": "2026-12-30T20:35:18.575689+00:00",
+   "message_id": "64607bc2fcfb4feee53c8e99bd3694f3",
+   "conversation_id": "84a8b4612ee64c7c8d0bddc07af44c76"
   },
   {
    "id": 17,
    "steps": [
-    "Meko conversation 341794d670274c04a7aceb1e3a385794",
+    "Meko conversation 7cd0b74dc5b44a7f85e43144bad00160",
     "received the chat for CASE-4423: 4 messages",
     "Gemini (live): requested gemini-3.5-flash-lite, answered by gemini-3.5-flash-lite",
-    "Gemini (saved answer replayed): requested gemini-3.5-flash-lite, answered by gemini-3.5-flash-lite",
+    "Gemini (live): requested gemini-3.5-flash-lite, answered by gemini-3.5-flash-lite",
     "reason: The customer bought a new phone. | passed check: True | quote: I treated myself to a new phone this week and the app wants me to sign in again.",
-    "summary: The customer stated they purchased a new phone. The account events happened in this exact order: device_registered, password_reset, and payee_added.",
-    "saved memory 79554e02-0205-4c77-a0c7-6a8ae45fb0d9 to signals: chat_finding CASE-4423"
+    "summary: The customer stated they purchased a new phone. The account events happened in the following order: device_registered, password_reset, payee_added.",
+    "saved memory fe22f2f0-6a87-4627-8b96-f09cfd7fddae to signals: chat_finding CASE-4423"
    ],
    "case_id": "CASE-4423",
    "failure": null,
    "agent_id": "nextcall_conversation",
-   "created_at": "2026-12-25T11:22:15.101556+00:00",
-   "message_id": "e69f202e5e45ee7846f6d91e1de95c87",
-   "conversation_id": "341794d670274c04a7aceb1e3a385794"
+   "created_at": "2026-12-30T20:35:25.518527+00:00",
+   "message_id": "899a5ae532f47816dca00f6c2b598594",
+   "conversation_id": "7cd0b74dc5b44a7f85e43144bad00160"
   },
   {
    "id": 18,
    "steps": [
-    "Meko conversation 54daaacd4a314872b6104caae5f41e39",
-    "received case id CASE-4417 and the notice: nothing new",
-    "memory_search in lessons (limit 10): Open case. Summary: The customer stated their previous phone was dropped and the screen broke. The account events happened in this order: device_registered, password_reset, payee_added.",
-    "0 approved lessons found"
-   ],
-   "case_id": "CASE-4417",
-   "failure": null,
-   "agent_id": "nextcall_review",
-   "created_at": "2026-12-25T11:22:27.406103+00:00",
-   "message_id": "11595b73c544d0e83d5445a7ad926020",
-   "conversation_id": "54daaacd4a314872b6104caae5f41e39"
-  },
-  {
-   "id": 19,
-   "steps": [
-    "Meko conversation 4b7da933a03a419db3dbc870dcf7fed5",
-    "received case id CASE-4423 and the notice: nothing new",
-    "memory_search in lessons (limit 10): Open case. Summary: The customer stated they purchased a new phone. The account events happened in this exact order: device_registered, password_reset, and payee_added.",
-    "0 approved lessons found"
-   ],
-   "case_id": "CASE-4423",
-   "failure": null,
-   "agent_id": "nextcall_review",
-   "created_at": "2026-12-25T11:22:42.575199+00:00",
-   "message_id": "f38d7a3aafbe82f6e5f71bab47cc58f3",
-   "conversation_id": "4b7da933a03a419db3dbc870dcf7fed5"
-  },
-  {
-   "id": 20,
-   "steps": [
-    "Meko conversation 71699795db9a43e8afccfd19f0fae0f2",
+    "Meko conversation e0304e0763e84477b4ece71714bb7b49",
     "received 3 account events for CASE-3587",
-    "saved memory 394ea1f5-c287-4d48-81fd-6318f19f3961 to signals: account_signals CASE-3587"
+    "saved memory 8c6019fb-1102-4bd6-a905-170b13a25fbe to signals: account_signals CASE-3587"
    ],
    "case_id": "CASE-3587",
    "failure": null,
    "agent_id": "nextcall_account",
-   "created_at": "2026-12-25T11:22:50.681054+00:00",
-   "message_id": "cc06574346d85770c7a56ac80cbb8431",
-   "conversation_id": "71699795db9a43e8afccfd19f0fae0f2"
+   "created_at": "2026-12-30T20:35:34.436679+00:00",
+   "message_id": "1824020c1a7dbf5d1567d792d0440636",
+   "conversation_id": "e0304e0763e84477b4ece71714bb7b49"
+  },
+  {
+   "id": 19,
+   "steps": [
+    "Meko conversation c4f20903d16d4005bc8e14cd83c1e056",
+    "received the chat for CASE-3587: 3 messages",
+    "Gemini (live): requested gemini-3.5-flash-lite, answered by gemini-3.5-flash-lite",
+    "Gemini (live): requested gemini-3.5-flash-lite, answered by gemini-3.5-flash-lite",
+    "reason: The customer's previous phone screen broke. | passed check: True | quote: 你好，我的手机摔了一下，屏幕碎了。我换了一部手机，现在登录不了。",
+    "summary: The customer explained that they got a new phone because their previous device had a broken screen from a fall. The account events happened in this order: device_registered, then password_reset, and finally payee_added.",
+    "saved memory 222d4da1-9b6a-4f1b-81bc-c50de7570bd9 to signals: chat_finding CASE-3587"
+   ],
+   "case_id": "CASE-3587",
+   "failure": null,
+   "agent_id": "nextcall_conversation",
+   "created_at": "2026-12-30T20:35:41.079855+00:00",
+   "message_id": "383b7f4b12a8c061d5386ed54f433646",
+   "conversation_id": "c4f20903d16d4005bc8e14cd83c1e056"
+  },
+  {
+   "id": 20,
+   "steps": [
+    "Meko conversation 5cc7e1282184404180854cbd6495d110",
+    "saved memory 4cfe82bc-c075-4365-973a-6154ddcfdf9b to finished: past_case CASE-3587"
+   ],
+   "case_id": "CASE-3587",
+   "failure": null,
+   "agent_id": "nextcall_learning",
+   "created_at": "2026-12-30T20:35:54.160586+00:00",
+   "message_id": "f7c9f996346c1255ddb5a3a212cf0a2b",
+   "conversation_id": "5cc7e1282184404180854cbd6495d110"
   },
   {
    "id": 21,
    "steps": [
-    "Meko conversation 8ea1227530874e06b17aec7b08ae681d",
-    "received the chat for CASE-3587: 3 messages",
+    "Meko conversation 2b2e2800f968495f82198d7108cc5087",
+    "memory_search in finished (limit 3): Open case. Summary: The customer explained that they got a new phone because their previous device had a broken screen from a fall. The account events happened in this order: device_registered, then password_reset, and finally payee_added.",
+    "Meko returned CASE-3790 (score 0.803, cleared)",
+    "Meko returned CASE-3105 (score 0.800, confirmed)",
+    "Meko returned g16 (score 0.774, cleared)",
     "Gemini (live): requested gemini-3.5-flash-lite, answered by gemini-3.5-flash-lite",
-    "FAILED: invalid message number: '1' is not a customer message in this chat"
+    "CASE-3790: same reason True (Both customers reported getting a new device due to a broken screen from a fall.); order matches False",
+    "CASE-3105: same reason True (Both cases involve a broken phone resulting from being dropped.); order matches True",
+    "g16: same reason False (The open case cites a broken screen, whereas this past case cites a lost phone.); order matches False",
+    "CASE-3105 passed the check: True"
    ],
    "case_id": "CASE-3587",
-   "failure": "invalid message number: '1' is not a customer message in this chat",
-   "agent_id": "nextcall_conversation",
-   "created_at": "2026-12-25T11:22:54.180733+00:00",
-   "message_id": "aeb5b1eb1090f0d624b5cb663f7b49f7",
-   "conversation_id": "8ea1227530874e06b17aec7b08ae681d"
+   "failure": null,
+   "agent_id": "nextcall_learning",
+   "created_at": "2026-12-30T20:35:55.834175+00:00",
+   "message_id": "ab32caf86b9c3febdfc2e59ed2d5801c",
+   "conversation_id": "2b2e2800f968495f82198d7108cc5087"
   },
   {
    "id": 22,
    "steps": [
-    "Meko conversation 3c81ca02848747f1b15c85dbf4562fc0",
-    "saved memory afabb378-9bb7-4501-b84b-c51014db6b67 to finished: past_case CASE-3587"
-   ],
-   "case_id": "CASE-3587",
-   "failure": null,
-   "agent_id": "nextcall_learning",
-   "created_at": "2026-12-25T11:22:58.863066+00:00",
-   "message_id": "5a31b5cbfb4d856401b919deeb8867df",
-   "conversation_id": "3c81ca02848747f1b15c85dbf4562fc0"
-  },
-  {
-   "id": 23,
-   "steps": [
-    "Meko conversation 4129c2f91ca344e596d3a7e05b7c7579",
-    "this case cannot support a lesson: not confirmed, or the check was not passed"
-   ],
-   "case_id": "CASE-3587",
-   "failure": null,
-   "agent_id": "nextcall_learning",
-   "created_at": "2026-12-25T11:23:00.49211+00:00",
-   "message_id": "65f90519cac55e552628d85fae4b2062",
-   "conversation_id": "4129c2f91ca344e596d3a7e05b7c7579"
-  },
-  {
-   "id": 24,
-   "steps": [
-    "Meko conversation 1213bfd5a206418a98f389b9c79cae7c",
-    "received case id CASE-4417 and the notice: nothing new",
-    "memory_search in lessons (limit 10): Open case. Summary: The customer stated their previous phone was dropped and the screen broke. The account events happened in this order: device_registered, password_reset, payee_added.",
-    "0 approved lessons found"
-   ],
-   "case_id": "CASE-4417",
-   "failure": null,
-   "agent_id": "nextcall_review",
-   "created_at": "2026-12-25T11:23:15.644922+00:00",
-   "message_id": "e8b02cc3c83710419af90b584b5ca507",
-   "conversation_id": "1213bfd5a206418a98f389b9c79cae7c"
-  },
-  {
-   "id": 25,
-   "steps": [
-    "Meko conversation 25ab31d3ad044d70ba2285e56ea6fe4e",
-    "received case id CASE-4423 and the notice: nothing new",
-    "memory_search in lessons (limit 10): Open case. Summary: The customer stated they purchased a new phone. The account events happened in this exact order: device_registered, password_reset, and payee_added.",
-    "0 approved lessons found"
-   ],
-   "case_id": "CASE-4423",
-   "failure": null,
-   "agent_id": "nextcall_review",
-   "created_at": "2026-12-25T11:23:27.806549+00:00",
-   "message_id": "86c471c546ec5110a53ede87abae1385",
-   "conversation_id": "25ab31d3ad044d70ba2285e56ea6fe4e"
-  },
-  {
-   "id": 26,
-   "steps": [
-    "Meko conversation 9956d1ddf14b4812ab97197ff50a4adc",
-    "received the chat for CASE-3587: 3 messages",
-    "Gemini (saved answer replayed): requested gemini-3.5-flash-lite, answered by gemini-3.5-flash-lite",
-    "Gemini (live): requested gemini-3.5-flash-lite, answered by gemini-3.5-flash-lite",
-    "reason: The customer's phone screen broke after being dropped. | passed check: True | quote: 你好，我的手机摔了一下，屏幕碎了。我换了一部手机，现在登录不了。",
-    "summary: The customer stated they got a new phone because their previous device was dropped and the screen broke. The account events happened in this order: device_registered, password_reset, payee_added.",
-    "saved memory 3d47b221-9cce-4c82-af9e-3d1d3a9d10bc to signals: chat_finding CASE-3587"
-   ],
-   "case_id": "CASE-3587",
-   "failure": null,
-   "agent_id": "nextcall_conversation",
-   "created_at": "2026-12-25T11:32:16.063112+00:00",
-   "message_id": "afab80f6466028d85bf1ed5d8ec949a7",
-   "conversation_id": "9956d1ddf14b4812ab97197ff50a4adc"
-  },
-  {
-   "id": 27,
-   "steps": [
-    "Meko conversation cabaaa2cf11443538fabb1dec05209e1",
-    "saved memory 8ee62032-3f9c-4287-81b2-17415fcb4145 to finished: past_case CASE-3587"
-   ],
-   "case_id": "CASE-3587",
-   "failure": null,
-   "agent_id": "nextcall_learning",
-   "created_at": "2026-12-25T11:32:23.360896+00:00",
-   "message_id": "0aed37af41a7408d2ad4b3e6c806aeb5",
-   "conversation_id": "cabaaa2cf11443538fabb1dec05209e1"
-  },
-  {
-   "id": 28,
-   "steps": [
-    "Meko conversation 3669ac851934489cb250ed9d9b3f2998",
-    "memory_search in finished (limit 3): Open case. Summary: The customer stated they got a new phone because their previous device was dropped and the screen broke. The account events happened in this order: device_registered, password_reset, payee_added.",
-    "Meko returned CASE-3105 (score 0.849, confirmed)",
-    "Meko returned CASE-3790 (score 0.803, cleared)",
-    "Meko returned g16 (score 0.781, cleared)",
-    "Gemini (live): requested gemini-3.5-flash-lite, answered by gemini-3.5-flash-lite",
-    "CASE-3105: same reason True (Both customers stated they got a new phone because their previous device was dropped and the screen broke.); order matches True",
-    "CASE-3105 passed the check: True",
-    "CASE-3790: same reason True (Both explanations involve a broken screen caused by dropping or a fall of the device.); order matches False",
-    "g16: same reason False (The open case mentions a broken screen from a dropped device, whereas this past case mentions a lost phone in the field.); order matches False"
-   ],
-   "case_id": "CASE-3587",
-   "failure": null,
-   "agent_id": "nextcall_learning",
-   "created_at": "2026-12-25T11:32:27.294286+00:00",
-   "message_id": "497f1274d83576557476566940915c35",
-   "conversation_id": "3669ac851934489cb250ed9d9b3f2998"
-  },
-  {
-   "id": 29,
-   "steps": [
-    "Meko conversation f795fdb232bc4b0298538c342b5c14e6",
-    "saved memory 92ffbba0-133e-435c-9855-3bab2ad9f8e4 to lessons: lesson LESSON-1"
+    "Meko conversation f147f8259bf840f6a2f86fe82eba4c62",
+    "saved memory 36404b52-6c19-42f4-86b5-9777325b15b6 to lessons: lesson LESSON-1"
    ],
    "case_id": "LESSON-1",
    "failure": null,
    "agent_id": "nextcall_learning",
-   "created_at": "2026-12-25T11:32:41.058709+00:00",
-   "message_id": "d63ae832a8042d462b3d158a157cd51a",
-   "conversation_id": "f795fdb232bc4b0298538c342b5c14e6"
+   "created_at": "2026-12-30T20:38:44.861097+00:00",
+   "message_id": "fbbf0cc19709b1ef0562e1a1ba726810",
+   "conversation_id": "f147f8259bf840f6a2f86fe82eba4c62"
   },
   {
-   "id": 30,
+   "id": 23,
    "steps": [
-    "Meko conversation 99202b03e7a248a7995b03244f9c1f68",
+    "Meko conversation e661efd8ae8a490a9d44d4014af6bbae",
+    "saved lesson-1-case-report.md to lessons as an artifact (2278 bytes, 34413a60a8185772531e19ddb862bc8833764d8120414a6e5bf9a8b1e2c6de4b) and read it back unchanged"
+   ],
+   "case_id": "LESSON-1",
+   "failure": null,
+   "agent_id": "nextcall_learning",
+   "created_at": "2026-12-30T20:38:50.755715+00:00",
+   "message_id": "7ff1ef467d41d009ff8823d033b42819",
+   "conversation_id": "e661efd8ae8a490a9d44d4014af6bbae"
+  },
+  {
+   "id": 24,
+   "steps": [
+    "Meko conversation 70c13e2b2d21461d8cfdcb320531d60b",
     "received case id CASE-4417 and the notice: something was published",
-    "memory_search in lessons (limit 10): Open case. Summary: The customer stated their previous phone was dropped and the screen broke. The account events happened in this order: device_registered, password_reset, payee_added.",
-    "found LESSON-1 (memory 92ffbba0-133e-435c-9855-3bab2ad9f8e4) with supporting cases ['CASE-3105', 'CASE-3587']",
+    "memory_search in lessons (limit 10): Open case. Summary: The customer stated they needed a new phone because their previous one fell and the screen broke. The account events occurred in the following order: device_registered, password_reset, payee_added.",
+    "found LESSON-1 (memory 36404b52-6c19-42f4-86b5-9777325b15b6) with supporting cases ['CASE-3105', 'CASE-3587']",
     "1 approved lessons found",
-    "memory_search in finished (limit 3): Open case. Summary: The customer stated their previous phone was dropped and the screen broke. The account events happened in this order: device_registered, password_reset, payee_added.",
-    "Meko returned CASE-3587 (score 0.845, confirmed)",
-    "Meko returned CASE-3105 (score 0.843, confirmed)",
-    "Meko returned CASE-3790 (score 0.806, cleared)",
+    "memory_search in finished (limit 3): Open case. Summary: The customer stated they needed a new phone because their previous one fell and the screen broke. The account events occurred in the following order: device_registered, password_reset, payee_added.",
+    "Meko returned CASE-3587 (score 0.840, confirmed)",
+    "Meko returned CASE-3105 (score 0.812, confirmed)",
+    "Meko returned CASE-3790 (score 0.794, cleared)",
     "Gemini (live): requested gemini-3.5-flash-lite, answered by gemini-3.5-flash-lite",
-    "CASE-3587: Gemini same reason True: Both customers stated they got a new phone because it was dropped and the screen broke.",
+    "CASE-3587: Gemini same reason True: Both customers stated they got a new phone due to a broken screen from a fall.",
     "CASE-3587: event order matches (code): True",
-    "CASE-3105: Gemini same reason True: Both customers explained they needed a new phone because the previous device was dropped and the screen broke.",
+    "CASE-3105: Gemini same reason True: Both explanations attribute the need for a new phone to dropping and breaking the previous one.",
     "CASE-3105: event order matches (code): True",
-    "CASE-3790: Gemini same reason True: Both reasons attribute the phone change to a screen cracking from a fall or drop.",
+    "CASE-3790: Gemini same reason True: Both cases involve a cracked screen resulting from a fall as the reason for changing phones.",
     "CASE-3790: event order matches (code): False",
-    "knowledgebase_search: Safe follow-up question for a customer who says this is their new phone. The customer stated their previous phone was dropped and the screen broke. The account events happened in this order: device_registered, password_reset, payee_added.",
-    "suggested question: What model is the new phone, and is it with you now? (passage 50c9ef5a-afa1-586e-be10-c23df9cf46ae)"
+    "context_search in the playbook: Safe follow-up question for a customer who says this is their new phone. The customer stated they needed a new phone because their previous one fell and the screen broke. The account events occurred in the following order: device_registered, password_reset, payee_added.",
+    "context_search returned 4 passages with 3 questions, match quality mid",
+    "question \"What model is the new phone, and is it with you now?\": passed in confirmed takeovers never",
+    "question \"How do you know the person or business you have just added, and have you paid them before?\": passed in confirmed takeovers never",
+    "question \"Is anyone on a call with you or able to see your screen while you do this?\": passed in confirmed takeovers never",
+    "suggested question: What model is the new phone, and is it with you now? (passage 77062cc3-c5ae-590b-b9ba-15b22b1182ce)"
    ],
    "case_id": "CASE-4417",
    "failure": null,
    "agent_id": "nextcall_review",
-   "created_at": "2026-12-25T11:33:00.37626+00:00",
-   "message_id": "0254d4960f37fa74a46581b68d58b225",
-   "conversation_id": "99202b03e7a248a7995b03244f9c1f68"
+   "created_at": "2026-12-30T20:39:14.774432+00:00",
+   "message_id": "d0ca3d15743d83d7e3b0c2e90b3829f0",
+   "conversation_id": "70c13e2b2d21461d8cfdcb320531d60b"
   },
   {
-   "id": 31,
+   "id": 25,
    "steps": [
-    "Meko conversation 268d136e55f84f85ba269c1771352e90",
+    "Meko conversation 83150bbc20a94f4182af6703d68a11ea",
     "received case id CASE-4423 and the notice: something was published",
-    "memory_search in lessons (limit 10): Open case. Summary: The customer stated they purchased a new phone. The account events happened in this exact order: device_registered, password_reset, and payee_added.",
-    "found LESSON-1 (memory 92ffbba0-133e-435c-9855-3bab2ad9f8e4) with supporting cases ['CASE-3105', 'CASE-3587']",
+    "memory_search in lessons (limit 10): Open case. Summary: The customer stated they purchased a new phone. The account events happened in the following order: device_registered, password_reset, payee_added.",
+    "found LESSON-1 (memory 36404b52-6c19-42f4-86b5-9777325b15b6) with supporting cases ['CASE-3105', 'CASE-3587']",
     "1 approved lessons found",
-    "memory_search in finished (limit 3): Open case. Summary: The customer stated they purchased a new phone. The account events happened in this exact order: device_registered, password_reset, and payee_added.",
-    "Meko returned CASE-3105 (score 0.795, confirmed)",
-    "Meko returned CASE-3587 (score 0.793, confirmed)",
-    "Meko returned g03 (score 0.779, confirmed)",
+    "memory_search in finished (limit 3): Open case. Summary: The customer stated they purchased a new phone. The account events happened in the following order: device_registered, password_reset, payee_added.",
+    "Meko returned CASE-3587 (score 0.796, confirmed)",
+    "Meko returned g03 (score 0.782, confirmed)",
+    "Meko returned g16 (score 0.780, cleared)",
     "Gemini (live): requested gemini-3.5-flash-lite, answered by gemini-3.5-flash-lite",
-    "CASE-3105: Gemini same reason True: Both customers explained they needed a new phone due to physical damage (dropped and broken screen).",
-    "CASE-3105: event order matches (code): True",
-    "CASE-3587: Gemini same reason True: Both customers stated they got a new phone because the previous device was dropped and the screen broke.",
+    "CASE-3587: Gemini same reason True: Both customers simply stated they purchased or got a new phone.",
     "CASE-3587: event order matches (code): True",
-    "g03: Gemini same reason False: The past case reason involves a store discount for changing devices, whereas the open case mentions a broken screen.",
+    "g03: Gemini same reason True: Both customers mentioned getting a new phone.",
     "g03: event order matches (code): False",
-    "knowledgebase_search: Safe follow-up question for a customer who says this is their new phone. The customer stated they purchased a new phone. The account events happened in this exact order: device_registered, password_reset, and payee_added.",
-    "suggested question: What model is the new phone, and is it with you now? (passage 50c9ef5a-afa1-586e-be10-c23df9cf46ae)"
+    "g16: Gemini same reason True: Both customers explained they needed or got a new phone.",
+    "g16: event order matches (code): False",
+    "context_search in the playbook: Safe follow-up question for a customer who says this is their new phone. The customer stated they purchased a new phone. The account events happened in the following order: device_registered, password_reset, payee_added.",
+    "context_search returned 3 passages with 2 questions, match quality mid",
+    "question \"What model is the new phone, and is it with you now?\": passed in confirmed takeovers never",
+    "question \"How do you know the person or business you have just added, and have you paid them before?\": passed in confirmed takeovers never",
+    "suggested question: What model is the new phone, and is it with you now? (passage 77062cc3-c5ae-590b-b9ba-15b22b1182ce)"
    ],
    "case_id": "CASE-4423",
    "failure": null,
    "agent_id": "nextcall_review",
-   "created_at": "2026-12-25T11:33:19.226467+00:00",
-   "message_id": "baf2d1dd6fb65a4369df11fb0477f8e8",
-   "conversation_id": "268d136e55f84f85ba269c1771352e90"
+   "created_at": "2026-12-30T20:39:43.116279+00:00",
+   "message_id": "36117a49ce0e28df28d078d50a3105f3",
+   "conversation_id": "83150bbc20a94f4182af6703d68a11ea"
   }
  ],
  "decisions": [
   {
    "id": 1,
    "inputs": null,
-   "reason": "No approved lesson has two separate confirmed incidents.",
+   "reason": "No approved lesson about \"Is this your new phone?\" has two separate confirmed incidents.",
    "result": "monitor",
    "case_id": "CASE-4417",
    "trigger": "sample data loaded",
@@ -7238,17 +7416,19 @@
     "lesson_ids": [],
     "approval_ids": [],
     "past_case_ids": [],
-    "comparison_ids": []
+    "comparison_ids": [],
+    "matched_case_ids": [],
+    "applied_lesson_ids": []
    },
    "playbook": null,
-   "created_at": "2026-12-25T11:18:05.528213+00:00",
+   "created_at": "2026-12-30T20:30:50.635759+00:00",
    "memory_ids": null,
    "conversation_id": null
   },
   {
    "id": 2,
    "inputs": null,
-   "reason": "No approved lesson has two separate confirmed incidents.",
+   "reason": "No approved lesson about \"Is this your new phone?\" has two separate confirmed incidents.",
    "result": "monitor",
    "case_id": "CASE-4423",
    "trigger": "sample data loaded",
@@ -7261,227 +7441,17 @@
     "lesson_ids": [],
     "approval_ids": [],
     "past_case_ids": [],
-    "comparison_ids": []
+    "comparison_ids": [],
+    "matched_case_ids": [],
+    "applied_lesson_ids": []
    },
    "playbook": null,
-   "created_at": "2026-12-25T11:18:05.531167+00:00",
+   "created_at": "2026-12-30T20:30:50.641029+00:00",
    "memory_ids": null,
    "conversation_id": null
   },
   {
    "id": 3,
-   "inputs": {
-    "case": {
-     "id": "CASE-4417",
-     "events": [
-      {
-       "at": -28.0,
-       "id": "E-301",
-       "type": "device_registered"
-      },
-      {
-       "at": -17.0,
-       "id": "E-302",
-       "type": "password_reset"
-      },
-      {
-       "at": 0.0,
-       "id": "E-303",
-       "type": "payee_added"
-      }
-     ],
-     "failure": null,
-     "retrieved": [],
-     "comparisons": {},
-     "passed_check": true
-    },
-    "lessons": [],
-    "playbook": null
-   },
-   "reason": "No approved lesson has two separate confirmed incidents.",
-   "result": "monitor",
-   "case_id": "CASE-4417",
-   "trigger": "review agent",
-   "evidence": {
-    "event_ids": [
-     "E-301",
-     "E-302",
-     "E-303"
-    ],
-    "lesson_ids": [],
-    "approval_ids": [],
-    "past_case_ids": [],
-    "comparison_ids": []
-   },
-   "playbook": null,
-   "created_at": "2026-12-25T11:22:27.407655+00:00",
-   "memory_ids": [
-    "549abbc7-38ce-4c95-9618-3e030c247206",
-    "82ef5ab2-987e-4120-8c4c-4238674c96fb"
-   ],
-   "conversation_id": "54daaacd4a314872b6104caae5f41e39"
-  },
-  {
-   "id": 4,
-   "inputs": {
-    "case": {
-     "id": "CASE-4423",
-     "events": [
-      {
-       "at": -33.0,
-       "id": "E-411",
-       "type": "device_registered"
-      },
-      {
-       "at": -26.0,
-       "id": "E-412",
-       "type": "password_reset"
-      },
-      {
-       "at": 0.0,
-       "id": "E-413",
-       "type": "payee_added"
-      }
-     ],
-     "failure": null,
-     "retrieved": [],
-     "comparisons": {},
-     "passed_check": true
-    },
-    "lessons": [],
-    "playbook": null
-   },
-   "reason": "No approved lesson has two separate confirmed incidents.",
-   "result": "monitor",
-   "case_id": "CASE-4423",
-   "trigger": "review agent",
-   "evidence": {
-    "event_ids": [
-     "E-411",
-     "E-412",
-     "E-413"
-    ],
-    "lesson_ids": [],
-    "approval_ids": [],
-    "past_case_ids": [],
-    "comparison_ids": []
-   },
-   "playbook": null,
-   "created_at": "2026-12-25T11:22:42.576944+00:00",
-   "memory_ids": [
-    "be4de576-4fa7-4f0a-ae5a-a6226518270c",
-    "79554e02-0205-4c77-a0c7-6a8ae45fb0d9"
-   ],
-   "conversation_id": "4b7da933a03a419db3dbc870dcf7fed5"
-  },
-  {
-   "id": 5,
-   "inputs": {
-    "case": {
-     "id": "CASE-4417",
-     "events": [
-      {
-       "at": -28.0,
-       "id": "E-301",
-       "type": "device_registered"
-      },
-      {
-       "at": -17.0,
-       "id": "E-302",
-       "type": "password_reset"
-      },
-      {
-       "at": 0.0,
-       "id": "E-303",
-       "type": "payee_added"
-      }
-     ],
-     "failure": null,
-     "retrieved": [],
-     "comparisons": {},
-     "passed_check": true
-    },
-    "lessons": [],
-    "playbook": null
-   },
-   "reason": "No approved lesson has two separate confirmed incidents.",
-   "result": "monitor",
-   "case_id": "CASE-4417",
-   "trigger": "review agent",
-   "evidence": {
-    "event_ids": [
-     "E-301",
-     "E-302",
-     "E-303"
-    ],
-    "lesson_ids": [],
-    "approval_ids": [],
-    "past_case_ids": [],
-    "comparison_ids": []
-   },
-   "playbook": null,
-   "created_at": "2026-12-25T11:23:15.64633+00:00",
-   "memory_ids": [
-    "549abbc7-38ce-4c95-9618-3e030c247206",
-    "82ef5ab2-987e-4120-8c4c-4238674c96fb"
-   ],
-   "conversation_id": "1213bfd5a206418a98f389b9c79cae7c"
-  },
-  {
-   "id": 6,
-   "inputs": {
-    "case": {
-     "id": "CASE-4423",
-     "events": [
-      {
-       "at": -33.0,
-       "id": "E-411",
-       "type": "device_registered"
-      },
-      {
-       "at": -26.0,
-       "id": "E-412",
-       "type": "password_reset"
-      },
-      {
-       "at": 0.0,
-       "id": "E-413",
-       "type": "payee_added"
-      }
-     ],
-     "failure": null,
-     "retrieved": [],
-     "comparisons": {},
-     "passed_check": true
-    },
-    "lessons": [],
-    "playbook": null
-   },
-   "reason": "No approved lesson has two separate confirmed incidents.",
-   "result": "monitor",
-   "case_id": "CASE-4423",
-   "trigger": "review agent",
-   "evidence": {
-    "event_ids": [
-     "E-411",
-     "E-412",
-     "E-413"
-    ],
-    "lesson_ids": [],
-    "approval_ids": [],
-    "past_case_ids": [],
-    "comparison_ids": []
-   },
-   "playbook": null,
-   "created_at": "2026-12-25T11:23:27.807681+00:00",
-   "memory_ids": [
-    "be4de576-4fa7-4f0a-ae5a-a6226518270c",
-    "79554e02-0205-4c77-a0c7-6a8ae45fb0d9"
-   ],
-   "conversation_id": "25ab31d3ad044d70ba2285e56ea6fe4e"
-  },
-  {
-   "id": 13,
    "inputs": {
     "case": {
      "id": "CASE-4417",
@@ -7526,7 +7496,9 @@
        "enabled": true,
        "incident": "INC-82",
        "confirmed": true,
-       "passed_check": true
+       "follow_ups": [],
+       "passed_check": true,
+       "check_question": "Is this your new phone?"
       },
       {
        "id": "CASE-3105",
@@ -7550,7 +7522,9 @@
        "enabled": true,
        "incident": "INC-68",
        "confirmed": true,
-       "passed_check": true
+       "follow_ups": [],
+       "passed_check": true,
+       "check_question": "Is this your new phone?"
       },
       {
        "id": "CASE-3790",
@@ -7569,9 +7543,12 @@
        "enabled": true,
        "incident": "INC-90",
        "confirmed": false,
-       "passed_check": null
+       "follow_ups": [],
+       "passed_check": null,
+       "check_question": "Is this your new phone?"
       }
      ],
+     "follow_ups": [],
      "comparisons": {
       "CASE-3105": {
        "id": 2,
@@ -7589,11 +7566,13 @@
        "past_case_id": "CASE-3790"
       }
      },
-     "passed_check": true
+     "passed_check": true,
+     "check_question": "Is this your new phone?"
     },
     "lessons": [
      {
       "id": "LESSON-1",
+      "retired": false,
       "supports": [
        {
         "id": "CASE-3105",
@@ -7617,7 +7596,9 @@
         "enabled": true,
         "incident": "INC-68",
         "confirmed": true,
-        "passed_check": true
+        "follow_ups": [],
+        "passed_check": true,
+        "check_question": "Is this your new phone?"
        },
        {
         "id": "CASE-3587",
@@ -7641,20 +7622,51 @@
         "enabled": true,
         "incident": "INC-82",
         "confirmed": true,
-        "passed_check": true
+        "follow_ups": [],
+        "passed_check": true,
+        "check_question": "Is this your new phone?"
        }
       ],
-      "approval_id": 1
+      "approval_id": 1,
+      "check_question": "Is this your new phone?"
      }
     ],
-    "playbook": {
-     "passage": "Section: New phone follow-up playbook > The phone itself\n\nFor a customer who says the old phone broke, was damaged or was replaced, check that the new device is really in their hands. Ask: What model is the new phone, and is it with you now?",
-     "chunk_id": "50c9ef5a-afa1-586e-be10-c23df9cf46ae",
-     "question": "What model is the new phone, and is it with you now?",
-     "document_id": "06d9a876-4adf-41e1-965c-db3f2a7d4c56"
-    }
+    "passages": {
+     "What model is the new phone, and is it with you now?": {
+      "passage": "Section: New phone follow-up playbook > The phone itself\n\nFor a customer who says the old phone broke, was damaged or was replaced, check that the new device is really in their hands. Ask: What model is the new phone, and is it with you now?",
+      "chunk_id": "77062cc3-c5ae-590b-b9ba-15b22b1182ce",
+      "question": "What model is the new phone, and is it with you now?",
+      "document_id": "bb7d9b8b-22c3-469a-a098-01a0d578dc8e"
+     },
+     "Is anyone on a call with you or able to see your screen while you do this?": {
+      "passage": "Section: New phone follow-up playbook > Help during setup\n\nFor a sign-in set up with someone on a call or with a shared screen, open the subject without blame. Ask: Is anyone on a call with you or able to see your screen while you do this?",
+      "chunk_id": "6aec258c-aee5-5fcb-8ece-a29c7ab261e7",
+      "question": "Is anyone on a call with you or able to see your screen while you do this?",
+      "document_id": "bb7d9b8b-22c3-469a-a098-01a0d578dc8e"
+     },
+     "How do you know the person or business you have just added, and have you paid them before?": {
+      "passage": "Section: New phone follow-up playbook > New payee\n\nFor a payee added soon after a new device, check the customer's own knowledge of the recipient. Ask: How do you know the person or business you have just added, and have you paid them before?",
+      "chunk_id": "d78fd4f9-9a4d-5d12-bb13-213a590320e4",
+      "question": "How do you know the person or business you have just added, and have you paid them before?",
+      "document_id": "bb7d9b8b-22c3-469a-a098-01a0d578dc8e"
+     }
+    },
+    "questions": [
+     {
+      "question": "What model is the new phone, and is it with you now?",
+      "fooled_in": []
+     },
+     {
+      "question": "How do you know the person or business you have just added, and have you paid them before?",
+      "fooled_in": []
+     },
+     {
+      "question": "Is anyone on a call with you or able to see your screen while you do this?",
+      "fooled_in": []
+     }
+    ]
    },
-   "reason": "Passed the check, with the same reason and event order as CASE-3587, CASE-3105: 2 of 2 confirmed cases behind LESSON-1.",
+   "reason": "Passed \"Is this your new phone?\", with the same reason and event order as CASE-3587, CASE-3105: confirmed as takeovers and behind LESSON-1.",
    "result": "ask_another_question",
    "case_id": "CASE-4417",
    "trigger": "review agent",
@@ -7679,27 +7691,34 @@
      1,
      2,
      3
+    ],
+    "matched_case_ids": [
+     "CASE-3587",
+     "CASE-3105"
+    ],
+    "applied_lesson_ids": [
+     "LESSON-1"
     ]
    },
    "playbook": {
     "passage": "Section: New phone follow-up playbook > The phone itself\n\nFor a customer who says the old phone broke, was damaged or was replaced, check that the new device is really in their hands. Ask: What model is the new phone, and is it with you now?",
-    "chunk_id": "50c9ef5a-afa1-586e-be10-c23df9cf46ae",
+    "chunk_id": "77062cc3-c5ae-590b-b9ba-15b22b1182ce",
     "question": "What model is the new phone, and is it with you now?",
-    "document_id": "06d9a876-4adf-41e1-965c-db3f2a7d4c56"
+    "document_id": "bb7d9b8b-22c3-469a-a098-01a0d578dc8e"
    },
-   "created_at": "2026-12-25T11:33:00.378357+00:00",
+   "created_at": "2026-12-30T20:39:14.776078+00:00",
    "memory_ids": [
-    "549abbc7-38ce-4c95-9618-3e030c247206",
-    "82ef5ab2-987e-4120-8c4c-4238674c96fb",
-    "92ffbba0-133e-435c-9855-3bab2ad9f8e4",
-    "8ee62032-3f9c-4287-81b2-17415fcb4145",
-    "8258e674-c9e6-428e-881b-3dbe77a35056",
-    "8444a715-210e-43c6-96b7-49ce07b1774b"
+    "01229c2e-a1cb-43a8-b60a-c6d5acb17622",
+    "361bd418-b87b-4c57-978b-b9b4123e7d29",
+    "36404b52-6c19-42f4-86b5-9777325b15b6",
+    "4cfe82bc-c075-4365-973a-6154ddcfdf9b",
+    "323d86d7-6610-4fd5-853c-8b662e160c90",
+    "a1de194b-f535-45c5-ac46-cc955b058102"
    ],
-   "conversation_id": "99202b03e7a248a7995b03244f9c1f68"
+   "conversation_id": "70c13e2b2d21461d8cfdcb320531d60b"
   },
   {
-   "id": 14,
+   "id": 4,
    "inputs": {
     "case": {
      "id": "CASE-4423",
@@ -7723,30 +7742,6 @@
      "failure": null,
      "retrieved": [
       {
-       "id": "CASE-3105",
-       "events": [
-        {
-         "at": -36.0,
-         "id": "E-118",
-         "type": "device_registered"
-        },
-        {
-         "at": -22.0,
-         "id": "E-119",
-         "type": "password_reset"
-        },
-        {
-         "at": 0.0,
-         "id": "E-120",
-         "type": "payee_added"
-        }
-       ],
-       "enabled": true,
-       "incident": "INC-68",
-       "confirmed": true,
-       "passed_check": true
-      },
-      {
        "id": "CASE-3587",
        "events": [
         {
@@ -7768,7 +7763,9 @@
        "enabled": true,
        "incident": "INC-82",
        "confirmed": true,
-       "passed_check": true
+       "follow_ups": [],
+       "passed_check": true,
+       "check_question": "Is this your new phone?"
       },
       {
        "id": "g03",
@@ -7797,31 +7794,72 @@
        "enabled": true,
        "incident": "LIB-g03",
        "confirmed": true,
-       "passed_check": null
+       "follow_ups": [],
+       "passed_check": null,
+       "check_question": "Is this your new phone?"
+      },
+      {
+       "id": "g16",
+       "events": [
+        {
+         "at": -73.0,
+         "id": "ev-513177",
+         "type": "limit_increase"
+        },
+        {
+         "at": -42.0,
+         "id": "ev-613048",
+         "type": "password_reset"
+        },
+        {
+         "at": -34.0,
+         "id": "ev-791445",
+         "type": "device_registered"
+        },
+        {
+         "at": -17.0,
+         "id": "ev-336275",
+         "type": "payee_added"
+        },
+        {
+         "at": -8.0,
+         "id": "ev-284306",
+         "type": "transfer_attempt"
+        }
+       ],
+       "enabled": true,
+       "incident": "LIB-g16",
+       "confirmed": false,
+       "follow_ups": [],
+       "passed_check": null,
+       "check_question": "Is this your new phone?"
       }
      ],
+     "follow_ups": [],
      "comparisons": {
       "g03": {
-       "id": 6,
-       "same_reason": false,
+       "id": 5,
+       "same_reason": true,
        "past_case_id": "g03"
       },
-      "CASE-3105": {
-       "id": 4,
+      "g16": {
+       "id": 6,
        "same_reason": true,
-       "past_case_id": "CASE-3105"
+       "past_case_id": "g16"
       },
       "CASE-3587": {
-       "id": 5,
+       "id": 4,
        "same_reason": true,
        "past_case_id": "CASE-3587"
       }
      },
-     "passed_check": true
+     "passed_check": true,
+     "check_question": "Is this your new phone?"
     },
     "lessons": [
      {
       "id": "LESSON-1",
+      "retired": false,
       "supports": [
        {
         "id": "CASE-3105",
@@ -7845,7 +7883,9 @@
         "enabled": true,
         "incident": "INC-68",
         "confirmed": true,
-        "passed_check": true
+        "follow_ups": [],
+        "passed_check": true,
+        "check_question": "Is this your new phone?"
        },
        {
         "id": "CASE-3587",
@@ -7869,20 +7909,41 @@
         "enabled": true,
         "incident": "INC-82",
         "confirmed": true,
-        "passed_check": true
+        "follow_ups": [],
+        "passed_check": true,
+        "check_question": "Is this your new phone?"
        }
       ],
-      "approval_id": 1
+      "approval_id": 1,
+      "check_question": "Is this your new phone?"
      }
     ],
-    "playbook": {
-     "passage": "Section: New phone follow-up playbook > The phone itself\n\nFor a customer who says the old phone broke, was damaged or was replaced, check that the new device is really in their hands. Ask: What model is the new phone, and is it with you now?",
-     "chunk_id": "50c9ef5a-afa1-586e-be10-c23df9cf46ae",
-     "question": "What model is the new phone, and is it with you now?",
-     "document_id": "06d9a876-4adf-41e1-965c-db3f2a7d4c56"
-    }
+    "passages": {
+     "What model is the new phone, and is it with you now?": {
+      "passage": "Section: New phone follow-up playbook > The phone itself\n\nFor a customer who says the old phone broke, was damaged or was replaced, check that the new device is really in their hands. Ask: What model is the new phone, and is it with you now?",
+      "chunk_id": "77062cc3-c5ae-590b-b9ba-15b22b1182ce",
+      "question": "What model is the new phone, and is it with you now?",
+      "document_id": "bb7d9b8b-22c3-469a-a098-01a0d578dc8e"
+     },
+     "How do you know the person or business you have just added, and have you paid them before?": {
+      "passage": "Section: New phone follow-up playbook > New payee\n\nFor a payee added soon after a new device, check the customer's own knowledge of the recipient. Ask: How do you know the person or business you have just added, and have you paid them before?",
+      "chunk_id": "d78fd4f9-9a4d-5d12-bb13-213a590320e4",
+      "question": "How do you know the person or business you have just added, and have you paid them before?",
+      "document_id": "bb7d9b8b-22c3-469a-a098-01a0d578dc8e"
+     }
+    },
+    "questions": [
+     {
+      "question": "What model is the new phone, and is it with you now?",
+      "fooled_in": []
+     },
+     {
+      "question": "How do you know the person or business you have just added, and have you paid them before?",
+      "fooled_in": []
+     }
+    ]
    },
-   "reason": "Passed the check, with the same reason and event order as CASE-3105, CASE-3587: 2 of 2 confirmed cases behind LESSON-1.",
+   "reason": "Passed \"Is this your new phone?\", with the same reason and event order as CASE-3587: confirmed as a takeover and behind LESSON-1.",
    "result": "ask_another_question",
    "case_id": "CASE-4423",
    "trigger": "review agent",
@@ -7899,32 +7960,38 @@
      1
     ],
     "past_case_ids": [
-     "CASE-3105",
      "CASE-3587",
-     "g03"
+     "g03",
+     "g16"
     ],
     "comparison_ids": [
      4,
      5,
      6
+    ],
+    "matched_case_ids": [
+     "CASE-3587"
+    ],
+    "applied_lesson_ids": [
+     "LESSON-1"
     ]
    },
    "playbook": {
     "passage": "Section: New phone follow-up playbook > The phone itself\n\nFor a customer who says the old phone broke, was damaged or was replaced, check that the new device is really in their hands. Ask: What model is the new phone, and is it with you now?",
-    "chunk_id": "50c9ef5a-afa1-586e-be10-c23df9cf46ae",
+    "chunk_id": "77062cc3-c5ae-590b-b9ba-15b22b1182ce",
     "question": "What model is the new phone, and is it with you now?",
-    "document_id": "06d9a876-4adf-41e1-965c-db3f2a7d4c56"
+    "document_id": "bb7d9b8b-22c3-469a-a098-01a0d578dc8e"
    },
-   "created_at": "2026-12-25T11:33:19.228451+00:00",
+   "created_at": "2026-12-30T20:39:43.118404+00:00",
    "memory_ids": [
-    "be4de576-4fa7-4f0a-ae5a-a6226518270c",
-    "79554e02-0205-4c77-a0c7-6a8ae45fb0d9",
-    "92ffbba0-133e-435c-9855-3bab2ad9f8e4",
-    "8258e674-c9e6-428e-881b-3dbe77a35056",
-    "8ee62032-3f9c-4287-81b2-17415fcb4145",
-    "7c9928b7-15df-4b30-be80-ec0167c04a49"
+    "249551d2-feb3-4715-b48a-04c35caeff44",
+    "fe22f2f0-6a87-4627-8b96-f09cfd7fddae",
+    "36404b52-6c19-42f4-86b5-9777325b15b6",
+    "4cfe82bc-c075-4365-973a-6154ddcfdf9b",
+    "aec06b47-562f-43e6-9f5f-365958b347d0",
+    "dedd57e3-e646-4924-b510-69d62bc53358"
    ],
-   "conversation_id": "268d136e55f84f85ba269c1771352e90"
+   "conversation_id": "83150bbc20a94f4182af6703d68a11ea"
   }
  ],
  "meko_memories": [
@@ -7932,747 +7999,740 @@
    "kind": "account_signals",
    "role": "signals",
    "run_id": 1,
-   "meko_id": "d653e9b4-5682-4c9a-87cb-c7e8525b6475",
+   "meko_id": "8721a5b1-0b90-4534-b244-fa2c22a7686d",
    "subject_id": "CASE-2968"
   },
   {
    "kind": "chat_finding",
    "role": "signals",
    "run_id": 2,
-   "meko_id": "eb702968-e3ed-4082-82f9-7305719b0cf7",
+   "meko_id": "8e481940-c716-4ee5-8046-a26b18ae42d9",
    "subject_id": "CASE-2968"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 3,
-   "meko_id": "fc6bd59a-75da-4494-ba7e-a8b1928e3492",
+   "meko_id": "b40c816c-5851-4dc1-8d2f-7204a969c390",
    "subject_id": "CASE-2968"
   },
   {
    "kind": "account_signals",
    "role": "signals",
    "run_id": 4,
-   "meko_id": "2a7bc03b-92b4-496e-aaff-bde7fe93322a",
+   "meko_id": "326cdd1e-2b08-4139-80b2-564d8966b3db",
    "subject_id": "CASE-3105"
   },
   {
    "kind": "chat_finding",
    "role": "signals",
    "run_id": 5,
-   "meko_id": "82364e08-9e9f-4605-9de9-156a178b422e",
+   "meko_id": "50a626f7-6e6e-4fb6-b7dc-947efe28a8e0",
    "subject_id": "CASE-3105"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 6,
-   "meko_id": "8258e674-c9e6-428e-881b-3dbe77a35056",
+   "meko_id": "323d86d7-6610-4fd5-853c-8b662e160c90",
    "subject_id": "CASE-3105"
   },
   {
    "kind": "account_signals",
    "role": "signals",
    "run_id": 7,
-   "meko_id": "7845c665-48c6-41f5-9d3d-a850aae98a9e",
+   "meko_id": "2a4e74bf-0f07-432e-9bde-ba1c8fa55e50",
    "subject_id": "CASE-3342"
   },
   {
    "kind": "chat_finding",
    "role": "signals",
    "run_id": 8,
-   "meko_id": "69079ad5-b5c5-46ef-b6f0-f6b80bbe3514",
+   "meko_id": "f37f39fb-1799-4ae3-b282-f614a2d00ebd",
    "subject_id": "CASE-3342"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 9,
-   "meko_id": "bb9c4b92-791d-4158-b2a4-9d8b876d4b61",
+   "meko_id": "de071f8c-453f-4cba-b554-b0e62cd87890",
    "subject_id": "CASE-3342"
   },
   {
    "kind": "account_signals",
    "role": "signals",
    "run_id": 10,
-   "meko_id": "92f5be4c-a6be-4c6d-81f5-c9b52ba127e2",
+   "meko_id": "16f78e9d-f852-444f-8fbf-c78fbe95a30f",
    "subject_id": "CASE-3790"
   },
   {
    "kind": "chat_finding",
    "role": "signals",
    "run_id": 11,
-   "meko_id": "22fd3967-06a5-4b82-88ee-dfda03a857db",
+   "meko_id": "24694744-a97c-437c-89de-6bddfeceb49a",
    "subject_id": "CASE-3790"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 12,
-   "meko_id": "8444a715-210e-43c6-96b7-49ce07b1774b",
+   "meko_id": "a1de194b-f535-45c5-ac46-cc955b058102",
    "subject_id": "CASE-3790"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "88fa9dd6-ff53-47b7-88a2-7e8cbcc81b7f",
+   "meko_id": "e6aa1fd6-33e7-4a67-aaad-a3b0bac239ab",
    "subject_id": "g01"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "d5919acf-3c1b-4cb5-97ae-073c85e87273",
+   "meko_id": "d72a9d0d-9361-4d2a-a450-1a5e39a88a87",
    "subject_id": "g02"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "7c9928b7-15df-4b30-be80-ec0167c04a49",
+   "meko_id": "aec06b47-562f-43e6-9f5f-365958b347d0",
    "subject_id": "g03"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "cc043390-aa43-4d23-840d-c3f3a7e33d5e",
+   "meko_id": "de7dd5ad-df74-4c03-8c2f-5d92190b0919",
    "subject_id": "g04"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "994a6515-7460-4550-af00-b97e09c1e1e1",
+   "meko_id": "e99e7ef0-01bf-491b-9e23-2c6798716308",
    "subject_id": "g05"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "ca4cf2ab-33e4-4cfa-a900-8a0c1e790279",
+   "meko_id": "2c2aaa0c-c70d-4a95-b812-546fe0e9a1a7",
    "subject_id": "g06"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "d3150516-daa0-4994-9440-0ce951986fd5",
+   "meko_id": "cd9b775b-536f-4225-98e6-97befc81c13e",
    "subject_id": "g07"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "31f3d3bf-d17a-4993-9d59-0fa1df5bf305",
+   "meko_id": "6c4d120e-f4ac-4ff7-9ebf-72811974663a",
    "subject_id": "g08"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "28b78737-3fc0-4ec3-82ef-daec436f5c71",
+   "meko_id": "f36a2add-7cda-47f6-b778-fdaf95e2532b",
    "subject_id": "g09"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "753f3527-20cb-473c-b0bd-91fdb0d91dbf",
+   "meko_id": "89a3be5e-5d8f-4b04-8500-f2f1ece89182",
    "subject_id": "g10"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "22311b98-5274-4176-a7e0-906ee24ad0b5",
+   "meko_id": "04d59c5f-bb35-4937-bea4-c4a1fba4747b",
    "subject_id": "g11"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "3036d6d2-bf9f-4409-b2d7-213957127333",
+   "meko_id": "ea8ec775-8998-429b-b171-78fd378a4c58",
    "subject_id": "g12"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "daf341a7-ef14-4ff3-85b7-b1d84f79f7d5",
+   "meko_id": "8ae8fa04-b929-4968-b5f3-801c8311532c",
    "subject_id": "g13"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "b6614cba-5e47-4621-93a2-e91d95979189",
+   "meko_id": "f8ea1047-4d0d-4f6b-95d7-990f5f7cf974",
    "subject_id": "g14"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "3feb9a87-68da-46c6-b394-d00d14c69d67",
+   "meko_id": "517fc78f-71a9-498e-8c31-c165b6ea9121",
    "subject_id": "g15"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "510df7db-d9e3-4c69-a646-bb00328fa16f",
+   "meko_id": "dedd57e3-e646-4924-b510-69d62bc53358",
    "subject_id": "g16"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "de79ae24-d998-498b-853e-42fc3d8e823b",
+   "meko_id": "3208a9e2-1a2e-4a5d-a842-5b515c68bf38",
    "subject_id": "g17"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "a84905c6-741a-4ec4-9da2-906c07be62bd",
+   "meko_id": "021e2bd0-a64f-437b-ba7f-e8f5393b7229",
    "subject_id": "g18"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "0f919132-8917-42ea-99b6-408c676acc5a",
+   "meko_id": "d1e4e459-7c8c-4990-9381-73fb61da54df",
    "subject_id": "g19"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "db4851b7-df2f-4308-9c62-7ceb5f21b263",
+   "meko_id": "c87b602e-81b1-42c6-8c23-ff82e2127fe1",
    "subject_id": "g20"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "a2a0228f-4958-470f-8ef0-4fab012a6df5",
+   "meko_id": "8115cc76-0f4c-4081-80d4-40e026a08987",
    "subject_id": "g21"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "3013d488-67ce-4745-a475-973bbd815459",
+   "meko_id": "9ecab917-06ec-4c84-b151-4fd12d55b7bf",
    "subject_id": "g22"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "89f5e3ed-0214-4f98-974c-56cc981abfb8",
+   "meko_id": "d8b3db70-4284-438c-a53d-3bc920580981",
    "subject_id": "g23"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "50b40224-e6ab-408e-bf05-31b00076eb5c",
+   "meko_id": "7cc82c42-8cf8-4c77-bd67-8e33f4324e8d",
    "subject_id": "g24"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "3b64cebb-8c5c-4ceb-8128-271fb61409f9",
+   "meko_id": "240857ee-0b00-4ca5-82ac-aa8886b40a33",
    "subject_id": "g25"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "e4b07a07-7178-49b2-9485-9f713d94188e",
+   "meko_id": "7bb8e6eb-9a15-4300-bfaf-1ccc89e9de13",
    "subject_id": "g26"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "c2de7833-4706-409b-8cf0-c4a04f138327",
+   "meko_id": "74af25ce-ab2b-4935-bae0-5db479b56a38",
    "subject_id": "g27"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "fba265b3-5730-4607-8c9d-2329bae7faf6",
+   "meko_id": "a8cd5904-8473-4aab-86b5-6cc1777e5db5",
    "subject_id": "g28"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "e81b767b-d4a8-415b-80de-89724fedc1d6",
+   "meko_id": "29ada755-4b68-4e47-9b4b-154bb0247867",
    "subject_id": "g29"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "bd93c338-3a6d-4c02-8454-d0a9cb28f4d1",
+   "meko_id": "3e868ea4-7de5-407d-b0cb-71ebd9cf5970",
    "subject_id": "g30"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "73f56ce9-b4a4-4dee-bd91-663d18d0d937",
+   "meko_id": "65f7de25-fc27-45c7-be05-077fe9d54b5d",
    "subject_id": "g31"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "c7b09cca-a09f-4689-a8ad-585ecdcceb62",
+   "meko_id": "0643366e-1168-4f49-8532-23c8631611cb",
    "subject_id": "g32"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "9cd40ddd-d94b-4320-8bca-0f0cd67c21d8",
+   "meko_id": "d12ed3bd-0a05-404d-bd10-31c6cebd3f60",
    "subject_id": "g33"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "07696954-7ef9-4496-bffc-08c791a77563",
+   "meko_id": "4d8b2ebe-2e50-4f04-af68-4e64edea84c0",
    "subject_id": "g34"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "8747c589-71c5-4606-af49-0d2184021bf3",
+   "meko_id": "ada9ef09-b3d9-42f9-b489-06557b6a48fb",
    "subject_id": "g35"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "d65e8ada-9f82-430b-8c4d-26126e4692a0",
+   "meko_id": "caae1f01-8038-499b-b666-f57e40a5a4d1",
    "subject_id": "g36"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "f65299f8-fa29-46e9-a498-00c73b6ba2ad",
+   "meko_id": "cb8748fc-f036-43a0-bc66-254f25668b6b",
    "subject_id": "g37"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "febb8f1e-44f5-4b0f-8115-8f2552b32fe7",
+   "meko_id": "052eb258-7d97-4892-8a69-58eb155f24b6",
    "subject_id": "g38"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "183f6b37-de97-4a06-8580-95d1e9b53e42",
+   "meko_id": "6d8d71c1-b62f-4b36-a611-ab86a117e40b",
    "subject_id": "g39"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "9d426527-6b0c-498d-9fe3-3f74896fbbca",
+   "meko_id": "2b5dca83-57c1-489d-b55d-c4c89d7c9d49",
    "subject_id": "g40"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "be31809e-c9fa-4aba-a6c2-e98a41c5e6ca",
+   "meko_id": "37ce31e8-4eec-475f-8282-303a99b5b8a5",
    "subject_id": "g41"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "b838bddf-f58e-46cb-926f-fd2d874f972c",
+   "meko_id": "b0ae6800-1314-4fed-80d0-1c1c663a9e98",
    "subject_id": "g42"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "3c3c4a02-3a7e-41c0-bbf0-c6ad1ba8d215",
+   "meko_id": "964832cd-564c-4ef8-a690-d3c433fbfdcd",
    "subject_id": "g43"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "cc51770e-3809-4066-9c06-87a8f0701ab2",
+   "meko_id": "f1d3f67a-8f15-4651-994e-87e6df4f7db6",
    "subject_id": "g44"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "8dde6bc6-5f2d-4b90-aee3-87a0dd019ab2",
+   "meko_id": "29177498-f5b0-4e5c-982e-e531a8c2657d",
    "subject_id": "g45"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "aeb95aa4-ab82-478a-81be-bb8eb9da05c7",
+   "meko_id": "2a5cb483-fdbf-407d-bd88-177d29f0831e",
    "subject_id": "g46"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "e85a5a45-3538-4325-a897-0a791d0fdb86",
+   "meko_id": "9b7a0424-1256-4899-8633-1bb90609b7c6",
    "subject_id": "g47"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "8fa921e5-0721-4e1e-8552-4ec5d4704704",
+   "meko_id": "c1662461-8f3f-4fa6-8da6-aa19b4c85f52",
    "subject_id": "g48"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "d287c1fd-a732-4875-887f-2ea93f83ee70",
+   "meko_id": "ebb5ea8a-8149-4a50-81f4-4e0f7c0d17a5",
    "subject_id": "g49"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "d01671d2-6615-4db0-8180-38d415b584ed",
+   "meko_id": "9c02d385-b5b6-4c82-8c9f-b707dd5ee502",
    "subject_id": "g50"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "d4f91bb3-ffe3-48c1-9392-f0fd413acc0c",
+   "meko_id": "0b6cf57a-ddd2-4e51-8a25-feaecfdcca80",
    "subject_id": "g51"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "fc691652-899b-4254-88a3-3aba6e2bb939",
+   "meko_id": "ca08188b-c30b-4458-bd58-13b9a32ebb94",
    "subject_id": "g52"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "cbe2c890-8a96-4b43-87b7-d5cdf1d9f094",
+   "meko_id": "92c30665-c234-4706-88cd-522bd3fc1e6a",
    "subject_id": "g53"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "620a8d51-e117-4c97-ae63-6049d0560a49",
+   "meko_id": "7d8482d3-7b7a-4741-a39b-6da0089feae6",
    "subject_id": "g54"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "f0b542cc-b61d-4a8c-bcc2-7db9f71a7016",
+   "meko_id": "db4dd574-0c41-48af-bf22-8b244e0e6fa4",
    "subject_id": "g55"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "62756c4d-0477-491c-9d72-f544b35462fb",
+   "meko_id": "d2346b90-431c-4f2d-8826-99f0d0a1e814",
    "subject_id": "g56"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "f5d9c473-6359-4b87-9622-68460b233d10",
+   "meko_id": "534555d4-57c8-4428-adf5-a9f746a0b9d4",
    "subject_id": "g57"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "1759e8f6-7461-4329-a1a3-edd9ebac6529",
+   "meko_id": "0481b299-4add-4b3e-8c91-21963eb664bf",
    "subject_id": "g58"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "09012684-99bf-4d89-aba2-a5408f1cc5d4",
+   "meko_id": "6a4c4b8e-e80d-4569-bc99-628c6754c739",
    "subject_id": "g59"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "a11a0a7a-67eb-49d5-845f-bacda523ed45",
+   "meko_id": "bdae84c6-3108-444b-abb5-ed7087205707",
    "subject_id": "g60"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "a646d09b-bd03-4a62-98d1-d754aebf89fd",
+   "meko_id": "5cc13e14-1a1a-4047-91fc-ae53de8d4b42",
    "subject_id": "g61"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "9769deb3-7b06-4f24-a40e-ed708f8d200f",
+   "meko_id": "03557b25-d9ad-4287-a4e1-3b12b0a88fa9",
    "subject_id": "g62"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "24b2c1c0-c54d-49c7-9a2b-14464c0f708f",
+   "meko_id": "16b6e0e4-394b-4888-8d4d-0e5566888a29",
    "subject_id": "g63"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "7c974cfe-266d-4fae-8004-66cc99121d25",
+   "meko_id": "2812ad2a-3c77-4287-9add-3f9e02ff641f",
    "subject_id": "g64"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "ba09bf8c-db3b-4be9-bcff-fad944458766",
+   "meko_id": "367860a2-1436-4685-8db7-ee8b95f0c698",
    "subject_id": "g65"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "3304d2f0-a70f-4bbe-a143-eb68d904fdac",
+   "meko_id": "0f30abfb-f07e-496b-b415-1315f3835152",
    "subject_id": "g66"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "ffa30aae-c7a7-4f93-9ea8-c55239d6ee6c",
+   "meko_id": "fb21b8c6-225b-47ae-b1ad-b7415da39dd9",
    "subject_id": "g67"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "29484554-0b0a-46f9-8b48-11215eb5e9dd",
+   "meko_id": "4069f9bc-8b4c-4dc3-9476-a72d54487b6d",
    "subject_id": "g68"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "86acadfb-1c63-4a12-8fb9-18eff0c20322",
+   "meko_id": "cba5b84c-dd8d-4c94-9be9-9f507104fea6",
    "subject_id": "g69"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "2579721c-7bd9-4207-babd-4b4d3817c567",
+   "meko_id": "145cb1d7-db71-41c2-88a6-2d62d98b087d",
    "subject_id": "g70"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "40048b47-5c5a-4c8d-afbb-40a7d3b3cfbc",
+   "meko_id": "8906bf8b-fb67-40f1-9332-13cfff16182e",
    "subject_id": "g71"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "3eb0468d-516d-4c44-ab53-7c36991bb1bc",
+   "meko_id": "67886338-3052-45c5-b990-9d32b668b3f8",
    "subject_id": "g72"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "20544a03-ab79-4abf-a86f-16ff6423a230",
+   "meko_id": "5cd90f14-4a08-4cfe-b5f1-ddad9fc493f2",
    "subject_id": "g73"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "cea73d2d-0bd8-4ca0-9e2c-bee7455802ac",
+   "meko_id": "187cacdb-926a-4ab1-bde0-c06277c54fc3",
    "subject_id": "g74"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "08c53749-4fb0-4ee4-8547-05c5bc9c9bfc",
+   "meko_id": "78549384-408b-4352-afde-ba19e356a6b0",
    "subject_id": "g75"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "7f27bd7f-27fa-45f2-a2e4-8e9ab3f01306",
+   "meko_id": "25104c63-8915-42a9-8a16-7efc2b14a4db",
    "subject_id": "g76"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "059078a2-73a7-4141-8910-90d39b7677cc",
+   "meko_id": "ba77ff69-08f5-4b0b-9303-d73e26280dc6",
    "subject_id": "g77"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "a62839d8-f6ed-4934-b2e5-44a8d94c726c",
+   "meko_id": "8216b13b-9bcc-480c-bedf-440aa69071f4",
    "subject_id": "g78"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "d58defec-8a2c-46cd-93a3-aabea661c4bd",
+   "meko_id": "30247c35-9007-42c5-aac7-2d9ef7299826",
    "subject_id": "g79"
   },
   {
    "kind": "past_case",
    "role": "finished",
    "run_id": 13,
-   "meko_id": "146a4362-dfda-4312-8386-66a08074a245",
+   "meko_id": "975f991c-7a62-466a-9852-b4b288517813",
    "subject_id": "g80"
   },
   {
    "kind": "account_signals",
    "role": "signals",
    "run_id": 14,
-   "meko_id": "549abbc7-38ce-4c95-9618-3e030c247206",
+   "meko_id": "01229c2e-a1cb-43a8-b60a-c6d5acb17622",
    "subject_id": "CASE-4417"
   },
   {
    "kind": "chat_finding",
    "role": "signals",
    "run_id": 15,
-   "meko_id": "82ef5ab2-987e-4120-8c4c-4238674c96fb",
+   "meko_id": "361bd418-b87b-4c57-978b-b9b4123e7d29",
    "subject_id": "CASE-4417"
   },
   {
    "kind": "account_signals",
    "role": "signals",
    "run_id": 16,
-   "meko_id": "be4de576-4fa7-4f0a-ae5a-a6226518270c",
+   "meko_id": "249551d2-feb3-4715-b48a-04c35caeff44",
    "subject_id": "CASE-4423"
   },
   {
    "kind": "chat_finding",
    "role": "signals",
    "run_id": 17,
-   "meko_id": "79554e02-0205-4c77-a0c7-6a8ae45fb0d9",
+   "meko_id": "fe22f2f0-6a87-4627-8b96-f09cfd7fddae",
    "subject_id": "CASE-4423"
   },
   {
    "kind": "account_signals",
    "role": "signals",
-   "run_id": 20,
-   "meko_id": "394ea1f5-c287-4d48-81fd-6318f19f3961",
-   "subject_id": "CASE-3587"
-  },
-  {
-   "kind": "past_case",
-   "role": "finished",
-   "run_id": 22,
-   "meko_id": "afabb378-9bb7-4501-b84b-c51014db6b67",
+   "run_id": 18,
+   "meko_id": "8c6019fb-1102-4bd6-a905-170b13a25fbe",
    "subject_id": "CASE-3587"
   },
   {
    "kind": "chat_finding",
    "role": "signals",
-   "run_id": 26,
-   "meko_id": "3d47b221-9cce-4c82-af9e-3d1d3a9d10bc",
+   "run_id": 19,
+   "meko_id": "222d4da1-9b6a-4f1b-81bc-c50de7570bd9",
    "subject_id": "CASE-3587"
   },
   {
    "kind": "past_case",
    "role": "finished",
-   "run_id": 27,
-   "meko_id": "8ee62032-3f9c-4287-81b2-17415fcb4145",
+   "run_id": 20,
+   "meko_id": "4cfe82bc-c075-4365-973a-6154ddcfdf9b",
    "subject_id": "CASE-3587"
   },
   {
    "kind": "lesson",
    "role": "lessons",
-   "run_id": 29,
-   "meko_id": "92ffbba0-133e-435c-9855-3bab2ad9f8e4",
+   "run_id": 22,
+   "meko_id": "36404b52-6c19-42f4-86b5-9777325b15b6",
    "subject_id": "LESSON-1"
   }
  ],
  "gemini_results": [
   {
    "id": 1,
-   "text": "{\n  \"reason\": null,\n  \"check_message\": null,\n  \"passed_check\": null,\n  \"reason_message\": null\n}",
+   "text": "{\"reason\": null, \"check_message\": null, \"passed_check\": null, \"reason_message\": null}",
    "reused": false,
    "purpose": "chat",
-   "created_at": "2026-12-25T11:18:33.406082+00:00",
+   "created_at": "2026-12-30T20:31:21.020118+00:00",
    "subject_id": "CASE-2968",
    "model_version": "gemini-3.5-flash-lite",
    "model_requested": "gemini-3.5-flash-lite"
   },
   {
    "id": 2,
-   "text": "The customer stated they moved flats and needed to pay their new landlord. No new phone was discussed. The account event happened in this order: payee_added.",
-   "reused": true,
+   "text": "The customer stated they moved flats and needed to pay their new landlord; no new phone was discussed. The account event happened in the following order: payee_added.",
+   "reused": false,
    "purpose": "summary",
-   "created_at": "2026-12-25T11:18:33.421592+00:00",
+   "created_at": "2026-12-30T20:31:22.443707+00:00",
    "subject_id": "CASE-2968",
    "model_version": "gemini-3.5-flash-lite",
    "model_requested": "gemini-3.5-flash-lite"
   },
   {
    "id": 3,
-   "text": "{\"reason\": \"The customer's phone fell and the screen was broken.\", \"check_message\": 2, \"passed_check\": true, \"reason_message\": 1}",
+   "text": "{\"reason\": \"The customer dropped their previous phone and the screen broke.\", \"check_message\": \"2\", \"passed_check\": true, \"reason_message\": \"1\"}",
    "reused": false,
    "purpose": "chat",
-   "created_at": "2026-12-25T11:18:49.17708+00:00",
+   "created_at": "2026-12-30T20:31:39.848263+00:00",
    "subject_id": "CASE-3105",
    "model_version": "gemini-3.5-flash-lite",
    "model_requested": "gemini-3.5-flash-lite"
   },
   {
    "id": 4,
-   "text": "The customer stated they needed a new phone because their previous device was dropped and the screen was broken. The account events occurred in the following order: device_registered, password_reset, and payee_added.",
-   "reused": true,
+   "text": "The customer explained that their previous phone was broken because it had been dropped. The account events occurred in the following order: device_registered, password_reset, payee_added.",
+   "reused": false,
    "purpose": "summary",
-   "created_at": "2026-12-25T11:18:49.19153+00:00",
+   "created_at": "2026-12-30T20:31:44.24159+00:00",
    "subject_id": "CASE-3105",
    "model_version": "gemini-3.5-flash-lite",
    "model_requested": "gemini-3.5-flash-lite"
@@ -8682,37 +8742,37 @@
    "text": "{\"reason\": \"The customer lost their phone on a trip.\", \"check_message\": null, \"passed_check\": null, \"reason_message\": 1}",
    "reused": false,
    "purpose": "chat",
-   "created_at": "2026-12-25T11:19:04.426649+00:00",
+   "created_at": "2026-12-30T20:32:01.24887+00:00",
    "subject_id": "CASE-3342",
    "model_version": "gemini-3.5-flash-lite",
    "model_requested": "gemini-3.5-flash-lite"
   },
   {
    "id": 6,
-   "text": "The customer stated they lost their phone on a trip and were setting up a replacement. The account events occurred in this exact order: sim_change, device_registered, and limit_increase.",
-   "reused": true,
+   "text": "The customer stated they lost their phone on a trip and were setting up a replacement. The account events occurred in the following order: sim_change, device_registered, and limit_increase.",
+   "reused": false,
    "purpose": "summary",
-   "created_at": "2026-12-25T11:19:04.442248+00:00",
+   "created_at": "2026-12-30T20:32:02.045293+00:00",
    "subject_id": "CASE-3342",
    "model_version": "gemini-3.5-flash-lite",
    "model_requested": "gemini-3.5-flash-lite"
   },
   {
    "id": 7,
-   "text": "{\"reason\": \"The customer's screen cracked after a fall.\", \"check_message\": null, \"passed_check\": null, \"reason_message\": 1}",
+   "text": "{\"reason\": \"The customer's screen cracked after a fall, so they are using an old spare phone.\", \"check_message\": null, \"passed_check\": null, \"reason_message\": 1}",
    "reused": false,
    "purpose": "chat",
-   "created_at": "2026-12-25T11:19:19.802362+00:00",
+   "created_at": "2026-12-30T20:32:18.627184+00:00",
    "subject_id": "CASE-3790",
    "model_version": "gemini-3.5-flash-lite",
    "model_requested": "gemini-3.5-flash-lite"
   },
   {
    "id": 8,
-   "text": "The customer stated they were using an old spare phone because their screen cracked after a fall. The account events happened in the following order: device_registered, then payee_added.",
-   "reused": true,
+   "text": "The customer gave a cracked screen after a fall as the reason for using an old spare phone. The account events happened in this order: device_registered, then payee_added.",
+   "reused": false,
    "purpose": "summary",
-   "created_at": "2026-12-25T11:19:19.820497+00:00",
+   "created_at": "2026-12-30T20:32:20.390978+00:00",
    "subject_id": "CASE-3790",
    "model_version": "gemini-3.5-flash-lite",
    "model_requested": "gemini-3.5-flash-lite"
@@ -8722,17 +8782,17 @@
    "text": "{\"reason\": \"The customer dropped their phone and broke the screen.\", \"check_message\": 2, \"passed_check\": true, \"reason_message\": 1}",
    "reused": false,
    "purpose": "chat",
-   "created_at": "2026-12-25T11:21:57.738149+00:00",
+   "created_at": "2026-12-30T20:35:06.903194+00:00",
    "subject_id": "CASE-4417",
    "model_version": "gemini-3.5-flash-lite",
    "model_requested": "gemini-3.5-flash-lite"
   },
   {
    "id": 10,
-   "text": "The customer stated their previous phone was dropped and the screen broke. The account events happened in this order: device_registered, password_reset, payee_added.",
-   "reused": true,
+   "text": "The customer stated they needed a new phone because their previous one fell and the screen broke. The account events occurred in the following order: device_registered, password_reset, payee_added.",
+   "reused": false,
    "purpose": "summary",
-   "created_at": "2026-12-25T11:21:57.752959+00:00",
+   "created_at": "2026-12-30T20:35:10.093398+00:00",
    "subject_id": "CASE-4417",
    "model_version": "gemini-3.5-flash-lite",
    "model_requested": "gemini-3.5-flash-lite"
@@ -8742,80 +8802,104 @@
    "text": "{\"reason\": \"The customer bought a new phone.\", \"check_message\": 2, \"passed_check\": true, \"reason_message\": 1}",
    "reused": false,
    "purpose": "chat",
-   "created_at": "2026-12-25T11:22:12.071346+00:00",
+   "created_at": "2026-12-30T20:35:21.114861+00:00",
    "subject_id": "CASE-4423",
    "model_version": "gemini-3.5-flash-lite",
    "model_requested": "gemini-3.5-flash-lite"
   },
   {
    "id": 12,
-   "text": "The customer stated they purchased a new phone. The account events happened in this exact order: device_registered, password_reset, and payee_added.",
-   "reused": true,
+   "text": "The customer stated they purchased a new phone. The account events happened in the following order: device_registered, password_reset, payee_added.",
+   "reused": false,
    "purpose": "summary",
-   "created_at": "2026-12-25T11:22:12.086268+00:00",
+   "created_at": "2026-12-30T20:35:22.32173+00:00",
    "subject_id": "CASE-4423",
    "model_version": "gemini-3.5-flash-lite",
    "model_requested": "gemini-3.5-flash-lite"
   },
   {
    "id": 13,
-   "text": "{\"reason\": \"The customer's phone screen broke after being dropped.\", \"check_message\": \"2\", \"passed_check\": true, \"reason_message\": \"1\"}",
+   "text": "{\"reason\": \"The customer's previous phone screen broke.\", \"check_message\": 2, \"passed_check\": true, \"reason_message\": 1}",
    "reused": false,
    "purpose": "chat",
-   "created_at": "2026-12-25T11:22:52.584593+00:00",
+   "created_at": "2026-12-30T20:35:37.041167+00:00",
    "subject_id": "CASE-3587",
    "model_version": "gemini-3.5-flash-lite",
    "model_requested": "gemini-3.5-flash-lite"
   },
   {
    "id": 14,
-   "text": "{\"reason\": \"The customer's phone screen broke after being dropped.\", \"check_message\": \"2\", \"passed_check\": true, \"reason_message\": \"1\"}",
-   "reused": true,
-   "purpose": "chat",
-   "created_at": "2026-12-25T11:32:12.287439+00:00",
+   "text": "The customer explained that they got a new phone because their previous device had a broken screen from a fall. The account events happened in this order: device_registered, then password_reset, and finally payee_added.",
+   "reused": false,
+   "purpose": "summary",
+   "created_at": "2026-12-30T20:35:38.187389+00:00",
    "subject_id": "CASE-3587",
    "model_version": "gemini-3.5-flash-lite",
    "model_requested": "gemini-3.5-flash-lite"
   },
   {
    "id": 15,
-   "text": "The customer stated they got a new phone because their previous device was dropped and the screen broke. The account events happened in this order: device_registered, password_reset, payee_added.",
+   "text": "[\n  {\n    \"case_id\": \"CASE-3790\",\n    \"same_reason\": true,\n    \"why\": \"Both customers reported getting a new device due to a broken screen from a fall.\"\n  },\n  {\n    \"case_id\": \"CASE-3105\",\n    \"same_reason\": true,\n    \"why\": \"Both cases involve a broken phone resulting from being dropped.\"\n  },\n  {\n    \"case_id\": \"g16\",\n    \"same_reason\": false,\n    \"why\": \"The open case cites a broken screen, whereas this past case cites a lost phone.\"\n  }\n]",
    "reused": false,
-   "purpose": "summary",
-   "created_at": "2026-12-25T11:32:13.548097+00:00",
+   "purpose": "learn",
+   "created_at": "2026-12-30T20:35:49.204343+00:00",
    "subject_id": "CASE-3587",
    "model_version": "gemini-3.5-flash-lite",
    "model_requested": "gemini-3.5-flash-lite"
   },
   {
    "id": 16,
-   "text": "[\n  {\n    \"case_id\": \"CASE-3105\",\n    \"same_reason\": true,\n    \"why\": \"Both customers stated they got a new phone because their previous device was dropped and the screen broke.\"\n  },\n  {\n    \"case_id\": \"CASE-3790\",\n    \"same_reason\": true,\n    \"why\": \"Both explanations involve a broken screen caused by dropping or a fall of the device.\"\n  },\n  {\n    \"case_id\": \"g16\",\n    \"same_reason\": false,\n    \"why\": \"The open case mentions a broken screen from a dropped device, whereas this past case mentions a lost phone in the field.\"\n  }\n]",
-   "reused": false,
-   "purpose": "learn",
-   "created_at": "2026-12-25T11:32:25.347563+00:00",
-   "subject_id": "CASE-3587",
-   "model_version": "gemini-3.5-flash-lite",
-   "model_requested": "gemini-3.5-flash-lite"
-  },
-  {
-   "id": 17,
-   "text": "[\n  {\n    \"case_id\": \"CASE-3587\",\n    \"same_reason\": true,\n    \"why\": \"Both customers stated they got a new phone because it was dropped and the screen broke.\"\n  },\n  {\n    \"case_id\": \"CASE-3105\",\n    \"same_reason\": true,\n    \"why\": \"Both customers explained they needed a new phone because the previous device was dropped and the screen broke.\"\n  },\n  {\n    \"case_id\": \"CASE-3790\",\n    \"same_reason\": true,\n    \"why\": \"Both reasons attribute the phone change to a screen cracking from a fall or drop.\"\n  }\n]",
+   "text": "[\n  {\n    \"case_id\": \"CASE-3587\",\n    \"same_reason\": true,\n    \"why\": \"Both customers stated they got a new phone due to a broken screen from a fall.\"\n  },\n  {\n    \"case_id\": \"CASE-3105\",\n    \"same_reason\": true,\n    \"why\": \"Both explanations attribute the need for a new phone to dropping and breaking the previous one.\"\n  },\n  {\n    \"case_id\": \"CASE-3790\",\n    \"same_reason\": true,\n    \"why\": \"Both cases involve a cracked screen resulting from a fall as the reason for changing phones.\"\n  }\n]",
    "reused": false,
    "purpose": "compare",
-   "created_at": "2026-12-25T11:32:57.91108+00:00",
+   "created_at": "2026-12-30T20:39:10.649717+00:00",
    "subject_id": "CASE-4417",
    "model_version": "gemini-3.5-flash-lite",
    "model_requested": "gemini-3.5-flash-lite"
   },
   {
-   "id": 18,
-   "text": "[\n  {\n    \"case_id\": \"CASE-3105\",\n    \"same_reason\": true,\n    \"why\": \"Both customers explained they needed a new phone due to physical damage (dropped and broken screen).\"\n  },\n  {\n    \"case_id\": \"CASE-3587\",\n    \"same_reason\": true,\n    \"why\": \"Both customers stated they got a new phone because the previous device was dropped and the screen broke.\"\n  },\n  {\n    \"case_id\": \"g03\",\n    \"same_reason\": false,\n    \"why\": \"The past case reason involves a store discount for changing devices, whereas the open case mentions a broken screen.\"\n  }\n]",
+   "id": 17,
+   "text": "[\n  {\n    \"case_id\": \"CASE-3587\",\n    \"same_reason\": true,\n    \"why\": \"Both customers simply stated they purchased or got a new phone.\"\n  },\n  {\n    \"case_id\": \"g03\",\n    \"same_reason\": true,\n    \"why\": \"Both customers mentioned getting a new phone.\"\n  },\n  {\n    \"case_id\": \"g16\",\n    \"same_reason\": true,\n    \"why\": \"Both customers explained they needed or got a new phone.\"\n  }\n]",
    "reused": false,
    "purpose": "compare",
-   "created_at": "2026-12-25T11:33:16.305257+00:00",
+   "created_at": "2026-12-30T20:39:39.310846+00:00",
    "subject_id": "CASE-4423",
    "model_version": "gemini-3.5-flash-lite",
    "model_requested": "gemini-3.5-flash-lite"
+  }
+ ],
+ "follow_ups": [],
+ "lesson_status": [],
+ "lesson_reports": [
+  {
+   "id": 1,
+   "run_id": 23,
+   "content": "# LESSON-1: “Is this your new phone?” was not enough\n\nSynthetic data. The system only recommends: it never blocks, pays or contacts anyone.\n\nCustomers passed “Is this your new phone?” in earlier cases later confirmed as takeovers, with the same kind of reason and the same order of account events. In such a case, ask another question.\n\nApproved by HADES on 2026-12-30 20:38 UTC. Separate incidents behind it: 2, and at least 2 are needed.\n\n## Cases behind this lesson\n\n### CASE-3105\n\n- Outcome: confirmed takeover, incident INC-68, 2026-11-18\n- Chat language: French\n- Reason given, as the conversation agent read it: The customer dropped their previous phone and the screen broke.\n- Account events: new phone signed in, then password reset, then new payee added\n- Investigation note: USD 2,340 left the account. Customer later said a caller told them to answer yes.\n- Meko memory: 323d86d7-6610-4fd5-853c-8b662e160c90\n\n### CASE-3587\n\n- Outcome: confirmed takeover, incident INC-82, 2026-12-06\n- Chat language: Chinese\n- Reason given, as the conversation agent read it: The customer's previous phone screen broke.\n- Account events: new phone signed in, then password reset, then new payee added\n- Investigation note: USD 1,780 left the account. Customer had been sharing their screen with a stranger.\n- Meko memory: 4cfe82bc-c075-4365-973a-6154ddcfdf9b\n\n## The closest genuine customer\n\n### CASE-3790\n\n- Outcome: genuine customer, incident INC-90, 2026-12-13\n- Chat language: English\n- Reason given, as the conversation agent read it: The customer's screen cracked after a fall, so they are using an old spare phone.\n- Account events: new phone signed in, then new payee added\n- Investigation note: Customer showed the damaged phone at a branch. Payee was a repair shop.\n- Meko memory: a1de194b-f535-45c5-ac46-cc955b058102\n\n## What to ask instead\n\n“What model is the new phone, and is it with you now?” is the next question in the bank's playbook. Before suggesting any question, the review agent checks that it was not already passed in a confirmed takeover with the same events.\n\n## Limits\n\nA lesson applies only to customers who passed this question, with the same kind of reason and the same order of events. It describes earlier cases and is not a prediction.\n",
+   "filename": "lesson-1-case-report.md",
+   "lesson_id": "LESSON-1",
+   "created_at": "2026-12-30T20:38:50.756996+00:00",
+   "content_hash": "34413a60a8185772531e19ddb862bc8833764d8120414a6e5bf9a8b1e2c6de4b"
+  }
+ ],
+ "meko_learnings": [
+  {
+   "id": 1,
+   "status": {
+    "bands": {
+     "low": 0,
+     "mid": 2,
+     "high": 0
+    },
+    "since": "2026-12-17T00:00:00Z",
+    "to_do": [
+     "Add context for 2 searches that found little or nothing",
+     "Save a search as a test prompt"
+    ],
+    "strong": 0,
+    "searches": 2,
+    "quality_pct": 0
+   },
+   "read_at": "2026-12-30T20:40:22.008179+00:00"
   }
  ]
 }
