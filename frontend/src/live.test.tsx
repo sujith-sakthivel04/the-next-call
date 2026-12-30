@@ -450,3 +450,29 @@ describe('Meko’s view of its own searches', () => {
     expect(walkthrough(live, found)!.searches).toEqual([{ where: 'the fraud playbook', query: 'fake ask' }])
   })
 })
+
+describe('a case that is left to a person', () => {
+  const review = (live: Live, ids: string[]): Live => ({
+    ...live,
+    cases: live.cases.map((c) => (ids.includes(c.id) ? { ...c, latest_decision: { ...c.latest_decision!, result: 'human_review', reason: 'Fake failure.' } } : c)),
+  })
+
+  it('is said on the Calls page, with why, and nothing says that all is calm', async () => {
+    const story = liveStory(review(await loadLive(fakeApi().fetch), ['C-1', 'C-2']), null)
+    const html = words(screen(story, 4))
+    for (const name of ['Elena', 'Daniel']) expect(html).toContain(`A person must look at ${name}’s case.`)
+    expect(html).toContain('Why: Fake failure.')
+    expect(html).not.toMatch(/Nobody is asked|No one is asked|false alarm/)
+    expect(tourStops(story, 3).at(-1)!.say).toContain('A person must look at the case of Elena and Daniel.')
+  })
+
+  it('stands beside another customer’s question', async () => {
+    const html = words(screen(liveStory(review(await loadLive(fakeApi().fetch), ['C-2']), null), 4))
+    expect(html).toContain('Ask Elena')
+    expect(html).toContain('A person must look at Daniel’s case.')
+  })
+
+  it('is not mentioned otherwise', async () => {
+    expect(words(screen(liveStory(await loadLive(fakeApi().fetch), null), 4))).not.toContain('A person must look')
+  })
+})

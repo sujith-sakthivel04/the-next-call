@@ -14,8 +14,9 @@ PLAYBOOK = Path(__file__).resolve().parents[2] / "playbook.md"
 
 
 def asks(text: str) -> list[str]:
-    """Every 'Ask:' line, in order."""
-    return [q.strip() for q in re.findall(r"^Ask:[ \t]*(\S.*)$", text, re.M)]
+    """Every question that follows an 'Ask:', in order. Meko joins the lines of a passage, so 'Ask:' can stand
+    anywhere in one. A question that was cut off, without its question mark, does not count."""
+    return re.findall(r"(?<!\S)Ask:[ \t]*([^\s?][^\n?]*\?)", text)
 
 
 def questions() -> list[str]:

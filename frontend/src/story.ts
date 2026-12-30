@@ -78,6 +78,7 @@ export interface Story {
   headlines: string[]
   landed?: [string, string]
   falseAlarm?: FalseAlarm // the live run only
+  needPerson?: { name: string; reason: string }[] // cases the rules leave to a person, and why
   question: string
   prompt: string
   reply: string

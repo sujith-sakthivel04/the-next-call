@@ -1,5 +1,7 @@
 """The live run that a person approves on the screen, and Meko's learnings. Stand-ins for Meko and Gemini."""
+import json
 import sys
+from pathlib import Path
 from uuid import uuid4
 
 import psycopg
@@ -11,6 +13,7 @@ import live_server
 import story
 from app import db, llm, seed, store, workflow
 from app.agents import learnings, review
+from app.agents.playbook import asks, questions
 from app.main import services
 from app.meko_client import MekoError
 from fakes import FakeMeko
@@ -221,3 +224,42 @@ def test_the_learnings_are_saved_as_numbers(client, fake):
 def test_an_odd_learnings_answer_is_refused(body):
     with pytest.raises(MekoError):
         learnings.checked(body)
+
+
+# --- the playbook, in the form Meko returns it
+
+def test_a_question_is_found_in_a_passage_as_meko_saved_it_in_the_recorded_run():
+    run_file = Path(__file__).resolve().parents[2] / "data" / "demo" / "run.json"
+    saved = [d["playbook"] for d in json.loads(run_file.read_text(encoding="utf-8"))["decisions"] if d.get("playbook")]
+    assert saved and all(asks(p["passage"]) == [p["question"]] for p in saved)
+    assert not any("\nAsk:" in p["passage"] for p in saved)                  # the lines really are joined
+
+
+@pytest.mark.parametrize("text, found", [
+    ("Check it.\nAsk: Is it here?\n", ["Is it here?"]),
+    ("Check it. Ask: Is it here? Ask: Is it new?", ["Is it here?", "Is it new?"]),
+    ("Ask:Is it here?", ["Is it here?"]),
+    ("Ask: What model is the new", []),                                       # cut off
+    ("Ask:\n\n## Next part. Is this one?", []),
+    ("Task: Is it here? ask which colour. Ask: ?", []),
+    ("", [])])
+def test_what_counts_as_a_question(text, found):
+    assert asks(text) == found
+
+
+def test_every_section_of_the_playbook_has_its_question(fake):
+    assert len(questions()) == 3
+    hits = run(fake.call("knowledgebase_search", {}))["results"]
+    assert list(review.pick_questions(hits)) == questions()
+
+
+@pytest.mark.parametrize("found, steps", [
+    (True, ["context_search returned 3 passages with 3 questions"]),
+    (False, ["context_search returned 0 passages with 0 questions", "knowledgebase_search returned 3 passages with 3 questions"])])
+def test_the_steps_say_how_many_passages_came_back(fake, found, steps):
+    fake.context = found
+    run(up_to_published(fake))
+    with db.connect() as conn:
+        saved = conn.execute("SELECT steps FROM agent_runs WHERE agent_id = 'nextcall_review' AND case_id = %s "
+                             "ORDER BY id DESC LIMIT 1", (ELENA,)).fetchone()["steps"]
+    assert all(any(s.startswith(step) for s in saved) for step in steps)

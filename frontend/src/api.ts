@@ -442,6 +442,10 @@ export function liveStory(live: Live, chosenId: string | null): Story {
   const matched = new Set(flaggedCases.flatMap((c) => matchedIds(latest(c))).filter(enabled))
   const supports = new Set((lesson?.supporting_cases ?? []).map((s) => s.case_id))
   const retrievedBy = (c: ApiCase) => (latest(c)?.evidence?.past_case_ids ?? []).map(String)
+  const needPerson = cases.flatMap((c) => {
+    const d = latest(c)
+    return d?.result === 'human_review' ? [{ name: nameOf(c), reason: d.reason ?? NOT_RECORDED }] : []
+  })
   const hasColumns = flaggedCases.length > 0 && matched.size > 0
 
   const open = cases.map((c): Item => {
@@ -550,6 +554,7 @@ export function liveStory(live: Live, chosenId: string | null): Story {
     ],
     landed,
     falseAlarm: flaggedCases.map((c) => falseAlarm(live, explained[c.id])).find((x) => x),
+    needPerson,
     question: chosen.check_question ?? `Question ${NOT_RECORDED}`,
     prompt: 'Which one should the bank question again?',
     reply: allPassed ? `${both} passed the check.` : `Not every check result is a pass.`,
@@ -569,7 +574,7 @@ export function liveStory(live: Live, chosenId: string | null): Story {
       canApprove: live.demo && draft ? count != null && needed != null && count >= needed : null,
       canWithdraw: !!live.demo && !live.demo.reviewer && !!lesson?.approval,
       status: status.line,
-      idle: flaggedCases.length || draft ? undefined : 'No one is asked another question now.',
+      idle: flaggedCases.length || draft || needPerson.length ? undefined : 'No one is asked another question now.',
       ask: flaggedCases.length
         ? { to: joinNames(flaggedNames), question: questions.length === 1 ? questions[0] : NOT_RECORDED }
         : undefined,

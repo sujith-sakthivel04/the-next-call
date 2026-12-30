@@ -47,15 +47,20 @@ async def _playbook(agent: Run, ask: str) -> dict[str, dict]:
     try:
         agent.step(f"context_search in the playbook: {ask}")
         body = await agent.meko.call("context_search", {**where, "force_source": "knowledge_base"})
-        found = pick_questions(body["results"]["knowledge_base"])
-        agent.step(f"context_search found {len(found)} questions, match quality {str(body.get('match_quality'))[:20]}")
+        passages = body["results"]["knowledge_base"]
+        found = pick_questions(passages)
+        agent.step(f"context_search returned {len(passages)} passages with {len(found)} questions, "
+                   f"match quality {str(body.get('match_quality'))[:20]}")
     except (MekoError, *ODD) as e:
         agent.step(f"context_search gave no usable answer ({type(e).__name__})")
         found = {}
     if found:
         return found
     agent.step(f"knowledgebase_search: {ask}")
-    return pick_questions((await agent.meko.call("knowledgebase_search", where)).get("results", []))
+    passages = (await agent.meko.call("knowledgebase_search", where)).get("results", [])
+    found = pick_questions(passages)
+    agent.step(f"knowledgebase_search returned {len(passages)} passages with {len(found)} questions")
+    return found
 
 
 def _events(rows) -> tuple:
@@ -84,7 +89,7 @@ def _as_approved(meta: dict) -> bool:
 
 
 def pick_questions(results: list[dict]) -> dict[str, dict]:
-    """Every 'Ask:' line of the passages found, best passage first, with where it came from."""
+    """Every question of the passages found, best passage first, with where it came from."""
     found = {}
     for hit in results:
         for question in asks(hit.get("chunk_text", "")):

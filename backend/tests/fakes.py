@@ -79,9 +79,12 @@ class FakeMeko:
         if tool == "knowledgebase_document_status":
             return self._reply(tool)
         if tool == "knowledgebase_search":
-            text = (HERE.parent / "playbook.md").read_text(encoding="utf-8")
-            hit = MEKO[tool]["results"][0]
-            return {"results": [{**hit, "chunk_text": text[text.index("## The phone itself"):]}]}
+            # One passage for each section, its lines joined into one, as Meko returned them on 25 Dec.
+            title, *sections = (HERE.parent / "playbook.md").read_text(encoding="utf-8").split("\n## ")
+            title, hit = title.splitlines()[0].removeprefix("# "), MEKO[tool]["results"][0]
+            passages = [(name, " ".join(lines.split())) for name, _, lines in (s.partition("\n") for s in sections)]
+            return {"results": [{**hit, "id": f"test-chunk-{i}", "chunk_text": f"Section: {title} > {name}\n\n{text}"}
+                                for i, (name, text) in enumerate(passages, 1)]}
         if tool == "context_search":          # shape seen live on 27 Dec; its playbook part was empty then
             hits = (await self.call("knowledgebase_search", args))["results"] if self.context else []
             return {"results": {"knowledge_base": hits, "memory": [], "conversation": {"hits": [], "thread": []}},

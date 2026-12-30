@@ -67,6 +67,9 @@ Memory finds the scam, and needing both the reason and the event order is what s
   one. On the saved answers, needing two gives the same result.
 - In the recorded run the app wrongly flagged Daniel, an innocent customer. The screen shows that as it happened,
   calls it a false alarm, and gives Gemini's reason. That is one error; the final test had 1 false alarm in 40.
+- Daniel's result varies from run to run. In a later live run (30 Dec), Gemini first said that Daniel's reason matched
+  both broken-screen cases. A few minutes later, on the same input, it said that it matched neither, and Daniel was not
+  flagged. We did not add retries or voting to hide this. Read any single result with that in mind.
 - We tried twice to fix that kind of error, each time with new chats and a pass mark fixed beforehand, and both
   attempts failed. Version 3 flagged 0 of 32 innocent customers but caught only 12 of 18 coached ones
   ([results](docs/compare-v3-results.md)). Version 4 caught 13 of 16, where 14 were needed, and flagged 2 of 24

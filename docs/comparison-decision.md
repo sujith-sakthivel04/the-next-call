@@ -20,4 +20,8 @@ So the screen, README and video must:
 - not claim that Daniel's case stays unchanged;
 - keep the wider numbers next to it: this is one error, and the final test had 1 false alarm in 40.
 
+**Added after the live run of 30 Dec:** Daniel's result varies. On the same input, Gemini first matched both
+broken-screen cases, then, in the retry, neither. No retries or voting are added to change that. The note appears only
+when Daniel is flagged.
+
 The system only recommends, so the cost of this error is one extra question to an honest customer.

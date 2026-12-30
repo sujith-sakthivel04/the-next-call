@@ -34,7 +34,9 @@ export function tourStops(story: Story, calls: number): Stop[] {
         ? `So the bank recommends one better question: ${lesson.ask.question}${story.falseAlarm ? ` For ${story.falseAlarm.name} that is a false alarm, and we show it.` : ''}`
         : lesson.canApprove
           ? 'Now it is your turn. Hold the button to approve what the bank has learned.'
-          : 'Nobody is asked anything more, because the lesson is not in use.',
+          : story.needPerson?.length
+            ? `The agents could not settle this. A person must look at the case of ${story.needPerson.map((c) => c.name).join(' and ')}.`
+            : 'Nobody is asked anything more, because the lesson is not in use.',
     },
   ]
 }

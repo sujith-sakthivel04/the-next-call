@@ -696,6 +696,10 @@ button.who:hover strong {
 .outcome q {
   color: #ffc3a8;
 }
+.outcome .person {
+  margin-top: 14px;
+  overflow-wrap: anywhere;
+}
 .outcome .small {
   font-size: 17px;
   font-weight: 400;

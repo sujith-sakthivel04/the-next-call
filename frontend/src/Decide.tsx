@@ -269,8 +269,14 @@ export default function Decide({ story, busy, changes, onApprove, onWithdraw, on
             <p className="small">The system only recommends. It never blocks anyone.</p>
           </>
         ) : (
-          <p className="calm">Nobody is asked anything more. The bank just keeps watching.</p>
+          !story.needPerson?.length && <p className="calm">Nobody is asked anything more. The bank just keeps watching.</p>
         )}
+        {story.needPerson?.map((c) => (
+          <div key={c.name} className="person">
+            <p>A person must look at {c.name}’s case.</p>
+            <p className="small">Why: {c.reason}</p>
+          </div>
+        ))}
       </div>
       {story.falseAlarm && (
         <div className="w">
