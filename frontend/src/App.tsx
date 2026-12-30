@@ -13,7 +13,9 @@ import { useLive } from './hooks'
 import LiveStatus from './LiveStatus'
 import { mood } from './look/loop'
 import { DEEP, EMBER } from './look/silk'
+import Impact from './Impact'
 import Memory from './Memory'
+import Poison from './Poison'
 import Questions from './Questions'
 import Remember from './Remember'
 import { initial, reducer } from './state'
@@ -39,7 +41,7 @@ export default function App({ start = 'sample' }: { start?: Source }) {
     [source, state, live.live, chosen],
   )
   const calls = useMemo(() => (source === 'sample' ? sampleCalls(state) : live.live ? liveCalls(live.live) : null), [source, state, live.live])
-  const tour = useTour(story && calls ? tourStops(story, calls.past.length) : [])
+  const tour = useTour(story && calls ? tourStops(story, calls.past.length, source === 'live') : [])
 
   const { changes, begin, forget } = useChanges(story?.open.map((c) => ({ name: c.name, result: c.result })), live.busy, live.error)
 
@@ -62,7 +64,7 @@ export default function App({ start = 'sample' }: { start?: Source }) {
   useEffect(() => {
     mood.colours = page === 'questions' ? EMBER : DEEP
     mood.heat = 0
-    tour.quit()
+    if (tour.stop && (tour.stop.page ?? 'calls') !== page) tour.quit()
   }, [page])
   useEffect(() => {
     if (tour.stop) setFound(!!tour.stop.search || tour.stop.part === 'compare')
@@ -121,11 +123,15 @@ export default function App({ start = 'sample' }: { start?: Source }) {
               </div>
             </section>
           ) : page === 'agents' ? (
-            <Agents live={live.live} />
+            <Agents live={live.live} act={tour.stop?.act} />
           ) : page === 'stream' ? (
             <Stream />
           ) : page === 'fool' ? (
-            <Fool />
+            <Fool act={tour.stop?.act} />
+          ) : page === 'poison' ? (
+            <Poison act={tour.stop?.act} />
+          ) : page === 'impact' ? (
+            <Impact />
           ) : page === 'questions' ? (
             <Questions live={live.live} />
           ) : (
@@ -145,6 +151,7 @@ export default function App({ start = 'sample' }: { start?: Source }) {
               }}
               onTour={tour.start}
               touring={tour.at === 0}
+              long={source === 'live'}
             />
             <Remember story={story} past={calls.past} live={source === 'live'} found={found} onSearch={setFound} onChoose={setChosen} onOpen={onOpen} />
             <Compare
@@ -176,6 +183,12 @@ export default function App({ start = 'sample' }: { start?: Source }) {
               </a>
               <a href="#fool">
                 Try to fool it <span>Play the scammer, and see what gives you away</span>
+              </a>
+              <a href="#poison">
+                Poison its memory <span>Change what the agents remember, and see if they notice</span>
+              </a>
+              <a href="#impact">
+                What about your bank? <span>Your numbers, and our test’s results</span>
               </a>
               <a href="#memory">
                 Open the memory <span>Search every finished call</span>

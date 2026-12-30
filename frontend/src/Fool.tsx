@@ -1,10 +1,10 @@
 // The visitor plays the scammer: an excuse, and the order in which to break into the account.
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { eventNames, language } from './api'
 import { Floor, Rope, Wave } from './canvas'
 import { attempt, excuses, knownOrder, steps, type Why } from './fool'
 import { chord, note } from './look/sound'
-import { Source } from './parts'
+import { Scams, Source } from './parts'
 import { equalPositions } from './stage'
 
 const reasons: Record<Why, [string, string]> = {
@@ -25,7 +25,7 @@ const reasons: Record<Why, [string, string]> = {
 
 const marks = (order: string[]) => order.map((type, i) => ({ id: `${type}${i}`, type, short: eventNames[type][0], long: eventNames[type][1], minute: null, when: `step ${i + 1}` }))
 
-export default function Fool() {
+export default function Fool({ act }: { act?: string }) {
   const [picked, setPicked] = useState(excuses[0].id)
   const [order, setOrder] = useState<string[]>([])
   const [made, setMade] = useState<{ n: number; excuse: string; order: string[] } | null>(null)
@@ -43,7 +43,7 @@ export default function Fool() {
     note(3 + steps.indexOf(type) * 2)
     change(order.includes(type) ? order.filter((x) => x !== type) : [...order, type])
   }
-  const call = () => {
+  const call = (order: string[]) => {
     const { caught } = attempt(excuse, order)
     chord(caught ? [0, 3, 5] : [2, 5, 7, 10], 0.1)
     setMade({ n: score.caught + score.through + 1, excuse: picked, order })
@@ -51,10 +51,19 @@ export default function Fool() {
     setTimeout(() => answer.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60)
   }
 
+  // The tour makes the call that worked before, and then the same one with two steps swapped.
+  useEffect(() => {
+    if (!act || !known) return
+    const mine = act === 'swap' ? [...known.slice(0, -2), known.at(-1)!, known.at(-2)!] : known
+    setOrder(mine)
+    call(mine)
+  }, [act])
+
   return (
     <section id="fool" className="part page">
       <Floor top colour="#1a0a08" lamp={['#7a2c1c', '#401510']} />
       <div className="w">
+        <Scams at="fool" />
         <h1>Try to fool it.</h1>
         <p className="lead">
           You are the scammer now. A customer trusts you and says yes to the bank. Choose the excuse you give them, then the order in which you
@@ -93,7 +102,7 @@ export default function Fool() {
           })}
         </div>
         <div className="buttons">
-          <button type="button" className="btn go" disabled={!order.length} onClick={call}>
+          <button type="button" className="btn go" disabled={!order.length} onClick={() => call(order)}>
             Make the call
           </button>
           {known && (

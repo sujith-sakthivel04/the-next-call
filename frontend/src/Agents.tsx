@@ -9,7 +9,7 @@ import { Source } from './parts'
 
 const MOVE = 1300 // milliseconds for each thing an agent does
 
-export default function Agents({ live }: { live: Live }) {
+export default function Agents({ live, act }: { live: Live; act?: string }) {
   const stops = useMemo(() => agentStops(live), [live])
   return (
     <section id="agents" className="part page">
@@ -20,7 +20,7 @@ export default function Agents({ live }: { live: Live }) {
           Four agents, one shared memory. They hand their work to each other through Meko, and this is the live run as they recorded it.
         </p>
       </div>
-      {stops.length ? <Board live={live} stops={stops} /> : <p className="w">What the agents did: {NOT_RECORDED}.</p>}
+      {stops.length ? <Board live={live} stops={stops} act={act} /> : <p className="w">What the agents did: {NOT_RECORDED}.</p>}
       <Source>
         Every cord comes from a step that an agent saved during the run. Quiet hours are left out, and steps outside Meko are in the agent’s
         own record. All of it is synthetic data.
@@ -29,7 +29,7 @@ export default function Agents({ live }: { live: Live }) {
   )
 }
 
-function Board({ live, stops }: { live: Live; stops: Stop[] }) {
+function Board({ live, stops, act }: { live: Live; stops: Stop[]; act?: string }) {
   const review = Math.max(0, stops.findIndex((s) => s.agent === 'review'))
   const [at, setAt] = useState(review) // it opens on the first review, where everything comes together
   const [step, setStep] = useState(99)
@@ -51,6 +51,14 @@ function Board({ live, stops }: { live: Live; stops: Stop[] }) {
     }, stop.quick ? MOVE * 0.35 : stop.agent ? MOVE : MOVE * 2.4)
     return () => clearTimeout(timer)
   }, [playing, at, now, stop, stops])
+
+  // The tour starts where the pattern is found, just before the approval.
+  useEffect(() => {
+    if (act !== 'play') return
+    setAt(Math.max(0, stops.findIndex((s) => s.agent === null) - 1))
+    setStep(0)
+    setPlaying(true)
+  }, [act])
 
   const go = (i: number) => {
     setPlaying(false)

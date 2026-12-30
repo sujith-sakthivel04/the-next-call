@@ -8,7 +8,7 @@ from .. import db, library, llm, policy, store
 from ..meko_client import MekoError
 from . import conversation, loader, playbook
 from .account import signals
-from .base import FAILURES, STOPS, NeedsReading, Run
+from .base import FAILURES, STOPS, NeedsReading, Run, agrees
 
 AGENT = "nextcall_learning"
 CLOSEST = 3
@@ -210,6 +210,8 @@ async def publish_lesson(meko, packs, lesson_id: str) -> str:
         supports = []
         for case_id in supporting:
             meta = (await agent.read_memory("finished", memory_ids[case_id]))["metadata"]
+            if not agrees(meta):
+                raise MekoError(f"the memory of {case_id} is not as the bank recorded it")
             with db.connect() as conn:
                 row = store.case(conn, case_id)
                 passed = row["passed_check"] if meta["passed_check"] is None else None

@@ -2,6 +2,9 @@ import { describe, expect, it } from 'vitest'
 import { agentStops, held, movesOf } from './agents'
 import type { ApiRun, Live } from './api'
 import { attempt, excuses, knownOrder, orderMatches } from './fool'
+import { about, example, impact } from './impact'
+import poison from './poison.json'
+import { told, verdicts } from './Poison'
 import { fateOf, stream, tally, type StreamData } from './stream'
 
 const run = (id: number, agent: string, case_id: string, steps: string[], more: Partial<ApiRun> = {}) =>
@@ -67,4 +70,21 @@ describe('the stream', () => {
     expect(tally(data, 56)).toEqual({ events: 2, calls: 1, caught: 0, missed: 1, false: 0 })
   })
   it('holds the whole stream', () => expect([stream.events.length, stream.calls.length]).toEqual([2000, 48]))
+})
+
+describe('poison its memory', () => {
+  it('has words for every attack and outcome', () => {
+    expect(poison.attacks.map((a) => a.id).sort()).toEqual(Object.keys(told).sort())
+    for (const a of poison.attacks) expect(verdicts[a.result]).toBeTruthy()
+  })
+})
+
+describe('your own bank', () => {
+  it('counts only takeovers that repeat a known scam', () => {
+    const r = impact(example)
+    expect([r.robbed, r.caught.value, r.missed]).toEqual([50, 25, 25])
+    expect(r.caught.low).toBeCloseTo(21)
+    expect(impact({ ...example, known: 0 }).money.value).toBe(0)
+  })
+  it('rounds estimates', () => expect([about(2.46), about(248.75), about(9950), about(0)]).toEqual(['2.5', '250', '10,000', '0']))
 })

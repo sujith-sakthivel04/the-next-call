@@ -22,8 +22,8 @@ Open http://localhost:8080 for the landing page, then **Open the app**. It opens
 and give it yourself. Your changes stay in your own copy. The answers are worked out again from the saved evidence
 each time.
 
-Two more pages to try first: **Agents** replays what each agent put into Meko and took out of it, and **Fool it** lets you
-play the scammer. **Stream** plays the 2,000 events; it shows results only once a finished live run is exported.
+**Take the two-minute tour** shows the best parts. **Agents** replays what each agent put into Meko and took out of it,
+**Fool it** lets you play the scammer or poison the shared memory, and **Impact** uses your own bank's numbers. **Stream** plays the 2,000 events; it shows results only once a finished live run is exported.
 
 ## How it works
 

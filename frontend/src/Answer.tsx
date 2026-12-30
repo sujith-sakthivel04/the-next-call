@@ -13,9 +13,10 @@ interface Props {
   onPick: (name: string) => void
   onTour: () => void
   touring: boolean
+  long?: boolean // the tour goes on through the other pages
 }
 
-export default function Answer({ story, calls, pick, onPick, onTour, touring }: Props) {
+export default function Answer({ story, calls, pick, onPick, onTour, touring, long }: Props) {
   const [line, setLine] = useState<string | null>(null) // only one call is off the hook at a time
   const [heard, setHeard] = useState<string[]>([])
   useEffect(() => {
@@ -55,7 +56,7 @@ export default function Answer({ story, calls, pick, onPick, onTour, touring }: 
         </div>
         {!touring && (
           <button type="button" className="btn go" onClick={onTour}>
-            Show me the whole story
+            {long ? 'Take the two-minute tour' : 'Show me the whole story'}
           </button>
         )}
       </div>

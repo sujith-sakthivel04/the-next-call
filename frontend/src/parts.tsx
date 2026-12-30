@@ -45,6 +45,18 @@ export function Choice<T extends string>({ label, options, value, onChange }: { 
 }
 
 /** Where a part's facts come from, and what it leaves out. */
+/** The two ways a visitor can attack: the bank, or what it remembers. */
+export const Scams = ({ at }: { at: 'fool' | 'poison' }) => (
+  <nav className="scams" aria-label="Ways to attack">
+    <a href="#fool" aria-current={at === 'fool' ? 'page' : undefined}>
+      Fool the agents
+    </a>
+    <a href="#poison" aria-current={at === 'poison' ? 'page' : undefined}>
+      Poison the memory
+    </a>
+  </nav>
+)
+
 export const Source = ({ children }: { children: ReactNode }) => <p className="source">{children}</p>
 
 /** Words in another language, then in English. */

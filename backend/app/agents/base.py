@@ -3,7 +3,7 @@ from dataclasses import dataclass, field
 
 from psycopg.types.json import Jsonb
 
-from .. import budget, db, llm, store
+from .. import budget, db, library, llm, store
 from ..meko_client import MekoError
 
 FAILURES = (MekoError, llm.GeminiError, llm.QuotaExhausted, budget.LimitReached)
@@ -19,6 +19,53 @@ def _part(body, key: str, kind: type, tool: str):
             or kind is list and not all(isinstance(row, dict) for row in found):
         raise MekoError(f"{tool} gave an answer in an unexpected form")
     return found
+
+
+def signals(events: list[dict]) -> list[dict]:
+    """Oldest first. Times are minutes before the case's latest event (no chat time is stored)."""
+    last = max((e["occurred_at"] for e in events if e["occurred_at"]), default=None)
+    return [{"id": e["id"], "type": e["type"], "minutes_before_chat":
+             e["minutes_before_chat"] if e["minutes_before_chat"] is not None
+             else int((last - e["occurred_at"]).total_seconds() // 60)} for e in events]
+
+
+def _ids(rows) -> list[tuple]:
+    return [(e["id"], e["type"], float(e["minutes_before_chat"])) for e in rows]
+
+
+def same_events(conn, case_id: str, events) -> bool:
+    """Are these the bank's own account events for this case?"""
+    return _ids(events) == _ids(signals(store.events(conn, case_id)))
+
+
+def same_checks(conn, case_id: str, meta: dict) -> bool:
+    """The same question asked, the same answers. The bank may not know yet whether the first one was passed."""
+    case, later = store.case(conn, case_id), store.follow_ups(conn, case_id)
+    return meta.get("check_question", case["check_question"]) == case["check_question"] \
+        and (None in (meta["passed_check"], case["passed_check"]) or meta["passed_check"] == case["passed_check"]) \
+        and [(f["question"], f["passed"]) for f in meta.get("follow_ups", ())] == \
+            [(f["question"], f["passed"]) for f in later]
+
+
+def same_summary(conn, case_id: str, summary) -> bool:
+    """Is this a summary the app itself saved for this case? Gemini reads it, so nobody else may write it."""
+    saved = {r["text"] for r in conn.execute("SELECT text FROM gemini_results WHERE purpose = 'summary' AND "
+                                             "subject_id = %s", (case_id,))} | {library.summaries().get(case_id)}
+    return summary in saved
+
+
+def agrees(meta) -> bool:
+    """Does what Meko holds about a finished case match the bank's own record of it?"""
+    if not isinstance(meta, dict) or meta.get("kind") != "past_case" or \
+            not all(k in meta for k in ("events", "passed_check", "summary")):
+        return False
+    case_id = str(meta.get("case_id"))
+    with db.connect() as conn:
+        known = conn.execute("SELECT outcome, incident FROM past_case_outcomes WHERE case_id = %s",
+                             (case_id,)).fetchone()
+        return known == {"outcome": meta.get("outcome"), "incident": meta.get("incident")} \
+            and same_events(conn, case_id, meta["events"]) and same_checks(conn, case_id, meta) \
+            and same_summary(conn, case_id, meta["summary"])
 
 
 class NeedsReading(Exception):
@@ -81,7 +128,7 @@ class Run:
             for hit in hits:
                 meta = hit["metadata"] if isinstance(hit.get("metadata"), dict) else {}
                 case_id = meta.get("case_id")
-                if not self._agrees(meta):
+                if not agrees(meta):
                     ignored.append(f"ignored memory {hit.get('id')}: it does not match the bank's record of a "
                                    "finished case")
                 elif case_id in good:
@@ -93,15 +140,6 @@ class Run:
                     self.step(line)
                 return list(good.values())[:limit]
             ask = min(ask * 3, MOST_HITS)
-
-    @staticmethod
-    def _agrees(meta: dict) -> bool:
-        if meta.get("kind") != "past_case" or not all(k in meta for k in ("events", "passed_check", "summary")):
-            return False
-        with db.connect() as conn:
-            known = conn.execute("SELECT outcome, incident FROM past_case_outcomes WHERE case_id = %s",
-                                 (str(meta.get("case_id")),)).fetchone()
-        return known == {"outcome": meta.get("outcome"), "incident": meta.get("incident")}
 
     async def read_memory(self, role: str, memory_id: str) -> dict:
         found = await self.meko.call("memory_get_by_id", {

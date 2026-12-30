@@ -6,12 +6,14 @@ import { ac, note, toggleSound } from './look/sound'
 import { clamp, still, t } from './look/util'
 import { Choice } from './parts'
 
-export type Page = 'calls' | 'agents' | 'stream' | 'fool' | 'memory' | 'questions' | 'decisions'
+export type Page = 'calls' | 'agents' | 'stream' | 'fool' | 'poison' | 'impact' | 'memory' | 'questions' | 'decisions'
 export const pages: [Page, string][] = [
   ['calls', 'Calls'],
   ['agents', 'Agents'],
   ['stream', 'Stream'],
   ['fool', 'Fool it'],
+  ['poison', 'Poison it'],
+  ['impact', 'Impact'],
   ['memory', 'Memory'],
   ['questions', 'Questions'],
   ['decisions', 'Decisions'],
@@ -90,11 +92,11 @@ export default function Header({ page, source, onSource, reset, onReset }: Props
           The Next Call
         </a>
         <nav ref={nav} aria-label="Pages">
-          {pages.map(([id, name]) => (
+          {pages.filter(([id]) => id !== 'poison').map(([id, name]) => (
             <a
               key={id}
               href={`#${id}`}
-              className={page === id ? 'at' : ''}
+              className={page === id || (page === 'poison' && id === 'fool') ? 'at' : ''}
               aria-current={page === id ? 'page' : undefined}
               onPointerEnter={(e) => {
                 over.current = e.currentTarget

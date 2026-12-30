@@ -6,7 +6,7 @@ from nextcall import compare
 
 from .. import db, frozen, llm, policy, store
 from ..meko_client import MekoError
-from .base import FAILURES, ODD, STOPS, Run
+from .base import FAILURES, ODD, STOPS, Run, agrees, same_checks, same_events, same_summary
 from .playbook import asks
 
 AGENT = "nextcall_review"
@@ -33,8 +33,12 @@ async def _signals(agent: Run, case_id: str) -> tuple[dict, dict, list[str]]:
         used.append(best_id)
     with db.connect() as conn:
         answered = len(store.follow_ups(conn, case_id))
+        right = same_events(conn, case_id, found["account_signals"]["events"]) and (
+            found["chat_finding"].get("steering") or same_summary(conn, case_id, found["chat_finding"]["summary"]))
     if len(found["account_signals"].get("follow_ups", ())) != answered:
         raise MekoError(f"the latest follow-up answer for {case_id} has not reached Meko")
+    if not right:
+        raise MekoError(f"the signals of {case_id} in Meko are not what the agents saved there")
     return found["account_signals"], found["chat_finding"], used
 
 
@@ -80,12 +84,37 @@ def _past(meta: dict) -> policy.PastCase:
 
 
 def _as_approved(meta: dict) -> bool:
-    """The lesson in Meko names the approval and only cases that this app has for it."""
+    """The lesson in Meko names the approval and only cases that this app has for it, as the bank recorded them."""
     with db.connect() as conn:
         approval = store.approval(conn, meta["lesson_id"])
         cases = set(store.supporting_ids(conn, meta["lesson_id"]))
-    named = {s.get("case_id") for s in meta.get("supports", ())}
-    return bool(approval) and meta.get("approval_id") == approval["id"] and bool(named) and named <= cases
+        named = {s.get("case_id") for s in meta.get("supports", ())}
+        if not approval or meta.get("approval_id") != approval["id"] or not named or not named <= cases:
+            return False
+        known = {p["id"]: p for p in store.past_cases(conn)}
+        return all(s["outcome"] == known[s["case_id"]]["outcome"] and s["incident"] == known[s["case_id"]]["incident"]
+                   and s["passed_check"] is not None and same_checks(conn, s["case_id"], s)
+                   and same_events(conn, s["case_id"], s["events"])
+                   for s in meta["supports"])
+
+
+async def _untouched(agent: Run, lessons: list[str]) -> None:
+    """Every finished case behind these lessons is still in Meko, as the bank recorded it. A changed one would only be
+    ignored, and a deleted one would simply not come back: either would silently blind the lesson."""
+    with db.connect() as conn:
+        behind = {c: store.memory_of(conn, "past_case", c) for i in lessons for c in store.supporting_ids(conn, i)}
+    for case_id, memory_id in behind.items():
+        if not memory_id:
+            continue                       # confirmed a moment ago: it is saved after it joins the lesson
+        try:
+            meta = (await agent.read_memory("finished", memory_id)).get("metadata")
+        except STOPS:
+            raise
+        except MekoError as e:
+            raise MekoError(f"the memory of {case_id}, which a lesson rests on, could not be read: {e}") from None
+        if not agrees(meta) or meta["case_id"] != case_id:
+            raise MekoError(f"the memory of {case_id}, which a lesson rests on, is not as the bank recorded it")
+    agent.step(f"checked the {len(behind)} finished cases behind {', '.join(lessons)}: unchanged in Meko")
 
 
 def pick_questions(results: list[dict]) -> dict[str, dict]:
@@ -176,6 +205,7 @@ async def run(meko, packs, model, case_id: str, notice: str = "something was pub
         if lessons and not possible:
             agent.step("no lesson is about this check and event order, so nothing was searched or compared")
         if passed_check and possible:
+            await _untouched(agent, possible)
             hits = await agent.closest_cases(query, CLOSEST)
             if len(hits) < CLOSEST:
                 raise llm.GeminiError(f"Meko returned {len(hits)} finished cases, not {CLOSEST}")

@@ -49,6 +49,13 @@ version 2, unchanged. Versions 3 and 4 were tried and failed (`comparison-decisi
   Gemini gives `human_review`, never a guess, and so does a published lesson that could apply but that Meko did not
   return. A slow model does not stop the API. Odd input gets 422 and a missing database 503. A step that was cut short
   can be sent again.
+- **A blinded memory.** Found while building the Poison page: a takeover behind a lesson that was changed or deleted in
+  Meko, a lesson whose cases were bent, or changed signals could turn "ask another question" into "keep monitoring"
+  without a trace. Now everything the review agent reads from Meko about a case must match the bank's own record, and
+  the cases behind a lesson are read again by id before each review. If not, a person looks. This was added after the
+  recorded run; replaying that run's review of Elena with it gives the same result. It adds one `memory_get_by_id` for
+  each case behind a lesson, no searches. It has not been run against live Meko, and it does not protect against
+  someone who can also change the bank's own database.
 - **Call limits.** The API stops after 100 Gemini calls and 100 Meko searches since its start (`GEMINI_CALL_LIMIT`,
   `MEKO_SEARCH_LIMIT`). `story.py` stops after 200 and 100 (`--gemini-limit`, `--search-limit`).
 
@@ -83,13 +90,17 @@ The recorded live run shows Meko's scores, the saved reasons, the event-order ch
 steps and what each Meko memory holds. The Decisions page explains one decision step by step. The Questions page draws `GET /checks`: which questions takeovers
 got past, and with which events. 
 
-Three pages show the whole thing working:
+These pages show the whole thing working, and the two-minute tour on the Calls page goes through them:
 
 - **Agents** replays the run: which agent put what into Meko, and who took it out, read from the steps each agent
   saved (`GET /runs`). A step the page does not know is left out of the map and still stands in the agent's record.
 - **Fool it** lets a visitor play the scammer. The excuses, the closest calls and Gemini's answers are saved ones from
   the final test (`scripts/20_fool_data.py`); only the event order is worked out in the browser, with the final test's
   rule. It makes no Meko or Gemini calls, and it shows the weak spot: two swapped steps get through.
+- **Poison the memory** (from the Fool it page) lets a visitor change, delete or add memories. The answers come from the
+  real review agent, run on a copy of what the recorded run left in Meko (`scripts/22_poison_data.py`, no calls).
+- **Impact** applies the final test's rates and their 95% ranges to a bank's own numbers. The first numbers are an
+  example.
 - **Stream** plays the 2,000 events. It shows no results until a finished live run is exported:
   `python scripts/21_stream_page.py data/stream/runs`, then build the frontend again. An unfinished run is refused.
 

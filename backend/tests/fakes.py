@@ -66,6 +66,8 @@ class FakeMeko:
             start = (args.get("page", 1) - 1) * args["page_size"]
             return {"memories": rows[start:start + args["page_size"]], "total": len(rows)}
         if tool == "memory_get_by_id":
+            if args["memory_id"] not in self.memories:
+                raise MekoError("memory_get_by_id failed: no such memory")
             m = self.memories[args["memory_id"]]
             return self._reply(tool, id=args["memory_id"], memory=m["text"], metadata=m["metadata"])
         if tool == "memory_search":
