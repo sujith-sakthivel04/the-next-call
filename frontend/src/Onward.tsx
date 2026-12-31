@@ -2,6 +2,7 @@
 import type { Page } from './Header'
 
 const stops: [Page | '', string, string][] = [
+  ['dial', 'Dial anything', 'Everything this app can do, on one telephone'],
   ['agents', 'Watch the agents work', 'Everything they put into Meko, step by step'],
   ['stream', '2,000 events', 'Sixteen days at one bank, call by call'],
   ['fool', 'Try to fool it', 'Play the scammer, and see what gives you away'],

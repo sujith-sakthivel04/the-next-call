@@ -3,9 +3,12 @@ import { flushSync } from 'react-dom'
 import { liveCalls, liveStory, type Source } from './api'
 import Agents from './Agents'
 import Answer from './Answer'
+import Arrive, { type Asked } from './Arrive'
 import Compare from './Compare'
 import Decide, { type Change } from './Decide'
 import Decisions from './Decisions'
+import Dial, { DialButton, type OnGo } from './Dial'
+import { markTried } from './dial'
 import Drawer, { type Opened } from './Drawer'
 import Fool from './Fool'
 import Stream from './Stream'
@@ -38,6 +41,7 @@ export default function App({ start = 'sample' }: { start?: Source }) {
   const [chosen, setChosen] = useState<string | null>(null)
   const [found, setFound] = useState(false)
   const [opened, setOpened] = useState<Omit<Opened, 'call'> & { id: string } | null>(null)
+  const [asked, setAsked] = useState<Asked | null>(null) // what was dialled last
   const live = useLive(source)
 
   // The one place the two sources meet: exactly one of them is on screen.
@@ -80,10 +84,31 @@ export default function App({ start = 'sample' }: { start?: Source }) {
     mood.colours = page === 'questions' ? EMBER : DEEP
     mood.heat = 0
     if (tour.stop && (tour.stop.page ?? 'calls') !== page) tour.quit()
+    if (asked && asked.go.page !== page) setAsked(null)
   }, [page])
   useEffect(() => {
     if (tour.stop) setFound(!!tour.stop.search || tour.stop.part === 'compare')
   }, [tour.stop?.part, tour.stop?.search])
+
+  const arrived = asked && asked.go.page === page && story && calls && !tour.stop ? asked : null
+  const act = tour.stop?.act ?? arrived?.go.act
+  // What the calls page does by itself when it was dialled. The other pages get `act`.
+  useEffect(() => {
+    if (!arrived || page !== 'calls') return
+    if (arrived.go.act === 'search') setFound(true)
+    if (arrived.go.act === 'whole' && calls!.open[0]) open(calls!.open[0].item.id)
+    if (arrived.go.act === 'tour') {
+      setAsked(null)
+      tour.start()
+    }
+  }, [arrived?.n])
+  const onGo: OnGo = (line, go) => {
+    markTried(line.digit)
+    tour.quit()
+    const wanted = go.act === 'sample' ? 'sample' : 'live'
+    if (source !== wanted) onSource(wanted)
+    setAsked({ n: (asked?.n ?? 0) + 1, line, go })
+  }
 
   function onToggle(id: string, on: boolean, name: string) {
     // `on` is the state wanted: true turns a switched-off memory back on.
@@ -130,7 +155,9 @@ export default function App({ start = 'sample' }: { start?: Source }) {
       />
       <main>
         <Safe key={`${source} ${page}`}>
-        {!story || !calls ? (
+        {page === 'dial' ? (
+          <Dial onGo={onGo} />
+        ) : !story || !calls ? (
           <LiveStatus error={live.error} onRetry={live.retry} />
         ) : page === 'memory' ? (
           <Memory story={story} past={calls.past} live={live.live} onOpen={onOpen} />
@@ -146,13 +173,13 @@ export default function App({ start = 'sample' }: { start?: Source }) {
               </div>
             </section>
           ) : page === 'agents' ? (
-            <Agents live={live.live} act={tour.stop?.act} />
+            <Agents live={live.live} act={act} />
           ) : page === 'stream' ? (
             <Stream />
           ) : page === 'fool' ? (
-            <Fool act={tour.stop?.act} />
+            <Fool act={act} />
           ) : page === 'poison' ? (
-            <Poison act={tour.stop?.act} />
+            <Poison act={act} />
           ) : page === 'impact' ? (
             <Impact />
           ) : page === 'questions' ? (
@@ -200,7 +227,7 @@ export default function App({ start = 'sample' }: { start?: Source }) {
           </>
         )}
         </Safe>
-        {story && calls && (page === 'calls' || page === 'memory' || live.live) && <Onward page={page} />}
+        {story && calls && page !== 'dial' && (page === 'calls' || page === 'memory' || live.live) && <Onward page={page} />}
       </main>
       {source === 'live' && live.live && live.error && (
         <p role="alert" className="alert">
@@ -219,6 +246,8 @@ export default function App({ start = 'sample' }: { start?: Source }) {
           </button>
         </div>
       )}
+      {arrived?.go.hint && <Arrive key={arrived.n} asked={arrived} onGo={onGo} onClose={() => setAsked(null)} />}
+      {!arrived && !tour.stop && page !== 'dial' && <DialButton />}
       {opened && openCall && (
         <Safe key={opened.id}>
           <Drawer opened={{ ...opened, call: openCall }} busy={live.busy} onClose={shut} onToggle={onToggle} />

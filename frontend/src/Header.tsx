@@ -6,8 +6,9 @@ import { ac, note, toggleSound } from './look/sound'
 import { clamp, still, t } from './look/util'
 import { Choice } from './parts'
 
-export type Page = 'calls' | 'agents' | 'stream' | 'fool' | 'poison' | 'impact' | 'memory' | 'questions' | 'decisions'
+export type Page = 'dial' | 'calls' | 'agents' | 'stream' | 'fool' | 'poison' | 'impact' | 'memory' | 'questions' | 'decisions'
 export const pages: [Page, string][] = [
+  ['dial', 'Dial anything'],
   ['calls', 'Calls'],
   ['agents', 'Agents'],
   ['stream', 'Stream'],
@@ -92,7 +93,7 @@ export default function Header({ page, source, onSource, reset, onReset }: Props
           The Next Call
         </a>
         <nav ref={nav} aria-label="Pages">
-          {pages.filter(([id]) => id !== 'poison').map(([id, name]) => (
+          {pages.filter(([id]) => id !== 'poison' && id !== 'dial').map(([id, name]) => (
             <a
               key={id}
               href={`#${id}`}
