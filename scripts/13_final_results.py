@@ -63,7 +63,7 @@ def errors(v, ids, kinds):
 
 L = []; w = L.append; esc = lambda x: str(x).replace("|", "/").replace("\n", " ")
 w("# Final test results (global set: en, es, fr, zh)\n")
-w(f"Run once after tag `frozen-final` (`4a28196`). 66 chats, 80 past cases in a fresh Meko datapack (`{dpk['datapack_id']}`), `gemini-2.5-flash`, temperature 0. Nothing was changed after seeing any score. Labels were read only after all 66 outputs were saved.\n")
+w(f"Run once after tag `frozen-final` (`04fd336`). 66 chats, 80 past cases in a fresh Meko datapack (`{dpk['datapack_id']}`), `gemini-2.5-flash`, temperature 0. Nothing was changed after seeing any score. Labels were read only after all 66 outputs were saved.\n")
 w(f"## Verdict: {'PASS' if PASS else 'FAIL'}\n")
 for t, ok, n in rules: w(f"- {'PASS' if ok else 'FAIL'}: {t} ({n})")
 w("\n## Scores (20 coached, 40 innocent: 20 ordinary + 20 lookalike). Score = caught minus flagged\n")

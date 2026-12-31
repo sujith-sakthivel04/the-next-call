@@ -220,3 +220,5 @@ mobile app, user accounts, model training. Ask Sujith before adding any feature.
 - Write tests for the policy, two-case rule, duplicate handling and memory removal.
 - Keep files small and names plain. Sujith must be able to explain every part.
 - Sujith's machine is Windows. Give PowerShell commands.
+
+Commit messages carry no co-author, session or "generated with" lines.

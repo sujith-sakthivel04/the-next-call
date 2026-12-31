@@ -7,8 +7,8 @@ The 33 Phase 0 chats are development data.
 
 - Chats are `data/global/chats` (66 chats, en, es, fr, zh). Memory is all 80 cases in `data/global/past`.
   `data/final` is retired and was never scored.
-- The v2 decision code was committed (`dc93e1a`) before any held-out data existed (`247ba64`, then the global
-  set `0319e4b`). The global set is the same cases rewritten in new languages. The session that wrote them could
+- The v2 decision code was committed (`c99b6d0`) before any held-out data existed (`e515e31`, then the global
+  set `2840ca2`). The global set is the same cases rewritten in new languages. The session that wrote them could
   see `CLAUDE.md`, including the design. So the set is not blind to the design.
 - Two text fixes were made before the run: `c40` "je suis passée" became "je suis passé", and `c46`
   "Simón." became "Sí.". The global leak check was rerun and passes (`eval/global_leak_check_output.txt`).

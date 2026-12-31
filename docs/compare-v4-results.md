@@ -1,6 +1,6 @@
 # Comparison v4: results
 
-**FAIL.** Run once with the committed code, prompt and cases (`0d74a54`), under `compare-v4-protocol.md`.
+**FAIL.** Run once with the committed code, prompt and cases (`4e0d307`), under `compare-v4-protocol.md`.
 All answers came from `gemini-3.5-flash-lite`. v4 was not edited or rerun. No Meko calls.
 `frozen-v4` was not tagged. The regression check, and the Elena and Daniel run, did not happen.
 

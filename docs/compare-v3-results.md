@@ -1,6 +1,6 @@
 # Comparison v3: results
 
-**FAIL.** Run once with the committed code, prompt and cases (`a0f4989`), under `compare-v3-protocol.md`.
+**FAIL.** Run once with the committed code, prompt and cases (`7f9a036`), under `compare-v3-protocol.md`.
 All answers came from `gemini-3.5-flash-lite`. v3 was not edited or rerun. No Meko calls.
 The regression check, and the Elena and Daniel run, did not happen.
 

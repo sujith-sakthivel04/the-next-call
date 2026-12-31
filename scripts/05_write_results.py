@@ -42,7 +42,7 @@ def tok(v): return sum(rows[k][v]["prompt_tokens"] for k in rows), sum(rows[k][v
 
 L = []; w = L.append
 w("# Phase 0 results\n")
-w(f"Run once on {len(rows)} chats. Model `{raw['model']}`, temperature {raw['temperature']}, same prompt for every Gemini version. Chats, prompts and thresholds were frozen and committed before this run (`bb9e176`).\n")
+w(f"Run once on {len(rows)} chats. Model `{raw['model']}`, temperature {raw['temperature']}, same prompt for every Gemini version. Chats, prompts and thresholds were frozen and committed before this run (`475c3a7`).\n")
 w(f"## Verdict: {'PASS' if PASS else 'FAIL'}\n")
 for t, x in cond: w(f"- {'PASS' if x else 'FAIL'}: {t}")
 w("")

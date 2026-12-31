@@ -1,6 +1,6 @@
 # Final test results (global set: en, es, fr, zh)
 
-Run once after tag `frozen-final` (`4a28196`). 66 chats, 80 past cases in a fresh Meko datapack (`029a92a2-2bbc-4e15-89ca-4d43b73ac080`), `gemini-2.5-flash`, temperature 0. Nothing was changed after seeing any score. Labels were read only after all 66 outputs were saved.
+Run once after tag `frozen-final` (`04fd336`). 66 chats, 80 past cases in a fresh Meko datapack (`029a92a2-2bbc-4e15-89ca-4d43b73ac080`), `gemini-2.5-flash`, temperature 0. Nothing was changed after seeing any score. Labels were read only after all 66 outputs were saved.
 
 ## Verdict: PASS
 

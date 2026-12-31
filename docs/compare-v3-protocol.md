@@ -22,7 +22,7 @@ The run script and, later, the app call the same function, `compare.judge_v3`.
 
 ## Changes made before any v3 call
 
-The first committed version (`8deb897`) wanted an exact copy of the words and the exact `case_id`, and sent a
+The first committed version (`7ec14f4`) wanted an exact copy of the words and the exact `case_id`, and sent a
 case to `human_review` on any failed comparison. Both rules above replaced those before any Gemini or Meko
 call of v3 was made. Nothing had been run or scored.
 

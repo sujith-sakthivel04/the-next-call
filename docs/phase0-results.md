@@ -1,6 +1,6 @@
 # Phase 0 results
 
-Run once on 33 chats. Model `gemini-2.5-flash`, temperature 0.0, same prompt for every Gemini version. Chats, prompts and thresholds were frozen and committed before this run (`bb9e176`).
+Run once on 33 chats. Model `gemini-2.5-flash`, temperature 0.0, same prompt for every Gemini version. Chats, prompts and thresholds were frozen and committed before this run (`475c3a7`).
 
 ## Verdict: FAIL
 
