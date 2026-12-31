@@ -5,10 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="54 customers all say yes. 20 are being robbed. A bank whose agents remember which checks were fooled."
+      content="Scammers tell bank customers to say yes. The Next Call helps a bank remember who was told to, and ask again."
     />
     <meta name="theme-color" content="#02302f" />
-    <link rel="icon" href="data:," />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="The Next Call" />
+    <meta property="og:description" content="Scammers tell bank customers to say yes. The Next Call helps a bank remember, and ask again." />
+    <meta property="og:url" content="https://the-next-call-production.up.railway.app/" />
+    <meta property="og:image" content="https://the-next-call-production.up.railway.app/preview.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The Next Call: phone lines, some tied together in red" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2304110f'/%3E%3Cg transform='rotate(-38 16 16) translate(8 3)' fill='%23ff7a59'%3E%3Cpath d='M7 5C1 11 1 15 7 21' fill='none' stroke='%23ff7a59' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='8.600' cy='5' r='4'/%3E%3Ccircle cx='8.600' cy='21' r='4'/%3E%3C/g%3E%3C/svg%3E"
+    />
     <title>The Next Call</title>
   </head>
   <body>
@@ -33,7 +45,7 @@
         >The Next Call</a
       >
       <nav aria-label="Sections">
-        <a href="#guess" data-for="guess cmp">Try it</a><a href="#how" data-for="how clues">How it works</a
+        <a href="#guess" data-for="guess cmp">Try it</a><a href="#how" data-for="how clues run">How it works</a
         ><a href="#city" data-for="city">Tutorial</a><a href="#limits" data-for="limits">Limits</a>
       </nav>
       <span id="time"><span></span><span>Ringing</span></span
@@ -45,7 +57,7 @@
     </header>
     <div id="sheet">
       <a href="#top">Start</a><a href="#guess">Try it</a><a href="#how">How it works</a
-      ><a href="#clues">Two clues</a><a href="#city">Tutorial</a><a href="#limits">Limits</a
+      ><a href="#clues">Two clues</a><a href="#run">2,000 events</a><a href="#city">Tutorial</a><a href="#limits">Limits</a
       ><a href="/app/">Open the app</a>
     </div>
     <canvas id="cord" aria-hidden="true"></canvas><button id="tug" aria-label="Go to the next part"></button>
@@ -75,6 +87,10 @@
       <div id="pick">
         <h2>A customer is calling.</h2>
         <div>
+          <p>
+            Scammers tell bank customers to say yes. The Next Call gives a bank’s agents one shared memory, so they
+            know when to ask again.
+          </p>
           <button class="btn go" id="up">Pick up</button
           ><button class="btn" id="hush">Pick up without sound</button>
         </div>
@@ -229,6 +245,27 @@
         <div><b class="f">14</b><br />of 40 innocent customers questioned</div>
         <small>Worked out afterwards, from the saved answers of the same test.</small>
       </div>
+      <a class="more" href="#run"><i></i>Next: sixteen days, run live</a>
+    </section>
+
+    <section id="run" class="stage">
+      <canvas aria-hidden="true"></canvas>
+      <div class="w">
+        <h2 class="rise">2,000 events, live.</h2>
+        <p class="lead">
+          Sixteen days at one made-up bank. 48 customers call, 16 of them are being robbed, and all of them pass
+          the check.
+        </p>
+      </div>
+      <div id="sum" class="w">
+        <div><b class="c"><i>11</i> of 16</b><br />takeovers caught before the money left</div>
+        <div><b class="f"><i>3</i> of 32</b><br />genuine customers asked once more</div>
+        <p>
+          The 5 it missed came before it had a lesson about that scam. We wrote these events ourselves, and a
+          script approved the lessons.
+          <a href="/app/#stream">See the whole run</a>
+        </p>
+      </div>
       <a class="more" href="#city"><i></i>Next: take a call yourself</a>
     </section>
 
@@ -292,7 +329,7 @@
           <h3>Go back to</h3>
           <a href="#top">The 54 lines</a><a href="#guess">Could you tell?</a
           ><a href="#cmp">Drag memory across</a><a href="#how">Three calls become one</a
-          ><a href="#clues">Two clues</a><a href="#limits">What it gets wrong</a>
+          ><a href="#clues">Two clues</a><a href="#run">2,000 events, live</a><a href="#limits">What it gets wrong</a>
         </div>
         <div>
           <h3>About the test</h3>

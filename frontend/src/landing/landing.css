@@ -249,13 +249,22 @@ h1 span {
   text-wrap: balance;
 }
 #pick div {
-  padding-top: min(11vh, 90px);
+  width: 100%;
+  padding-top: min(7vh, 58px);
   display: flex;
   flex-wrap: wrap;
   gap: 16px;
   justify-content: center;
   align-items: start;
   align-content: start;
+}
+#pick p {
+  flex: 0 0 100%;
+  margin-bottom: min(2vh, 14px);
+  padding-inline: max(18px, calc(50% - 17em));
+  font-size: clamp(18px, min(1.8vw, 3.2vh), 28px);
+  line-height: 1.3;
+  text-wrap: balance;
 }
 .go {
   min-height: 66px;
@@ -529,6 +538,49 @@ h1 span {
 }
 #sides p {
   line-height: 1.25;
+}
+
+/* the live run */
+#sum {
+  margin-top: auto;
+  margin-bottom: 8px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.25fr;
+  gap: 4px 4vw;
+  align-items: end;
+  line-height: 1.25;
+}
+#sum b {
+  font:
+    800 clamp(30px, min(4.4vw, 8vh), 72px)/1.05 'Anybody Variable',
+    sans-serif;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+}
+#sum i {
+  font-style: normal;
+}
+#sum .c {
+  color: var(--hot);
+}
+#sum .f {
+  color: var(--sun);
+}
+#sum p {
+  font-size: 17px;
+}
+#sum a {
+  white-space: nowrap;
+}
+@media (max-width: 860px) {
+  #sum {
+    grid-template-columns: 1fr 1fr;
+    font-size: 17px;
+  }
+  #sum p {
+    grid-column: 1 / -1;
+    margin-top: 6px;
+  }
 }
 
 /* two clues */

@@ -15,6 +15,7 @@ import { mood } from './look/loop'
 import { DEEP, EMBER } from './look/silk'
 import Impact from './Impact'
 import Memory from './Memory'
+import Onward from './Onward'
 import Poison from './Poison'
 import Questions from './Questions'
 import Remember from './Remember'
@@ -48,20 +49,27 @@ export default function App({ start = 'sample' }: { start?: Source }) {
   useEffect(() => {
     const go = () => {
       setPage(pageNow())
+      setOpened(null)
       scrollTo({ top: 0, behavior: 'instant' })
     }
+    const back = () => setOpened(null)
+    // Pages start at their top, and closing a call must not move the page behind it.
+    history.scrollRestoration = 'manual'
     const key = (e: KeyboardEvent) => {
       if (!/^[1-4]$/.test(e.key) || e.ctrlKey || e.metaKey || e.altKey || (e.target as Element).closest('input,[role=dialog]')) return
       document.getElementById(PARTS[+e.key - 1])?.scrollIntoView({ behavior: 'smooth' })
     }
     addEventListener('hashchange', go)
+    addEventListener('popstate', back)
     addEventListener('keydown', key)
     return () => {
       removeEventListener('hashchange', go)
+      removeEventListener('popstate', back)
       removeEventListener('keydown', key)
     }
   }, [])
   useEffect(() => {
+    document.title = page === 'calls' ? 'The Next Call' : `${pages.find(([id]) => id === page)![1]} · The Next Call`
     mood.colours = page === 'questions' ? EMBER : DEEP
     mood.heat = 0
     if (tour.stop && (tour.stop.page ?? 'calls') !== page) tour.quit()
@@ -86,9 +94,16 @@ export default function App({ start = 'sample' }: { start?: Source }) {
     forget()
   }
 
-  const open = (id: string, e?: { clientX: number; clientY: number }, compared?: string) =>
+  const open = (id: string, e?: { clientX: number; clientY: number }, compared?: string) => {
+    // An open call is a step in the browser's history, so Back closes it and stays on the page.
+    if (!opened) history.pushState({ call: id }, '')
     // Opened from the keyboard there is no place, so it opens from the middle.
     setOpened({ id, x: e?.clientX || innerWidth / 2, y: e?.clientY || innerHeight / 2, compared })
+  }
+  const shut = () => {
+    setOpened(null)
+    if (history.state?.call) history.back()
+  }
   const onOpen = (call: Call, e?: { clientX: number; clientY: number }) => open(call.item.id, e)
   const openCall = opened && [...(calls?.open ?? []), ...(calls?.past ?? [])].find((c) => c.item.id === opened.id)
 
@@ -174,37 +189,9 @@ export default function App({ start = 'sample' }: { start?: Source }) {
               }}
               onToggle={onToggle}
             />
-            <nav className="part onward" aria-label="Go on">
-              <a href="#agents">
-                Watch the agents work <span>Everything they put into Meko, step by step</span>
-              </a>
-              <a href="#stream">
-                2,000 events <span>Sixteen days at one bank, call by call</span>
-              </a>
-              <a href="#fool">
-                Try to fool it <span>Play the scammer, and see what gives you away</span>
-              </a>
-              <a href="#poison">
-                Poison its memory <span>Change what the agents remember, and see if they notice</span>
-              </a>
-              <a href="#impact">
-                What about your bank? <span>Your numbers, and our test’s results</span>
-              </a>
-              <a href="#memory">
-                Open the memory <span>Search every finished call</span>
-              </a>
-              <a href="#questions">
-                See which question is wearing out <span>One rope for each question</span>
-              </a>
-              <a href="#decisions">
-                Replay a decision <span>Step by step, as the agents saved it</span>
-              </a>
-              <a href="/">
-                Back to the front page <span>And the 54 calls of the test</span>
-              </a>
-            </nav>
           </>
         )}
+        {story && calls && (page === 'calls' || page === 'memory' || live.live) && <Onward page={page} />}
       </main>
       {source === 'live' && live.live && live.error && (
         <p role="alert" className="alert">
@@ -223,7 +210,7 @@ export default function App({ start = 'sample' }: { start?: Source }) {
           </button>
         </div>
       )}
-      {opened && openCall && <Drawer opened={{ ...opened, call: openCall }} busy={live.busy} onClose={() => setOpened(null)} onToggle={onToggle} />}
+      {opened && openCall && <Drawer opened={{ ...opened, call: openCall }} busy={live.busy} onClose={shut} onToggle={onToggle} />}
       <p className="sr" aria-live="polite">
         {story?.open.map((c) => `${c.name}: ${c.result.toLowerCase()}. `).join('')}
       </p>

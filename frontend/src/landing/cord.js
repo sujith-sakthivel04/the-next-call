@@ -24,6 +24,7 @@ const STOPS = [
   ['cmp', 'Drag memory across'],
   ['how', 'Three calls become one'],
   ['clues', 'Two clues'],
+  ['run', 'Sixteen days, run live'],
   ['city', 'Take a call yourself'],
   ['limits', 'What it gets wrong'],
   ['end', 'One more call'],

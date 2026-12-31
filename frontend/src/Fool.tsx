@@ -23,7 +23,8 @@ const reasons: Record<Why, [string, string]> = {
   ],
 }
 
-const marks = (order: string[]) => order.map((type, i) => ({ id: `${type}${i}`, type, short: eventNames[type][0], long: eventNames[type][1], minute: null, when: `step ${i + 1}` }))
+const marks = (order: string[]) =>
+  order.map((type, i) => ({ id: `${type}${i}`, type, short: eventNames[type][0], long: eventNames[type][1], minute: null, when: `step ${i + 1}` }))
 
 export default function Fool({ act }: { act?: string }) {
   const [picked, setPicked] = useState(excuses[0].id)
@@ -33,7 +34,12 @@ export default function Fool({ act }: { act?: string }) {
   const answer = useRef<HTMLDivElement>(null)
   const excuse = excuses.find((e) => e.id === picked)!
   const known = knownOrder(excuse)
-  const result = made && attempt(excuses.find((e) => e.id === made.excuse)!, made.order)
+  const result =
+    made &&
+    attempt(
+      excuses.find((e) => e.id === made.excuse)!,
+      made.order,
+    )
 
   const change = (next: string[]) => {
     setOrder(next)
@@ -66,55 +72,60 @@ export default function Fool({ act }: { act?: string }) {
         <Scams at="fool" />
         <h1>Try to fool it.</h1>
         <p className="lead">
-          You are the scammer now. A customer trusts you and says yes to the bank. Choose the excuse you give them, then the order in which you
-          break into their account.
+          You are the scammer now. A customer trusts you and says yes to the bank. Choose the excuse you give them, then the order in which you break into their
+          account.
         </p>
-        <h2 className="again">Tell them what to say</h2>
-        <div className="excuses" role="group" aria-label="Excuse">
-          {excuses.map((e) => (
-            <button
-              key={e.id}
-              type="button"
-              aria-pressed={e.id === picked}
-              onClick={() => {
-                note(8)
-                setPicked(e.id)
-                setMade(null)
-              }}
-            >
-              <span lang={e.lang}>“{e.text}”</span>
-              {e.english && <span className="english">{e.english}</span>}
-              <small>{language(e.lang)}</small>
-            </button>
-          ))}
-        </div>
-        <h2 className="again">Break in, step by step</h2>
-        <p className="lead">Press the steps in the order you want. Press one again to take it out.</p>
-        <div className="breakin" role="group" aria-label="Steps">
-          {steps.map((type) => {
-            const n = order.indexOf(type) + 1
-            return (
-              <button key={type} type="button" aria-pressed={n > 0} onClick={() => press(type)}>
-                <b>{n || ''}</b>{' '}
-                {eventNames[type][1]}
+        <div className="plan">
+          <div>
+            <h2 className="again">Tell them what to say</h2>
+            <div className="excuses" role="group" aria-label="Excuse">
+              {excuses.map((e) => (
+                <button
+                  key={e.id}
+                  type="button"
+                  aria-pressed={e.id === picked}
+                  onClick={() => {
+                    note(8)
+                    setPicked(e.id)
+                    setMade(null)
+                  }}
+                >
+                  <span lang={e.lang}>“{e.text}”</span>
+                  {e.english && <span className="english">{e.english}</span>}
+                  <small>{language(e.lang)}</small>
+                </button>
+              ))}
+            </div>
+          </div>
+          <div>
+            <h2 className="again">Break in, step by step</h2>
+            <p className="lead">Press the steps in the order you want. Press one again to take it out.</p>
+            <div className="breakin" role="group" aria-label="Steps">
+              {steps.map((type) => {
+                const n = order.indexOf(type) + 1
+                return (
+                  <button key={type} type="button" aria-pressed={n > 0} onClick={() => press(type)}>
+                    <b>{n || ''}</b> {eventNames[type][1]}
+                  </button>
+                )
+              })}
+            </div>
+            <div className="buttons">
+              <button type="button" className="btn go" disabled={!order.length} onClick={() => call(order)}>
+                Make the call
               </button>
-            )
-          })}
-        </div>
-        <div className="buttons">
-          <button type="button" className="btn go" disabled={!order.length} onClick={() => call(order)}>
-            Make the call
-          </button>
-          {known && (
-            <button type="button" className="btn" onClick={() => (note(6), change(known))}>
-              Use the steps that worked before
-            </button>
-          )}
-          {order.length > 1 && (
-            <button type="button" className="btn" onClick={() => (note(4), change([...order.slice(0, -2), order.at(-1)!, order.at(-2)!]))}>
-              Swap the last two
-            </button>
-          )}
+              {known && (
+                <button type="button" className="btn" onClick={() => (note(6), change(known))}>
+                  Use the steps that worked before
+                </button>
+              )}
+              {order.length > 1 && (
+                <button type="button" className="btn" onClick={() => (note(4), change([...order.slice(0, -2), order.at(-1)!, order.at(-2)!]))}>
+                  Swap the last two
+                </button>
+              )}
+            </div>
+          </div>
         </div>
       </div>
       <div ref={answer} className="verdict-of" aria-live="polite">
@@ -163,9 +174,9 @@ export default function Fool({ act }: { act?: string }) {
         )}
       </div>
       <Source>
-        The excuses are real replies from our final test, all synthetic. For each one, the closest calls and Gemini’s answers were saved during
-        the test and are not asked again when you change the steps. Only the order is checked now. Here one matching takeover is enough, as in
-        the test. The app itself needs two and a person’s approval.
+        The excuses are real replies from our final test, all synthetic. For each one, the closest calls and Gemini’s answers were saved during the test and are
+        not asked again when you change the steps. Only the order is checked now. Here one matching takeover is enough, as in the test. The app itself needs two
+        and a person’s approval.
       </Source>
     </section>
   )

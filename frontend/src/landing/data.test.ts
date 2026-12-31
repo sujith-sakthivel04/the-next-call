@@ -1,5 +1,8 @@
 import { expect, test } from 'vitest'
 import page from '../../index.html?raw'
+import { after } from '../Onward'
+import { pages } from '../Header'
+import { stream, tally } from '../stream'
 import data from './data.json'
 
 type Row = (string | number)[]
@@ -29,4 +32,22 @@ test('the page keeps its limits, its link to the app, and no inline script', () 
   expect(page).toContain('Every customer, call and bank here is made up')
   expect(page).toContain('href="/app/"')
   expect(page).not.toMatch(/<script(?![^>]*src=)/) // the public demo's security rules refuse one
+})
+
+test('the live run on the page is the saved one', () => {
+  const { result, calls, events } = stream
+  const n = tally(stream, Infinity)
+  const robbed = Object.values(result!.cases).filter((c) => c.takeover).length
+  expect([events.length, calls.length, robbed]).toEqual([2000, 48, 16])
+  expect(page).toContain(`<i>${n.caught}</i> of ${robbed}`)
+  expect(page).toContain(`<i>${n.false}</i> of ${calls.length - robbed}`)
+  // every miss came before the lesson
+  expect(result!.known_caught).toBe(result!.known)
+  expect(page).toContain(`The ${robbed - n.caught} it missed came before it had a lesson`)
+  expect(robbed - result!.known).toBe(robbed - n.caught)
+})
+
+test('every page of the app leads on to another one', () => {
+  for (const [id] of pages) for (const stop of after(id)) expect(stop).toBeDefined()
+  expect(after('calls').map(([id]) => id)).toEqual([...pages.map(([id]) => id).filter((id) => id !== 'calls'), ''])
 })

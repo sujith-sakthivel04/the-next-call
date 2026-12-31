@@ -774,6 +774,10 @@ button.who:hover strong {
   border-color: var(--hot);
 }
 
+.onward h3 {
+  margin-bottom: 4px;
+}
+
 /* one whole call */
 .drawer {
   position: fixed;
@@ -1732,9 +1736,9 @@ summary {
 }
 .excuses button {
   text-align: left;
-  padding: 16px 0 16px 18px;
+  padding: min(1.4vh, 16px) 0 min(1.4vh, 16px) 18px;
   border-left: 4px solid rgba(255, 244, 220, 0.3);
-  margin: 10px 0;
+  margin: 5px 0;
   line-height: 1.25;
   font-size: 21px;
   overflow-wrap: anywhere;
@@ -1764,18 +1768,52 @@ summary {
 .excuses [aria-pressed='true'] > span:first-child {
   color: var(--sun);
 }
+/* the choice and the button that uses it should fit in one window */
+.part:is(#fool, #poison) .w h2.again {
+  margin-top: min(4vh, 40px);
+  font-size: clamp(26px, min(3vw, 5vh), 46px);
+}
+@media (min-width: 861px) {
+  .part:is(#fool, #poison) h1 {
+    font-size: min(5.6vw, 8.4vh, 92px);
+  }
+}
+@media (max-height: 700px) {
+  #fool .breakin button {
+    min-height: 46px;
+  }
+  #fool .breakin b {
+    width: 32px;
+    height: 32px;
+    font-size: 18px;
+  }
+  #fool .buttons {
+    margin-top: 12px;
+  }
+}
+@media (min-width: 1000px) {
+  .plan {
+    display: grid;
+    grid-template-columns: 1.25fr 1fr;
+    gap: 0 5vw;
+  }
+  .plan .excuses {
+    grid-template-columns: 1fr 1fr;
+    gap: 0 30px;
+  }
+}
 .breakin {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 18px;
+  gap: 10px;
+  margin-top: 12px;
 }
 .breakin button {
   display: flex;
   align-items: center;
   gap: 12px;
-  min-height: 62px;
-  padding: 8px 24px 8px 10px;
+  min-height: 54px;
+  padding: 5px 22px 5px 7px;
   border-radius: 31px;
   border: 2px solid rgba(255, 244, 220, 0.6);
   font-weight: 600;
@@ -1793,8 +1831,8 @@ summary {
   display: grid;
   place-items: center;
   flex: none;
-  width: 42px;
-  height: 42px;
+  width: 38px;
+  height: 38px;
   border-radius: 50%;
   border: 2px solid currentColor;
   font-size: 22px;
