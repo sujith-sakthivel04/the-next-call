@@ -134,10 +134,18 @@ async def _outcome(open_session, model, reviewer, truth: dict, on: datetime, rec
 
 
 def _dropped() -> set[str]:
+    """Open cases left to a person because the line dropped, during the review or while the chat was read for it."""
     with db.connect() as conn:
-        return {c["id"] for c in store.cases(conn, "open") for d in store.decisions(conn, c["id"])[-1:]
-                if d["result"] == policy.REVIEW and d["reason"].startswith("Failed evidence:")
-                and DROPPED.search(d["reason"])}
+        lost = set()
+        for c in store.cases(conn, "open"):
+            last = store.decisions(conn, c["id"])[-1:]
+            if not last or last[0]["result"] != policy.REVIEW or not last[0]["reason"].startswith("Failed evidence:"):
+                continue
+            runs = conn.execute("SELECT DISTINCT ON (agent_id) failure FROM agent_runs WHERE case_id = %s "
+                                "ORDER BY agent_id, id DESC", (c["id"],)).fetchall()
+            if any(DROPPED.search(text or "") for text in (last[0]["reason"], *(r["failure"] for r in runs))):
+                lost.add(c["id"])
+        return lost
 
 
 async def _catch_up(open_session, model, record: dict, at: str) -> None:
