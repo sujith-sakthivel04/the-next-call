@@ -9,8 +9,8 @@ RUN npm run build
 
 FROM python:3.12-slim-trixie AS python
 WORKDIR /app
-COPY backend/requirements.txt backend/requirements.txt
-RUN pip install --no-cache-dir -r backend/requirements.txt
+COPY backend/requirements.txt backend/requirements.lock backend/
+RUN pip install --no-cache-dir -r backend/requirements.txt -c backend/requirements.lock
 
 # Both images are Debian trixie, so Python runs beside Postgres as it is.
 FROM postgres:16-trixie

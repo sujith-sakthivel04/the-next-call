@@ -39,7 +39,11 @@ version 2, unchanged. Versions 3 and 4 were tried and failed (`comparison-decisi
 - **Public demo.** `backend/demo_server.py` serves one recorded run. The first change a visitor makes gives them a
   separate copy (a Postgres schema). It allows reading, the memory switches, and taking away or giving the approval,
   and refuses everything else. It will not start if a Meko or Gemini key is set.
-
+- **What the demo survives.** If its Postgres stops, `backend/demo_online.py` starts it again, and pages that nobody
+  changed are still served meanwhile. If that fails 5 times in a minute, or the server itself stops, the container ends so
+  that the host starts a new one. One address may start 10 copies a minute and hold 20; past that, its own least used copy
+  makes room. Only a salted mark of the address is kept, until the server stops. The screen reads again by itself while
+  the server restarts, never repeats a change, and a page that breaks says so while the rest keeps working.
 - **Attacked on purpose** (`backend/tests/test_attack.py`). A finished case or lesson in Meko only counts if it agrees
   with the bank's own record, so a memory written straight into the datapack, or one that Meko made by itself, cannot
   flag or clear anyone. A case saved twice takes one of the 3 places, not two. Two people approving or closing at the

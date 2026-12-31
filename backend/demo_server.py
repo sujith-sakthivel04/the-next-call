@@ -4,10 +4,14 @@
 
 Settings: DATABASE_URL (a database of its own), PORT (8080), HOST (127.0.0.1), DEMO_RUN (data/demo/run.json).
 It refuses to start if a Meko or Gemini key is set, so a mistake cannot spend anything."""
+import hashlib
+import ipaddress
 import json
 import os
 import re
+import secrets
 import sys
+from contextlib import asynccontextmanager
 from http.cookies import CookieError, SimpleCookie
 from pathlib import Path
 
@@ -22,6 +26,7 @@ sys.path[:0] = [str(ROOT / "backend"), str(ROOT / "src")]
 from psycopg import OperationalError                 # noqa: E402
 from anyio import to_thread                          # noqa: E402
 from starlette.applications import Starlette         # noqa: E402
+from starlette.middleware.gzip import GZipMiddleware # noqa: E402
 from starlette.responses import JSONResponse         # noqa: E402
 from starlette.routing import Mount                  # noqa: E402
 from starlette.staticfiles import StaticFiles        # noqa: E402
@@ -34,10 +39,22 @@ SWITCH = re.compile(r"/memories/[\w-]+")
 APPROVE = re.compile(r"/lessons/([\w-]+)/approve")
 COOKIE = "visitor"
 MAX_BODY = 1000
+SALT = secrets.token_bytes(16)          # so that no address is ever stored, only a mark that means nothing elsewhere
 HEADERS = [(b"x-content-type-options", b"nosniff"), (b"referrer-policy", b"no-referrer"),
            (b"x-frame-options", b"DENY"),
            (b"content-security-policy", b"default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; "
                                         b"font-src 'self' data:; frame-ancestors 'none'; base-uri 'none'")]
+
+
+def client_of(scope, headers) -> str:
+    """A mark for where a request comes from. The last address is the one the host's own proxy saw."""
+    address = (headers.get(b"x-real-ip") or headers.get(b"x-forwarded-for", b"").split(b",")[-1]).decode("latin-1").strip()
+    try:
+        ip = ipaddress.ip_address(address or (scope.get("client") or ("",))[0])
+        address = str(ipaddress.ip_network((ip, 64), strict=False)) if ip.version == 6 else str(ip)   # one home, one /64
+    except ValueError:
+        address = "unknown"
+    return hashlib.sha256(SALT + address.encode()).hexdigest()[:16]
 
 
 def refuse(status: int, why: str) -> JSONResponse:
@@ -90,10 +107,10 @@ class Demo:
             elif await to_thread.run_sync(demo.full, visitor):
                 raise demo.Busy("This copy has reached its limit of changes. Start again to go on.")
             if path == "/demo/withdraw":
-                await to_thread.run_sync(demo.make_copy, visitor, False)
+                await to_thread.run_sync(demo.make_copy, visitor, False, client_of(scope, headers))
                 return await self._answer({"changed": True}, visitor, scope, receive, send)
             if not mine:
-                await to_thread.run_sync(demo.make_copy, visitor)
+                await to_thread.run_sync(demo.make_copy, visitor, True, client_of(scope, headers))
         except demo.Busy as e:
             return await refuse(503, str(e))(scope, receive, send)
         if approve:
@@ -136,7 +153,32 @@ class Demo:
                 return
             self.start[path] = messages
         for message in self.start[path]:
-            await send(dict(message))
+            # A copy of the headers too: what comes after this adds its own to them.
+            await send({**message, "headers": list(message["headers"])} if "headers" in message else dict(message))
+
+    async def prime(self):
+        """Reads every page of the start once, so looking around still works while the database is away."""
+        async def nothing():
+            return {"type": "http.request", "body": b"", "more_body": False}
+
+        async def ignore(message):
+            pass
+
+        async def read(path):
+            scope = {"type": "http", "method": "GET", "path": path, "raw_path": path.encode(), "root_path": "",
+                     "query_string": b"", "headers": [], "scheme": "http", "http_version": "1.1",
+                     "server": ("demo", 80), "client": None}
+            await self._from_start(path, scope, nothing, ignore)
+            kept = self.start.get(path)
+            return kept and json.loads(b"".join(m.get("body", b"") for m in kept))
+        for path in ("/checks", "/learnings", "/runs"):
+            await read(path)
+        for lesson in await read("/lessons") or []:
+            await read(f"/lessons/{lesson['id']}")
+        for case in (await read("/cases") or []) + (await read("/past-cases") or []):
+            detail = await read(f"/cases/{case['id']}")
+            for decision in (detail or {}).get("decisions", []):
+                await read(f"/decisions/{decision['id']}")
 
     async def _pass(self, schema, scope, receive, send):
         token = db.SCHEMA.set(schema)
@@ -178,7 +220,13 @@ class SafeHeaders:
     async def __call__(self, scope, receive, send):
         async def wrapped(message):
             if message["type"] == "http.response.start":
-                extra = HEADERS + ([(b"cache-control", b"no-store")] if scope["path"].startswith("/api") else [])
+                path, extra = scope["path"], HEADERS
+                if path.startswith("/api"):
+                    extra = [*extra, (b"cache-control", b"no-store")]
+                elif path.startswith("/assets/") and message["status"] in (200, 304):    # their names change with them
+                    extra = [*extra, (b"cache-control", b"public, max-age=31536000, immutable")]
+                else:
+                    extra = [*extra, (b"cache-control", b"no-cache")]
                 message = {**message, "headers": [*message["headers"], *extra]}
             await send(message)
         await self.app(scope, receive, wrapped if scope["type"] == "http" else send)
@@ -187,10 +235,16 @@ class SafeHeaders:
 def build(run: Path, screen: Path | None):
     """run: the recorded run (demo_run.py). screen: the built frontend."""
     demo.load_file(run)
-    routes = [Mount("/api", Demo(main.app))]
+    visitors = Demo(main.app)
+
+    @asynccontextmanager
+    async def lifespan(app):
+        await visitors.prime()
+        yield
+    routes = [Mount("/api", visitors)]
     if screen:
         routes.append(Mount("/", StaticFiles(directory=screen, html=True)))
-    return SafeHeaders(Starlette(routes=routes))
+    return SafeHeaders(GZipMiddleware(Starlette(routes=routes, lifespan=lifespan), compresslevel=6))
 
 
 def off(*args, **kwargs):

@@ -1,6 +1,7 @@
 # Only what the public demo needs. Everything else, .env included, never reaches the image.
 *
 !backend/requirements.txt
+!backend/requirements.lock
 !backend/app
 !backend/migrations
 !backend/playbook.md

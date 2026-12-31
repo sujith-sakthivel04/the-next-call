@@ -21,6 +21,7 @@ import Onward from './Onward'
 import Poison from './Poison'
 import Questions from './Questions'
 import Remember from './Remember'
+import Safe from './Safe'
 import { initial, reducer } from './state'
 import { sampleCalls, sampleStory, type Call } from './story'
 import { tourStops, useTour } from './tour'
@@ -128,6 +129,7 @@ export default function App({ start = 'sample' }: { start?: Source }) {
         }}
       />
       <main>
+        <Safe key={`${source} ${page}`}>
         {!story || !calls ? (
           <LiveStatus error={live.error} onRetry={live.retry} />
         ) : page === 'memory' ? (
@@ -197,6 +199,7 @@ export default function App({ start = 'sample' }: { start?: Source }) {
             />
           </>
         )}
+        </Safe>
         {story && calls && (page === 'calls' || page === 'memory' || live.live) && <Onward page={page} />}
       </main>
       {source === 'live' && live.live && live.error && (
@@ -216,7 +219,11 @@ export default function App({ start = 'sample' }: { start?: Source }) {
           </button>
         </div>
       )}
-      {opened && openCall && <Drawer opened={{ ...opened, call: openCall }} busy={live.busy} onClose={shut} onToggle={onToggle} />}
+      {opened && openCall && (
+        <Safe key={opened.id}>
+          <Drawer opened={{ ...opened, call: openCall }} busy={live.busy} onClose={shut} onToggle={onToggle} />
+        </Safe>
+      )}
       <p className="sr" aria-live="polite">
         {story?.open.map((c) => `${c.name}: ${c.result.toLowerCase()}. `).join('')}
       </p>

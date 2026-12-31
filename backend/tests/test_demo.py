@@ -201,3 +201,54 @@ def test_visitors_who_only_look_are_answered_without_the_database(app):
         with db.connect() as conn:
             conn.execute("ALTER SCHEMA demo_away RENAME TO demo_start")
     assert again.status_code == 200 and again.json() == first.json()
+
+
+def withdraw(app, address):
+    return TestClient(app).post("/api/demo/withdraw", json={}, headers={"X-Forwarded-For": f"1.2.3.4, {address}"}).status_code
+
+
+def test_one_address_cannot_use_up_the_demo(app, monkeypatch):
+    monkeypatch.setattr(demo, "PER_CLIENT_PER_MINUTE", 3)
+    assert [withdraw(app, "5.5.5.5") for _ in range(5)] == [200, 200, 200, 503, 503]
+    assert withdraw(app, "6.6.6.6") == 200
+    assert withdraw(app, "2001:db8::1") == 200
+    assert [withdraw(app, f"2001:db8::{i}") for i in range(2, 5)] == [200, 200, 503]     # one home, many addresses
+    with db.connect() as conn:                                        # no address is kept
+        assert "5.5.5.5" not in str(conn.execute("SELECT * FROM demo_admin.copies").fetchall())
+
+
+def test_past_its_share_an_address_gives_up_its_own_oldest_copy(app, monkeypatch):
+    monkeypatch.setattr(demo, "PER_CLIENT", 2)
+    other, mine = TestClient(app, headers={"X-Real-IP": "6.6.6.6"}), [TestClient(app, headers={"X-Real-IP": "5.5.5.5"}) for _ in range(3)]
+    switch(other, False)
+    for visitor in mine:
+        switch(visitor, False)
+    assert copies() == 3
+    assert results(mine[0]) == FLAGGED and results(mine[1]) == results(mine[2]) == results(other) == CALM
+
+
+def test_looking_around_works_while_the_database_is_away(app, monkeypatch):
+    with TestClient(app) as visitor, monkeypatch.context() as away:   # the server starts, and reads every page once
+        away.setenv("DATABASE_URL", "postgresql://nobody@127.0.0.1:1/none")
+        cases = visitor.get("/api/cases")
+        assert cases.status_code == 200
+        for case in cases.json():
+            assert visitor.get(f"/api/cases/{case['id']}").status_code == 200
+            assert visitor.get(f"/api/decisions/{case['latest_decision']['id']}").status_code == 200
+        for page in ("past-cases", "lessons", "checks", "learnings", "runs"):
+            assert visitor.get(f"/api/{page}").status_code == 200
+        assert visitor.get("/api/health").status_code == 503
+        assert switch(visitor, False).status_code == 503
+
+
+def test_pages_are_sent_small_and_kept_only_if_their_name_changes_with_them(client, app, tmp_path):
+    screen = tmp_path / "screen"
+    (screen / "assets").mkdir(parents=True)
+    (screen / "index.html").write_text("<p>hello</p>" * 500)
+    (screen / "assets" / "a-1.js").write_text("let a = 1;" * 500)
+    visitor = TestClient(demo_server.build(tmp_path / "run.json", screen))
+    page, script, missing = visitor.get("/"), visitor.get("/assets/a-1.js"), visitor.get("/assets/b.js")
+    assert page.headers["content-encoding"] == script.headers["content-encoding"] == "gzip"
+    assert page.headers["cache-control"] == "no-cache" and "immutable" in script.headers["cache-control"]
+    assert missing.status_code == 404 and missing.headers["cache-control"] == "no-cache"
+    assert visitor.get("/api/cases").headers["cache-control"] == "no-store"

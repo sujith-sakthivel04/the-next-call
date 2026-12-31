@@ -190,7 +190,25 @@ export class ApiError extends Error {
   }
 }
 
+// A server that is just starting again is back within seconds. Only reading is tried again, never a change.
+const WAITS = import.meta.env.MODE === 'test' ? [0, 0, 0] : [700, 1500, 3000]
+const AWAY = [502, 503, 504]
+
 async function call<T>(f: Fetch, path: string, init?: RequestInit, seconds = 8): Promise<T> {
+  const began = Date.now()
+  for (const wait of init ? [] : WAITS) {
+    try {
+      return await callOnce<T>(f, path, init, seconds)
+    } catch (error) {
+      const away = error instanceof ApiError && (error.status === undefined || AWAY.includes(error.status))
+      if (!away || Date.now() - began > 10_000) throw error
+      await new Promise((done) => setTimeout(done, wait))
+    }
+  }
+  return callOnce<T>(f, path, init, seconds)
+}
+
+async function callOnce<T>(f: Fetch, path: string, init?: RequestInit, seconds = 8): Promise<T> {
   let response: Response
   try {
     response = await f(API + path, { ...init, signal: AbortSignal.timeout(seconds * 1000) })

@@ -1,3 +1,4 @@
+import type { ReactElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import Answer from './Answer'
@@ -11,6 +12,7 @@ import LiveStatus from './LiveStatus'
 import Memory from './Memory'
 import Questions from './Questions'
 import Remember from './Remember'
+import Safe from './Safe'
 import { initial } from './state'
 import { sampleCalls, sampleStory, type Call, type Story } from './story'
 import { tourStops } from './tour'
@@ -475,4 +477,30 @@ describe('a case that is left to a person', () => {
   it('is not mentioned otherwise', async () => {
     expect(words(screen(liveStory(await loadLive(fakeApi().fetch), null), 4))).not.toContain('A person must look')
   })
+})
+
+describe('when the server is away for a moment', () => {
+  const answer = (status: number, body: unknown = {}) => new Response(JSON.stringify(body), { status })
+  it('reads again until it is back, and gives up in the end', async () => {
+    const f = vi.fn().mockRejectedValueOnce(new Error('away')).mockResolvedValueOnce(answer(503)).mockResolvedValueOnce(answer(200, { id: 7 }))
+    expect(await loadDecision(f as unknown as typeof fetch, 7)).toEqual({ id: 7 })
+    const gone = vi.fn().mockImplementation(async () => answer(503))
+    await expect(loadDecision(gone as unknown as typeof fetch, 7)).rejects.toThrow('503')
+    expect(gone).toHaveBeenCalledTimes(4)
+  })
+  it('does not ask again after a clear answer, and never repeats a change', async () => {
+    const f = vi.fn().mockImplementation(async () => answer(404))
+    await expect(loadDecision(f as unknown as typeof fetch, 7)).rejects.toThrow('404')
+    expect(f).toHaveBeenCalledTimes(1)
+    const down = vi.fn().mockRejectedValue(new Error('away'))
+    await expect(switchMemory(down as unknown as typeof fetch, {} as Live, 'CASE-1', false)).rejects.toThrow('did not answer')
+    expect(down).toHaveBeenCalledTimes(1)
+  })
+})
+
+it('says so when a page breaks, instead of going blank', () => {
+  const broken = new Safe({ children: 'fine' })
+  expect(broken.render()).toBe('fine')
+  broken.state = Safe.getDerivedStateFromError()
+  expect(renderToStaticMarkup(broken.render() as ReactElement)).toContain('This page stopped working')
 })

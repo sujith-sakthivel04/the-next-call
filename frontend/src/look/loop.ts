@@ -26,7 +26,14 @@ export function startLoop(canvas: HTMLCanvasElement) {
       if (slow > 1) silk.low()
     }
     drawTouch(dt)
-    for (const paint of painters) paint(dt)
+    for (const paint of painters) {
+      try {
+        paint(dt)
+      } catch (error) {
+        painters.delete(paint) // one broken drawing must not stop the others
+        console.error(error)
+      }
+    }
     heat += (mood.heat - heat) * (1 - Math.exp(-dt * 3))
     silk.draw(mood.colours, heat, mood.spots)
     requestAnimationFrame(frame)

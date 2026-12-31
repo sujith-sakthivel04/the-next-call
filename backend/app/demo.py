@@ -17,7 +17,9 @@ from . import auth, db, frozen, service, store
 START = "demo_start"                       # what everyone sees first; never changed
 MAX_COPIES = 200
 IDLE = timedelta(minutes=30)               # a copy unused for this long may be dropped to make room
-NEW_PER_MINUTE = 30
+NEW_PER_MINUTE = 60
+PER_CLIENT_PER_MINUTE = 10                # one address cannot use up what everyone shares
+PER_CLIENT = 20                           # past this, its own least used copy makes room, never someone else's
 MAX_DECISIONS = 400                        # per copy: about 200 changes, then "start again"
 APPROVED = "approved by a demo visitor"
 # In an order that keeps every reference valid. Datapack ids and the event log are left out: the demo needs neither.
@@ -67,6 +69,7 @@ def load(conn, data: dict) -> None:
     conn.execute("CREATE TABLE IF NOT EXISTS demo_admin.copies (schema text PRIMARY KEY, "
                  "made_at timestamptz NOT NULL DEFAULT clock_timestamp(), "
                  "used_at timestamptz NOT NULL DEFAULT clock_timestamp())")
+    conn.execute("ALTER TABLE demo_admin.copies ADD COLUMN IF NOT EXISTS client text")
     for row in conn.execute("DELETE FROM demo_admin.copies RETURNING schema").fetchall():
         conn.execute(sql.SQL("DROP SCHEMA IF EXISTS {} CASCADE").format(sql.Identifier(row["schema"])))
     _fresh(conn, START)
@@ -96,10 +99,17 @@ def known(schema: str | None) -> bool:
                                  "RETURNING schema", (schema,)).fetchone())
 
 
-def _room(conn) -> None:
+def _room(conn, client: str | None) -> None:
     now = datetime.now(timezone.utc)
-    rows = conn.execute("SELECT schema, made_at, used_at FROM demo_admin.copies ORDER BY used_at").fetchall()
-    if sum(r["made_at"] > now - timedelta(minutes=1) for r in rows) >= NEW_PER_MINUTE:
+    rows = conn.execute("SELECT schema, made_at, used_at, client FROM demo_admin.copies ORDER BY used_at").fetchall()
+    new = [r for r in rows if r["made_at"] > now - timedelta(minutes=1)]
+    mine = [r for r in rows if client and r["client"] == client]
+    if sum(r in mine for r in new) >= PER_CLIENT_PER_MINUTE:
+        raise Busy("Many copies were just started from your connection. Try again in a minute.")
+    if len(mine) >= PER_CLIENT:
+        rows.remove(mine[0])
+        drop(conn, mine[0]["schema"])
+    if len(new) >= NEW_PER_MINUTE:
         raise Busy("Many visitors have just started. Try again in a minute.")
     if len(rows) >= MAX_COPIES:
         if rows[0]["used_at"] > now - IDLE:
@@ -112,13 +122,13 @@ def drop(conn, schema: str) -> None:
     conn.execute("DELETE FROM demo_admin.copies WHERE schema = %s", (schema,))
 
 
-def make_copy(schema: str, approved: bool = True) -> None:
+def make_copy(schema: str, approved: bool = True, client: str | None = None) -> None:
     """approved=False: the run as it stood just before a person approved its lesson."""
     with db.connect() as conn:
         db.lock(conn)
         if not conn.execute("SELECT 1 FROM demo_admin.copies WHERE schema = %s", (schema,)).fetchone():
-            _room(conn)
-            conn.execute("INSERT INTO demo_admin.copies (schema) VALUES (%s)", (schema,))
+            _room(conn, client)
+            conn.execute("INSERT INTO demo_admin.copies (schema, client) VALUES (%s, %s)", (schema, client))
         _fresh(conn, schema)
         for table in TABLES:
             keep = sql.SQL("true") if approved else {

@@ -6,6 +6,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import App from './App'
 import { openingSource } from './hooks'
+import Safe from './Safe'
 import './look/base.css'
 import './app.css'
 import { startLoop } from './look/loop'
@@ -18,7 +19,9 @@ const root = createRoot(document.getElementById('root')!)
 openingSource().then((start) =>
   root.render(
     <StrictMode>
-      <App start={start} />
+      <Safe>
+        <App start={start} />
+      </Safe>
     </StrictMode>,
   ),
 )
