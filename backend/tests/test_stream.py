@@ -1,16 +1,19 @@
 """The event stream, played with stand-ins. FakeMeko ranks by story and the reader below is always right, so
 these results check the plumbing only. They say nothing about how well live Meko and Gemini would do."""
+import asyncio
 import importlib.util
 import json
 from collections import Counter, defaultdict
+from contextlib import asynccontextmanager
 from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
 
 import stream
-from app import budget, db, llm, service, store
+from app import budget, db, llm, service, store, workflow
 from app.agents import conversation
+from app.meko_client import MekoError
 from fakes import GEMINI, SAMPLE, FakeGemini, FakeMeko
 from flow import run
 from nextcall import compare, gemini, meko, summarize
@@ -144,6 +147,56 @@ def test_a_stopped_run_resumes_to_the_same_result(ready, tmp_path, monkeypatch):
     assert shape(parts) == shape(whole)
     published = Counter(m["metadata"]["case_id"] for m in fake.in_pack("finished").values())
     assert set(published.values()) == {1}
+
+
+class LineDropped(Exception):
+    """As on 31 Dec: the client's own timeout reaches stream.py, not a MekoError."""
+
+
+class DroppingMeko(StoryMeko):
+    """Once the past cases are loaded, the line drops at every so many calls."""
+    count = 0
+
+    def __init__(self, every: int, as_error: bool):
+        super().__init__()
+        self.every, self.as_error, self.loaded = every, as_error, False
+
+    async def call(self, tool, args):
+        self.count += self.loaded
+        if self.loaded and self.count % self.every == 0:
+            self.count += 1
+            raise MekoError(f"{tool} failed: ConnectTimeout") if self.as_error else asyncio.CancelledError()
+        return await super().call(tool, args)
+
+    @asynccontextmanager
+    async def session(self):
+        try:
+            yield self
+        except asyncio.CancelledError:
+            raise LineDropped from None
+
+
+@pytest.mark.parametrize("every, as_error", [(83, False), (71, True)])
+def test_a_dropped_line_to_meko_changes_no_result(ready, tmp_path, monkeypatch, every, as_error):
+    whole = play(StoryMeko(), tmp_path / "whole.json")
+    with db.connect() as conn:
+        conn.execute("DELETE FROM meko_datapacks")
+    monkeypatch.setattr(llm, "CACHE", tmp_path / "second")
+    monkeypatch.setattr(meko, "LEDGER", tmp_path / "second.jsonl")
+    fake, resume, prepare = DroppingMeko(every, as_error), False, stream._prepare
+
+    async def then_drop(*args):
+        await prepare(*args)
+        fake.loaded = True
+
+    monkeypatch.setattr(stream, "_prepare", then_drop)
+    for _ in range(40):
+        try:
+            parts = play(fake, tmp_path / "parts.json", resume=resume)
+            break
+        except (LineDropped, MekoError, workflow.PublishFailed):
+            resume = True
+    assert parts["resumed"] > 5 and stream.score(parts)["rows"] == stream.score(whole)["rows"]
 
 
 # ---- the data itself

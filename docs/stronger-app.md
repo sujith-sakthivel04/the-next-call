@@ -112,7 +112,10 @@ To run it, see `frontend/live/README.md`.
 
 It wipes the app database and needs four empty datapacks. The stand-in run used about 150 Gemini calls, retries
 not included. If the quota ends, continue with `--resume`. Results go to `data/stream/runs/`; then fill the Stream page
-(see *The screen*).
+(see *The screen*). If the line to Meko drops, also continue with `--resume`: the
+stopped step is finished first. A review that failed only because the line dropped is done again (at most 3 stops for one
+step), and is not a result. Any other failure stands. This rule was added on 31 Dec 2026, after the live run stopped at
+step 7 of 96 and before it had any result.
 
 The stand-in tests use a reader that is never wrong and a made-up search order. Their catch counts check the
 code. They are not results and must not be quoted.

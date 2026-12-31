@@ -11,6 +11,7 @@ approved at once under the name given with --approve-as, which the report states
 import argparse
 import asyncio
 import json
+import re
 import sys
 from datetime import datetime
 from pathlib import Path
@@ -25,6 +26,11 @@ from story import load_past, title   # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 RUNS = ROOT / "data" / "stream" / "runs"
+
+
+# A review that only failed because the line to Meko dropped. That says nothing about the agents, so it is not a result.
+DROPPED = re.compile(r"could not connect to Meko|\w+ failed: (no answer in \d+ seconds|\w*(Timeout|Error|Disconnected))\b")
+MOST_TRIES = 3                 # for one step; after that its result stands as it is
 
 
 def read(path: str) -> list[dict]:
@@ -49,10 +55,10 @@ async def play(open_session, model, reviewer: str, path: Path, resume=False, pos
     by_id, steps = {c["id"]: c for c in contacts}, timeline(contacts, world)
 
     if resume:
-        record = json.loads(path.read_text(encoding="utf-8"))
+        record = {"dropped": 0, **json.loads(path.read_text(encoding="utf-8"))}
         title(f"RESUMED at step {record['done'] + 1} of {len(steps)}")
     else:
-        record = {"done": 0, "flags": [], "lessons": [], "reviewer": reviewer, "resumed": 0}
+        record = {"done": 0, "flags": [], "lessons": [], "reviewer": reviewer, "resumed": 0, "dropped": 0}
         await _prepare(open_session, model, post, wait)
     record["resumed"] += resume
 
@@ -61,7 +67,7 @@ async def play(open_session, model, reviewer: str, path: Path, resume=False, pos
         path.write_text(json.dumps(record, ensure_ascii=False, indent=1), encoding="utf-8")
 
     save()
-    sent = 0
+    sent, first = 0, record["done"] + 1
     for number, (at, what, case_id) in enumerate(steps, 1):
         now = [e for e in events[sent:] if when(e["occurred_at"]) <= when(at)]
         sent += len(now)
@@ -74,8 +80,14 @@ async def play(open_session, model, reviewer: str, path: Path, resume=False, pos
             await _contact(open_session, model, by_id[case_id])
         else:
             await _outcome(open_session, model, reviewer, world[case_id], when(at), record, at)
+        if resume and number == first:
+            await _catch_up(open_session, model, record, at)
         await _ask_waiting(open_session, model, reviewer, world, record, at)
-        record["done"] = number
+        if (lost := _dropped()) and record["dropped"] < MOST_TRIES:
+            record["dropped"] += 1
+            save()
+            raise MekoError(f"the line to Meko dropped while {', '.join(sorted(lost))} was reviewed")
+        record["done"], record["dropped"] = number, 0
         save()
     with db.connect() as conn:
         service.add_events(conn, [{**e, "occurred_at": when(e["occurred_at"])} for e in events[sent:]])
@@ -121,6 +133,31 @@ async def _outcome(open_session, model, reviewer, truth: dict, on: datetime, rec
                                   "supports": [s["case_id"] for s in view["supporting_cases"]]})
 
 
+def _dropped() -> set[str]:
+    with db.connect() as conn:
+        return {c["id"] for c in store.cases(conn, "open") for d in store.decisions(conn, c["id"])[-1:]
+                if d["result"] == policy.REVIEW and d["reason"].startswith("Failed evidence:")
+                and DROPPED.search(d["reason"])}
+
+
+async def _catch_up(open_session, model, record: dict, at: str) -> None:
+    """What the step was still going to do when the run stopped, and what it did without writing it down."""
+    with db.connect() as conn:
+        published = conn.execute("SELECT max(r.created_at) AS at FROM meko_memories m JOIN agent_runs r ON r.id = m.run_id "
+                                 "WHERE m.kind = 'lesson'").fetchone()["at"]
+        behind = {c["id"] for c in store.cases(conn, "open") for d in store.decisions(conn, c["id"])[-1:]
+                  if published and d["created_at"] < published}
+        written = {(f["case_id"], f["question"]) for f in record["flags"]}
+        for row in conn.execute("SELECT f.case_id, f.question, f.passed, f.decision_id, d.evidence FROM follow_ups f "
+                                "JOIN decisions d ON d.id = f.decision_id ORDER BY f.id").fetchall():
+            if (row["case_id"], row["question"]) not in written:
+                record["flags"].append({"case_id": row["case_id"], "at": at, "question": row["question"],
+                                        "passed": row["passed"], "lesson_ids": row["evidence"]["applied_lesson_ids"],
+                                        "decision_id": row["decision_id"]})
+    if again := behind | _dropped():
+        await workflow.review_open_cases(open_session, model, "resumed", again)
+
+
 async def _ask_waiting(open_session, model, reviewer, world, record: dict, at: str) -> None:
     """Asks every suggested question. A coached customer passes only what they were coached for."""
     while True:
@@ -133,9 +170,10 @@ async def _ask_waiting(open_session, model, reviewer, world, record: dict, at: s
             truth, question = world[case_id], decision["playbook"]["question"]
             passed = not truth["takeover"] or question in truth["coached_to_pass"]
             await workflow.follow_up(open_session, model, case_id, question, passed, "simulated answer", reviewer)
-            record["flags"].append({"case_id": case_id, "at": at, "question": question, "passed": passed,
-                                    "lesson_ids": decision["evidence"]["applied_lesson_ids"],
-                                    "decision_id": decision["id"]})
+            if not any((f["case_id"], f["question"]) == (case_id, question) for f in record["flags"]):
+                record["flags"].append({"case_id": case_id, "at": at, "question": question, "passed": passed,
+                                        "lesson_ids": decision["evidence"]["applied_lesson_ids"],
+                                        "decision_id": decision["id"]})
             print(f"  {case_id}: asked \"{question}\", passed: {passed}")
 
 
