@@ -5,6 +5,7 @@
 !backend/migrations
 !backend/playbook.md
 !backend/demo_server.py
+!backend/demo_online.py
 !src
 !data/demo/run.json
 !frontend/index.html

@@ -22,6 +22,10 @@ Open http://localhost:8080 for the landing page, then **Open the app**. It opens
 and give it yourself. Your changes stay in your own copy. The answers are worked out again from the saved evidence
 each time.
 
+To put it online, any host that runs a Dockerfile will do. The image starts a small Postgres of its own when
+`DATABASE_URL` is not set, and needs no keys. `render.yaml` sets it up on Render's free plan (0.1 CPU, 512 MB), where it
+uses about 110 MB.
+
 **Take the two-minute tour** shows the best parts. **Agents** replays what each agent put into Meko and took out of it,
 **Fool it** lets you play the scammer or poison the shared memory, and **Impact** uses your own bank's numbers. **Stream** plays 2,000 events and shows the result of the one live run over them.
 

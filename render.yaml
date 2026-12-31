@@ -1,0 +1,10 @@
+# The public demo on Render's free plan: one container, no database, no keys.
+services:
+  - type: web
+    name: the-next-call
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeployTrigger: commit

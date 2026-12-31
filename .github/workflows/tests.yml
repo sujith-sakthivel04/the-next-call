@@ -66,3 +66,9 @@ jobs:
           docker compose -f docker-compose.demo.yml up --build --detach --wait --wait-timeout 120
           curl --fail --silent --retry 30 --retry-delay 1 --retry-all-errors http://localhost:8080/api/cases | grep -q latest_decision
           curl --fail --silent http://localhost:8080/ | grep -q "The Next Call"
+      - name: Start it as one container with no database, as a host does
+        if: hashFiles('data/demo/run.json') != ''
+        run: |
+          docker build -t online .
+          docker run --detach --memory 512m --env PORT=10000 --publish 8090:10000 online
+          curl --fail --silent --retry 60 --retry-delay 1 --retry-all-errors http://localhost:8090/api/cases | grep -q latest_decision
