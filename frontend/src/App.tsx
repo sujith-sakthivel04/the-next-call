@@ -7,8 +7,8 @@ import Arrive, { type Asked } from './Arrive'
 import Compare from './Compare'
 import Decide, { type Change } from './Decide'
 import Decisions from './Decisions'
-import Dial, { DialButton, type OnGo } from './Dial'
-import { markTried } from './dial'
+import Dial, { type OnGo } from './Dial'
+import { lines, markTried } from './dial'
 import Drawer, { type Opened } from './Drawer'
 import Fool from './Fool'
 import Stream from './Stream'
@@ -21,6 +21,7 @@ import { turnPage } from './look/turn'
 import Impact from './Impact'
 import Memory from './Memory'
 import Onward from './Onward'
+import Phone from './Phone'
 import Poison from './Poison'
 import Questions from './Questions'
 import Remember from './Remember'
@@ -85,6 +86,8 @@ export default function App({ start = 'sample' }: { start?: Source }) {
     mood.heat = 0
     if (tour.stop && (tour.stop.page ?? 'calls') !== page) tour.quit()
     if (asked && asked.go.page !== page) setAsked(null)
+    // a page that was opened has been tried, however you got there
+    for (const l of lines) if (page !== 'calls' && l.go.page === page) markTried(l.digit)
   }, [page])
   useEffect(() => {
     if (tour.stop) setFound(!!tour.stop.search || tour.stop.part === 'compare')
@@ -247,7 +250,7 @@ export default function App({ start = 'sample' }: { start?: Source }) {
         </div>
       )}
       {arrived?.go.hint && <Arrive key={arrived.n} asked={arrived} onGo={onGo} onClose={() => setAsked(null)} />}
-      {!arrived && !tour.stop && page !== 'dial' && <DialButton />}
+      <Phone page={page} away={!!arrived || !!tour.stop || !!opened || page === 'dial'} onGo={onGo} />
       {opened && openCall && (
         <Safe key={opened.id}>
           <Drawer opened={{ ...opened, call: openCall }} busy={live.busy} onClose={shut} onToggle={onToggle} />

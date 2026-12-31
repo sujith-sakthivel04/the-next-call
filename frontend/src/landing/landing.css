@@ -1447,3 +1447,8 @@ h1 span {
     padding-block: 4px 12px;
   }
 }
+@media (min-width: 981px) and (max-width: 1180px) {
+  #time {
+    display: none;
+  }
+}

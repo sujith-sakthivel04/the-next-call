@@ -376,8 +376,17 @@ h2 {
     opacity: 0.25;
   }
 }
+#hd #open {
+  flex: none;
+  white-space: nowrap;
+  gap: 7px;
+}
+#hd #open .hand {
+  color: inherit;
+}
 #hd .btn {
   min-height: 44px;
+  font-size: 19px;
   padding: 6px 20px;
   border-radius: 22px;
 }
@@ -557,5 +566,143 @@ h2 {
   *::after {
     animation: none !important;
     transition-duration: 0.01s !important;
+  }
+}
+
+/* the receiver on its line, along the bottom of the window */
+#desk {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 0;
+  z-index: 30;
+  pointer-events: none;
+}
+#desk canvas {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 300px;
+  display: block;
+}
+.receiver {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 250px;
+  height: 74px;
+  pointer-events: auto;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+  color: #1c070a;
+  text-decoration: none;
+  will-change: transform;
+}
+.receiver:active {
+  cursor: grabbing;
+}
+.receiver svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: var(--hot);
+  stroke: #04110f;
+  stroke-width: 3;
+  transition: fill 0.3s;
+}
+.receiver:is(:hover, :focus-visible) svg {
+  fill: var(--sun);
+}
+.receiver:focus-visible {
+  outline-offset: 6px;
+}
+.receiver span {
+  position: absolute;
+  inset: 0 0 27px;
+  display: grid;
+  place-items: center;
+  font:
+    800 21px/1 'Anybody Variable',
+    sans-serif;
+  letter-spacing: -0.03em;
+}
+.incoming {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 34px max(3.4vw, 18px) 26px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px 40px;
+  color: #04110f;
+  transform: translateY(120%);
+}
+#desk.incall .incoming {
+  pointer-events: auto;
+}
+.incoming h2 {
+  font-size: clamp(27px, 3.7vw, 62px);
+  font-stretch: 112%;
+}
+.incoming p {
+  margin-top: 6px;
+  max-width: 46em;
+  font-weight: 600;
+  line-height: 1.3;
+  text-wrap: pretty;
+}
+.incoming .buttons {
+  display: flex;
+  gap: 12px;
+  flex: none;
+}
+.incoming .btn {
+  min-height: 60px;
+  padding-inline: 30px;
+  border-radius: 31px;
+  font-size: 21px;
+  border-color: #04110f;
+  color: #04110f;
+}
+.incoming .yes {
+  background: #04110f;
+  color: var(--cream);
+}
+.incoming :focus-visible {
+  outline-color: #04110f;
+}
+@media (max-width: 860px) {
+  .receiver {
+    width: 206px;
+    height: 61px;
+  }
+  .receiver span {
+    font-size: 17px;
+    inset-block-end: 22px;
+  }
+  .incoming {
+    flex-direction: column;
+    align-items: stretch;
+    padding-top: 28px;
+  }
+  .incoming p {
+    font-size: 17px;
+  }
+  .incoming .btn {
+    flex: 1;
+    min-height: 54px;
+  }
+}
+@media print {
+  #desk {
+    display: none;
   }
 }

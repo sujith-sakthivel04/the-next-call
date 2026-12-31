@@ -349,19 +349,3 @@ function useWheel(connect: (digit: number) => void, letGo: () => void, colour: n
     }),
   }
 }
-
-/** The way to the dial from every page. */
-export const DialButton = () => (
-  <nav aria-label="Everything this app can do">
-    <a className="to-dial" href="#dial" aria-label="Dial anything: everything this app can do">
-      <svg viewBox="0 0 40 40" width="40" height="40" aria-hidden>
-        <circle cx="20" cy="20" r="18.5" fill="currentColor" />
-        {lines.map((l, i) => (
-          <circle key={l.digit} cx={20 + 13.4 * Math.cos(rest(i) * RAD)} cy={20 + 13.4 * Math.sin(rest(i) * RAD)} r="2.7" fill="#04110f" />
-        ))}
-        <circle cx="20" cy="20" r="6" fill="#04110f" />
-      </svg>
-      <span aria-hidden>Dial anything</span>
-    </a>
-  </nav>
-)
