@@ -10,6 +10,7 @@ export interface Ring {
   colour: Colour
   answer: () => void
   href: string
+  aside?: boolean // on a wide window it rings at the right, clear of what is in the middle
   ended?: (missed: boolean) => void // hung up, or nobody answered
 }
 export interface Rest {
@@ -205,9 +206,9 @@ export function makeReceiver(at: Rest | null) {
       reach = Math.max(0, W / 2 - wide / 2 - (W < 700 ? 10 : 40)),
       // it waits for you when you come near, and comes to the middle to ring
       waits = !!grab || !!gone || !!ring || root.contains(document.activeElement) || (Math.abs(mouseX - home) < wide * 0.75 && mouseY > innerHeight - 190)
-    if (home < -5e3) home = still ? W / 2 : -wide
+    if (home < -5e3) home = still ? W / 2 : ring?.aside ? W : -wide
     if (!waits && !still) way = (way + dt / LAP) % 1
-    if (ring || still || !waits) home += ((ring || still ? W / 2 : W / 2 + along(way) * reach) - home) * ease(ring ? 6 : 2.4)
+    if (ring || still || !waits) home += ((ring?.aside && W > 1100 ? W - wide / 2 - 50 : ring || still ? W / 2 : W / 2 + along(way) * reach) - home) * ease(ring ? 6 : 2.4)
     const edge = HIGH - 16 - up * (high - 16) + sunk * (tall + 30),
       rings = !!ring && !still && !gone && inRing(now - since)
     if (rings && !rang && ac) [17, 20, 17, 20].forEach((k, i) => setTimeout(() => note(k, 0.05, 0.3), i * 90))

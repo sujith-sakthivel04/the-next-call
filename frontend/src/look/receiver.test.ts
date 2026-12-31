@@ -22,10 +22,10 @@ describe('the receiver', () => {
   it('rings twice and pauses', () => {
     expect([0.1, 0.55, 0.9, 2, 3.3].map(inRing)).toEqual([true, false, true, false, true])
   })
-  it('never calls about the page you are on, or about something you have tried', () => {
+  it('never calls about the page you are on, and first about what you have not tried', () => {
     for (const [page] of pages) expect(caller(page, [])?.go.page).not.toBe(page)
     expect(caller('stream', [])!.digit).toBe(6)
     expect(caller('stream', [6, 7])!.digit).toBe(8)
-    expect(caller('stream', lines.map((l) => l.digit))).toBeNull()
+    expect(caller('stream', lines.map((l) => l.digit))!.digit).toBe(6) // all tried: it starts again
   })
 })
