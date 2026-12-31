@@ -86,7 +86,6 @@ export default function Compare({ story, onChoose, onOpen, play }: Props) {
         <span aria-hidden>Real minutes</span>
         <input
           type="range"
-          data-cur="Drag"
           min={0}
           max={100}
           value={Math.round(gone * 100)}
@@ -107,7 +106,7 @@ export default function Compare({ story, onChoose, onOpen, play }: Props) {
 
 function Who({ item, now, done, onOpen }: { item: Item; now: boolean; done: boolean; onOpen: (e: React.MouseEvent) => void }) {
   return (
-    <button type="button" className="who" data-cur="Open" onClick={onOpen}>
+    <button type="button" className="who" onClick={onOpen}>
       <strong>{now ? `${item.name}, on the line now` : item.heading}</strong>
       <Quote words={item.quote} lang={item.lang} />
       {!now && (

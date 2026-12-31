@@ -8,7 +8,7 @@ import { attacks, told } from './Poison'
 import { stream, tally } from './stream'
 
 const all = lines.flatMap((l) => [l.go, ...l.more])
-const page = (first: number | null = null) => renderToStaticMarkup(<Dial onGo={() => {}} first={first} />)
+const page = (first: number | null = null) => renderToStaticMarkup(<Dial onGo={() => {}} back={{ name: 'Stream', href: '#stream', go: () => {} }} first={first} />)
 afterEach(() => vi.unstubAllGlobals())
 
 describe('the dial', () => {
@@ -50,7 +50,7 @@ describe('the dial', () => {
 
   it('tells what, why and how it was checked, and lists everything below', () => {
     const html = page(7)
-    for (const words of ['Poison its memory', lines[6].what, lines[6].why, 'Use it now', 'Dial 8']) expect(html).toContain(words)
+    for (const words of ['Poison its memory', lines[6].what, lines[6].why, 'Use it now', 'Dial 8', 'Back to ']) expect(html).toContain(words)
     for (const g of all) expect(page()).toContain(g.name)
   })
 

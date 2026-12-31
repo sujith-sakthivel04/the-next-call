@@ -201,7 +201,6 @@ G.c.onpointerdown = (e) => {
   drag = { x: clamp(e.clientX - r.left, 40, G.W - 40), y, y0: y }
   $('picks').style.opacity = 0
   G.c.setPointerCapture(e.pointerId)
-  $('ring').classList.add('pull')
   note(6, 0.05)
 }
 G.c.onpointermove = (e) => {
@@ -219,7 +218,6 @@ G.c.onpointerup = G.c.onpointercancel = (e) => {
   drag = null
   $('picks').style.opacity = 1
   $('marks').textContent = `Caller ${k + 1} of 5`
-  $('ring').classList.remove('pull')
   if (e.type === 'pointerup' && Math.abs(d) > 48) choose(d > 0)
 }
 deal()

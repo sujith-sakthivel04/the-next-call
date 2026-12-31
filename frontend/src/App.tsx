@@ -43,6 +43,8 @@ export default function App({ start = 'sample' }: { start?: Source }) {
   const [found, setFound] = useState(false)
   const [opened, setOpened] = useState<Omit<Opened, 'call'> & { id: string } | null>(null)
   const [asked, setAsked] = useState<Asked | null>(null) // what was dialled last
+  const [left, setLeft] = useState<{ page: Page; y: number }>({ page: 'calls', y: 0 }) // where you were before the dial
+  const returning = useRef<number | null>(null)
   const live = useLive(source)
 
   // The one place the two sources meet: exactly one of them is on screen.
@@ -56,14 +58,21 @@ export default function App({ start = 'sample' }: { start?: Source }) {
   const { changes, begin, forget } = useChanges(story?.open.map((c) => ({ name: c.name, result: c.result })), live.busy, live.error)
 
   useEffect(() => {
-    const go = () =>
+    let on = pageNow()
+    const go = () => {
+      const to = pageNow(),
+        y = returning.current ?? 0
+      if (to === 'dial' && on !== 'dial') setLeft({ page: on, y: scrollY })
+      returning.current = null
+      on = to
       turnPage(() => {
         flushSync(() => {
           setPage(pageNow())
           setOpened(null)
         })
-        scrollTo({ top: 0, behavior: 'instant' })
+        scrollTo({ top: y, behavior: 'instant' })
       })
+    }
     const back = () => setOpened(null)
     // Pages start at their top, and closing a call must not move the page behind it.
     history.scrollRestoration = 'manual'
@@ -105,6 +114,14 @@ export default function App({ start = 'sample' }: { start?: Source }) {
       tour.start()
     }
   }, [arrived?.n])
+  const back = {
+    name: pages.find(([id]) => id === left.page)![1],
+    href: `#${left.page}`,
+    go() {
+      returning.current = left.y
+      location.hash = left.page
+    },
+  }
   const onGo: OnGo = (line, go) => {
     markTried(line.digit)
     tour.quit()
@@ -159,7 +176,7 @@ export default function App({ start = 'sample' }: { start?: Source }) {
       <main>
         <Safe key={`${source} ${page}`}>
         {page === 'dial' ? (
-          <Dial onGo={onGo} />
+          <Dial onGo={onGo} back={back} />
         ) : !story || !calls ? (
           <LiveStatus error={live.error} onRetry={live.retry} />
         ) : page === 'memory' ? (
@@ -250,7 +267,7 @@ export default function App({ start = 'sample' }: { start?: Source }) {
         </div>
       )}
       {arrived?.go.hint && <Arrive key={arrived.n} asked={arrived} onGo={onGo} onClose={() => setAsked(null)} />}
-      <Phone page={page} away={!!arrived || !!tour.stop || !!opened || page === 'dial'} onGo={onGo} />
+      <Phone page={page} away={!!arrived || !!tour.stop || !!opened} onGo={onGo} back={back} />
       {opened && openCall && (
         <Safe key={opened.id}>
           <Drawer opened={{ ...opened, call: openCall }} busy={live.busy} onClose={shut} onToggle={onToggle} />

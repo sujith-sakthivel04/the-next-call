@@ -1,5 +1,5 @@
 // The receiver, in the app: lift it for the dial. It rings by itself with a feature that you have not tried yet.
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { lines, nextLine, tried } from './dial'
 import type { OnGo } from './Dial'
 import type { Page } from './Header'
@@ -17,32 +17,52 @@ const refused = () => {
   }
 }
 
+export interface Back {
+  name: string
+  href: string
+  go: () => void
+}
+const toDial = { label: 'All features', name: 'All features, on one dial', href: '#dial', answer: () => (location.hash = 'dial') }
+
 /** Who calls next: the first number not tried yet that is not on this page. */
 export function caller(page: Page, done = tried()) {
   const here = lines.filter((l) => l.go.page === page).map((l) => l.digit)
   return nextLine(here.at(-1) ?? null, [...done, ...here])
 }
 
-export default function Phone({ page, away, onGo }: { page: Page; away: boolean; onGo: OnGo }) {
+export default function Phone({ page, away, onGo, back }: { page: Page; away: boolean; onGo: OnGo; back: Back }) {
   const phone = useRef<ReturnType<typeof makeReceiver> | null>(null)
   const go = useRef(onGo)
   go.current = onGo
+  const leave = useRef(back.go)
+  leave.current = back.go
   useEffect(() => {
-    const made = (phone.current = makeReceiver({
-      label: 'Dial anything',
-      name: 'Dial anything: everything this app can do',
-      href: '#dial',
-      answer: () => (location.hash = 'dial'),
-    }))
+    const made = (phone.current = makeReceiver(toDial))
     painters.add(made.draw)
     return () => {
       painters.delete(made.draw)
       made.remove()
     }
   }, [])
-  useEffect(() => phone.current!.show(!away), [away])
+  // on the dial itself, the receiver takes you back to where you were
+  useEffect(
+    () => phone.current!.become(page === 'dial' ? { label: `Back to ${back.name}`, name: `Back to ${back.name}`, href: back.href, answer: () => leave.current() } : toDial),
+    [page, back.name],
+  )
+  // There it stays out of the way of the dial, until the page's own Back button has scrolled away.
+  const [backShown, setBackShown] = useState(true)
   useEffect(() => {
-    if (away) return
+    const button = page === 'dial' && document.querySelector('#dial .back')
+    setBackShown(true)
+    if (!button) return
+    const seen = new IntersectionObserver((e) => setBackShown(e.at(-1)!.isIntersecting), { rootMargin: '-70px 0px 0px' })
+    seen.observe(button)
+    return () => seen.disconnect()
+  }, [page])
+  const hidden = away || (page === 'dial' && backShown)
+  useEffect(() => phone.current!.show(!hidden), [hidden])
+  useEffect(() => {
+    if (away || page === 'dial') return
     let seconds = 0,
       last = scrollY
     const timer = setInterval(() => {

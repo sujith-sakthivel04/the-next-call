@@ -2080,6 +2080,24 @@ summary {
 }
 
 /* the dial */
+#dial {
+  padding-top: 78px;
+}
+#dial .back {
+  min-height: 46px;
+  padding: 7px 22px 7px 16px;
+  background: var(--cream);
+  color: #04110f;
+}
+#dial .back svg {
+  transition: translate 0.35s var(--snap);
+}
+#dial .back:hover svg {
+  translate: -5px 0;
+}
+#dial > .source {
+  padding-bottom: 120px;
+}
 .exchange-of {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
@@ -2089,7 +2107,7 @@ summary {
 }
 .phone {
   position: relative;
-  width: min(50vw, calc(100svh - 150px), 780px);
+  width: min(50vw, calc(100svh - 190px), 780px);
   aspect-ratio: 1;
   touch-action: pan-y;
   user-select: none;

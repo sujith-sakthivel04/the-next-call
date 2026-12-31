@@ -330,7 +330,6 @@ cv.onpointerdown = (e) => {
       y0: b,
     }
     cv.setPointerCapture(e.pointerId)
-    $('ring').classList.add('pull')
   } else {
     mouse = { x: a, y: b, in: true, at: performance.now() }
     boom(a, b, 16)
@@ -344,7 +343,6 @@ cv.onpointerup = cv.onpointercancel = () => {
   const pull = grab.y - grab.y0,
     g = grab
   grab = null
-  $('ring').classList.remove('pull')
   for (let k = -8; k <= 8; k++) {
     const l = L[g.i + k]
     if (l) {

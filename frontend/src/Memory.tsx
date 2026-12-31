@@ -49,7 +49,7 @@ export default function Memory({ story, past, live, onOpen }: Props) {
         <ul className="calls">
           {(all ? found : found.slice(0, FEW)).map((c) => (
             <li key={c.item.id} className={`${c.outcome} ${c.item.off ? 'off' : ''}`}>
-              <button type="button" data-cur="Open" onClick={(e) => onOpen(c, e)}>
+              <button type="button" onClick={(e) => onOpen(c, e)}>
                 <span className="when">
                   <strong>{c.item.heading}</strong>
                   <span className="verdict">

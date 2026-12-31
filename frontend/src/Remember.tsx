@@ -120,7 +120,6 @@ export default function Remember({ story, past, live, found, onSearch, onChoose,
         className={`field ${found ? 'found' : ''}`}
         tabIndex={found ? -1 : 0}
         role="application"
-        data-cur={found ? undefined : 'Open'}
         aria-label={`${past.length} finished calls. Press the up and down arrow keys to read them, and Enter to open one.`}
         onClick={(e) => !found && read && onOpen(read, e)}
         onKeyDown={(e) => {
@@ -159,7 +158,6 @@ export default function Remember({ story, past, live, found, onSearch, onChoose,
                 key={r.id}
                 type="button"
                 className="result"
-                data-cur="Open"
                 style={{ top: `${((i + SEAT) / results.length) * 100}%`, animationDelay: `${i * 0.18 + 0.25}s` }}
                 onClick={(e) => call && onOpen(call, e)}
               >

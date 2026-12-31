@@ -30,7 +30,6 @@ export default function Impact() {
               <b>{i.show(bank[i.id])}</b>
               <input
                 type="range"
-                data-cur="Drag"
                 min={i.min}
                 max={i.max}
                 step={i.step}

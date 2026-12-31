@@ -163,7 +163,6 @@ export default function Stream({ data = stream }: { data?: StreamData }) {
         <div className="scrub">
           <input
             type="range"
-            data-cur="Drag"
             min={0}
             max={end}
             step={60}

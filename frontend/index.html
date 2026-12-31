@@ -33,7 +33,6 @@
   </head>
   <body>
     <canvas id="bg" aria-hidden="true"></canvas>
-    <div id="ring" aria-hidden="true"></div>
     <header id="hd">
       <canvas id="wire" aria-hidden="true"></canvas
       ><a id="brand" class="w" style="padding-right: 0" href="#top"
@@ -66,14 +65,13 @@
     <div id="sheet">
       <a href="#top">Start</a><a href="#guess">Try it</a><a href="#how">How it works</a
       ><a href="#clues">Two clues</a><a href="#run">2,000 events</a><a href="#dive">Down the line</a><a href="#city">Tutorial</a><a href="#limits">Limits</a
-      ><a href="/app/">Open the app</a><a href="/app/#dial">Dial anything</a>
+      ><a href="/app/">Open the app</a><a href="/app/#dial">All features</a>
     </div>
     <canvas id="cord" aria-hidden="true"></canvas><button id="tug" aria-label="Go to the next part"></button>
     <main>
     <div id="top">
       <canvas
         id="lines"
-        data-cur="Pull"
         tabindex="0"
         role="application"
         aria-label="54 phone lines. Press the up and down arrow keys to hear each customer."
@@ -108,7 +106,7 @@
       <div id="bar" class="w">
         <div id="modes" role="group" aria-label="Show the lines as seen by"><span id="pill"></span></div>
         <div id="right">
-          <button id="hold" data-cur="Hold" class="btn idle"><span>Hold to let the bank remember</span></button>
+          <button id="hold" class="btn idle"><span>Hold to let the bank remember</span></button>
           <div id="score" hidden aria-live="polite">
             <div class="c">
               <b>0</b><span>robbed,<br />caught</span>
@@ -160,7 +158,6 @@
       </div>
       <input
         type="range"
-        data-cur="Drag"
         min="0"
         max="1000"
         value="820"
@@ -281,7 +278,7 @@
     </section>
 
     <section id="dive">
-      <div id="ride" data-cur="Steer">
+      <div id="ride">
         <canvas aria-hidden="true"></canvas>
         <h2 class="w on">Go down the line.</h2>
         <h2 class="w">Everyone here says yes.</h2>
@@ -322,7 +319,7 @@
       <h2 class="rise">It’s ringing.</h2>
       <div class="acts">
         <button class="btn go play">Answer the next call</button><a class="btn" href="/app/">Open the app</a
-        ><a class="btn" href="/app/#dial">Dial anything it can do</a>
+        ><a class="btn" href="/app/#dial">See all features</a>
       </div>
     </section>
     </main>
@@ -369,7 +366,7 @@
             person and call is made up.
           </p>
           <a href="/app/">Open the app</a>
-          <a href="/app/#dial">Everything it can do</a>
+          <a href="/app/#dial">All features</a>
         </div>
       </div>
       <p id="word" aria-hidden="true"></p>

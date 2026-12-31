@@ -1,4 +1,4 @@
-// What the mouse does everywhere: the ring that follows it, and buttons that flood, lean and splash.
+// What the mouse does everywhere: buttons that flood, lean and splash.
 // Listeners sit on the document, so buttons that appear later work too.
 import { drawLoud, loudAt } from './loud'
 import { note } from './sound'
@@ -6,15 +6,6 @@ import { drawStrings, hover, pluck } from './strings'
 import { clamp, still } from './util'
 import { moveWhip } from './whip'
 
-let ring: HTMLElement | null = null
-let word: HTMLElement | null = null,
-  doing = '',
-  quiet = 0
-let rx = 0,
-  ry = 0,
-  gx = 0,
-  gy = 0,
-  has = false
 // where the mouse is in the window, 0 to 1
 export let ux = 0.5,
   uy = 0.5
@@ -38,11 +29,7 @@ export function startTouch() {
       turn?.ready.catch(() => {})
       turn?.finished.catch(() => {})
     })
-  ring = document.getElementById('ring')
-  word = document.createElement('b')
-  ring?.append(word)
   addEventListener('pointermove', move, { passive: true })
-  document.documentElement.addEventListener('pointerleave', () => ring?.classList.remove('on'))
   document.addEventListener('pointerover', (e) => {
     const b = flood(e)
     if (!b || !leaves(e, b)) return
@@ -81,25 +68,7 @@ function move(e: PointerEvent) {
   ux = e.clientX / innerWidth
   uy = e.clientY / innerHeight
   if (e.pointerType === 'touch') return
-  gx = e.clientX
-  gy = e.clientY
-  if (!has) {
-    rx = gx
-    ry = gy
-    has = true
-  }
-  ring?.classList.add('on')
   const el = e.target as Element
-  ring?.classList.toggle('over', !!el.closest?.('button,a,summary'))
-  // what you can do here, in a word
-  const say = el.closest?.<HTMLElement>('[data-cur]')?.dataset.cur ?? ''
-  if (word && say !== doing) {
-    doing = say
-    if (say) word.textContent = say
-    word.classList.toggle('on', !!say)
-    clearTimeout(quiet)
-    quiet = window.setTimeout(() => word?.classList.remove('on'), 1800) // once is enough
-  }
   loudAt(el, e.clientX, e.clientY)
   const b = button(e)
   if (!b || still) return
@@ -114,7 +83,4 @@ export function drawTouch(dt: number) {
   moveWhip(dt)
   drawStrings(dt)
   drawLoud(dt)
-  rx += (gx - rx) * 0.28
-  ry += (gy - ry) * 0.28
-  if (ring) ring.style.transform = `translate(${rx}px,${ry}px)`
 }

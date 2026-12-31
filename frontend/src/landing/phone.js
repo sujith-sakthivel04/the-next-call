@@ -13,18 +13,15 @@ try {
   // no storage: it rings on each visit
 }
 const phone = makeReceiver(null)
-let still = 0,
-  waited = 0,
-  last = scrollY
+let waited = 0
 scenes.push((dt) => {
   phone.draw(dt)
   if (called || ringing || document.hidden) return
   waited += dt
-  still = Math.abs(scrollY - last) > 2 ? 0 : still + dt
-  last = scrollY
-  const ready = waited > 40 || $('cmp').getBoundingClientRect().top < innerHeight * 0.4
+  // as soon as the first screen is left behind, or after a while on it
+  const ready = waited > 14 || $('guess').getBoundingClientRect().top < innerHeight * 0.5
   // not over an open story, and not where the page has its own ringing phone
-  if (!ready || still < 1.6 || document.documentElement.style.overflow === 'hidden' || document.querySelector('#sheet.on')) return
+  if (!ready || document.documentElement.style.overflow === 'hidden' || document.querySelector('#sheet.on')) return
   if ($('end').getBoundingClientRect().top < innerHeight) return
   called = true
   try {

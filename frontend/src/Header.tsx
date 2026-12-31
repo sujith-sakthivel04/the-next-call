@@ -8,7 +8,7 @@ import { Choice } from './parts'
 
 export type Page = 'dial' | 'calls' | 'agents' | 'stream' | 'fool' | 'poison' | 'impact' | 'memory' | 'questions' | 'decisions'
 export const pages: [Page, string][] = [
-  ['dial', 'Dial anything'],
+  ['dial', 'All features'],
   ['calls', 'Calls'],
   ['agents', 'Agents'],
   ['stream', 'Stream'],

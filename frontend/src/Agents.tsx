@@ -172,7 +172,6 @@ function Board({ live, stops, act }: { live: Live; stops: Stop[]; act?: string }
       <div className="w scrub">
         <input
           type="range"
-          data-cur="Drag"
           min={0}
           max={stops.length - 1}
           value={at}

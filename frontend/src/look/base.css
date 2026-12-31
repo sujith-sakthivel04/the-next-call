@@ -76,62 +76,6 @@ h2 {
   white-space: nowrap;
 }
 
-/* cursor */
-#ring {
-  position: fixed;
-  left: 0;
-  top: 0;
-  width: 34px;
-  height: 34px;
-  margin: -17px;
-  border: 2px solid var(--cream);
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 50;
-  opacity: 0;
-  transition:
-    opacity 0.3s,
-    width 0.35s var(--snap),
-    height 0.35s var(--snap),
-    margin 0.35s var(--snap),
-    background-color 0.3s,
-    border-color 0.3s;
-}
-#ring.on {
-  opacity: 0.9;
-}
-#ring.over {
-  width: 66px;
-  height: 66px;
-  margin: -33px;
-  background: rgba(255, 244, 220, 0.14);
-}
-#ring.pull {
-  width: 20px;
-  height: 20px;
-  margin: -10px;
-  background: var(--hot);
-  border-color: var(--hot);
-}
-/* what you can do here */
-#ring b {
-  position: absolute;
-  left: 100%;
-  top: 100%;
-  margin: 2px;
-  padding: 3px 10px 4px;
-  background: var(--sun);
-  color: #04110f;
-  font: 600 16px/1.3 'Gabarito Variable', sans-serif;
-  rotate: -5deg;
-  scale: 0;
-  transform-origin: 0 0;
-  transition: scale 0.35s var(--snap);
-}
-#ring b.on {
-  scale: 1;
-}
-
 /* a headline of loose letters */
 .loud .word {
   display: inline-block;
@@ -522,9 +466,6 @@ h2 {
 #hd {
   view-transition-name: hd;
 }
-#ring {
-  view-transition-name: ring;
-}
 ::view-transition {
   background: var(--cream); /* the line itself */
   pointer-events: none;
@@ -539,9 +480,6 @@ h2 {
 }
 ::view-transition-old(root) {
   animation-name: turn-out;
-}
-::view-transition-group(ring) {
-  animation-duration: 0.01s;
 }
 @keyframes turn-in {
   from {
@@ -591,8 +529,8 @@ h2 {
   position: absolute;
   left: 0;
   top: 0;
-  width: 250px;
-  height: 74px;
+  width: 340px;
+  height: 100px;
   pointer-events: auto;
   touch-action: none;
   user-select: none;
@@ -624,11 +562,11 @@ h2 {
 }
 .receiver span {
   position: absolute;
-  inset: 0 0 27px;
+  inset: 0 0 37px;
   display: grid;
   place-items: center;
   font:
-    800 21px/1 'Anybody Variable',
+    800 29px/1 'Anybody Variable',
     sans-serif;
   letter-spacing: -0.03em;
 }
@@ -681,12 +619,12 @@ h2 {
 }
 @media (max-width: 860px) {
   .receiver {
-    width: 206px;
-    height: 61px;
+    width: 236px;
+    height: 69px;
   }
   .receiver span {
-    font-size: 17px;
-    inset-block-end: 22px;
+    font-size: 20px;
+    inset-block-end: 25px;
   }
   .incoming {
     flex-direction: column;

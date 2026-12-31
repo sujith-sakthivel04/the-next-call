@@ -2,7 +2,7 @@
 // Now and then it rings: lift it, or press Answer, to take the call. Push it down, or press Hang up, and it is quiet.
 // The front page and the app share it, so it is plain DOM. Whoever makes it calls `draw` once per frame.
 import { ac, note } from './sound'
-import { clamp, CREAM, HOT, mix, rgba, still, t, type Colour } from './util'
+import { clamp, CREAM, HOT, mix, rgba, still, SUN, t, type Colour } from './util'
 
 export interface Ring {
   title: string
@@ -20,10 +20,13 @@ export interface Rest {
 }
 
 export const WAIT = 22 // seconds it rings before it gives up
+const LAP = 26 // seconds from left to right and back
 const PULL = 64 // how far to lift it, in pixels
 const HIGH = 300 // of the canvas
 const DARK = [4, 17, 15]
 
+/** Where it is on its way along the line: -1 at the left, 1 at the right. It slows down at both ends. */
+export const along = (way: number) => -Math.cos(way * Math.PI * 2)
 /** Two short rings and a pause, as phones do. */
 export const inRing = (s: number) => {
   const c = s % 3.2
@@ -32,13 +35,14 @@ export const inRing = (s: number) => {
 /** What letting go of it means. */
 export const letGo = (dy: number, moved: number): 'lift' | 'down' | 'back' => (dy < -PULL || moved < 7 ? 'lift' : dy > 34 ? 'down' : 'back')
 
-export function makeReceiver(rest: Rest | null) {
+export function makeReceiver(at: Rest | null) {
+  let rest = at
   const root = document.createElement('aside')
   root.id = 'desk'
   root.setAttribute('aria-label', 'Telephone')
   root.innerHTML = `<canvas aria-hidden="true"></canvas>
     <div class="incoming" role="status"></div>
-    <a class="receiver" data-cur="Lift" draggable="false"><svg viewBox="0 0 250 74" aria-hidden="true"><path d="M26 6Q125-8 224 6Q250 10 250 34V58Q250 72 236 72H196Q184 72 183 60L182 54Q125 42 68 54L67 60Q66 72 54 72H14Q0 72 0 58V34Q0 10 26 6Z"/></svg><span></span></a>`
+    <a class="receiver" draggable="false"><svg viewBox="0 0 250 74" aria-hidden="true"><path d="M26 6Q125-8 224 6Q250 10 250 34V58Q250 72 236 72H196Q184 72 183 60L182 54Q125 42 68 54L67 60Q66 72 54 72H14Q0 72 0 58V34Q0 10 26 6Z"/></svg><span></span></a>`
   const canvas = root.querySelector('canvas')!,
     g = canvas.getContext('2d')!,
     box = root.querySelector<HTMLElement>('.incoming')!,
@@ -56,6 +60,10 @@ export function makeReceiver(rest: Rest | null) {
     colour: Colour = DARK,
     x = 0, // where the receiver is, from its place on the line
     y = 0,
+    way = 0.03, // how far it has travelled, in laps
+    home = -1e4, // where it hangs on the line
+    mouseX = -1e4,
+    mouseY = -1e4,
     vx = 0,
     vy = 0,
     grab: { x: number; y: number; moved: number } | null = null,
@@ -138,6 +146,12 @@ export function makeReceiver(rest: Rest | null) {
     )
   }
 
+  const near = (e: PointerEvent) => {
+    mouseX = e.pointerType === 'mouse' ? e.clientX : -1e4
+    mouseY = e.clientY
+  }
+  addEventListener('pointermove', near, { passive: true })
+
   phone.addEventListener('pointerdown', (e) => {
     dragged = false
     if (e.button) return
@@ -187,7 +201,14 @@ export function makeReceiver(rest: Rest | null) {
     if (hidden || !W) return
     colour = mix(colour, ring ? ring.colour : up < 0.03 ? DARK : colour, ease(9))
     const tall = phone.offsetHeight,
-      edge = HIGH - 16 - up * (high - 16) + sunk * (tall + 30),
+      wide = phone.offsetWidth,
+      reach = Math.max(0, W / 2 - wide / 2 - (W < 700 ? 10 : 40)),
+      // it waits for you when you come near, and comes to the middle to ring
+      waits = !!grab || !!gone || !!ring || root.contains(document.activeElement) || (Math.abs(mouseX - home) < wide * 0.75 && mouseY > innerHeight - 190)
+    if (home < -5e3) home = still ? W / 2 : -wide
+    if (!waits && !still) way = (way + dt / LAP) % 1
+    if (ring || still || !waits) home += ((ring || still ? W / 2 : W / 2 + along(way) * reach) - home) * ease(ring ? 6 : 2.4)
+    const edge = HIGH - 16 - up * (high - 16) + sunk * (tall + 30),
       rings = !!ring && !still && !gone && inRing(now - since)
     if (rings && !rang && ac) [17, 20, 17, 20].forEach((k, i) => setTimeout(() => note(k, 0.05, 0.3), i * 90))
     rang = rings
@@ -206,16 +227,16 @@ export function makeReceiver(rest: Rest | null) {
     }
     const shake = rings ? Math.sin(now * 62) : 0,
       tilt = clamp(x * 0.12, -16, 16) + shake * 3.4 + (gone ? -14 : clamp(y * 0.05, -7, 3)),
-      px = W / 2 + x + shake * 3,
+      px = home + x + shake * 3,
       py = edge + y - (rings ? 7 : 0)
-    phone.style.transform = `translate(${px - phone.offsetWidth / 2}px,${py - tall + 3 - HIGH}px) rotate(${tilt}deg)`
+    phone.style.transform = `translate(${px - wide / 2}px,${py - tall + 3 - HIGH}px) rotate(${tilt}deg)`
     box.style.transform = `translateY(${(1 - up) * (high + 20)}px)`
 
     g.clearRect(0, 0, W, HIGH)
-    const weight = 5 * (1 - clamp(-y / 40, 0, 1)),
+    const weight = 9 * (1 - clamp(-y / 40, 0, 1)),
       line = (q: number) =>
         edge +
-        weight * Math.exp(-(((q - W / 2) / 150) ** 2)) +
+        weight * Math.exp(-(((q - home) / 170) ** 2)) +
         (still ? 0 : Math.sin(q * 0.006 + now) * 1.5) +
         (rings ? Math.sin(q * 0.05 + now * 44) * 4 * Math.sin((Math.PI * q) / W) : 0)
     g.beginPath()
@@ -229,11 +250,23 @@ export function makeReceiver(rest: Rest | null) {
     g.strokeStyle = rgba(CREAM, 1)
     g.lineWidth = 2.6
     g.stroke()
+    // light runs along the line, from left to right
+    if (!still && up < 0.5) {
+      g.strokeStyle = rgba(SUN, 1)
+      g.lineWidth = 4
+      g.lineCap = 'round'
+      for (let k = 0; k < 3; k++) {
+        const from = ((now * 0.16 + k / 3) % 1) * (W + 160) - 160
+        g.beginPath()
+        for (let q = from; q <= from + 110; q += 6) g.lineTo(q, line(q))
+        g.stroke()
+      }
+    }
     // off the hook, it hangs on its coiled cord
     if (y < -16) {
-      const ax = W / 2 - 60,
+      const ax = home - 60,
         ay = line(ax),
-        bx = px - phone.offsetWidth * 0.36,
+        bx = px - wide * 0.36,
         by = py - 12,
         long = Math.hypot(bx - ax, by - ay),
         turns = 13
@@ -260,7 +293,13 @@ export function makeReceiver(rest: Rest | null) {
       if (!on && ring) ring = null
       dress()
     },
+    /** What lifting it does from now on. */
+    become(next: Rest) {
+      rest = next
+      dress()
+    },
     remove() {
+      removeEventListener('pointermove', near)
       size.disconnect()
       root.remove()
     },

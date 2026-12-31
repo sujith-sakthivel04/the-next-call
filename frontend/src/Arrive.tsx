@@ -42,7 +42,7 @@ export default function Arrive({ asked, onGo, onClose }: { asked: Asked; onGo: O
       </p>
       <div className="buttons">
         <a className="btn" href="#dial">
-          Dial
+          All features
         </a>
         {next && (
           <a className="btn" href={`#${next.go.page}`} title={next.go.name} onClick={() => onGo(next, next.go)}>

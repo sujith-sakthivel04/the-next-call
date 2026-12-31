@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Floor, Rope, useCanvas } from './canvas'
 import { between, lines, markTried, nextLine, rest, STOP, things, tried, turnOf, type Go, type Line } from './dial'
+import type { Back } from './Phone'
 import { chord, note } from './look/sound'
 import { clamp, CREAM, mix, rgba, still, t } from './look/util'
 import { Source } from './parts'
@@ -17,7 +18,7 @@ const WHEEL = 0.46 // the wheel, as a part of the canvas
 const DARK = [4, 17, 15]
 const css = (c: number[]) => `rgb(${c})`
 
-export default function Dial({ onGo, first = null }: { onGo: OnGo; first?: number | null }) {
+export default function Dial({ onGo, back, first = null }: { onGo: OnGo; back: Back; first?: number | null }) {
   const [picked, setPicked] = useState<number | null>(first)
   const [look, setLook] = useState<number | null>(null)
   const [short, setShort] = useState(false) // let go before the stop
@@ -43,9 +44,12 @@ export default function Dial({ onGo, first = null }: { onGo: OnGo; first?: numbe
     return () => clearTimeout(timer)
   }, [ringing, picked])
 
+  const leave = useRef(back.go)
+  leave.current = back.go
   const wheel = useWheel(connect, () => setShort(true), shown?.colour ?? CREAM)
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && !document.querySelector('#sheet.on')) return leave.current()
       if (!/^\d$/.test(e.key) || e.ctrlKey || e.metaKey || e.altKey) return
       wheel.dial(+e.key)
     }
@@ -58,6 +62,14 @@ export default function Dial({ onGo, first = null }: { onGo: OnGo; first?: numbe
   return (
     <section id="dial" className="part page">
       <Floor top colour="#04110f" lamp={[css(lit), css(mix(lit, DARK, 0.6))]} />
+      <div className="w">
+        <a className="btn back" href={back.href} onClick={(e) => !e.ctrlKey && !e.metaKey && !e.shiftKey && (e.preventDefault(), back.go())}>
+          <svg viewBox="0 0 24 16" width="24" height="16" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+            <path d="M9 2 2 8l7 6M2 8h20" />
+          </svg>
+          Back to {back.name}
+        </a>
+      </div>
       <div className="w exchange-of">
         <div className="phone" style={{ '--line': css(shown?.colour ?? CREAM) } as React.CSSProperties}>
           <div className="plate" role="group" aria-label="Telephone dial">
@@ -65,7 +77,6 @@ export default function Dial({ onGo, first = null }: { onGo: OnGo; first?: numbe
               <button
                 key={l.digit}
                 type="button"
-                data-cur="Turn"
                 className={done.includes(l.digit) ? 'tried' : ''}
                 aria-label={`${l.digit}: ${l.go.name}${done.includes(l.digit) ? ', tried' : ''}`}
                 aria-pressed={l.digit === picked}
