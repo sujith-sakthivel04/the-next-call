@@ -11,23 +11,25 @@ recommends: it never blocks, pays or contacts anyone.
 
 ## See it
 
-You need Docker. This starts the screen, its API and a database, and needs no keys:
+**Live demo: https://the-next-call-production.up.railway.app**
+
+To run it yourself you need Docker. This starts the screen, its API and a database, and needs no keys:
 
     docker compose -f docker-compose.demo.yml up --build
 
 If another program uses port 8080, set `DEMO_PORT` first, for example to 8081, and open that port instead.
 
-Open http://localhost:8080 for the landing page, then **Open the app**. It opens on
+Open http://localhost:8080 (or the live demo) for the landing page, then **Open the app**. It opens on
 **Recorded live run**: one saved run with live Meko and Gemini. You can switch memories off, take the approval away
 and give it yourself. Your changes stay in your own copy. The answers are worked out again from the saved evidence
 each time.
 
 To put it online, any host that runs a Dockerfile will do. The image starts a small Postgres of its own when
-`DATABASE_URL` is not set, and needs no keys. `render.yaml` sets it up on Render's free plan (0.1 CPU, 512 MB), where it
-uses about 110 MB.
+`DATABASE_URL` is not set, uses about 110 MB of memory and needs no keys. The live demo runs this way on Railway (`railway.json`).
 
 **Take the two-minute tour** shows the best parts. **Agents** replays what each agent put into Meko and took out of it,
-**Fool it** lets you play the scammer or poison the shared memory, and **Impact** uses your own bank's numbers. **Stream** plays 2,000 events and shows the result of the one live run over them.
+**Fool it** lets you play the scammer or poison the shared memory, and **Impact** uses your own bank's numbers.
+**Stream** plays 2,000 events and shows the result of the one live run over them.
 
 ## How it works
 
@@ -79,8 +81,8 @@ Memory finds the scam, and needing both the reason and the event order is what s
   final test had 1 false alarm in 40.
 - In the one live run over 2,000 synthetic events (31 December 2026), the app caught 11 of 16 takeovers before the money
   left and asked 3 of 32 genuine customers one more question. The order of events alone would have caught 12, but asked
-  15 of 32. All 5 misses came before the app had a lesson about that scam. We wrote that stream ourselves and a script approved its lessons, so it shows how the app works over time
-  and is not an independent test. The connection to Meko dropped once, and the run continued from the same step.
+  15 of 32. All 5 misses came before the app had a lesson about that scam. We wrote that stream ourselves and a script
+  approved its lessons, so it shows how the app works over time and is not an independent test. The connection to Meko dropped once, and the run continued from the same step.
 - Daniel is not a rare slip. He was wrongly matched in 3 of the 4 live reviews so far. In the fourth, a retry on the same
   input minutes after a wrong match, he was not. We did not add retries or voting to hide this.
 - We tried twice to fix that kind of error, each time with new chats and a pass mark fixed beforehand, and both
@@ -122,3 +124,7 @@ A live run costs quota and cannot be repeated exactly, so save the database befo
   one look: colours, moving silk, sound and buttons are in `src/look`. `src/nextcall`: the tested method.
 - `data`: synthetic chats, cases and events. `eval`: the labels, which agent code never reads.
 - `docs/stronger-app.md`: what the app does in detail, its API and its limits.
+
+## Licence
+
+MIT, see [LICENSE](LICENSE).
