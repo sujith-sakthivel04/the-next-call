@@ -66,10 +66,14 @@ describe('the stream', () => {
     expect(fateOf(undefined, 50)).toBe('waiting')
   })
   it('counts a question asked after the money left as missed', () => {
-    const data = { from: '', events: [1, 2, 60], calls: [{ id: 'A', at: 5, lang: 'en' }], result: { cases: { A: { ...late, asked: 55 } }, lessons: [], median_early: null, order_only: { caught: 0, innocent_asked: 0 } } } as StreamData
+    const data = { from: '', events: [1, 2, 60], calls: [{ id: 'A', at: 5, lang: 'en' }], result: { cases: { A: { ...late, asked: 55 } }, lessons: [], median_early: null, known: 0, known_caught: 0, order_only: { caught: 0, innocent_asked: 0 } } } as StreamData
     expect(tally(data, 56)).toEqual({ events: 2, calls: 1, caught: 0, missed: 1, false: 0 })
   })
   it('holds the whole stream', () => expect([stream.events.length, stream.calls.length]).toEqual([2000, 48]))
+  it('ends on the score of the live run', () => {
+    expect(tally(stream, Infinity)).toEqual({ events: 2000, calls: 48, caught: 11, missed: 5, false: 3 })
+    expect([stream.result!.known, stream.result!.known_caught]).toEqual([11, 11])
+  })
 })
 
 describe('poison its memory', () => {

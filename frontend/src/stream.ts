@@ -16,6 +16,8 @@ export interface StreamData {
     cases: Record<string, StreamCase>
     lessons: { id: string; at: number }[]
     median_early: number | null
+    known: number // takeovers that began after a lesson about the same scam existed
+    known_caught: number
     order_only: { caught: number; innocent_asked: number }
   }
 }
@@ -44,4 +46,4 @@ export function tally(data: StreamData, now: number) {
 }
 
 export const duration = (minutes: number) =>
-  minutes < 60 ? `${minutes} minutes` : minutes < 2880 ? `${Math.round(minutes / 60)} hours` : `${Math.round(minutes / DAY)} days`
+  minutes < 60 ? `${minutes} minutes` : minutes < 2880 ? `${Math.floor(minutes / 60)} hours` : `${Math.floor(minutes / DAY)} days`

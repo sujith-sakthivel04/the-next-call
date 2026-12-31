@@ -217,6 +217,12 @@ export default function Stream({ data = stream }: { data?: StreamData }) {
               </tr>
             </tbody>
           </table>
+          {result.known > 0 && (
+            <p className="lead">
+              {result.known} takeovers came after the bank had a lesson about that scam, and it caught {result.known_caught === result.known ? 'all' : result.known_caught} of them. The other{' '}
+              {takeovers - result.known} came before there was a lesson to use.
+            </p>
+          )}
           {result.median_early !== null && (
             <p className="lead">Half of the catches came at least {duration(result.median_early)} before the money would have left.</p>
           )}
@@ -227,7 +233,7 @@ export default function Stream({ data = stream }: { data?: StreamData }) {
       )}
       <Source>
         {result
-          ? `One live run with Meko and Gemini, shown as it came out. A script approved the lessons (${result.lessons.length}) in this run, not a person. `
+          ? `One live run with Meko and Gemini, shown as it came out. A script approved the lessons (${result.lessons.length}) in this run, not a person. The connection to Meko dropped once, early on, and the run continued from the same step. `
           : ''}
         The stream is synthetic, and we wrote it ourselves, so it shows how the app works and is not an independent test.
       </Source>

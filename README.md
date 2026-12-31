@@ -23,7 +23,7 @@ and give it yourself. Your changes stay in your own copy. The answers are worked
 each time.
 
 **Take the two-minute tour** shows the best parts. **Agents** replays what each agent put into Meko and took out of it,
-**Fool it** lets you play the scammer or poison the shared memory, and **Impact** uses your own bank's numbers. **Stream** plays the 2,000 events; it shows results only once a finished live run is exported.
+**Fool it** lets you play the scammer or poison the shared memory, and **Impact** uses your own bank's numbers. **Stream** plays 2,000 events and shows the result of the one live run over them.
 
 ## How it works
 
@@ -73,6 +73,10 @@ Memory finds the scam, and needing both the reason and the event order is what s
 - In the recorded run (30 December 2026, the lesson approved by a person on the screen) the app wrongly flagged Daniel,
   an innocent customer. The screen shows that as it happened, calls it a false alarm, and gives Gemini's reason. The
   final test had 1 false alarm in 40.
+- In the one live run over 2,000 synthetic events (31 December 2026), the app caught 11 of 16 takeovers before the money
+  left and asked 3 of 32 genuine customers one more question. The order of events alone would have caught 12, but asked
+  15 of 32. All 5 misses came before the app had a lesson about that scam. We wrote that stream ourselves and a script approved its lessons, so it shows how the app works over time
+  and is not an independent test. The connection to Meko dropped once, and the run continued from the same step.
 - Daniel is not a rare slip. He was wrongly matched in 3 of the 4 live reviews so far. In the fourth, a retry on the same
   input minutes after a wrong match, he was not. We did not add retries or voting to hide this.
 - We tried twice to fix that kind of error, each time with new chats and a pass mark fixed beforehand, and both

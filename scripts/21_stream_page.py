@@ -36,10 +36,19 @@ def page(run: Path | None) -> dict:
         raise SystemExit("This run is not finished, so its results are not shown. Nothing was written.")
     at = {e["id"]: e["occurred_at"] for e in events}
     money = {w["case_id"]: w["money_left_event"] for w in read("eval/stream/world.jsonl")}
-    asked = {}
+    asked, end = {}, data["events"][-1] + 1
     for flag in record["flags"]:
         asked.setdefault(flag["case_id"], flag)
+    # A lesson is about the scam of the cases behind it. The first one drew on two older cases outside the stream.
+    scam = {r["case_id"]: r["scam"] for r in score["rows"] if r["takeover"]}
+    learned = {}
+    for lesson in record["lessons"]:
+        for kind in {scam[c] for c in lesson["supports"] if c in scam}:
+            learned[kind] = min(learned.get(kind, end), minute(lesson["at"]))
+    called = {c["id"]: c["at"] for c in data["calls"]}
+    known = [r for r in score["rows"] if r["takeover"] and called[r["case_id"]] > learned.get(r["scam"], end)]
     data["result"] = {
+        "known": len(known), "known_caught": sum(r["flagged_before_money_left"] for r in known),
         "cases": {r["case_id"]: {
             "takeover": r["takeover"], "caught": r["flagged_before_money_left"], "early": r["minutes_early"],
             "asked": minute(asked[r["case_id"]]["at"]) if r["flagged"] else None,

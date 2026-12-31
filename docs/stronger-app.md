@@ -1,7 +1,7 @@
 # What branch app-stronger adds
 
-Built with stand-ins for Meko and Gemini, then run live on 30 Dec 2026 (the recorded run). **The event stream has
-not been run live.** The comparison step is still
+Built with stand-ins for Meko and Gemini, then run live on 30 Dec 2026 (the recorded run). The event stream
+was run live once, on 31 Dec 2026 (*The stream, live*). The comparison step is still
 version 2, unchanged. Versions 3 and 4 were tried and failed (`comparison-decision.md`).
 
 ## What is new
@@ -101,12 +101,25 @@ These pages show the whole thing working, and the two-minute tour on the Calls p
   real review agent, run on a copy of what the recorded run left in Meko (`scripts/22_poison_data.py`, no calls).
 - **Impact** applies the final test's rates and their 95% ranges to a bank's own numbers. The first numbers are an
   example.
-- **Stream** plays the 2,000 events. It shows no results until a finished live run is exported:
+- **Stream** plays the 2,000 events. Its results come from the finished live run:
   `python scripts/21_stream_page.py data/stream/runs`, then build the frontend again. An unfinished run is refused.
 
 To run it, see `frontend/live/README.md`.
 
 ## The stream, live
+
+Run once, on 31 Dec 2026, and shown as it came out:
+
+| | Takeovers caught before the money left | Genuine customers asked once more |
+|---|---|---|
+| No shared memory | 0 of 16 | 0 of 32 |
+| Only the order of events | 12 of 16 | 15 of 32 |
+| The app | 11 of 16 | 3 of 32 |
+
+By scam: 7 of 8, 4 of 6, 0 of 1 and 0 of 1. The median catch came 341 minutes before the money left. 11 takeovers
+began after a lesson about the same scam existed, and all 11 were caught; the 5 misses came before one did. A script approved
+the lessons, not a person. The run stopped at step 7 of 96 when the line to Meko dropped, and was continued with
+`--resume`. It must not be run again for a better number.
 
     python backend/stream.py --gemini-limit 200 --search-limit 200
 
