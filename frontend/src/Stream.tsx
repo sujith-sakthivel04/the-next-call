@@ -5,6 +5,7 @@ import { note } from './look/sound'
 import { CREAM, HOT, rgba, still, SUN } from './look/util'
 import { Source } from './parts'
 import { DAY, duration, fateOf, stream, tally, type Fate, type StreamData } from './stream'
+import Loud from './Loud'
 
 const SECONDS = 28 // for the whole stream
 
@@ -107,7 +108,7 @@ export default function Stream({ data = stream }: { data?: StreamData }) {
     <section id="stream" className="part page">
       <Floor top colour="#120d04" lamp={['#6b4a12', '#33260b']} />
       <div className="w">
-        <h1>2,000 events.</h1>
+        <Loud text="2,000 events." />
         <p className="lead">
           {days} days at one bank: {data.events.length.toLocaleString('en')} account events and {data.calls.length} calls to support.{' '}
           {result
@@ -162,6 +163,7 @@ export default function Stream({ data = stream }: { data?: StreamData }) {
         <div className="scrub">
           <input
             type="range"
+            data-cur="Drag"
             min={0}
             max={end}
             step={60}
@@ -182,7 +184,7 @@ export default function Stream({ data = stream }: { data?: StreamData }) {
       </div>
       {result && (
         <div className="w proof">
-          <h2>What shared memory changed</h2>
+          <Loud as="h2" text="What shared memory changed" />
           <table className="ways">
             <thead>
               <tr>

@@ -3,7 +3,8 @@ import '@fontsource-variable/anybody/wdth.css'
 import '@fontsource-variable/gabarito'
 import '@fontsource/noto-sans-sc/400.css'
 import '@fontsource/noto-sans-sc/600.css'
-import { drawRing } from '../look/touch'
+import { split } from '../look/loud'
+import { drawTouch } from '../look/touch'
 import '../look/base.css'
 import './landing.css'
 import './clues.js'
@@ -11,6 +12,7 @@ import './compare.js'
 import './cord.js'
 import './cursor.js'
 import { shutStory, shutTen } from './dialogs.js'
+import './dive.js'
 import './footer.js'
 import './guess.js'
 import './run.js'
@@ -33,6 +35,7 @@ const io = new IntersectionObserver(
     }),
   { rootMargin: '0px 0px -12% 0px' },
 )
+all('.rise').forEach(split)
 all('.rise').forEach((h) => (still ? h.classList.add('in') : io.observe(h)))
 
 addEventListener('keydown', (e) => {
@@ -58,7 +61,7 @@ function frame(now) {
     }
   }
   drawHero(now, dt)
-  drawRing()
+  drawTouch(dt)
   drawHow()
   for (const draw of scenes) draw(dt)
   light.draw(heat, knots())

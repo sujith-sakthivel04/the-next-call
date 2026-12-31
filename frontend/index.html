@@ -21,6 +21,14 @@
       rel="icon"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2304110f'/%3E%3Cg transform='rotate(-38 16 16) translate(8 3)' fill='%23ff7a59'%3E%3Cpath d='M7 5C1 11 1 15 7 21' fill='none' stroke='%23ff7a59' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='8.600' cy='5' r='4'/%3E%3Ccircle cx='8.600' cy='21' r='4'/%3E%3C/g%3E%3C/svg%3E"
     />
+    <style>
+      /* here and not in the style sheet, because the browser asks before that has loaded */
+      @media (prefers-reduced-motion: no-preference) {
+        @view-transition {
+          navigation: auto;
+        }
+      }
+    </style>
     <title>The Next Call</title>
   </head>
   <body>
@@ -45,7 +53,7 @@
         >The Next Call</a
       >
       <nav aria-label="Sections">
-        <a href="#guess" data-for="guess cmp">Try it</a><a href="#how" data-for="how clues run">How it works</a
+        <a href="#guess" data-for="guess cmp">Try it</a><a href="#how" data-for="how clues run dive">How it works</a
         ><a href="#city" data-for="city">Tutorial</a><a href="#limits" data-for="limits">Limits</a>
       </nav>
       <span id="time"><span></span><span>Ringing</span></span
@@ -57,7 +65,7 @@
     </header>
     <div id="sheet">
       <a href="#top">Start</a><a href="#guess">Try it</a><a href="#how">How it works</a
-      ><a href="#clues">Two clues</a><a href="#run">2,000 events</a><a href="#city">Tutorial</a><a href="#limits">Limits</a
+      ><a href="#clues">Two clues</a><a href="#run">2,000 events</a><a href="#dive">Down the line</a><a href="#city">Tutorial</a><a href="#limits">Limits</a
       ><a href="/app/">Open the app</a>
     </div>
     <canvas id="cord" aria-hidden="true"></canvas><button id="tug" aria-label="Go to the next part"></button>
@@ -65,6 +73,7 @@
     <div id="top">
       <canvas
         id="lines"
+        data-cur="Pull"
         tabindex="0"
         role="application"
         aria-label="54 phone lines. Press the up and down arrow keys to hear each customer."
@@ -98,7 +107,7 @@
       <div id="bar" class="w">
         <div id="modes" role="group" aria-label="Show the lines as seen by"><span id="pill"></span></div>
         <div id="right">
-          <button id="hold" class="btn idle"><span>Hold to let the bank remember</span></button>
+          <button id="hold" data-cur="Hold" class="btn idle"><span>Hold to let the bank remember</span></button>
           <div id="score" hidden aria-live="polite">
             <div class="c">
               <b>0</b><span>robbed,<br />caught</span>
@@ -150,6 +159,7 @@
       </div>
       <input
         type="range"
+        data-cur="Drag"
         min="0"
         max="1000"
         value="820"
@@ -266,7 +276,19 @@
           <a href="/app/#stream">See the whole run</a>
         </p>
       </div>
-      <a class="more" href="#city"><i></i>Next: take a call yourself</a>
+      <a class="more" href="#dive"><i></i>Next: ride down the lines</a>
+    </section>
+
+    <section id="dive">
+      <div id="ride" data-cur="Steer">
+        <canvas aria-hidden="true"></canvas>
+        <h2 class="w on">Go down the line.</h2>
+        <h2 class="w">Everyone here says yes.</h2>
+        <h2 class="w">20 of them are being robbed.</h2>
+        <h2 class="w">Someone is still on the line.</h2>
+        <div id="heard" class="w" aria-hidden="true" data-red="false"><p></p><p></p></div>
+        <a class="more" href="#city"><i></i>Next: take a call yourself</a>
+      </div>
     </section>
 
     <section id="city" class="play0">
@@ -276,7 +298,7 @@
         alt="An illustrated city at dusk, with callers on the phone in lit windows and two red windows beside them"
       />
       <div class="w">
-        <h2>Take Elena’s call yourself.</h2>
+        <h2 class="rise">Take Elena’s call yourself.</h2>
         <button class="btn play">Play the one-minute story</button>
       </div>
     </section>
@@ -296,7 +318,7 @@
     </section>
     <section id="end" class="w">
       <s></s><s></s><s></s>
-      <h2>It’s ringing.</h2>
+      <h2 class="rise">It’s ringing.</h2>
       <div class="acts">
         <button class="btn go play">Answer the next call</button><a class="btn" href="/app/">Open the app</a>
       </div>

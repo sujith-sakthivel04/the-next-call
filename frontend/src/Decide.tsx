@@ -7,6 +7,7 @@ import { mood, ripple } from './look/loop'
 import { clamp, CREAM, HOT, JADE, rgba, still, SUN, t } from './look/util'
 import { FalseAlarmNote, Quote, Source, Switch } from './parts'
 import type { Item, Story } from './story'
+import Loud from './Loud'
 
 export interface Change {
   id: number
@@ -175,7 +176,7 @@ export default function Decide({ story, busy, changes, onApprove, onWithdraw, on
   return (
     <section id="decide" className="part">
       <div className="w">
-        <h2>{story.landed ? story.landed.join(' ') : story.headlines[3]}</h2>
+        <Loud as="h2" text={story.landed ? story.landed.join(' ') : story.headlines[3]} />
         <p className="lead">{lesson.text}</p>
       </div>
       <div

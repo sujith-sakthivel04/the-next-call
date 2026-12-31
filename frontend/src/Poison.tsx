@@ -5,6 +5,7 @@ import { Floor, Rope } from './canvas'
 import { chord, note } from './look/sound'
 import { Scams, Source } from './parts'
 import saved from './poison.json'
+import Loud from './Loud'
 
 interface Attack {
   id: string
@@ -57,12 +58,12 @@ export default function Poison({ act }: { act?: string }) {
       <Floor top colour="#0b1005" lamp={['#46520f', '#222b0a']} />
       <div className="w">
         <Scams at="poison" />
-        <h1>Poison its memory.</h1>
+        <Loud text="Poison its memory." />
         <p className="lead">
           Now you have broken into the shared memory itself. Elena is being robbed, and the bank is about to ask her another question. Change
           what the agents remember, so that it lets the call through.
         </p>
-        <h2 className="again">Choose your attack</h2>
+        <Loud as="h2" className="again" text="Choose your attack" />
         <div className="excuses" role="group" aria-label="Attack">
           {list.map((a) => (
             <button

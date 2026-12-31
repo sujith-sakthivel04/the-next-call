@@ -7,6 +7,7 @@ import { smooth, still } from './look/util'
 import { Choice, Quote, Source } from './parts'
 import { equalPositions } from './stage'
 import type { Item, Story } from './story'
+import Loud from './Loud'
 
 interface Props {
   story: Story
@@ -48,7 +49,7 @@ export default function Compare({ story, onChoose, onOpen, play }: Props) {
     <section id="compare" ref={part} className="part">
       <Floor colour="#1c070a" lamp={['#8a2f22', '#4d1615']} />
       <div className="w">
-        <h2>{done ? story.headlines[2] : gone > 0.05 ? 'Take the time away.' : 'Every call has its own timing.'}</h2>
+        <Loud as="h2" text={done ? story.headlines[2] : gone > 0.05 ? 'Take the time away.' : 'Every call has its own timing.'} />
         {story.choices && (
           <Choice
             label="Customer to compare"
@@ -85,6 +86,7 @@ export default function Compare({ story, onChoose, onOpen, play }: Props) {
         <span aria-hidden>Real minutes</span>
         <input
           type="range"
+          data-cur="Drag"
           min={0}
           max={100}
           value={Math.round(gone * 100)}
@@ -105,7 +107,7 @@ export default function Compare({ story, onChoose, onOpen, play }: Props) {
 
 function Who({ item, now, done, onOpen }: { item: Item; now: boolean; done: boolean; onOpen: (e: React.MouseEvent) => void }) {
   return (
-    <button type="button" className="who" onClick={onOpen}>
+    <button type="button" className="who" data-cur="Open" onClick={onOpen}>
       <strong>{now ? `${item.name}, on the line now` : item.heading}</strong>
       <Quote words={item.quote} lang={item.lang} />
       {!now && (

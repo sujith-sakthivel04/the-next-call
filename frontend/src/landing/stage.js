@@ -1,3 +1,4 @@
+import { bent } from '../look/whip'
 import { note } from './sound.js'
 import { $, CREAM, rgba, still, t } from './util.js'
 
@@ -62,7 +63,8 @@ export function seam(o, dt, fill) {
       q,
       20 +
         (still ? 0 : Math.sin(q * 0.006 + t) * 5) +
-        Math.sin((Math.PI * q) / W) * Math.sin(q * 0.011) * Math.cos(t * 26) * o.pa,
+        Math.sin((Math.PI * q) / W) * Math.sin(q * 0.011) * Math.cos(t * 26) * o.pa +
+        bent(q, W),
     )
   g.lineTo(W + 16, H)
   g.closePath()
@@ -76,7 +78,8 @@ export function seam(o, dt, fill) {
       const y =
         20 +
         (still ? 0 : Math.sin(q * 0.006 + t) * 5) +
-        Math.sin((Math.PI * q) / W) * Math.sin(q * 0.011) * Math.cos(t * 26) * o.pa
+        Math.sin((Math.PI * q) / W) * Math.sin(q * 0.011) * Math.cos(t * 26) * o.pa +
+        bent(q, W)
       q ? g.lineTo(q, y) : g.moveTo(q, y)
     }
     g.stroke()

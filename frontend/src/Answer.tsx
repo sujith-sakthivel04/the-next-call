@@ -5,6 +5,7 @@ import { usePlayback } from './hooks'
 import { chord, note } from './look/sound'
 import { Source } from './parts'
 import type { Call, Story } from './story'
+import Loud from './Loud'
 
 interface Props {
   story: Story
@@ -25,7 +26,7 @@ export default function Answer({ story, calls, pick, onPick, onTour, touring, lo
   return (
     <section id="answer" className="part">
       <div className="w">
-        <h1>{story.headlines[0]}</h1>
+        <Loud text={story.headlines[0]} />
         <p className="lead">
           {calls.length === 1 ? 'One customer is' : calls.length === 2 ? 'Two customers are' : `${calls.length} customers are`} on
           the line. The bank asked {calls.length === 1 ? 'them' : 'each of them'}: “{story.question}” Pick up and listen.
@@ -79,7 +80,7 @@ function Line({ call, index, open, heard, onOpen, onHeard }: { call: Call; index
   return (
     <div className={`line ${open ? 'open' : ''}`}>
       <div className="w top">
-        <h2>{item.name}</h2>
+        <Loud as="h2" text={item.name} />
         <p>{item.language}</p>
         <button type="button" className="btn" onClick={() => (note(index ? 9 : 6), onOpen(!open))} disabled={!chat.length}>
           {open ? 'Put down' : heard ? 'Listen again' : `Answer ${item.name}`}

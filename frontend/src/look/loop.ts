@@ -1,6 +1,6 @@
 // The app's one frame loop. Canvases add what they draw; nothing runs a loop of its own.
 import { DEEP, makeSilk, type Silk } from './silk'
-import { drawRing } from './touch'
+import { drawTouch } from './touch'
 import { tick } from './util'
 
 export const painters = new Set<(dt: number) => void>()
@@ -25,7 +25,7 @@ export function startLoop(canvas: HTMLCanvasElement) {
       slow += 0.02
       if (slow > 1) silk.low()
     }
-    drawRing()
+    drawTouch(dt)
     for (const paint of painters) paint(dt)
     heat += (mood.heat - heat) * (1 - Math.exp(-dt * 3))
     silk.draw(mood.colours, heat, mood.spots)

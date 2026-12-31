@@ -5,6 +5,7 @@ import { bump, Floor, longest, place } from './canvas'
 import { Choice, Source } from './parts'
 import type { Show } from './Remember'
 import type { Call, Item, Story } from './story'
+import Loud from './Loud'
 
 interface Props {
   story: Story
@@ -35,7 +36,7 @@ export default function Memory({ story, past, live, onOpen }: Props) {
     <section id="memory" className="part page">
       <Floor top colour="#04110f" />
       <div className="w">
-        <h1>Everything the bank remembers.</h1>
+        <Loud text="Everything the bank remembers." />
         <p className="lead">{past.length} finished calls. Search them by word, event, case or language, then press one to open it.</p>
         <div className="finder">
           <input type="search" value={text} onChange={(e) => setText(e.target.value)} placeholder="Try “screen” or “password”" aria-label="Search the finished calls" />
@@ -48,7 +49,7 @@ export default function Memory({ story, past, live, onOpen }: Props) {
         <ul className="calls">
           {(all ? found : found.slice(0, FEW)).map((c) => (
             <li key={c.item.id} className={`${c.outcome} ${c.item.off ? 'off' : ''}`}>
-              <button type="button" onClick={(e) => onOpen(c, e)}>
+              <button type="button" data-cur="Open" onClick={(e) => onOpen(c, e)}>
                 <span className="when">
                   <strong>{c.item.heading}</strong>
                   <span className="verdict">
@@ -71,7 +72,7 @@ export default function Memory({ story, past, live, onOpen }: Props) {
           </button>
         )}
         {!found.length && <p className="nothing">No call on record fits that.</p>}
-        <h2 className="again">What it learned from them</h2>
+        <Loud as="h2" className="again" text="What it learned from them" />
         {live ? live.lessons.map((l) => <Lesson key={l.id} live={live} id={l.id} />) : <p className="lesson">{story.lesson.text}</p>}
         {live && !live.lessons.length && <p>Lessons: {NOT_RECORDED}.</p>}
         {live && <Learnings of={live.learnings ?? null} />}
@@ -85,7 +86,7 @@ export default function Memory({ story, past, live, onOpen }: Props) {
 function Learnings({ of }: { of: ApiLearnings | null }) {
   return (
     <>
-      <h2 className="again">How well its search works</h2>
+      <Loud as="h2" className="again" text="How well its search works" />
       {of ? (
         <article className="lesson learnings">
           <p>

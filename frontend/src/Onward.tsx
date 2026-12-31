@@ -20,7 +20,7 @@ export default function Onward({ page }: { page: Page }) {
     <nav className="part onward" aria-label="Go on">
       {page !== 'calls' && <h3 className="w">Next</h3>}
       {after(page).map(([id, name, what]) => (
-        <a key={id} href={id ? `#${id}` : '/'}>
+        <a key={id} className={`flood ${id || 'front'}`} href={id ? `#${id}` : '/'}>
           {name} <span>{what}</span>
         </a>
       ))}

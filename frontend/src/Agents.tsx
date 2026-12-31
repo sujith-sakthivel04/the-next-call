@@ -6,6 +6,7 @@ import { Floor, useCanvas } from './canvas'
 import { note } from './look/sound'
 import { CREAM, HOT, JADE, rgba, still, t } from './look/util'
 import { Source } from './parts'
+import Loud from './Loud'
 
 const MOVE = 1300 // milliseconds for each thing an agent does
 
@@ -15,7 +16,7 @@ export default function Agents({ live, act }: { live: Live; act?: string }) {
     <section id="agents" className="part page">
       <Floor top colour="#031512" lamp={['#0f5146', '#08302b']} />
       <div className="w">
-        <h1>Watch the agents work.</h1>
+        <Loud text="Watch the agents work." />
         <p className="lead">
           Four agents, one shared memory. They hand their work to each other through Meko, and this is the live run as they recorded it.
         </p>
@@ -158,7 +159,7 @@ function Board({ live, stops, act }: { live: Live; stops: Stop[]; act?: string }
           ))}
         </div>
         <div className="meko">
-          <h2>Meko</h2>
+          <Loud as="h2" text="Meko" />
           {places.map((p) => (
             <div key={p.id} ref={(el) => void (ends.current[p.id] = el)} className={on(p.id) ? 'on' : ''}>
               <b>{p.id === 'playbook' ? '' : counts[p.id]}</b>
@@ -171,6 +172,7 @@ function Board({ live, stops, act }: { live: Live; stops: Stop[]; act?: string }
       <div className="w scrub">
         <input
           type="range"
+          data-cur="Drag"
           min={0}
           max={stops.length - 1}
           value={at}
@@ -242,7 +244,7 @@ function Proof({ live, stops }: { live: Live; stops: Stop[] }) {
   ]
   return (
     <div className="w proof">
-      <h2>What it used in Meko</h2>
+      <Loud as="h2" text="What it used in Meko" />
       <dl>
         {rows.map(([part, count, text]) => (
           <div key={part}>

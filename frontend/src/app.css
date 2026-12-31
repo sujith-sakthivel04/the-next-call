@@ -2,15 +2,6 @@
 html {
   scroll-padding-top: 0;
 }
-.sr {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
 .small {
   font-size: 17px;
   line-height: 1.35;
@@ -768,10 +759,24 @@ button.who:hover strong {
   letter-spacing: 0;
   margin-top: 4px;
 }
-.onward a:hover {
+.onward a:is(:hover, :focus-visible) {
   padding-left: calc(max(3.4vw, 18px) + 34px);
-  color: var(--hot);
-  border-color: var(--hot);
+  color: #04110f;
+  border-color: transparent;
+}
+.onward .stream,
+.onward .decisions {
+  --ink: var(--sun);
+}
+.onward .poison,
+.onward .memory {
+  --ink: #46d6a5;
+}
+.onward .impact {
+  --ink: #6cc7ee;
+}
+.onward .front {
+  --ink: var(--cream);
 }
 
 .onward h3 {

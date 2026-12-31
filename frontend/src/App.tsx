@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useReducer, useRef, useState } from 'react'
+import { flushSync } from 'react-dom'
 import { liveCalls, liveStory, type Source } from './api'
 import Agents from './Agents'
 import Answer from './Answer'
@@ -13,6 +14,7 @@ import { useLive } from './hooks'
 import LiveStatus from './LiveStatus'
 import { mood } from './look/loop'
 import { DEEP, EMBER } from './look/silk'
+import { turnPage } from './look/turn'
 import Impact from './Impact'
 import Memory from './Memory'
 import Onward from './Onward'
@@ -22,6 +24,7 @@ import Remember from './Remember'
 import { initial, reducer } from './state'
 import { sampleCalls, sampleStory, type Call } from './story'
 import { tourStops, useTour } from './tour'
+import Loud from './Loud'
 
 const pageNow = (): Page => pages.find(([id]) => `#${id}` === location.hash)?.[0] ?? 'calls'
 const PARTS = ['answer', 'remember', 'compare', 'decide']
@@ -47,11 +50,14 @@ export default function App({ start = 'sample' }: { start?: Source }) {
   const { changes, begin, forget } = useChanges(story?.open.map((c) => ({ name: c.name, result: c.result })), live.busy, live.error)
 
   useEffect(() => {
-    const go = () => {
-      setPage(pageNow())
-      setOpened(null)
-      scrollTo({ top: 0, behavior: 'instant' })
-    }
+    const go = () =>
+      turnPage(() => {
+        flushSync(() => {
+          setPage(pageNow())
+          setOpened(null)
+        })
+        scrollTo({ top: 0, behavior: 'instant' })
+      })
     const back = () => setOpened(null)
     // Pages start at their top, and closing a call must not move the page behind it.
     history.scrollRestoration = 'manual'
@@ -130,7 +136,7 @@ export default function App({ start = 'sample' }: { start?: Source }) {
           !live.live ? (
             <section className="part status-page">
               <div className="w">
-                <h1>Only the recorded run has this.</h1>
+                <Loud text="Only the recorded run has this." />
                 <p className="lead">The sample data is made up, so no agent ever asked or decided anything in it.</p>
                 <button type="button" className="btn go" onClick={() => onSource('live')}>
                   Open the recorded live run

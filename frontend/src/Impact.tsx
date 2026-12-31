@@ -4,6 +4,7 @@ import { Floor } from './canvas'
 import { ASKED, about, CAUGHT, example, impact, type Bank } from './impact'
 import { note } from './look/sound'
 import { Source } from './parts'
+import Loud from './Loud'
 
 const inputs: { id: keyof Bank; ask: string; min: number; max: number; step: number; show: (n: number) => string }[] = [
   { id: 'calls', ask: 'Calls a month about a new phone that pass your check', min: 1000, max: 100_000, step: 1000, show: (n) => n.toLocaleString('en') },
@@ -20,7 +21,7 @@ export default function Impact() {
     <section id="impact" className="part page">
       <Floor top colour="#04101a" lamp={['#12506b', '#0a2b3d']} />
       <div className="w">
-        <h1>What about your bank?</h1>
+        <Loud text="What about your bank?" />
         <p className="lead">Move the lines to match your bank. The numbers you see first are only an example, not a statistic.</p>
         <div className="dials">
           {inputs.map((i) => (
@@ -29,6 +30,7 @@ export default function Impact() {
               <b>{i.show(bank[i.id])}</b>
               <input
                 type="range"
+                data-cur="Drag"
                 min={i.min}
                 max={i.max}
                 step={i.step}
@@ -42,7 +44,7 @@ export default function Impact() {
             </label>
           ))}
         </div>
-        <h2 className="again">Every month, that is about</h2>
+        <Loud as="h2" className="again" text="Every month, that is about" />
         <dl className="outcome">
           <Line n={about(r.caught.value)} what={`takeovers where the bank asks again, out of ${about(r.robbed)}`} range={r.caught} most={r.robbed} tone="hot" />
           <Line n={`$${about(r.money.value)}`} what="the bank gets a second chance to protect" />

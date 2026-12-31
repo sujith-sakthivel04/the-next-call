@@ -3,6 +3,7 @@
 import { useEffect, useRef } from 'react'
 import { painters } from './look/loop'
 import { clamp, CREAM, HOT, JADE, rgba, still, SUN, t, type Colour } from './look/util'
+import { bent } from './look/whip'
 import type { Mark } from './story'
 
 export interface Pen {
@@ -74,7 +75,7 @@ export function Floor({ colour, lamp, top = false }: { colour: string; lamp?: [s
     if (!still && Math.abs(my - 22) < 26 && Math.abs(mx - p.last) > 2 && p.a < 2) p.a = 16
     p.last = mx
     const y = (q: number) =>
-      (top ? -60 : 20) + (still ? 0 : Math.sin(q * 0.006 + t) * 5) + Math.sin((Math.PI * q) / W) * Math.sin(q * 0.011) * Math.cos(t * 26) * p.a
+      (top ? -60 : 20) + (still ? 0 : Math.sin(q * 0.006 + t) * 5) + Math.sin((Math.PI * q) / W) * Math.sin(q * 0.011) * Math.cos(t * 26) * p.a + bent(q, W)
     g.beginPath()
     g.moveTo(0, H)
     for (let q = 0; q <= W + 16; q += 16) g.lineTo(q, y(q))
@@ -218,7 +219,7 @@ export function Rope({ state, tone }: { state: Ringing; tone: Tone }) {
           talk = state === 'speaking' ? Math.sin(q * 0.021 - t * 14 + k * 0.5) * Math.sin(q * 0.0053 + t * 3) : Math.sin(q * 0.045 + t * 34 + k)
         g.lineTo(
           q,
-          H / 2 + (k - 3) * (1.6 + near * 4 + (still ? 0 : Math.sin(q * 0.004 + t * 0.8 + k) * 1.6)) + talk * s.a * Math.sin((Math.PI * q) / W),
+          H / 2 + (k - 3) * (1.6 + near * 4 + (still ? 0 : Math.sin(q * 0.004 + t * 0.8 + k) * 1.6)) + talk * s.a * Math.sin((Math.PI * q) / W) + bent(q, W) * (0.7 + k * 0.12),
         )
       }
       g.strokeStyle = rgba(c, k === 3 ? 1 : 0.4)

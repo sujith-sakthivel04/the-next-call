@@ -6,6 +6,7 @@ import { useDecision } from './hooks'
 import { note } from './look/sound'
 import { CREAM, rgba, still, SUN, t } from './look/util'
 import { FalseAlarmNote, Quote, Source } from './parts'
+import Loud from './Loud'
 
 export default function Decisions({ live }: { live: Live }) {
   const choices = decisionChoices(live)
@@ -18,7 +19,7 @@ export default function Decisions({ live }: { live: Live }) {
     <section id="decisions" className="part page night">
       <Floor top colour="#070d15" lamp={['#22384d', '#0f1b2b']} />
       <div className="w">
-        <h1>Replay a decision.</h1>
+        <Loud text="Replay a decision." />
         <p className="lead">Every step below was saved by the agents while they worked. Pick a decision and press play.</p>
         {!choices.length && <p>Decisions: {NOT_RECORDED}.</p>}
         <div className="tapes" role="group" aria-label="Decisions">

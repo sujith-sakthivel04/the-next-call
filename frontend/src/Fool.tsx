@@ -6,6 +6,7 @@ import { attempt, excuses, knownOrder, steps, type Why } from './fool'
 import { chord, note } from './look/sound'
 import { Scams, Source } from './parts'
 import { equalPositions } from './stage'
+import Loud from './Loud'
 
 const reasons: Record<Why, [string, string]> = {
   caught: ['The bank asks another question.', 'An earlier takeover had the same kind of excuse and the same steps in the same order.'],
@@ -70,14 +71,14 @@ export default function Fool({ act }: { act?: string }) {
       <Floor top colour="#1a0a08" lamp={['#7a2c1c', '#401510']} />
       <div className="w">
         <Scams at="fool" />
-        <h1>Try to fool it.</h1>
+        <Loud text="Try to fool it." />
         <p className="lead">
           You are the scammer now. A customer trusts you and says yes to the bank. Choose the excuse you give them, then the order in which you break into their
           account.
         </p>
         <div className="plan">
           <div>
-            <h2 className="again">Tell them what to say</h2>
+            <Loud as="h2" className="again" text="Tell them what to say" />
             <div className="excuses" role="group" aria-label="Excuse">
               {excuses.map((e) => (
                 <button
@@ -98,7 +99,7 @@ export default function Fool({ act }: { act?: string }) {
             </div>
           </div>
           <div>
-            <h2 className="again">Break in, step by step</h2>
+            <Loud as="h2" className="again" text="Break in, step by step" />
             <p className="lead">Press the steps in the order you want. Press one again to take it out.</p>
             <div className="breakin" role="group" aria-label="Steps">
               {steps.map((type) => {
@@ -138,7 +139,7 @@ export default function Fool({ act }: { act?: string }) {
               <p className="tally">
                 Caught {score.caught}, got through {score.through}
               </p>
-              <h2 className="again">The calls it remembered</h2>
+              <Loud as="h2" className="again" text="The calls it remembered" />
               <div className="row mine">
                 <div className="who">
                   <strong>Your call</strong>

@@ -6,6 +6,7 @@ import { note } from './look/sound'
 import { CREAM, clamp, HOT, JADE, mix, rgba, still, SUN, t } from './look/util'
 import { Choice, Source } from './parts'
 import type { Call, Story } from './story'
+import Loud from './Loud'
 
 export type Show = 'all' | 'takeover' | 'genuine'
 
@@ -105,7 +106,7 @@ export default function Remember({ story, past, live, found, onSearch, onChoose,
     <section id="remember" className="part">
       <Floor colour="#04110f" />
       <div className="w">
-        <h2>{story.headlines[1]}</h2>
+        <Loud as="h2" text={story.headlines[1]} />
         <p className="lead">
           {found
             ? live
@@ -119,6 +120,7 @@ export default function Remember({ story, past, live, found, onSearch, onChoose,
         className={`field ${found ? 'found' : ''}`}
         tabIndex={found ? -1 : 0}
         role="application"
+        data-cur={found ? undefined : 'Open'}
         aria-label={`${past.length} finished calls. Press the up and down arrow keys to read them, and Enter to open one.`}
         onClick={(e) => !found && read && onOpen(read, e)}
         onKeyDown={(e) => {
@@ -157,6 +159,7 @@ export default function Remember({ story, past, live, found, onSearch, onChoose,
                 key={r.id}
                 type="button"
                 className="result"
+                data-cur="Open"
                 style={{ top: `${((i + SEAT) / results.length) * 100}%`, animationDelay: `${i * 0.18 + 0.25}s` }}
                 onClick={(e) => call && onOpen(call, e)}
               >

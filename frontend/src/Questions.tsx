@@ -7,6 +7,7 @@ import { note } from './look/sound'
 import { CREAM, HOT, JADE, rgba, still, t } from './look/util'
 import { Source } from './parts'
 import { equalPositions } from './stage'
+import Loud from './Loud'
 
 export default function Questions({ live }: { live: Live }) {
   const records = questionRecords(live)
@@ -16,7 +17,7 @@ export default function Questions({ live }: { live: Live }) {
     <section id="questions" className="part page">
       <Floor top colour="#1c070a" lamp={['#8a2f22', '#4d1615']} />
       <div className="w">
-        <h1>{questionsHeadline(live)}</h1>
+        <Loud text={questionsHeadline(live)} />
         <p className="lead">
           Each rope is one question. It has a strand for every finished call the question was asked in, and a strand snaps
           when a takeover gets past it.
@@ -27,7 +28,7 @@ export default function Questions({ live }: { live: Live }) {
       ))}
       {waiting.length > 0 && (
         <div className="w fresh">
-          <h2>Not asked in any finished case</h2>
+          <Loud as="h2" text="Not asked in any finished case" />
           <ul>
             {waiting.map((r) => (
               <li key={r.question}>
