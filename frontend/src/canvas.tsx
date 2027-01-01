@@ -46,7 +46,7 @@ export function useCanvas(draw: (pen: Pen) => void) {
     const near = new IntersectionObserver((e) => (on = e[e.length - 1].isIntersecting), { rootMargin: '120px 0px' })
     near.observe(box)
     const paint = (dt: number) => {
-      if (!on || !W) return
+      if (!on || !W || !c.isConnected) return // gone from the page, but not tidied up yet
       const r = c.getBoundingClientRect(),
         mx = mouse.x - r.left,
         my = mouse.y - r.top,

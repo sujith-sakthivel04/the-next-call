@@ -32,7 +32,39 @@ there, how we checked it, and a way straight to it. **Take the two-minute tour**
 **Fool it** lets you play the scammer or poison the shared memory, and **Impact** uses your own bank's numbers.
 **Stream** plays 2,000 events and shows the result of the one live run over them.
 
+## What the track asks for, and where it is
+
+| The brief | Here |
+|---|---|
+| A stream of up to 2,000 events with planted takeovers | **Stream** in the app, `data/stream`; the live result is in [the details](docs/stronger-app.md#the-stream-live) |
+| Several agents that share memory through Meko | **Agents** in the app, `backend/app/agents` |
+| Raw signals and confirmed patterns kept apart | Four datapacks: signals, finished cases, lessons, records |
+| Fraud playbooks in the knowledge base | `backend/playbook.md`, looked up with `context_search` |
+| Catches, false alarms, and how early | 11 of 16 takeovers caught and 3 of 32 genuine customers asked again. The median catch came 341 minutes before the money would have left |
+| The same without shared memory | The table under *Results*, and **Stream** in the app |
+| Walkthroughs of at least three decisions | [Four, step by step](docs/walkthroughs.md), and **Decisions** in the app |
+
 ## How it works
+
+```mermaid
+flowchart LR
+  E[Account events] --> A[Account agent]
+  C[Chat] --> V[Conversation agent]
+  A --> S[(Signals)]
+  V --> S
+  F[Confirmed outcome] --> L[Learning agent]
+  S --> L
+  L <--> P[(Finished cases)]
+  L --> D[Draft lesson] --> H{A person approves}
+  H --> N[(Lessons)]
+  S --> R[Review agent]
+  P --> R
+  N --> R
+  K[(Playbook)] --> R
+  R --> O[Keep monitoring, ask another question, or human review]
+```
+
+The round shapes are in Meko. Every agent run is also saved there as a conversation.
 
 | Agent | What it does |
 |---|---|

@@ -1,4 +1,4 @@
-# What branch app-stronger adds
+# What the app does, in detail
 
 Built with stand-ins for Meko and Gemini, then run live on 30 Dec 2026 (the recorded run). The event stream
 was run live once, on 31 Dec 2026 (*The stream, live*). The comparison step is still
