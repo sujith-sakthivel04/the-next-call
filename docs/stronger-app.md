@@ -120,7 +120,8 @@ Run once, on 31 Dec 2026, and shown as it came out:
 | Only the order of events | 12 of 16 | 15 of 32 |
 | The app | 11 of 16 | 3 of 32 |
 
-By scam: 7 of 8, 4 of 6, 0 of 1 and 0 of 1. The median catch came 341 minutes before the money left. 11 takeovers
+By scam: 7 of 8, 4 of 6, 0 of 1 and 0 of 1. The median catch came 341 minutes before the money left, and every catch 2 or 3
+account events before it, counting the transfer itself. 11 takeovers
 began after a lesson about the same scam existed, and all 11 were caught; the 5 misses came before one did. A script approved
 the lessons, not a person. The run stopped at step 7 of 96 when the line to Meko dropped, and was continued with
 `--resume`. It must not be run again for a better number.

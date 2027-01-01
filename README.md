@@ -40,7 +40,7 @@ there, how we checked it, and a way straight to it. **Take the two-minute tour**
 | Several agents that share memory through Meko | **Agents** in the app, `backend/app/agents` |
 | Raw signals and confirmed patterns kept apart | Four datapacks: signals, finished cases, lessons, records |
 | Fraud playbooks in the knowledge base | `backend/playbook.md`, looked up with `context_search` |
-| Catches, false alarms, and how early | 11 of 16 takeovers caught and 3 of 32 genuine customers asked again. The median catch came 341 minutes before the money would have left |
+| Catches, false alarms, and how early | 11 of 16 takeovers caught and 3 of 32 genuine customers asked again. Each catch came 2 or 3 account events before the money would have left, the transfer itself included; the median was 341 minutes |
 | The same without shared memory | The table under *Results*, and **Stream** in the app |
 | Walkthroughs of at least three decisions | [Four, step by step](docs/walkthroughs.md), and **Decisions** in the app |
 
