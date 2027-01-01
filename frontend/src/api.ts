@@ -271,11 +271,20 @@ export async function firstSource(f: Fetch, published: boolean): Promise<Source>
 }
 
 export async function loadLive(f: Fetch): Promise<Live> {
+  // What does not need the cases is asked for at the same time: one after another, each would cost a trip to the server.
+  const rest = Promise.all([
+    call(f, '/past-cases').then((v) => list<ApiPast>(v, '/past-cases')),
+    optional<ApiLearnings>(f, '/learnings'),
+    optional<ApiRun[]>(f, '/runs'),
+    demoState(f),
+  ])
+  rest.catch(() => {}) // reported below, unless the cases fail first
   const open = list<ApiCase>(await call(f, '/cases'), '/cases')
   if (!open.length) throw new ApiError('The API has no open cases.')
   const cases = await Promise.all(open.map((c) => call<ApiCase>(f, `/cases/${encodeURIComponent(c.id)}`)))
-  const past = list<ApiPast>(await call(f, '/past-cases'), '/past-cases')
-  return { cases, past, ...(await derived(f, cases)), learnings: await optional<ApiLearnings>(f, '/learnings'), runs: await optional<ApiRun[]>(f, '/runs'), demo: await demoState(f) }
+  const found = await derived(f, cases)
+  const [past, learnings, runs, demo] = await rest
+  return { cases, past, ...found, learnings, runs, demo }
 }
 
 /** The only way the screen reaches the API. Sample data never does. */
